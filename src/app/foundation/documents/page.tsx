@@ -26,7 +26,7 @@ const registrationDetails = [
       '1st Floor, C M Complex, Kalavath Road, Palarivattom, Kochi, Ernakulam, Kerala, India – 682025',
   },
   { label: '80G Certificate', value: 'AAECO9546JF20261' },
-  { label: '12A Certificate', value: 'AAECO9546JF20251' },
+  { label: '12A Certificate', value: 'AAECO9546JE20251' },
   { label: 'GST Number', value: '32AAECO9546J1Z5' },
   { label: 'PAN Number', value: 'AAECO9546J' },
 ]

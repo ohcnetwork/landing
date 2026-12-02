@@ -42,7 +42,7 @@ const orgDetails = [
   { label: 'Entity name', value: 'Open Healthcare Network Foundation' },
   { label: 'PAN', value: 'AAECO9546J' },
   { label: '80G certificate', value: 'AAECO9546JF20261' },
-  { label: '12A certificate', value: 'AAECO9546JF20251' },
+  { label: '12A certificate', value: 'AAECO9546JE20251' },
   { label: 'GST', value: '32AAECO9546J1Z5' },
   { label: 'CIN', value: 'U88100KL2025NPL098818' },
   {
