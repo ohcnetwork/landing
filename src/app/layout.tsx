@@ -1,13 +1,13 @@
 import '@/styles/tailwind.css'
+import '@fontsource-variable/figtree'
+import '@fontsource-variable/geist-mono'
 import type { Metadata } from 'next'
 
-import { Bricolage_Grotesque } from 'next/font/google'
+import { SiteFooter } from '@/components/site/site-footer'
+import { SiteHeader } from '@/components/site/site-header'
 
-const bricolage = Bricolage_Grotesque({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-bricolage',
-})
+// Figtree (CareUI's typeface) is bundled from npm, not fetched from Google at
+// build time: next/font's download has failed on Cloudflare Pages.
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://ohc.network'),
@@ -62,12 +62,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${bricolage.variable} antialiased`}>
+    <html lang="en" className="antialiased">
       <head>
-        <link
-          rel="stylesheet"
-          href="https://api.fontshare.com/css?f%5B%5D=switzer@400,500,600,700&amp;display=swap"
-        />
         <link
           rel="alternate"
           type="application/rss+xml"
@@ -75,7 +71,13 @@ export default function RootLayout({
           href="/blog/feed.xml"
         />
       </head>
-      <body className="text-gray-950 antialiased">{children}</body>
+      <body className="bg-background font-sans text-foreground antialiased">
+        <SiteHeader />
+        <div id="site-content" tabIndex={-1} className="outline-none">
+          {children}
+        </div>
+        <SiteFooter />
+      </body>
     </html>
   )
 }
