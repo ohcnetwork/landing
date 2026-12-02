@@ -1,5 +1,7 @@
 'use client'
 
+import { buttonVariants } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { ChevronDown, Download, LoaderCircle } from 'lucide-react'
 import {
@@ -110,7 +112,13 @@ export function ClinicDownloadProvider({ children }: { children: ReactNode }) {
   )
 }
 
-export function ClinicDownloadButton({ className }: { className: string }) {
+export function ClinicDownloadButton({
+  className,
+  variant = 'default',
+}: {
+  className?: string
+  variant?: 'default' | 'outline'
+}) {
   const buttonId = useId()
   const [platform, setPlatform] = useState<InstallerPlatform>('mac')
   const context = useContext(DownloadContext)
@@ -128,13 +136,20 @@ export function ClinicDownloadButton({ className }: { className: string }) {
     <div className="relative">
       <Menu>
         <MenuButton
-          className={`${className} w-full cursor-pointer disabled:cursor-wait`}
+          className={cn(
+            buttonVariants({ variant, size: 'xl' }),
+            'w-full cursor-pointer disabled:cursor-wait',
+            className,
+          )}
           disabled={busy}
           aria-busy={busy}
         >
           <Icon
-            className={`size-[18px] shrink-0 ${busy ? 'animate-spin motion-reduce:animate-none' : ''}`}
-            strokeWidth={2.4}
+            className={cn(
+              'size-5 shrink-0',
+              busy && 'animate-spin motion-reduce:animate-none',
+            )}
+            strokeWidth={2}
             aria-hidden="true"
           />
           Download CARE Clinic
@@ -142,19 +157,19 @@ export function ClinicDownloadButton({ className }: { className: string }) {
         </MenuButton>
         <MenuItems
           anchor="bottom start"
-          className="z-50 mt-2 w-64 rounded-[14px] border border-black/10 bg-white p-1.5 text-[#014737] shadow-xl focus:outline-none"
+          className="z-50 mt-2 w-64 rounded-xl border border-border bg-popover p-1.5 text-popover-foreground shadow-xl focus:outline-none"
         >
           {(['mac', 'windows'] as const).map((option) => (
             <MenuItem key={option}>
               <button
                 type="button"
-                className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-4 py-3 text-left font-semibold data-focus:bg-[#def7ec]"
+                className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-4 py-3 text-left font-semibold data-focus:bg-primary-50 data-focus:text-primary-900"
                 onClick={() => {
                   setPlatform(option)
                   void context.download(option, buttonId)
                 }}
               >
-                <Download className="size-[18px]" aria-hidden="true" />
+                <Download className="size-5" aria-hidden="true" />
                 Download for {option === 'mac' ? 'Mac' : 'Windows'}
               </button>
             </MenuItem>
@@ -173,7 +188,7 @@ export function ClinicDownloadButton({ className }: { className: string }) {
       {state.status === 'error' && (
         <p
           role={isInitiator ? 'alert' : undefined}
-          className="absolute top-full left-0 z-10 mt-2 w-full rounded-lg border border-red-200 bg-white p-3 text-sm leading-relaxed text-red-800 shadow-lg"
+          className="absolute top-full left-0 z-10 mt-2 w-full min-w-64 rounded-lg border border-destructive/40 bg-popover p-3 text-left text-sm/6 text-destructive shadow-lg"
         >
           {state.error}{' '}
           <a
