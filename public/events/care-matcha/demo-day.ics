@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Healthcare Network Foundation//Care Matcha Demo Day//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:care-matcha-demo-20261203@ohc.network
+DTSTAMP:20261202T185441Z
+DTSTART:20261203T093000Z
+SUMMARY:Care Matcha Demo Day
+LOCATION:Zoom
+URL:https://us06web.zoom.us/j/87289907190?pwd=XDN7aEXGI5HwmalmdbX8w98xyG0HB
+ z.1
+DESCRIPTION:Join Open Healthcare Network Foundation for a live demo of Care
+  Matcha.\n\nJoin on Zoom: https://us06web.zoom.us/j/87289907190?pwd=XDN7aE
+ XGI5HwmalmdbX8w98xyG0HBz.1\nMeeting ID: 872 8990 7190\nPasscode: ohcn
+END:VEVENT
+END:VCALENDAR
