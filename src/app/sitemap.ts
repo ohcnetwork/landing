@@ -13,6 +13,7 @@ const routes = [
   ['/foundation/governance', 0.8],
   ['/about/security-compliance', 0.7],
   ['/product/care-core', 0.95],
+  ['/releases/care-matcha', 0.85, '2026-12-03'],
   ['/product/care-ai', 0.95],
   ['/product/apps-integrations', 0.85],
   ['/product/standards-architecture', 0.85],
@@ -35,18 +36,15 @@ const routes = [
   ['/blog/care-core-as-operating-layer', 0.7],
   ['/press-media', 0.65],
   ['/faq', 0.65],
-  ['/system-requirements', 0.65],
+  ['/system-requirements', 0.65, '2026-10-12'],
   ['/careers', 0.45],
   ['/contact', 0.65],
 ] as const
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return routes.map(([route, priority]) => ({
+  return routes.map(([route, priority, modified]) => ({
     url: `${baseUrl}${route}`,
-    lastModified:
-      route === '/system-requirements'
-        ? new Date('2026-10-12')
-        : lastModified,
+    lastModified: modified ? new Date(modified) : lastModified,
     changeFrequency: route === '' ? 'weekly' : 'monthly',
     priority,
   }))

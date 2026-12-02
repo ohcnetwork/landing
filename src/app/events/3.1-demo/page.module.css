@@ -374,6 +374,26 @@
   max-width: 33rem;
 }
 
+.releaseLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: var(--primary);
+  font-size: 0.96rem;
+  font-weight: 650;
+}
+
+.releaseLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.releaseLink svg {
+  width: 1rem;
+  height: 1rem;
+}
+
 .meeting {
   border: 1px solid var(--border);
   border-radius: var(--radius);

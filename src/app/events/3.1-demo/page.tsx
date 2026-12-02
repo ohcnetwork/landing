@@ -1,10 +1,12 @@
 import {
+  ArrowRight,
   ArrowUpRight,
+  BedDouble,
   CalendarDays,
   CalendarPlus,
   Clock3,
   GitBranch,
-  PanelsTopLeft,
+  TestTubes,
   Video,
   Workflow,
 } from 'lucide-react'
@@ -22,7 +24,7 @@ const zoomUrl =
   'https://us06web.zoom.us/j/87289907190?pwd=XDN7aEXGI5HwmalmdbX8w98xyG0HBz.1'
 const title = 'Care Matcha Demo Day'
 const description =
-  'Join Open Healthcare Network for a live demo of Care 3.1 on Thursday, 3 December 2026 at 3:00 PM IST.'
+  'See one-screen admissions, clinical forms that trigger follow-up, and referrals in Care Matcha. Join the live demo on 3 December 2026 at 3:00 PM IST.'
 
 export const metadata: Metadata = {
   title,
@@ -53,19 +55,24 @@ export const metadata: Metadata = {
 
 const highlights = [
   {
-    icon: PanelsTopLeft,
-    title: 'Build clinical forms',
-    text: 'Design and preview questionnaires in a visual editor, and keep a history of every revision.',
+    icon: BedDouble,
+    title: 'From the front desk to a bed',
+    text: 'Find a patient from any screen. See which beds are free, then assign a bed, select the care team and choose a billing account in a single admission form.',
   },
   {
     icon: Workflow,
-    title: 'Automate routine work',
-    text: 'Set up rules that trigger actions when a form is filled out, without writing code.',
+    title: 'A form that acts on an answer',
+    text: 'Build a clinical form in Questionnaire Studio. Set a rule so a particular answer raises the encounter priority or adds a patient tag when the form is submitted.',
   },
   {
     icon: GitBranch,
-    title: 'Coordinate referrals',
-    text: 'Follow a referral from request to completion and keep teams in sync across care settings.',
+    title: 'A referral the next team can act on',
+    text: 'Send selected patient records with a referral. The receiving team can reply in the same thread and link the follow-up appointment.',
+  },
+  {
+    icon: TestTubes,
+    title: 'Several tests, one collection round',
+    text: 'Order tests together from the catalog, collect specimens for multiple requests in one batch, and return to the encounter from the lab report.',
   },
 ]
 
@@ -106,8 +113,9 @@ export default function MatchaDemoPage() {
                 Care Matcha <span>Demo Day</span>
               </h1>
               <p>
-                Join the Care team for a live walkthrough of new ways to build
-                clinical forms, automate routine work and coordinate care.
+                Join the Care team for a live tour of Care 3.1. Follow a patient
+                from admission to referral and see what changes for the people
+                caring for them at each step.
               </p>
             </div>
             <div className={styles.art} aria-hidden="true">
@@ -157,7 +165,7 @@ export default function MatchaDemoPage() {
 
         <div className={styles.details}>
           <section aria-labelledby="release-title">
-            <h2 id="release-title">What’s new in Care Matcha</h2>
+            <h2 id="release-title">Inside the live demo</h2>
             <ul className={styles.highlights}>
               {highlights.map(({ icon: Icon, title, text }) => (
                 <li key={title}>
@@ -171,6 +179,9 @@ export default function MatchaDemoPage() {
                 </li>
               ))}
             </ul>
+            <Link href="/releases/care-matcha" className={styles.releaseLink}>
+              Explore the Care Matcha release <ArrowRight aria-hidden="true" />
+            </Link>
           </section>
 
           <aside className={styles.meeting} aria-labelledby="meeting-title">
