@@ -1,11 +1,16 @@
-import { Button } from '@/components/button'
-import { Container } from '@/components/container'
-import { Footer } from '@/components/footer'
-import { Navbar } from '@/components/navbar'
-import { Heading, Subheading } from '@/components/text'
-import { TopGradient } from '@/components/TopGradient'
-import { ArrowRight, HeartHandshake, Wrench } from 'lucide-react'
+import { HeartHandshake, Wrench } from 'lucide-react'
 import type { Metadata } from 'next'
+
+import { LogoWall, type Logo } from '@/components/company'
+import {
+  ButtonLink,
+  CtaBand,
+  FeatureCard,
+  FeatureGrid,
+  PageHero,
+  Section,
+  SectionHeader,
+} from '@/components/site'
 
 export const metadata: Metadata = {
   title: 'Supporters - Technology Partners Behind OHC',
@@ -15,9 +20,7 @@ export const metadata: Metadata = {
     'OHC supporters, open healthcare technology partners, open source sponsors, CARE platform supporters',
 }
 
-type Supporter = { name: string; image: string; url: string }
-
-const currentSupporters: Supporter[] = [
+const currentSupporters: Logo[] = [
   { name: 'GitHub', image: 'github.png', url: 'https://github.com' },
   {
     name: 'Cloudflare',
@@ -27,12 +30,12 @@ const currentSupporters: Supporter[] = [
   { name: 'OpenAI', image: 'openai.svg', url: 'https://www.openai.com' },
   { name: 'Slack', image: 'slack.svg', url: 'https://slack.com' },
   {
-    name: 'Digital Ocean',
+    name: 'DigitalOcean',
     image: 'digitalocean.svg',
     url: 'https://www.digitalocean.com?utm_medium=opensource&utm_source=open-healthcare-network',
   },
   {
-    name: 'One Password',
+    name: '1Password',
     image: 'onepassword.svg',
     url: 'https://1password.com',
   },
@@ -50,13 +53,13 @@ const currentSupporters: Supporter[] = [
     url: 'https://www.atlassian.com',
   },
   {
-    name: 'Jet Brains',
+    name: 'JetBrains',
     image: 'jetbrains.svg',
     url: 'https://www.jetbrains.com',
   },
 ]
 
-const pastSupporters: Supporter[] = [
+const pastSupporters: Logo[] = [
   {
     name: 'Amazon Web Services',
     image: 'aws.svg',
@@ -73,7 +76,7 @@ const pastSupporters: Supporter[] = [
   },
   { name: 'Heroku', image: 'heroku.svg', url: 'https://www.heroku.com' },
   { name: 'EUNOIANS', image: 'eunoians.png', url: 'https://eunoians.com' },
-  { name: 'MapBox', image: 'mapbox.svg', url: 'https://www.mapbox.com' },
+  { name: 'Mapbox', image: 'mapbox.svg', url: 'https://www.mapbox.com' },
   { name: 'New Relic', image: 'newrelic.svg', url: 'https://newrelic.com' },
   { name: 'Riafy', image: 'riafy.png', url: 'https://riafy.me' },
   {
@@ -83,160 +86,84 @@ const pastSupporters: Supporter[] = [
   },
 ]
 
-function SupporterLogos({ supporters }: { supporters: Supporter[] }) {
-  return (
-    <div className="mt-16 flex flex-wrap items-center gap-x-12 gap-y-8">
-      {supporters.map((supporter) => (
-        <a
-          key={supporter.name}
-          href={supporter.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          title={supporter.name}
-          className="flex items-center justify-center"
-        >
-          <img
-            src={'/logos/technology/' + supporter.image}
-            alt={supporter.name}
-            className="h-12 w-auto max-w-36 object-contain opacity-62 grayscale saturate-[0.75] transition hover:opacity-100 hover:grayscale-0 hover:saturate-100"
-          />
-        </a>
-      ))}
-    </div>
-  )
-}
-
-function Hero() {
-  return (
-    <div className="relative">
-      <TopGradient />
-      <Container className="relative">
-        <Navbar />
-        <div className="pt-16 pb-24 sm:pt-24 sm:pb-32 md:pt-32 md:pb-38">
-          <Subheading>Supporters</Subheading>
-          <h1 className="mt-4 max-w-5xl font-display text-5xl/[0.92] font-bold tracking-normal text-balance text-gray-950 sm:text-7xl/[0.9] md:text-8xl/[0.85]">
-            The partners behind the commons.
-          </h1>
-          <p className="mt-8 max-w-4xl text-xl/7 font-medium text-gray-950/75 sm:text-2xl/8">
-            Technology partners contribute software, tools, and infrastructure
-            that volunteers use to build, upgrade, and maintain Open Healthcare
-            Network products.
-          </p>
-          <div className="mt-12 flex flex-col gap-4 sm:flex-row">
-            <Button
-              href="/support"
-              className="flex w-full items-center gap-2 sm:w-auto"
-            >
-              <span>Become a supporter</span>
-              <ArrowRight className="size-4" />
-            </Button>
-            <Button
-              variant="secondary"
-              href="mailto:finance@ohc.network"
-              className="w-full sm:w-auto"
-            >
-              Contact finance
-            </Button>
-          </div>
-        </div>
-      </Container>
-    </div>
-  )
-}
-
-function CurrentSupportersSection() {
-  return (
-    <Container className="py-24">
-      <div className="max-w-4xl">
-        <Subheading>Current supporters</Subheading>
-        <Heading as="h2" className="mt-2">
-          Contributing to the commons today.
-        </Heading>
-        <p className="mt-6 text-lg/7 text-gray-600">
-          These technology partners are currently contributing software
-          technologies and tools that volunteers utilize to build, upgrade, and
-          maintain Open Healthcare Network products.
-        </p>
-      </div>
-      <SupporterLogos supporters={currentSupporters} />
-    </Container>
-  )
-}
-
-function PastSupportersSection() {
-  return (
-    <div className="bg-[#f7f9f6] py-24">
-      <Container>
-        <div className="max-w-4xl">
-          <Subheading>Past supporters</Subheading>
-          <Heading as="h2" className="mt-2">
-            Support we remain grateful for.
-          </Heading>
-          <p className="mt-6 text-lg/7 text-gray-600">
-            We&apos;re grateful for the support these partners have provided in
-            the past, contributing to the growth and success of Open Healthcare
-            Network.
-          </p>
-        </div>
-        <SupporterLogos supporters={pastSupporters} />
-      </Container>
-    </div>
-  )
-}
-
-function BecomeSupporterSection() {
-  return (
-    <div className="bg-[#052e24] py-24 text-white">
-      <Container>
-        <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-center">
-          <div>
-            <Subheading dark>Join them</Subheading>
-            <Heading as="h2" dark className="mt-2">
-              Support the infrastructure open healthcare runs on.
-            </Heading>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <a
-              href="/support"
-              className="rounded-lg border border-white/10 bg-white/5 p-6 transition hover:bg-white/10"
-            >
-              <HeartHandshake className="size-6 text-lime-200" />
-              <h3 className="mt-6 text-lg font-semibold text-white">
-                Fund the commons
-              </h3>
-              <p className="mt-3 text-sm/6 text-white/65">
-                Sponsorships, grants, and foundation membership.
-              </p>
-            </a>
-            <a
-              href="mailto:finance@ohc.network"
-              className="rounded-lg border border-white/10 bg-white/5 p-6 transition hover:bg-white/10"
-            >
-              <Wrench className="size-6 text-lime-200" />
-              <h3 className="mt-6 text-lg font-semibold text-white">
-                Contribute technology
-              </h3>
-              <p className="mt-3 text-sm/6 text-white/65">
-                Offer software, tools, or infrastructure credits.
-              </p>
-            </a>
-          </div>
-        </div>
-      </Container>
-    </div>
-  )
-}
-
 export default function Supporters() {
   return (
-    <div className="overflow-hidden">
-      <Hero />
-      <main>
-        <CurrentSupportersSection />
-        <PastSupportersSection />
-        <BecomeSupporterSection />
-      </main>
-      <Footer />
-    </div>
+    <main>
+      <PageHero
+        size="page"
+        align="left"
+        eyebrow="Supporters"
+        title="The partners behind the commons."
+        lead="Technology partners contribute software, tools and infrastructure that volunteers use to build, upgrade and maintain Open Healthcare Network products."
+        actions={
+          <>
+            <ButtonLink href="/support" size="xl">
+              Become a supporter
+            </ButtonLink>
+            <ButtonLink
+              href="mailto:finance@ohc.network"
+              size="xl"
+              variant="outline"
+            >
+              Contact finance
+            </ButtonLink>
+          </>
+        }
+      />
+
+      <Section className="pt-0 sm:pt-0 lg:pt-0" aria-labelledby="current-title">
+        <SectionHeader
+          titleId="current-title"
+          eyebrow="Current supporters"
+          title="Contributing to the commons today."
+          lead="These technology partners currently contribute software and tools that volunteers use to build, upgrade and maintain Open Healthcare Network products."
+        />
+        <LogoWall className="mt-10" logos={currentSupporters} />
+      </Section>
+
+      <Section tone="muted" aria-labelledby="past-title">
+        <SectionHeader
+          titleId="past-title"
+          eyebrow="Past supporters"
+          title="Support we remain grateful for."
+          lead="These partners supported Open Healthcare Network in the past and helped it grow."
+        />
+        <LogoWall className="mt-10" logos={pastSupporters} />
+      </Section>
+
+      <Section>
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <SectionHeader
+            className="lg:col-span-5"
+            eyebrow="Join them"
+            title="Support the infrastructure open healthcare runs on."
+          />
+          <FeatureGrid columns={2} className="lg:col-span-7">
+            <FeatureCard
+              icon={HeartHandshake}
+              title="Fund the commons"
+              href="/support"
+              linkLabel="Ways to support"
+            >
+              Sponsorships, grants and foundation membership.
+            </FeatureCard>
+            <FeatureCard
+              icon={Wrench}
+              title="Contribute technology"
+              href="mailto:finance@ohc.network"
+              linkLabel="finance@ohc.network"
+            >
+              Offer software, tools or infrastructure credits.
+            </FeatureCard>
+          </FeatureGrid>
+        </div>
+      </Section>
+
+      <CtaBand
+        title="Back the shared core that 16 deployments run on."
+        primary={{ href: '/support/how-to-fund', label: 'How to fund us' }}
+        secondary={{ href: '/contact', label: 'Talk to us' }}
+      />
+    </main>
   )
 }
