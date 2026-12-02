@@ -1,39 +1,60 @@
-import { Button } from '@/components/button'
-import { Container } from '@/components/container'
-import { Footer } from '@/components/footer'
-import { Navbar } from '@/components/navbar'
-import { Heading, Subheading } from '@/components/text'
-import { TopGradient } from '@/components/TopGradient'
 import {
-  ArrowRight,
+  Activity,
   Blocks,
   BookOpenCheck,
   Building2,
   ClipboardCheck,
   Code2,
+  FlaskConical,
   GitMerge,
   GraduationCap,
   Handshake,
+  HeartPulse,
+  IdCard,
+  LayoutTemplate,
   ShieldCheck,
   Wrench,
 } from 'lucide-react'
 import type { Metadata } from 'next'
 
+import {
+  ButtonLink,
+  CtaBand,
+  DemoFeature,
+  FeatureCard,
+  FeatureGrid,
+  PageHero,
+  Section,
+  SectionHeader,
+} from '@/components/site'
+
 export const metadata: Metadata = {
   title: 'Implementation Partners - Deploy and Extend CARE',
   description:
-    'Join the OHC implementation ecosystem to deploy, localize, and extend CARE while strengthening the shared open core.',
+    'Join the OHC implementation ecosystem to deploy, localize, and extend CARE while strengthening the shared open core. CARE 3.1 adds runtime plugins from the App Store and Workspace Studio for per-department screens.',
   keywords:
-    'CARE implementation partners, healthcare system integrators, CARE plugins, open source healthcare deployment, HMIS implementation',
+    'CARE implementation partners, healthcare system integrators, CARE plugins, CARE App Store, open source healthcare deployment, HMIS implementation',
 }
 
 const capabilities = [
-  'Hospital HMIS and EMR deployments',
-  'TeleICU and hub-and-spoke critical care workflows',
-  'Palliative care and home-based care coordination',
-  'ABDM, national rails, and identity integrations',
-  'Labs, pharmacy, billing, inventory, and analytics modules',
-  'Custom forms, terminology bindings, reports, and dashboards',
+  { title: 'Hospital HMIS and EMR deployments', icon: Building2 },
+  {
+    title: 'TeleICU and hub-and-spoke critical care workflows',
+    icon: Activity,
+  },
+  {
+    title: 'Palliative care and home-based care coordination',
+    icon: HeartPulse,
+  },
+  { title: 'ABDM, national rails, and identity integrations', icon: IdCard },
+  {
+    title: 'Labs, pharmacy, billing, inventory, and analytics modules',
+    icon: FlaskConical,
+  },
+  {
+    title: 'Custom forms, terminology bindings, reports, and dashboards',
+    icon: LayoutTemplate,
+  },
 ]
 
 const expectations = [
@@ -72,146 +93,123 @@ const roadmap = [
   { title: 'Support and escalation boundaries', icon: Wrench },
 ]
 
-function Hero() {
-  return (
-    <div className="relative">
-      <TopGradient />
-      <Container className="relative">
-        <Navbar />
-        <div className="pt-16 pb-24 sm:pt-24 sm:pb-32 md:pt-32 md:pb-38">
-          <Subheading>Implementation ecosystem</Subheading>
-          <h1 className="mt-4 max-w-5xl font-display text-5xl/[0.92] font-bold tracking-normal text-balance text-gray-950 sm:text-7xl/[0.9] md:text-8xl/[0.85]">
-            Deploy open healthcare infrastructure while strengthening the shared
-            core.
-          </h1>
-          <p className="mt-8 max-w-4xl text-xl/7 font-medium text-gray-950/75 sm:text-2xl/8">
-            OHC Foundation enables implementation partners to deploy, extend,
-            and localize CARE for governments, hospitals, NGOs, and public
-            health programs without creating a fragmented product landscape.
-          </p>
-          <div className="mt-12 flex flex-col gap-4 sm:flex-row">
-            <Button
-              href="/contact"
-              className="flex w-full items-center gap-2 sm:w-auto"
-            >
-              <span>Become a partner</span>
-              <ArrowRight className="size-4" />
-            </Button>
-            <Button
-              variant="secondary"
-              href="/product/apps-integrations"
-              className="w-full sm:w-auto"
-            >
-              Explore plugin model
-            </Button>
-          </div>
-        </div>
-      </Container>
-    </div>
-  )
-}
-
-function CapabilitiesSection() {
-  return (
-    <Container className="py-24">
-      <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
-        <div>
-          <Subheading>What partners can implement</Subheading>
-          <Heading as="h2" className="mt-2">
-            CARE is a platform for many deployment shapes, not one fixed app.
-          </Heading>
-        </div>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {capabilities.map((capability) => (
-            <div
-              key={capability}
-              className="rounded-lg border border-[#dfe6e2] bg-white p-5"
-            >
-              <Building2 className="mb-4 size-5 text-[#12806a]" />
-              <p className="text-sm/6 font-semibold text-gray-900">
-                {capability}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </Container>
-  )
-}
-
-function ExpectationsSection() {
-  return (
-    <div className="bg-[#f7f9f6] py-24">
-      <Container>
-        <div className="max-w-4xl">
-          <Subheading>Partner expectations</Subheading>
-          <Heading as="h2" className="mt-2">
-            Commercial opportunity and public-good discipline can work together.
-          </Heading>
-        </div>
-        <div className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {expectations.map((item) => (
-            <div
-              key={item.title}
-              className="rounded-lg border border-[#dfe6e2] bg-white p-6"
-            >
-              <item.icon className="size-6 text-[#12806a]" />
-              <h3 className="mt-6 text-lg font-semibold text-gray-950">
-                {item.title}
-              </h3>
-              <p className="mt-3 text-sm/6 text-gray-600">{item.description}</p>
-            </div>
-          ))}
-        </div>
-      </Container>
-    </div>
-  )
-}
-
-function RoadmapSection() {
-  return (
-    <Container className="py-24">
-      <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-start">
-        <div>
-          <Subheading>Partner program direction</Subheading>
-          <Heading as="h2" className="mt-2">
-            The ecosystem needs playbooks, not one-off handholding.
-          </Heading>
-          <p className="mt-6 text-lg/7 text-gray-600">
-            OHC can support more deployments by publishing implementation
-            guides, compatibility expectations, contribution rules, and training
-            paths that let partners deliver locally while improving the shared
-            commons.
-          </p>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {roadmap.map((item) => (
-            <div
-              key={item.title}
-              className="rounded-lg border border-[#dfe6e2] bg-white p-6"
-            >
-              <item.icon className="size-6 text-[#12806a]" />
-              <h3 className="mt-6 text-lg font-semibold text-gray-950">
-                {item.title}
-              </h3>
-            </div>
-          ))}
-        </div>
-      </div>
-    </Container>
-  )
-}
-
 export default function ImplementationPartners() {
   return (
-    <div className="overflow-hidden">
-      <Hero />
-      <main>
-        <CapabilitiesSection />
-        <ExpectationsSection />
-        <RoadmapSection />
-      </main>
-      <Footer />
-    </div>
+    <main>
+      <PageHero
+        eyebrow="Implementation ecosystem"
+        title="Deploy open healthcare infrastructure while strengthening the shared core."
+        lead="OHC Foundation enables implementation partners to deploy, extend, and localize CARE for governments, hospitals, NGOs, and public health programs without creating a fragmented product landscape."
+        size="page"
+        actions={
+          <>
+            <ButtonLink href="/contact" size="xl">
+              Become a partner
+            </ButtonLink>
+            <ButtonLink
+              href="/product/apps-integrations"
+              size="xl"
+              variant="outline"
+            >
+              Explore the plugin model
+            </ButtonLink>
+          </>
+        }
+      />
+
+      <Section aria-labelledby="capabilities-title">
+        <SectionHeader
+          eyebrow="What partners can implement"
+          title="CARE is a platform for many deployment shapes, not one fixed app."
+          titleId="capabilities-title"
+        />
+        <FeatureGrid columns={3} className="mt-12">
+          {capabilities.map((item) => (
+            <FeatureCard key={item.title} icon={item.icon} title={item.title} />
+          ))}
+        </FeatureGrid>
+      </Section>
+
+      <Section tone="muted" aria-labelledby="localize-title">
+        <SectionHeader
+          eyebrow="New in CARE 3.1"
+          title="Localize by configuration, not by fork."
+          lead="CARE 3.1 gives partners more room to fit a deployment without touching the core: plugins install at runtime, and each department gets the screen it needs."
+          titleId="localize-title"
+        />
+        <div className="mt-16 space-y-20 sm:space-y-28">
+          <DemoFeature
+            eyebrow="App Store"
+            title="Switch plugins on per deployment."
+            clip="app-store"
+            clipLabel="Installing and configuring a plugin from the CARE App Store"
+            points={[
+              'Browse, install and configure plugins from inside CARE',
+              'No rebuild and no redeploy',
+              'Prebuilt CARE bundles, configured at runtime with environment variables',
+            ]}
+            link={{
+              href: '/build-on-care',
+              label: 'Build a plugin for your deployment',
+            }}
+          >
+            Partners ship local integrations as plugins, and every deployment
+            stays on the same upgradeable core.
+          </DemoFeature>
+          <DemoFeature
+            reverse
+            eyebrow="Workspace Studio"
+            title="Give every department its own encounter screen."
+            clip="workspace-studio"
+            clipLabel="Composing an encounter workspace from clinical widgets in Workspace Studio"
+            points={[
+              'Compose the encounter screen from clinical widgets',
+              'Per role, per department, per facility',
+              'Plugin widgets sit in the same library',
+            ]}
+            link={{ href: '/releases/care-matcha', label: 'See CARE 3.1' }}
+          >
+            The TeleICU hub, the ward round and the OPD each see the same
+            patient record, laid out for their work.
+          </DemoFeature>
+        </div>
+      </Section>
+
+      <Section aria-labelledby="expectations-title">
+        <SectionHeader
+          eyebrow="Partner expectations"
+          title="Commercial opportunity and public-good discipline can work together."
+          titleId="expectations-title"
+        />
+        <FeatureGrid columns={2} className="mt-12">
+          {expectations.map((item) => (
+            <FeatureCard key={item.title} icon={item.icon} title={item.title}>
+              {item.description}
+            </FeatureCard>
+          ))}
+        </FeatureGrid>
+      </Section>
+
+      <Section tone="muted" aria-labelledby="program-title">
+        <SectionHeader
+          eyebrow="Partner program direction"
+          title="The ecosystem needs playbooks, not one-off handholding."
+          lead="OHC can support more deployments by publishing implementation guides, compatibility expectations, contribution rules, and training paths that let partners deliver locally while improving the shared commons."
+          titleId="program-title"
+        />
+        <FeatureGrid columns={3} className="mt-12">
+          {roadmap.map((item) => (
+            <FeatureCard key={item.title} icon={item.icon} title={item.title} />
+          ))}
+        </FeatureGrid>
+      </Section>
+
+      <CtaBand
+        title="Deploy CARE with us."
+        lead="Tell us about the health system you work with and how you plan to deploy, extend and support CARE."
+        primary={{ href: '/contact', label: 'Become a partner' }}
+        secondary={{ href: '/build-on-care', label: 'Build on CARE' }}
+      />
+    </main>
   )
 }

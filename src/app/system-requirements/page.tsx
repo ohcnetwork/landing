@@ -1,10 +1,5 @@
-import { Container } from '@/components/container'
-import { Footer } from '@/components/footer'
-import { Link } from '@/components/link'
-import { Navbar } from '@/components/navbar'
 import {
   ArrowRight,
-  ArrowUpRight,
   Check,
   ChevronRight,
   Globe,
@@ -14,13 +9,17 @@ import {
 } from 'lucide-react'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
+
+import { TextLink } from '@/components/developers/text-link'
+import { Link } from '@/components/link'
+import { ButtonLink, Container } from '@/components/site'
+import { Eyebrow, Lead, PageTitle } from '@/components/ui/typography'
 import { ArticleActions, ArticleNavigation } from './article-navigation'
 import {
   practicalSpecifications,
   requirementGroups,
   type RequirementGroup,
 } from './requirements'
-import s from './system-requirements.module.css'
 
 const title = 'CARE browser requirements'
 const description =
@@ -54,7 +53,10 @@ export const metadata: Metadata = {
   },
 }
 
-function Section({
+const prose =
+  'text-base/7 text-pretty text-muted-foreground [&_a]:font-semibold [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-4'
+
+function ArticleSection({
   id,
   number,
   title,
@@ -66,37 +68,84 @@ function Section({
   children: ReactNode
 }) {
   return (
-    <section id={id} className={s.section} aria-labelledby={`${id}-title`}>
-      <div className={s.sectionHeading}>
-        <span aria-hidden="true">{number}</span>
-        <h2 id={`${id}-title`}>{title}</h2>
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className="scroll-mt-28 border-t border-border pt-10 first:border-t-0 first:pt-0"
+    >
+      <div className="flex items-baseline gap-3">
+        <span
+          aria-hidden="true"
+          className="font-mono text-sm text-primary tabular-nums"
+        >
+          {number}
+        </span>
+        <h2
+          id={`${id}-title`}
+          className="text-2xl/8 font-semibold tracking-tight text-balance text-foreground sm:text-3xl/10"
+        >
+          {title}
+        </h2>
       </div>
-      {children}
+      <div className={`mt-5 space-y-5 ${prose}`}>{children}</div>
     </section>
   )
 }
+
+function Note({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="flex gap-3 rounded-xl border border-primary-200 bg-primary-50 p-4 sm:p-5">
+      <Info
+        className="mt-0.5 size-5 shrink-0 text-primary-700"
+        aria-hidden="true"
+      />
+      <div>
+        <p className="font-semibold text-foreground">{title}</p>
+        <div className="mt-1 text-sm/6 text-muted-foreground sm:text-base/7">
+          {children}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const tableWrap =
+  'overflow-hidden rounded-xl border border-border bg-card shadow-xs'
+const th =
+  'px-4 py-3 text-left text-xs font-semibold tracking-wide text-muted-foreground uppercase'
 
 function RequirementsTable({ group }: { group: RequirementGroup }) {
   return (
     <>
       <p>{group.description}</p>
-      <div className={s.tableWrap}>
-        <table className={s.table}>
+      <div className={tableWrap}>
+        <table className="w-full border-collapse text-sm/6 sm:text-base/7">
           <caption className="sr-only">{group.title}: what you need</caption>
-          <thead>
+          <thead className="hidden bg-muted sm:table-header-group">
             <tr>
-              <th scope="col">Requirement</th>
-              <th scope="col">What you need</th>
+              <th scope="col" className={`${th} w-1/3`}>
+                Requirement
+              </th>
+              <th scope="col" className={th}>
+                What you need
+              </th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="divide-y divide-border">
             {group.rows.map((row) => (
-              <tr key={row.id}>
-                <th scope="row">{row.item}</th>
-                <td>
+              <tr key={row.id} className="flex flex-col sm:table-row">
+                <th
+                  scope="row"
+                  className="px-4 pt-4 text-left align-top font-semibold text-foreground sm:py-4"
+                >
+                  {row.item}
+                </th>
+                <td className="px-4 pt-1 pb-4 align-top text-foreground sm:py-4">
                   {row.requirement}
                   {row.guidance && (
-                    <p className={s.tableGuidance}>{row.guidance}</p>
+                    <p className="mt-1 text-sm/6 text-muted-foreground">
+                      {row.guidance}
+                    </p>
                   )}
                 </td>
               </tr>
@@ -110,34 +159,43 @@ function RequirementsTable({ group }: { group: RequirementGroup }) {
 
 function PracticalSpecificationsTable() {
   return (
-    <div className={s.comparisonWrap}>
-      <table className={s.comparisonTable} role="table">
+    <div className={tableWrap}>
+      <table className="w-full border-collapse text-sm/6 sm:text-base/7">
         <caption className="sr-only">
           Practical specifications for CARE browser use and video calls
         </caption>
-        <thead role="rowgroup">
-          <tr role="row">
-            <th scope="col" role="columnheader">
+        <thead className="hidden bg-muted md:table-header-group">
+          <tr>
+            <th scope="col" className={`${th} w-1/5`}>
               Component
             </th>
-            <th scope="col" role="columnheader">
+            <th scope="col" className={th}>
               Practical baseline
             </th>
-            <th scope="col" role="columnheader">
+            <th scope="col" className={th}>
               Recommended for CARE alongside video calls
             </th>
           </tr>
         </thead>
-        <tbody role="rowgroup">
+        <tbody className="divide-y divide-border">
           {practicalSpecifications.map((row) => (
-            <tr key={row.id} role="row">
-              <th scope="row" role="rowheader">
+            <tr key={row.id} className="flex flex-col md:table-row">
+              <th
+                scope="row"
+                className="px-4 pt-4 text-left align-top font-semibold text-foreground md:py-4"
+              >
                 {row.component}
               </th>
-              <td data-label="Practical baseline" role="cell">
+              <td className="px-4 pt-2 align-top text-foreground md:py-4">
+                <span className="block text-xs font-semibold tracking-wide text-muted-foreground uppercase md:hidden">
+                  Practical baseline
+                </span>
                 {row.baseline}
               </td>
-              <td data-label="Recommended with video calls" role="cell">
+              <td className="px-4 pt-2 pb-4 align-top text-foreground md:py-4">
+                <span className="block text-xs font-semibold tracking-wide text-primary uppercase md:hidden">
+                  Recommended with video calls
+                </span>
                 {row.recommended}
               </td>
             </tr>
@@ -148,74 +206,114 @@ function PracticalSpecificationsTable() {
   )
 }
 
+const quickLinks = [
+  {
+    href: '#web-browsers',
+    icon: Globe,
+    title: 'Browsers',
+    text: 'Compatibility & updates',
+  },
+  {
+    href: '#practical-specifications',
+    icon: Monitor,
+    title: 'Device specs',
+    text: 'Processor, RAM & video calls',
+  },
+  {
+    href: '#network',
+    icon: Wifi,
+    title: 'Connection',
+    text: 'Access while you work',
+  },
+]
+
 export default function SystemRequirements() {
   return (
-    <div className={s.page} id="top">
-      <a className={s.skipLink} href="#article">
-        Skip to article
-      </a>
-      <div className={s.siteHeader}>
-        <Container>
-          <Navbar />
+    <main>
+      <div className="border-b border-border bg-linear-to-b from-primary-50 to-background">
+        <Container className="pt-8 pb-12 sm:pt-10 sm:pb-16">
+          <nav aria-label="Breadcrumb" className="print:hidden">
+            <ol className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
+              <li>
+                <Link
+                  href="/"
+                  className="rounded-sm hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+                >
+                  Home
+                </Link>
+              </li>
+              <li className="flex items-center gap-1">
+                <ChevronRight className="size-3.5" aria-hidden="true" />
+                <Link
+                  href="/support"
+                  className="rounded-sm hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+                >
+                  Support
+                </Link>
+              </li>
+              <li className="flex items-center gap-1">
+                <ChevronRight className="size-3.5" aria-hidden="true" />
+                <span
+                  aria-current="page"
+                  className="font-medium text-foreground"
+                >
+                  Browser requirements
+                </span>
+              </li>
+            </ol>
+          </nav>
+          <div className="mt-8 max-w-3xl">
+            <Eyebrow>CARE · Browser guide</Eyebrow>
+            <PageTitle className="mt-3">
+              Browser requirements for CARE
+            </PageTitle>
+            <Lead className="mt-5">
+              What you need on your computer, tablet or phone to use CARE in a
+              web browser. Check your browser, device, connection and settings
+              before you start.
+            </Lead>
+            <div className="mt-6">
+              <ArticleActions />
+            </div>
+          </div>
+          <div className="mt-10 grid gap-3 sm:grid-cols-3 print:hidden">
+            {quickLinks.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="group/quick flex items-center gap-4 rounded-xl border border-border bg-card p-4 shadow-xs transition-colors hover:border-primary-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+              >
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-800 ring-1 ring-primary-100 ring-inset">
+                  <item.icon className="size-5" aria-hidden="true" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold text-foreground">
+                    {item.title}
+                  </span>
+                  <span className="block text-sm text-muted-foreground">
+                    {item.text}
+                  </span>
+                </span>
+                <ArrowRight
+                  className="size-4 shrink-0 text-muted-foreground transition-transform group-hover/quick:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+            ))}
+          </div>
         </Container>
       </div>
-      <main className={s.shell}>
-        <nav aria-label="Breadcrumb" className={s.breadcrumb}>
-          <Link href="/">Home</Link>
-          <ChevronRight size={13} aria-hidden="true" />
-          <Link href="/product/care-core">CARE</Link>
-          <ChevronRight size={13} aria-hidden="true" />
-          <span aria-current="page">Browser requirements</span>
-        </nav>
-        <div className={s.layout}>
-          <aside className={s.sidebar}>
+
+      <Container className="py-12 sm:py-16">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-16">
+          <aside className="lg:col-span-3 print:hidden">
             <ArticleNavigation />
           </aside>
-          <article id="article" className={s.article} tabIndex={-1}>
-            <header className={s.articleHeader}>
-              <p className={s.eyebrow}>
-                <span /> CARE · BROWSER GUIDE
-              </p>
-              <h1>
-                Browser requirements
-                <br />
-                <span>for CARE.</span>
-              </h1>
-              <p className={s.lede}>
-                What you need on your computer, tablet or phone to use CARE in a
-                web browser. Check your browser, device, connection and settings
-                before you start.
-              </p>
-              <div className={s.articleMeta}>
-                <ArticleActions />
-              </div>
-            </header>
-
-            <div className={s.quickLinks} aria-label="Quick links">
-              <a href="#web-browsers">
-                <Globe aria-hidden="true" />
-                <span>
-                  Browsers<span>Compatibility &amp; updates</span>
-                </span>
-                <ArrowRight size={16} aria-hidden="true" />
-              </a>
-              <a href="#practical-specifications">
-                <Monitor aria-hidden="true" />
-                <span>
-                  Device specs<span>Processor, RAM &amp; video calls</span>
-                </span>
-                <ArrowRight size={16} aria-hidden="true" />
-              </a>
-              <a href="#network">
-                <Wifi aria-hidden="true" />
-                <span>
-                  Connection<span>Access while you work</span>
-                </span>
-                <ArrowRight size={16} aria-hidden="true" />
-              </a>
-            </div>
-
-            <Section
+          <article
+            id="article"
+            className="space-y-12 lg:col-span-9 xl:col-span-8"
+          >
+            <ArticleSection
               id="general-requirements"
               number="01"
               title="Using CARE in your browser"
@@ -226,21 +324,14 @@ export default function SystemRequirements() {
                 need a current browser, a suitable device and a reliable
                 connection.
               </p>
-              <div className={s.note}>
-                <Info size={19} aria-hidden="true" />
-                <div>
-                  <strong>Start with an updated browser.</strong>
-                  <p>
-                    Chrome is recommended. Keep your device software up to date
-                    and allow JavaScript and CARE’s site storage. Printers,
-                    cameras and microphones are needed only for features that
-                    use them.
-                  </p>
-                </div>
-              </div>
-            </Section>
+              <Note title="Start with an updated browser.">
+                Chrome is recommended. Keep your device software up to date and
+                allow JavaScript and CARE’s site storage. Printers, cameras and
+                microphones are needed only for features that use them.
+              </Note>
+            </ArticleSection>
 
-            <Section
+            <ArticleSection
               id="practical-specifications"
               number="02"
               title="Practical specifications"
@@ -251,35 +342,33 @@ export default function SystemRequirements() {
                 CARE while keeping a video call open.
               </p>
               <PracticalSpecificationsTable />
-              <div className={s.note}>
-                <Info size={19} aria-hidden="true" />
-                <div>
-                  <strong>
-                    Compare processor performance, not just clock speed.
-                  </strong>
-                  <p>
-                    The 2.0 GHz and 2.5 GHz figures are performance guidance,
-                    not strict base-frequency requirements. A capable modern
-                    laptop processor may have a lower base clock. Check the
-                    model, generation, base frequency and maximum boost
-                    frequency together.{' '}
-                    <a href="https://www.intel.com/content/www/us/en/support/articles/000055639/processors.html">
-                      Intel explains why base frequency alone cannot compare
-                      processors across generations.
-                    </a>
-                  </p>
-                </div>
-              </div>
-              <p className={s.smallText}>
+              <Note title="Compare processor performance, not just clock speed.">
+                The 2.0 GHz and 2.5 GHz figures are performance guidance, not
+                strict base-frequency requirements. A capable modern laptop
+                processor may have a lower base clock. Check the model,
+                generation, base frequency and maximum boost frequency together.{' '}
+                <TextLink
+                  href="https://www.intel.com/content/www/us/en/support/articles/000055639/processors.html"
+                  arrow={false}
+                >
+                  Intel explains why base frequency alone cannot compare
+                  processors across generations.
+                </TextLink>
+              </Note>
+              <p className="text-sm/6">
                 The internet figures are planning targets with spare capacity
                 for each device on a video call. On a shared connection, allow
                 upload and download capacity for every simultaneous call plus
                 CARE, uploads and other traffic. Validate these practical
                 targets with your CARE setup and chosen calling service.
               </p>
-              <p className={s.smallText}>
+              <p className="text-sm/6">
                 For reference,{' '}
-                <a href="https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0058323">
+                <a
+                  href="https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0058323"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   Zoom’s browser requirements
                 </a>{' '}
                 list 3.8 Mbps upload and 3.0 Mbps download for 1080p video, and
@@ -287,57 +376,71 @@ export default function SystemRequirements() {
                 above are suggested device and connection targets, not measured
                 CARE minimums.
               </p>
-            </Section>
+            </ArticleSection>
 
             {requirementGroups.map((group, index) => (
-              <Section
+              <ArticleSection
                 key={group.id}
                 id={group.id}
                 number={String(index + 3).padStart(2, '0')}
                 title={group.title}
               >
                 <RequirementsTable group={group} />
-              </Section>
+              </ArticleSection>
             ))}
 
-            <Section id="getting-started" number="07" title="Ready to use CARE">
+            <ArticleSection
+              id="getting-started"
+              number="07"
+              title="Ready to use CARE"
+            >
               <p>Check these on the device you will use for your work:</p>
-              <ul className={s.checklist}>
+              <ul className="space-y-3">
                 {[
                   'Update your browser and open your organisation’s CARE address.',
                   'Sign in and check that the pages and forms you need are readable and easy to use.',
                   'Check document viewing, downloads and printing if your role uses them.',
                   'Check camera and microphone permissions if you use audio or video features.',
                 ].map((item) => (
-                  <li key={item}>
-                    <Check size={17} aria-hidden="true" />
+                  <li key={item} className="flex gap-3 text-foreground">
+                    <Check
+                      className="mt-1 size-5 shrink-0 text-primary"
+                      strokeWidth={2.25}
+                      aria-hidden="true"
+                    />
                     {item}
                   </li>
                 ))}
               </ul>
-            </Section>
+            </ArticleSection>
 
-            <div className={s.helpPanel}>
-              <div>
-                <span className={s.eyebrow}>NEED HELP?</span>
-                <h2>Get help using CARE in your browser.</h2>
-                <p>
+            <div className="tone-primary-dark flex flex-col gap-6 rounded-2xl bg-background p-6 text-foreground sm:p-8 md:flex-row md:items-center md:justify-between">
+              <div className="max-w-xl">
+                <Eyebrow>Need help?</Eyebrow>
+                <h2 className="mt-2 text-xl/7 font-semibold sm:text-2xl/8">
+                  Get help using CARE in your browser.
+                </h2>
+                <p className="mt-2 text-sm/6 text-muted-foreground sm:text-base/7">
                   If a page does not load or a feature does not work, contact
                   your organisation’s CARE support team with your device,
                   browser version and the issue you are seeing.
                 </p>
               </div>
-              <Link href="/contact">
-                Contact OHC <ArrowUpRight size={17} aria-hidden="true" />
-              </Link>
+              <ButtonLink href="/contact" size="lg" className="shrink-0">
+                Contact OHC
+              </ButtonLink>
             </div>
-            <div className={s.articleEnd}>
-              <a href="#top">Back to top ↑</a>
-            </div>
+            <p className="text-sm print:hidden">
+              <a
+                href="#site-content"
+                className="rounded-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+              >
+                Back to top ↑
+              </a>
+            </p>
           </article>
         </div>
-      </main>
-      <Footer showCallToAction={false} />
-    </div>
+      </Container>
+    </main>
   )
 }

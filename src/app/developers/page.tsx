@@ -1,794 +1,673 @@
-import { BentoCard } from '@/components/bento-card'
-import { Button } from '@/components/button'
-import { Container } from '@/components/container'
-import { Footer } from '@/components/footer'
-import { Link } from '@/components/link'
-import { Navbar } from '@/components/navbar'
-import { Heading, Subheading } from '@/components/text'
-import { TopGradient } from '@/components/TopGradient'
 import {
-  ArrowRight,
   BookOpen,
-  Code,
-  Cpu,
+  Boxes,
+  Code2,
   Database,
-  Download,
-  ExternalLink,
+  FileCode2,
   GitFork,
+  GitPullRequest,
   Github,
-  Heart,
+  HeartPulse,
   MessageCircle,
   Monitor,
-  Play,
-  Shield,
-  Star,
-  Users,
-  Zap,
+  Network,
+  Plug,
+  Wrench,
 } from 'lucide-react'
 import type { Metadata } from 'next'
+
+import { ExtensionPoints } from '@/components/developers/extension-points'
+import { ResourceCard } from '@/components/developers/resource-card'
+import { links } from '@/components/developers/resources'
+import { Steps } from '@/components/developers/steps'
+import { TextLink } from '@/components/developers/text-link'
+import {
+  ButtonLink,
+  CtaBand,
+  DemoClip,
+  DemoFeature,
+  FeatureCard,
+  FeatureGrid,
+  PageHero,
+  Section,
+  SectionHeader,
+  StatBand,
+} from '@/components/site'
+import { SubsectionTitle } from '@/components/ui/typography'
 
 export const metadata: Metadata = {
   title: 'Developers — Contribute to CARE Open Source EMR',
   description:
-    'Join the CARE developer community. Contribute to open-source healthcare infrastructure built with Django DRF and React TypeScript.',
+    'Join the 1,491 contributors building CARE, the open-source, FHIR-aligned EMR. Contribute to the Django and React codebase, or extend CARE 3.1 with plugins from the App Store.',
   keywords:
-    'CARE EMR, open source healthcare, Django DRF, React TypeScript, FHIR compliance, healthcare developers, medical software, EMR development, healthcare API, medical records system',
+    'CARE EMR, open source healthcare, Django DRF, React TypeScript, FHIR, healthcare developers, CARE plugins, CARE App Store, questionnaire plugins, EMR development, healthcare API, medical records system',
 }
+
+const communityStats = [
+  {
+    value: '1,491',
+    label: 'Contributors',
+    detail: 'All time, contributors.ohc.network',
+  },
+  { value: '6 years', label: 'Built in the open', detail: 'Since 2020' },
+  {
+    value: '487',
+    label: 'Commits in CARE 3.1',
+    detail: 'From 35+ contributors',
+  },
+  {
+    value: '16',
+    label: 'Live deployments',
+    detail: 'Covering 193M people, metrics.ohc.network',
+  },
+]
+
+const learning = [
+  {
+    title: 'Backend development',
+    icon: Database,
+    items: [
+      {
+        label: 'Django documentation',
+        href: 'https://docs.djangoproject.com/',
+        text: 'The web framework',
+      },
+      {
+        label: 'Django REST Framework',
+        href: 'https://www.django-rest-framework.org/',
+        text: 'API development',
+      },
+      {
+        label: 'DjangoForAll',
+        href: 'https://school.ohc.network/courses/1844',
+        text: 'A course on Django and DRF',
+      },
+      { label: 'FHIR R5', text: 'Healthcare interoperability standards' },
+    ],
+  },
+  {
+    title: 'Frontend development',
+    icon: Monitor,
+    items: [
+      {
+        label: 'React documentation',
+        href: 'https://react.dev/',
+        text: 'Official docs and guides',
+      },
+      {
+        label: 'TypeScript documentation',
+        href: 'https://www.typescriptlang.org/',
+        text: 'Type-safe JavaScript',
+      },
+      {
+        label: 'ReactForAll',
+        href: 'https://school.ohc.network/courses/1843',
+        text: 'A course on React with TypeScript',
+      },
+      { label: 'Modern CSS', text: 'Styling and responsive design' },
+    ],
+  },
+  {
+    title: 'Web development basics',
+    icon: Code2,
+    items: [
+      {
+        label: 'WD101',
+        href: 'https://www.pupilfirst.school/courses/1802/curriculum',
+        text: 'Web development fundamentals, by pupilfirst.school',
+      },
+      { label: 'Git and GitHub', text: 'Version control and collaboration' },
+      { label: 'HTML, CSS and JavaScript', text: 'Core web technologies' },
+      { label: 'Command line', text: 'Terminal and development tools' },
+    ],
+  },
+  {
+    title: 'Healthcare domain',
+    icon: HeartPulse,
+    items: [
+      { label: 'EMR systems', text: 'Electronic medical records basics' },
+      {
+        label: 'Healthcare standards',
+        href: '/product/standards-architecture',
+        text: 'FHIR, HL7, SNOMED CT, LOINC',
+      },
+      { label: 'Medical workflows', text: 'How patient care is delivered' },
+      {
+        label: 'Data privacy',
+        text: 'Healthcare privacy and compliance',
+      },
+    ],
+  },
+]
 
 function Hero() {
   return (
-    <div className="relative">
-      <TopGradient />
-      <Container className="relative">
-        <Navbar />
-        <div className="pt-16 pb-24 sm:pt-24 sm:pb-32 md:pt-32 md:pb-38">
-          <h1 className="font-display text-6xl/[0.9] font-medium tracking-normal text-balance text-gray-950 sm:text-8xl/[0.8] md:text-9xl/[0.8]">
-            Build open-source healthcare infrastructure.
-          </h1>
-          <p className="mt-8 max-w-4xl text-xl/7 font-medium text-gray-950/75 sm:text-2xl/8">
-            Contribute to CARE, an open-source EMR system built with Django DRF
-            and React TypeScript, powering practical healthcare workflows in
-            real clinical and public health settings.
-          </p>
-          <div className="mt-12 flex flex-col gap-x-4 gap-y-4 sm:flex-row">
-            <Button
-              href="https://github.com/ohcnetwork"
-              target="_blank"
-              className="flex items-center gap-2"
-            >
-              <Github className="h-4 w-4" />
-              <span>Star us on Github</span>
-            </Button>
-            <Button
-              variant="secondary"
-              href="https://slack.ohc.network"
-              target="_blank"
-              className="flex items-center gap-2"
-            >
-              <MessageCircle className="h-4 w-4" />
-              <span>Join Slack</span>
-            </Button>
-            <Button
-              variant="secondary"
-              href="https://docs.ohc.network"
-              target="_blank"
-              className="flex items-center gap-2"
-            >
-              <BookOpen className="h-4 w-4" />
-              <span>Docs</span>
-            </Button>
-          </div>
-
-          <div className="mt-8 flex flex-wrap gap-6 text-sm text-gray-950">
-            <div className="flex items-center gap-2">
-              <Users className="h-4 w-4" />
-              <span>Public contributor community</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Code className="h-4 w-4" />
-              <span>MIT License</span>
-            </div>
-          </div>
-          <div className="mt-10 flex max-w-4xl flex-col gap-4 rounded-lg border border-[#dfe6e2] bg-white/70 p-6 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="font-medium text-[#052e24]">
-                Building your own app or integration?
-              </p>
-              <p className="mt-1 text-sm/6 text-gray-600">
-                Explore extension points, working examples, and a path to your
-                first CARE plugin.
-              </p>
-            </div>
-            <Link
-              href="/build-on-care"
-              className="inline-flex shrink-0 items-center gap-2 rounded-sm font-medium text-[#0b6b55] hover:text-[#052e24] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0b6b55]"
-            >
-              Build on Care
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </Container>
-    </div>
+    <PageHero
+      eyebrow="Developers"
+      title="Build open-source healthcare infrastructure."
+      lead="CARE is an open-source, FHIR-aligned EMR built with Django REST Framework and React TypeScript. It runs in 16 live deployments covering 193 million people, and 1,491 contributors have helped build it."
+      size="page"
+      layout="split"
+      actions={
+        <>
+          <ButtonLink href={links.github} size="xl" external>
+            <Github className="size-4" aria-hidden="true" />
+            Star us on GitHub
+          </ButtonLink>
+          <ButtonLink href={links.slack} size="xl" variant="outline" external>
+            <MessageCircle className="size-4" aria-hidden="true" />
+            Join Slack
+          </ButtonLink>
+        </>
+      }
+      media={
+        <DemoClip
+          slug="contributors"
+          label="The contributors dashboard at contributors.ohc.network: contributor totals, activity trend and recent pull requests"
+          priority
+        />
+      }
+    >
+      <p className="text-sm/6 text-muted-foreground">
+        New here? Read the{' '}
+        <TextLink href={links.docs} arrow={false}>
+          developer docs
+        </TextLink>{' '}
+        or jump to{' '}
+        <TextLink href="#get-started" arrow={false}>
+          setup
+        </TextLink>
+        .
+      </p>
+    </PageHero>
   )
 }
 
-function TechStackSection() {
+function TwoPaths() {
   return (
-    <Container className="py-24">
-      <Subheading>Tech Stack</Subheading>
-      <Heading as="h2" className="mt-2 max-w-4xl font-display tracking-normal">
-        Built with modern technologies for scalable healthcare solutions
-      </Heading>
-
-      <div className="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-2">
-        <div className="rounded-lg border border-[#dfe6e2] p-8">
-          <div className="mb-4 flex items-center gap-3">
-            <div className="rounded-lg bg-[#12806a] p-2">
-              <Database className="h-6 w-6 text-white" />
-            </div>
-            <h3 className="text-xl font-semibold text-gray-900">Backend</h3>
-          </div>
-          <p className="mb-4 text-gray-600">
-            Django Rest Framework powers our robust API and data management
-          </p>
-        </div>
-        <div className="rounded-lg border border-[#dfe6e2] p-8">
-          <div className="mb-4 flex items-center gap-3">
-            <div className="rounded-lg bg-[#12806a] p-2">
-              <Monitor className="h-6 w-6 text-white" />
-            </div>
-            <h3 className="text-xl font-semibold text-gray-900">Frontend</h3>
-          </div>
-          <p className="mb-4 text-gray-600">
-            React TypeScript provides a modern, type-safe user interface
-          </p>
-        </div>
-      </div>
-    </Container>
-  )
-}
-
-function PrerequisitesSection() {
-  return (
-    <div className="py-24">
-      <Container>
-        <Subheading>Prerequisites</Subheading>
-        <Heading
-          as="h2"
-          className="mt-2 max-w-4xl font-display tracking-normal"
+    <Section aria-labelledby="paths-title">
+      <SectionHeader
+        eyebrow="Two ways in"
+        title="Improve the shared core, or build on top of it."
+        lead="Most contributors start with an issue in the core. Teams with a workflow of their own build a plugin instead, without forking."
+        titleId="paths-title"
+      />
+      <FeatureGrid columns={2} className="mt-12">
+        <FeatureCard
+          icon={GitPullRequest}
+          title="Contribute to CARE"
+          href="#contribute"
+          linkLabel="How to contribute"
         >
-          What you need to know before contributing
-        </Heading>
-
-        <div className="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="rounded-lg border border-[#dfe6e2] p-8">
-            <div className="mb-4 flex items-center gap-3">
-              <div className="rounded-lg bg-[#0b6b55] p-2">
-                <Code className="h-6 w-6 text-white" />
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900">
-                Basic Requirements
-              </h3>
-            </div>
-            <ul className="space-y-2 text-sm text-gray-600">
-              <li className="flex items-center gap-2">
-                <Github className="h-4 w-4" />
-                Git and GitHub familiarity
-              </li>
-              <li className="flex items-center gap-2">
-                <Monitor className="h-4 w-4" />
-                Basic web development knowledge
-              </li>
-              <li className="flex items-center gap-2">
-                <Cpu className="h-4 w-4" />
-                HTML, CSS, JavaScript understanding
-              </li>
-              <li className="flex items-center gap-2">
-                <Zap className="h-4 w-4" />
-                Command line basics
-              </li>
-            </ul>
-          </div>
-          <div className="rounded-lg border border-[#dfe6e2] p-8">
-            <div className="mb-4 flex items-center gap-3">
-              <div className="rounded-lg bg-[#b8f36f] p-2">
-                <BookOpen className="h-6 w-6 text-white" />
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900">
-                Learning Path
-              </h3>
-            </div>
-            <p className="mb-4 text-gray-600">
-              New to web development? Start here:
-            </p>
-            <ul className="space-y-2 text-sm text-gray-600">
-              <li className="flex items-center gap-2">
-                <Play className="h-4 w-4" />
-                <a
-                  href="https://www.pupilfirst.school/courses/1802/curriculum"
-                  target="_blank"
-                  className="hover:underline"
-                >
-                  WD101 Course by pupilfirst.school
-                </a>
-              </li>
-              <li className="flex items-center gap-2">
-                <Play className="h-4 w-4" />
-                <a
-                  href="https://school.ohc.network/courses/1844"
-                  target="_blank"
-                  className="hover:underline"
-                >
-                  DjangoForAll for Django & DRF
-                </a>
-              </li>
-              <li className="flex items-center gap-2">
-                <Play className="h-4 w-4" />
-                <a
-                  href="https://school.ohc.network/courses/1843"
-                  target="_blank"
-                  className="hover:underline"
-                >
-                  ReactForAll for React TypeScript
-                </a>
-              </li>
-            </ul>
-          </div>
-          <div className="rounded-lg border border-[#dfe6e2] p-8">
-            <div className="mb-4 flex items-center gap-3">
-              <div className="rounded-lg bg-[#12806a] p-2">
-                <Download className="h-6 w-6 text-white" />
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900">
-                Development Tools
-              </h3>
-            </div>
-            <ul className="space-y-2 text-sm text-gray-600">
-              <li className="flex items-center gap-2">
-                <Monitor className="h-4 w-4" />
-                VS Code or preferred IDE
-              </li>
-              <li className="flex items-center gap-2">
-                <Cpu className="h-4 w-4" />
-                Node.js and Python environments
-              </li>
-              <li className="flex items-center gap-2">
-                <Database className="h-4 w-4" />
-                Docker for containerization
-              </li>
-              <li className="flex items-center gap-2">
-                <Github className="h-4 w-4" />
-                Git for version control
-              </li>
-            </ul>
-          </div>
-        </div>
-      </Container>
-    </div>
-  )
-}
-
-function WhatYouCanBuildSection() {
-  return (
-    <Container className="py-24">
-      <Subheading>What you can build</Subheading>
-      <Heading as="h2" className="mt-2 max-w-4xl font-display tracking-normal">
-        Plugins, modules, and integrations that extend CARE without changing the
-        core
-      </Heading>
-
-      <div className="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-2">
-        <div className="space-y-6">
-          <div className="rounded-lg border border-[#dfe6e2] p-6">
-            <h3 className="mb-2 text-lg font-semibold text-gray-900">
-              Plugins
-            </h3>
-            <p className="text-gray-600">
-              TeleICU (ONVIF), ABDM M1–M3, Care Scribe, and more
-            </p>
-          </div>
-          <div className="rounded-lg border border-[#dfe6e2] p-6">
-            <h3 className="mb-2 text-lg font-semibold text-gray-900">
-              Modules
-            </h3>
-            <p className="text-gray-600">
-              LMIS, Pharmacy, Billing, Dashboards, and custom modules
-            </p>
-          </div>
-        </div>
-        <div className="space-y-6">
-          <div className="rounded-lg border border-[#dfe6e2] p-6">
-            <h3 className="mb-2 text-lg font-semibold text-gray-900">
-              Forms & Terminologies
-            </h3>
-            <p className="text-gray-600">
-              Forms mapped to FHIR; terminology bridges (SNOMED/LOINC/UCUM)
-            </p>
-          </div>
-          <div className="rounded-lg border border-[#dfe6e2] p-6">
-            <h3 className="mb-2 text-lg font-semibold text-gray-900">
-              Integrations
-            </h3>
-            <p className="text-gray-600">
-              Connect with existing systems, devices, and third-party services
-            </p>
-          </div>
-        </div>
-      </div>
-    </Container>
-  )
-}
-
-function GetStartedSection() {
-  return (
-    <div className="py-24">
-      <Container>
-        <Subheading>Get started</Subheading>
-        <Heading
-          as="h2"
-          className="mt-2 max-w-4xl font-display tracking-normal"
+          Pick up an issue in the Django backend or the React frontend, open a
+          pull request and work with maintainers through review. Your change
+          ships to every deployment.
+        </FeatureCard>
+        <FeatureCard
+          icon={Plug}
+          title="Build on CARE"
+          href="/build-on-care"
+          linkLabel="Go to Build on CARE"
         >
-          Everything you need to start contributing to CARE
-        </Heading>
+          Create a frontend app, a backend plugin or an integration with the
+          scaffold, the plugin docs, AI coding skills and two reference plugins.
+        </FeatureCard>
+      </FeatureGrid>
+    </Section>
+  )
+}
 
-        <div className="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <BentoCard
-            eyebrow="Setup"
-            title="Environment Setup"
-            description="Clone repositories and set up your development environment with step-by-step instructions."
-            graphic={
-              <div className="flex h-80 items-center justify-center bg-gradient-to-br from-[#f3f8f5] to-[#e8f2ed]">
-                <div className="text-center">
-                  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#12806a] p-4">
-                    <Download className="h-8 w-8 text-white" />
-                  </div>
-                  <div className="text-lg font-bold text-[#052e24]">
-                    Quick Setup
-                  </div>
-                  <div className="mt-2 text-sm text-[#12806a]">
-                    Get started in minutes
-                  </div>
-                </div>
-              </div>
-            }
-            fade={['bottom']}
-            className="max-lg:rounded-t-4xl lg:col-span-1 lg:rounded-tl-4xl"
-          />
-          <BentoCard
-            eyebrow="GitHub"
-            title="Find Issues"
-            description="Browse issues labeled 'good first issue' and claim them to start contributing immediately."
-            graphic={
-              <div className="flex h-80 items-center justify-center bg-gradient-to-br from-[#f3f8f5] to-[#e8f2ed]">
-                <div className="text-center">
-                  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#12806a] p-4">
-                    <Github className="h-8 w-8 text-white" />
-                  </div>
-                  <div className="text-lg font-bold text-[#052e24]">
-                    Good First Issues
-                  </div>
-                  <div className="mt-2 text-sm text-[#12806a]">
-                    Perfect for beginners
-                  </div>
-                </div>
-              </div>
-            }
-            fade={['bottom']}
-            className="lg:col-span-1"
-          />
-          <a
-            href="https://slack.ohc.network"
-            target="_blank"
-            rel="noopener noreferrer"
+function Community() {
+  return (
+    <Section tone="primary-dark" aria-labelledby="community-title">
+      <SectionHeader
+        eyebrow="Open source community"
+        title="Built in the open, by 1,491 people."
+        lead="Every commit, pull request and review is public. Follow the community on the contributors dashboard, and see where CARE runs on the metrics site."
+        titleId="community-title"
+        actions={
+          <>
+            <ButtonLink href={links.contributors} external size="lg">
+              contributors.ohc.network
+            </ButtonLink>
+            <ButtonLink
+              href={links.metrics}
+              external
+              size="lg"
+              variant="outline"
+            >
+              metrics.ohc.network
+            </ButtonLink>
+          </>
+        }
+      />
+      <StatBand className="mt-12" stats={communityStats} />
+      <p className="mt-4 text-sm/6 text-muted-foreground">
+        Figures from contributors.ohc.network and metrics.ohc.network, 3
+        December 2026.
+      </p>
+    </Section>
+  )
+}
+
+function TechStack() {
+  return (
+    <Section aria-labelledby="stack-title">
+      <SectionHeader
+        eyebrow="Tech stack"
+        title="Modern, typed, and built on open standards."
+        lead="Two repositories, one platform. The data model follows FHIR, so what you build speaks the same language as the rest of the health system."
+        titleId="stack-title"
+      />
+      <FeatureGrid columns={3} className="mt-12">
+        <ResourceCard
+          kind="Backend"
+          icon={Database}
+          title="Django REST Framework"
+          href={links.backendRepo}
+          action="ohcnetwork/care"
+        >
+          Powers CARE&apos;s API, data model, permissions and the plugin manager
+          for backend apps.
+        </ResourceCard>
+        <ResourceCard
+          kind="Frontend"
+          icon={Monitor}
+          title="React TypeScript"
+          href={links.frontendRepo}
+          action="ohcnetwork/care_fe"
+        >
+          A type-safe interface built on CareUI, with plugins delivered through
+          module federation.
+        </ResourceCard>
+        <ResourceCard
+          kind="Standards"
+          icon={Network}
+          title="FHIR-aligned architecture"
+          href="/product/standards-architecture"
+          action="Standards & architecture"
+        >
+          Resources modelled on FHIR, with SNOMED CT, LOINC and UCUM terminology
+          bindings.
+        </ResourceCard>
+      </FeatureGrid>
+    </Section>
+  )
+}
+
+function Extend() {
+  return (
+    <Section tone="muted" aria-labelledby="extend-title">
+      <SectionHeader
+        eyebrow="New in CARE 3.1"
+        title="Extend CARE without changing the core."
+        lead="Plugins now install at runtime from the App Store and plug into forms, workspaces and navigation."
+        titleId="extend-title"
+      />
+      <div className="mt-16 space-y-20 sm:space-y-28">
+        <DemoFeature
+          eyebrow="App Store"
+          title="Install a plugin from inside CARE."
+          clip="app-store"
+          clipLabel="Browsing the CARE App Store, installing a plugin and configuring it"
+          points={[
+            'Browse, install and configure apps under Admin',
+            'No rebuild and no redeploy',
+            'Configuration is read at runtime, so one build serves many deployments',
+          ]}
+          link={{
+            href: '/product/apps-integrations',
+            label: 'Apps & integrations',
+          }}
+        >
+          Deployments switch plugins on from the App Store. Your plugin reaches
+          a hospital without a new release of CARE.
+        </DemoFeature>
+        <DemoFeature
+          reverse
+          eyebrow="Questionnaire plugins"
+          title="Add a new kind of question to any form."
+          clip="questionnaire-plugin"
+          clipLabel="Adding a plugin question type to a form in Questionnaire Studio"
+          points={[
+            'Plugin question types appear in Questionnaire Studio',
+            'Answers are saved as structured data with the encounter',
+            'Dental odontogram, vision prescription, pressure sore chart and intake/output balance are built this way',
+          ]}
+          link={{ href: '/build-on-care', label: 'Build your own' }}
+        >
+          When a specialty needs a chart, not a text box, a questionnaire plugin
+          gives it one, and every form can use it.
+        </DemoFeature>
+      </div>
+      <SubsectionTitle as="h3" className="mt-20 sm:mt-28">
+        Where your plugin can attach
+      </SubsectionTitle>
+      <ExtensionPoints className="mt-8" />
+    </Section>
+  )
+}
+
+function WhatYouCanBuild() {
+  const items = [
+    {
+      icon: Plug,
+      title: 'Plugins',
+      text: 'TeleICU (ONVIF), ABDM M1–M3, Care Scribe, Zoom virtual encounters, analytics and more.',
+    },
+    {
+      icon: Boxes,
+      title: 'Modules',
+      text: 'LMIS, pharmacy, billing, dashboards and custom modules.',
+    },
+    {
+      icon: FileCode2,
+      title: 'Forms & terminologies',
+      text: 'Forms mapped to FHIR, and terminology bridges for SNOMED CT, LOINC and UCUM.',
+    },
+    {
+      icon: Wrench,
+      title: 'Integrations',
+      text: 'Connect existing systems, devices and third-party services.',
+    },
+  ]
+  return (
+    <Section aria-labelledby="build-title">
+      <SectionHeader
+        eyebrow="What you can build"
+        title="Plugins, modules and integrations that extend CARE."
+        titleId="build-title"
+        actions={
+          <ButtonLink href="/build-on-care" size="lg">
+            Start building on CARE
+          </ButtonLink>
+        }
+      />
+      <FeatureGrid columns={4} className="mt-12">
+        {items.map((item) => (
+          <FeatureCard key={item.title} icon={item.icon} title={item.title}>
+            {item.text}
+          </FeatureCard>
+        ))}
+      </FeatureGrid>
+    </Section>
+  )
+}
+
+function Prerequisites() {
+  const columns = [
+    {
+      title: 'Basic requirements',
+      items: [
+        'Git and GitHub familiarity',
+        'Basic web development knowledge',
+        'HTML, CSS and JavaScript',
+        'Command line basics',
+      ],
+    },
+    {
+      title: 'Development tools',
+      items: [
+        'VS Code or your preferred editor',
+        'Node.js and Python environments',
+        'Docker for containerisation',
+        'Git for version control',
+      ],
+    },
+  ]
+  return (
+    <Section tone="muted" aria-labelledby="prereq-title">
+      <SectionHeader
+        eyebrow="Prerequisites"
+        title="What you need before you contribute."
+        titleId="prereq-title"
+      />
+      <div className="mt-12 grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-3">
+        {columns.map((column) => (
+          <div
+            key={column.title}
+            className="rounded-xl border border-border bg-card p-6 shadow-xs"
           >
-            <BentoCard
-              eyebrow="Community"
-              title="Join Slack"
-              description="Connect with the community at slack.ohc.network for discussions, help, and collaboration."
-              graphic={
-                <div className="flex h-80 items-center justify-center bg-gradient-to-br from-[#f3f8f5] to-[#e8f2ed]">
-                  <div className="text-center">
-                    <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#0b6b55] p-4">
-                      <MessageCircle className="h-8 w-8 text-white" />
-                    </div>
-                    <div className="text-lg font-bold text-[#052e24]">
-                      Slack Community
-                    </div>
-                    <div className="mt-2 text-sm text-[#12806a]">
-                      Get help & connect
-                    </div>
-                  </div>
-                </div>
-              }
-              fade={['bottom']}
-              className="cursor-pointer transition-shadow hover:shadow-lg max-lg:rounded-b-4xl lg:col-span-1 lg:rounded-tr-4xl"
-            />
-          </a>
-        </div>
-
-        <div className="mt-16 rounded-lg border border-[#dfe6e2] p-8">
-          <h3 className="mb-4 text-xl font-semibold text-gray-900">
-            Quick Setup Steps
+            <h3 className="text-lg/7 font-semibold text-foreground">
+              {column.title}
+            </h3>
+            <ul className="mt-4 space-y-2 text-sm/6 text-muted-foreground sm:text-base/7">
+              {column.items.map((item) => (
+                <li key={item} className="flex gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2.5 size-1.5 shrink-0 rounded-full bg-primary"
+                  />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <div className="rounded-xl border border-primary-200 bg-primary-50 p-6 shadow-xs">
+          <h3 className="text-lg/7 font-semibold text-foreground">
+            New to web development?
           </h3>
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-            <div>
-              <h4 className="mb-2 font-semibold text-gray-900">
-                Backend Setup
-              </h4>
-              <p className="mb-3 text-gray-600">
-                Follow the installation guide for the Django backend.
-              </p>
-              <a
-                href="https://github.com/ohcnetwork/care?tab=readme-ov-file#getting-started"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-[#12806a] hover:text-[#12806a] hover:underline"
-              >
-                <BookOpen className="h-4 w-4" />
-                <span>Backend README</span>
-                <ExternalLink className="h-3 w-3" />
-              </a>
-            </div>
-            <div>
-              <h4 className="mb-2 font-semibold text-gray-900">
-                Frontend Setup
-              </h4>
-              <p className="mb-3 text-gray-600">
-                Follow the installation guide for the React frontend.
-              </p>
-              <a
-                href="https://github.com/ohcnetwork/care_fe?tab=readme-ov-file#getting-started"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-[#12806a] hover:text-[#12806a] hover:underline"
-              >
-                <BookOpen className="h-4 w-4" />
-                <span>Frontend README</span>
-                <ExternalLink className="h-3 w-3" />
-              </a>
-            </div>
-          </div>
-        </div>
-      </Container>
-    </div>
-  )
-}
-
-function ContributionPathsSection() {
-  return (
-    <Container className="py-24">
-      <Subheading>How to contribute</Subheading>
-      <Heading as="h2" className="mt-2 max-w-4xl font-display tracking-normal">
-        Step-by-step process to start contributing to CARE
-      </Heading>
-
-      <div className="mt-16 space-y-8">
-        <div className="rounded-lg border border-[#dfe6e2] p-8">
-          <div className="mb-4 flex items-center gap-3">
-            <div className="rounded-lg bg-[#12806a] p-2">
-              <Github className="h-6 w-6 text-white" />
-            </div>
-            <h3 className="text-xl font-semibold text-gray-900">
-              1. Find an Issue
-            </h3>
-          </div>
-          <p className="mb-4 text-gray-600">
-            Browse issues on GitHub and look for issues labeled &apos;good first
-            issue&apos; to get started.
+          <p className="mt-2 text-sm/6 text-muted-foreground sm:text-base/7">
+            Start with these free courses:
           </p>
-          <ul className="space-y-2 text-sm text-gray-600">
-            <li className="flex items-center gap-2">
-              <ExternalLink className="h-4 w-4" />
-              Visit{' '}
-              <a
-                href="https://github.com/ohcnetwork/care_fe/issues"
-                target="_blank"
-                className="hover:underline"
-              >
-                github.com/ohcnetwork/care_fe
-              </a>
+          <ul className="mt-4 space-y-3 text-sm/6 sm:text-base/7">
+            <li>
+              <TextLink href="https://www.pupilfirst.school/courses/1802/curriculum">
+                WD101 by pupilfirst.school
+              </TextLink>
             </li>
-            <li className="flex items-center gap-2">
-              <Star className="h-4 w-4" />
-              Look for issues with &apos;good first issue&apos; label
+            <li>
+              <TextLink href="https://school.ohc.network/courses/1844">
+                DjangoForAll for Django and DRF
+              </TextLink>
+            </li>
+            <li>
+              <TextLink href="https://school.ohc.network/courses/1843">
+                ReactForAll for React TypeScript
+              </TextLink>
             </li>
           </ul>
-        </div>
-
-        <div className="rounded-lg border border-[#dfe6e2] p-8">
-          <div className="mb-4 flex items-center gap-3">
-            <div className="rounded-lg bg-[#12806a] p-2">
-              <MessageCircle className="h-6 w-6 text-white" />
-            </div>
-            <h3 className="text-xl font-semibold text-gray-900">
-              2. Claim the Issue
-            </h3>
-          </div>
-          <p className="mb-4 text-gray-600">
-            Comment on the issue explaining your approach and request to be
-            assigned to it.
-          </p>
-          <ul className="space-y-2 text-sm text-gray-600">
-            <li className="flex items-center gap-2">
-              <MessageCircle className="h-4 w-4" />
-              Comment with your understanding and explain your approach
-            </li>
-            <li className="flex items-center gap-2">
-              <Users className="h-4 w-4" />
-              Request to be assigned to the issue
-            </li>
-          </ul>
-        </div>
-
-        <div className="rounded-lg border border-[#dfe6e2] p-8">
-          <div className="mb-4 flex items-center gap-3">
-            <div className="rounded-lg bg-[#0b6b55] p-2">
-              <GitFork className="h-6 w-6 text-white" />
-            </div>
-            <h3 className="text-xl font-semibold text-gray-900">
-              3. Work on the Issue
-            </h3>
-          </div>
-          <p className="mb-4 text-gray-600">
-            Fork the repository, create a branch, and start coding with proper
-            testing.
-          </p>
-        </div>
-
-        <div className="rounded-lg border border-[#dfe6e2] p-8">
-          <div className="mb-4 flex items-center gap-3">
-            <div className="rounded-lg bg-[#b8f36f] p-2">
-              <ArrowRight className="h-6 w-6 text-white" />
-            </div>
-            <h3 className="text-xl font-semibold text-gray-900">
-              4. Submit a Pull Request
-            </h3>
-          </div>
-          <p className="mb-4 text-gray-600">
-            Open a draft PR early and request review once ready for final
-            submission.
-          </p>
         </div>
       </div>
-    </Container>
+    </Section>
   )
 }
 
-function LearningResourcesSection() {
+function GetStarted() {
   return (
-    <div className="py-24">
-      <Container>
-        <Subheading>Learning Resources</Subheading>
-        <Heading
-          as="h2"
-          className="mt-2 max-w-4xl font-display tracking-normal"
+    <Section id="get-started" aria-labelledby="start-title">
+      <SectionHeader
+        eyebrow="Get started"
+        title="Set up CARE on your machine."
+        lead="Clone both repositories and follow their getting-started guides. Then find an issue and say hello on Slack."
+        titleId="start-title"
+      />
+      <FeatureGrid columns={2} className="mt-12">
+        <ResourceCard
+          kind="Setup"
+          icon={Database}
+          title="Backend setup"
+          href={links.backendSetup}
+          action="Backend installation guide"
         >
-          Comprehensive resources to master our tech stack
-        </Heading>
+          Follow the installation guide for the Django backend.
+        </ResourceCard>
+        <ResourceCard
+          kind="Setup"
+          icon={Monitor}
+          title="Frontend setup"
+          href={links.frontendSetup}
+          action="Frontend installation guide"
+        >
+          Follow the installation guide for the React frontend.
+        </ResourceCard>
+        <ResourceCard
+          kind="GitHub"
+          icon={Github}
+          title="Find an issue"
+          href={links.issues}
+          action="Browse issues"
+        >
+          Look for issues labelled &lsquo;good first issue&rsquo; and claim one
+          to start contributing.
+        </ResourceCard>
+        <ResourceCard
+          kind="Community"
+          icon={MessageCircle}
+          title="Join Slack"
+          href={links.slack}
+          action="slack.ohc.network"
+        >
+          Connect with maintainers and contributors for discussion, help and
+          collaboration.
+        </ResourceCard>
+      </FeatureGrid>
+    </Section>
+  )
+}
 
-        <div className="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-2">
-          <div className="rounded-lg border border-[#dfe6e2] p-8">
-            <div className="mb-4 flex items-center gap-3">
-              <div className="rounded-lg bg-[#12806a] p-2">
-                <Database className="h-6 w-6 text-white" />
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900">
-                Backend Development
-              </h3>
+function Contribute() {
+  return (
+    <Section tone="muted" id="contribute" aria-labelledby="contribute-title">
+      <SectionHeader
+        eyebrow="How to contribute"
+        title="From an issue to a merged pull request."
+        titleId="contribute-title"
+      />
+      <Steps
+        className="mt-12"
+        steps={[
+          {
+            title: 'Find an issue',
+            children: (
+              <>
+                <p>
+                  Browse issues on GitHub and look for the &lsquo;good first
+                  issue&rsquo; label.
+                </p>
+                <p>
+                  <TextLink href={links.issues}>care_fe issues</TextLink>
+                </p>
+              </>
+            ),
+          },
+          {
+            title: 'Claim the issue',
+            children: (
+              <p>
+                Comment with your understanding and your approach, and ask to be
+                assigned.
+              </p>
+            ),
+          },
+          {
+            title: 'Work on the issue',
+            children: (
+              <p>
+                Fork the repository, create a branch and write the change with
+                tests.
+              </p>
+            ),
+          },
+          {
+            title: 'Submit a pull request',
+            children: (
+              <p>
+                Open a draft pull request early, then request review when it is
+                ready.
+              </p>
+            ),
+          },
+        ]}
+      />
+      <div className="mt-8 flex items-center gap-3 text-sm/6 text-muted-foreground sm:text-base/7">
+        <GitFork className="size-5 shrink-0 text-primary" aria-hidden="true" />
+        <p>
+          Your activity shows up on{' '}
+          <TextLink href={links.contributors} arrow={false}>
+            contributors.ohc.network
+          </TextLink>
+          , with points and badges along the way.
+        </p>
+      </div>
+    </Section>
+  )
+}
+
+function Learning() {
+  return (
+    <Section aria-labelledby="learning-title">
+      <SectionHeader
+        eyebrow="Learning resources"
+        title="Everything you need to learn the stack."
+        titleId="learning-title"
+        actions={
+          <ButtonLink href={links.docs} external size="lg" variant="outline">
+            <BookOpen className="size-4" aria-hidden="true" />
+            docs.ohc.network
+          </ButtonLink>
+        }
+      />
+      <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+        {learning.map((group) => (
+          <div
+            key={group.title}
+            className="rounded-xl border border-border bg-card p-6 shadow-xs"
+          >
+            <div className="flex size-10 items-center justify-center rounded-lg bg-primary-50 text-primary-800 ring-1 ring-primary-100 ring-inset">
+              <group.icon
+                className="size-5"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
             </div>
-            <ul className="space-y-3 text-sm text-gray-600">
-              <li className="flex items-start gap-2">
-                <BookOpen className="mt-0.5 h-4 w-4 flex-shrink-0" />
-                <div>
-                  <strong>Django Documentation:</strong>{' '}
-                  <a
-                    href="https://docs.djangoproject.com/"
-                    target="_blank"
-                    className="hover:underline"
-                  >
-                    Official Django docs
-                  </a>{' '}
-                  for web framework
+            <h3 className="mt-5 text-lg/7 font-semibold text-foreground">
+              {group.title}
+            </h3>
+            <dl className="mt-4 space-y-4">
+              {group.items.map((item) => (
+                <div key={item.label}>
+                  <dt className="text-sm/6 font-semibold">
+                    {item.href ? (
+                      <TextLink href={item.href}>{item.label}</TextLink>
+                    ) : (
+                      <span className="text-foreground">{item.label}</span>
+                    )}
+                  </dt>
+                  <dd className="text-sm/6 text-muted-foreground">
+                    {item.text}
+                  </dd>
                 </div>
-              </li>
-              <li className="flex items-start gap-2">
-                <BookOpen className="mt-0.5 h-4 w-4 flex-shrink-0" />
-                <div>
-                  <strong>DRF Documentation:</strong>{' '}
-                  <a
-                    href="https://www.django-rest-framework.org/"
-                    target="_blank"
-                    className="hover:underline"
-                  >
-                    Django Rest Framework
-                  </a>{' '}
-                  for API development
-                </div>
-              </li>
-              <li className="flex items-start gap-2">
-                <Play className="mt-0.5 h-4 w-4 flex-shrink-0" />
-                <div>
-                  <strong>DjangoForAll:</strong>{' '}
-                  <a
-                    href="https://school.ohc.network/courses/1844"
-                    target="_blank"
-                    className="hover:underline"
-                  >
-                    Comprehensive course
-                  </a>{' '}
-                  for Django and DRF
-                </div>
-              </li>
-              <li className="flex items-start gap-2">
-                <Shield className="mt-0.5 h-4 w-4 flex-shrink-0" />
-                <div>
-                  <strong>FHIR R5:</strong> Healthcare interoperability
-                  standards
-                </div>
-              </li>
-            </ul>
+              ))}
+            </dl>
           </div>
-          <div className="rounded-lg border border-[#dfe6e2] p-8">
-            <div className="mb-4 flex items-center gap-3">
-              <div className="rounded-lg bg-[#12806a] p-2">
-                <Monitor className="h-6 w-6 text-white" />
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900">
-                Frontend Development
-              </h3>
-            </div>
-            <ul className="space-y-3 text-sm text-gray-600">
-              <li className="flex items-start gap-2">
-                <BookOpen className="mt-0.5 h-4 w-4 flex-shrink-0" />
-                <div>
-                  <strong>React Documentation:</strong>{' '}
-                  <a
-                    href="https://reactjs.org/"
-                    target="_blank"
-                    className="hover:underline"
-                  >
-                    Official React docs
-                  </a>{' '}
-                  and guides
-                </div>
-              </li>
-              <li className="flex items-start gap-2">
-                <BookOpen className="mt-0.5 h-4 w-4 flex-shrink-0" />
-                <div>
-                  <strong>TypeScript Documentation:</strong>{' '}
-                  <a
-                    href="https://www.typescriptlang.org/"
-                    target="_blank"
-                    className="hover:underline"
-                  >
-                    Type-safe JavaScript
-                  </a>{' '}
-                  development
-                </div>
-              </li>
-              <li className="flex items-start gap-2">
-                <Play className="mt-0.5 h-4 w-4 flex-shrink-0" />
-                <div>
-                  <strong>ReactForAll:</strong>{' '}
-                  <a
-                    href="https://school.ohc.network/courses/1843"
-                    target="_blank"
-                    className="hover:underline"
-                  >
-                    Complete React TypeScript course
-                  </a>
-                </div>
-              </li>
-              <li className="flex items-start gap-2">
-                <Cpu className="mt-0.5 h-4 w-4 flex-shrink-0" />
-                <div>
-                  <strong>Modern CSS:</strong> Styling and responsive design
-                </div>
-              </li>
-            </ul>
-          </div>
-          <div className="rounded-lg border border-[#dfe6e2] p-8">
-            <div className="mb-4 flex items-center gap-3">
-              <div className="rounded-lg bg-[#0b6b55] p-2">
-                <Code className="h-6 w-6 text-white" />
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900">
-                Web Development Basics
-              </h3>
-            </div>
-            <ul className="space-y-3 text-sm text-gray-600">
-              <li className="flex items-start gap-2">
-                <Play className="mt-0.5 h-4 w-4 flex-shrink-0" />
-                <div>
-                  <strong>WD101 Course:</strong>{' '}
-                  <a
-                    href="https://www.pupilfirst.school/courses/1802/curriculum"
-                    target="_blank"
-                    className="hover:underline"
-                  >
-                    Complete web development fundamentals
-                  </a>
-                </div>
-              </li>
-              <li className="flex items-start gap-2">
-                <Github className="mt-0.5 h-4 w-4 flex-shrink-0" />
-                <div>
-                  <strong>Git & GitHub:</strong> Version control and
-                  collaboration
-                </div>
-              </li>
-              <li className="flex items-start gap-2">
-                <Cpu className="mt-0.5 h-4 w-4 flex-shrink-0" />
-                <div>
-                  <strong>HTML/CSS/JavaScript:</strong> Core web technologies
-                </div>
-              </li>
-              <li className="flex items-start gap-2">
-                <Zap className="mt-0.5 h-4 w-4 flex-shrink-0" />
-                <div>
-                  <strong>Command Line:</strong> Terminal and development tools
-                </div>
-              </li>
-            </ul>
-          </div>
-          <div className="rounded-lg border border-[#dfe6e2] p-8">
-            <div className="mb-4 flex items-center gap-3">
-              <div className="rounded-lg bg-[#b8f36f] p-2">
-                <Heart className="h-6 w-6 text-white" />
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900">
-                Healthcare Domain
-              </h3>
-            </div>
-            <ul className="space-y-3 text-sm text-gray-600">
-              <li className="flex items-start gap-2">
-                <Database className="mt-0.5 h-4 w-4 flex-shrink-0" />
-                <div>
-                  <strong>EMR Systems:</strong> Electronic Medical Records
-                  basics
-                </div>
-              </li>
-              <li className="flex items-start gap-2">
-                <Shield className="mt-0.5 h-4 w-4 flex-shrink-0" />
-                <div>
-                  <strong>Healthcare Standards:</strong> FHIR, HL7, SNOMED,
-                  LOINC
-                </div>
-              </li>
-              <li className="flex items-start gap-2">
-                <Users className="mt-0.5 h-4 w-4 flex-shrink-0" />
-                <div>
-                  <strong>Medical Workflows:</strong> Patient care processes
-                </div>
-              </li>
-              <li className="flex items-start gap-2">
-                <Shield className="mt-0.5 h-4 w-4 flex-shrink-0" />
-                <div>
-                  <strong>Data Privacy:</strong> HIPAA and healthcare compliance
-                </div>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </Container>
-    </div>
+        ))}
+      </div>
+    </Section>
   )
 }
 
 export default function Developers() {
   return (
-    <div className="overflow-hidden">
+    <main>
       <Hero />
-      <main>
-        <TechStackSection />
-        <PrerequisitesSection />
-        <WhatYouCanBuildSection />
-        <GetStartedSection />
-        <ContributionPathsSection />
-        <LearningResourcesSection />
-      </main>
-      <Footer />
-    </div>
+      <TwoPaths />
+      <Extend />
+      <TechStack />
+      <Community />
+      <WhatYouCanBuild />
+      <Prerequisites />
+      <GetStarted />
+      <Contribute />
+      <Learning />
+      <CtaBand
+        eyebrow="Open source, MIT licensed"
+        title="Help build the healthcare commons."
+        lead="Start with one issue. Ask questions on Slack. Maintainers review every change."
+        primary={{ href: links.issues, label: 'Find an issue', external: true }}
+        secondary={{ href: '/build-on-care', label: 'Build on CARE' }}
+      />
+    </main>
   )
 }
