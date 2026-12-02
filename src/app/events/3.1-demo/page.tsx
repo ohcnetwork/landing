@@ -1,30 +1,46 @@
 import {
   ArrowRight,
   ArrowUpRight,
-  BedDouble,
-  CalendarDays,
   CalendarPlus,
-  Clock3,
-  GitBranch,
-  TestTubes,
+  Presentation,
   Video,
-  Workflow,
 } from 'lucide-react'
 import type { Metadata } from 'next'
-import { Figtree } from 'next/font/google'
+import { Inter, Inter_Tight } from 'next/font/google'
 import Image from 'next/image'
 import Link from 'next/link'
+import { Clip } from '../../releases/care-matcha/clip'
+import { Countdown } from './countdown'
 import styles from './page.module.css'
 
-const figtree = Figtree({ subsets: ['latin'], display: 'swap' })
+const display = Inter_Tight({
+  subsets: ['latin'],
+  weight: ['600', '700', '800'],
+  variable: '--font-display',
+  display: 'swap',
+})
+const text = Inter({
+  subsets: ['latin'],
+  variable: '--font-text',
+  display: 'swap',
+})
+
 const eventPath = '/events/3.1-demo'
 const assets = '/events/care-matcha'
+const release = '/releases/care-matcha'
+const keynote = 'https://decks.ohc.network/core/care-3-1-keynote/'
 const shareImage = `${assets}/matcha-demo-day.jpg`
 const zoomUrl =
   'https://us06web.zoom.us/j/87289907190?pwd=XDN7aEXGI5HwmalmdbX8w98xyG0HBz.1'
-const title = 'Care Matcha Demo Day'
+const googleCalendar =
+  'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+  '&text=CARE%20Matcha%20Demo%20Day' +
+  '&dates=20261203T093000Z/20261203T110000Z' +
+  `&details=${encodeURIComponent(`A live tour of CARE 3.1. Join on Zoom: ${zoomUrl} (Meeting ID 872 8990 7190, passcode ohcn)`)}` +
+  `&location=${encodeURIComponent(zoomUrl)}`
+const title = 'CARE Matcha Demo Day'
 const description =
-  'See one-screen admissions, clinical forms that trigger follow-up, and referrals in Care Matcha. Join the live demo on 3 December 2026 at 3:00 PM IST.'
+  'A live tour of CARE 3.1, Matcha: admissions, forms that act, encounter workspaces, plugins and CARE AI. 3 December 2026, 3:00 PM IST on Zoom.'
 
 export const metadata: Metadata = {
   title,
@@ -41,7 +57,7 @@ export const metadata: Metadata = {
         url: shareImage,
         width: 1200,
         height: 630,
-        alt: 'Care Matcha Demo Day · 3 December 2026 · 3:00 PM IST',
+        alt: 'CARE Matcha Demo Day · 3 December 2026 · 3:00 PM IST',
       },
     ],
   },
@@ -53,141 +69,161 @@ export const metadata: Metadata = {
   },
 }
 
-const highlights = [
+const agenda = [
   {
-    icon: BedDouble,
-    title: 'From the front desk to a bed',
-    text: 'Find a patient from any screen. See which beds are free, then assign a bed, select the care team and choose a billing account in a single admission form.',
+    n: '01',
+    title: 'Clinical care',
+    text: 'Global search, one-screen admission, the bed board, referrals, immunizations and safety alerts.',
+    slug: 'admission',
+    href: `${release}#clinical`,
   },
   {
-    icon: Workflow,
-    title: 'A form that acts on an answer',
-    text: 'Build a clinical form in Questionnaire Studio. Set a rule so a particular answer raises the encounter priority or adds a patient tag when the form is submitted.',
+    n: '02',
+    title: 'Forms that act',
+    text: 'Questionnaire Studio, actions on submit, drafts, amend and form templates.',
+    slug: 'questionnaire-actions',
+    href: `${release}#forms`,
   },
   {
-    icon: GitBranch,
-    title: 'A referral the next team can act on',
-    text: 'Send selected patient records with a referral. The receiving team can reply in the same thread and link the follow-up appointment.',
+    n: '03',
+    title: 'Workspaces',
+    text: 'Encounter screens for TeleICU, ward rounds, OPD, emergency and a mother & child clinic.',
+    slug: 'ws-teleicu',
+    href: `${release}#workspaces`,
   },
   {
-    icon: TestTubes,
-    title: 'Several tests, one collection round',
-    text: 'Order tests together from the catalog, collect specimens for multiple requests in one batch, and return to the encounter from the lab report.',
+    n: '04',
+    title: 'Operations',
+    text: 'Schedule-driven encounters, batch specimen collection, medications and printouts.',
+    slug: 'schedule-encounter',
+    href: `${release}#operations`,
+  },
+  {
+    n: '05',
+    title: 'Plugins',
+    text: 'The App Store, questionnaire plugins, dental, vision, pressure sore and fluid balance.',
+    slug: 'app-store',
+    href: `${release}#plugins`,
+  },
+  {
+    n: '06',
+    title: 'CARE AI',
+    text: 'Filly the scribe, Vision for documents, Care Ask and AI discharge summaries.',
+    slug: 'filly',
+    href: `${release}#ai`,
   },
 ]
 
-export default function MatchaDemoPage() {
+export default function MatchaDemoDay() {
   return (
-    <div className={`${figtree.className} ${styles.page}`}>
+    <div className={`${display.variable} ${text.variable} ${styles.page}`}>
       <header className={styles.header}>
-        <div className={`${styles.container} ${styles.headerInner}`}>
-          <div className={styles.brand}>
-            <Link href="/" aria-label="Care, Open Healthcare Network home">
-              <Image
-                src={`${assets}/care-logo.svg`}
-                alt="Care"
-                width={100}
-                height={26}
-              />
-            </Link>
-            <span>Events</span>
-          </div>
-          <Link href="/" className={styles.network}>
-            Open Healthcare Network{' '}
-            <ArrowUpRight aria-hidden="true" size={15} />
+        <div className={styles.headerInner}>
+          <Link
+            href="/"
+            className={styles.logo}
+            aria-label="Open Healthcare Network home"
+          >
+            <Image
+              src={`${release}/care-logo.svg`}
+              alt="CARE"
+              width={108}
+              height={28}
+              priority
+            />
+            <span>Demo Day</span>
           </Link>
+          <a className={styles.headerCta} href={zoomUrl}>
+            <Video size={15} aria-hidden="true" /> Join on Zoom
+          </a>
         </div>
       </header>
 
-      <main className={styles.container}>
-        <section className={styles.invite} aria-labelledby="event-title">
-          <div className={styles.poster}>
-            <div className={styles.posterCopy}>
-              <div className={styles.labels}>
-                <span className={styles.live}>
-                  <span aria-hidden="true" /> Live webinar
-                </span>
-                <span>Release 3.1</span>
-              </div>
-              <h1 id="event-title">
-                Care Matcha <span>Demo Day</span>
-              </h1>
-              <p>
-                Join the Care team for a live tour of Care 3.1. Follow a patient
-                from admission to referral and see what changes for the people
-                caring for them at each step.
-              </p>
-            </div>
-            <div className={styles.art} aria-hidden="true">
-              <div className={styles.pixels} />
-              <Image
-                src={`${assets}/matcha-leaf.svg`}
-                alt=""
-                width={176}
-                height={291}
-                priority
-              />
-            </div>
+      <main>
+        <section className={styles.hero} aria-labelledby="event-title">
+          <div className={styles.glow} aria-hidden="true" />
+          <p className={styles.eyebrow}>
+            <span className={styles.dot} aria-hidden="true" /> Live webinar ·
+            Release 3.1
+          </p>
+          <h1 id="event-title" className={styles.title}>
+            CARE <span>Matcha</span>
+            <br />
+            Demo Day
+          </h1>
+          <p className={styles.when}>
+            <time dateTime="2026-12-03T15:00:00+05:30">
+              Thursday, 3 December 2026 · 3:00 PM IST
+            </time>
+          </p>
+          <Countdown />
+          <div className={styles.actions}>
+            <a className={styles.primary} href={zoomUrl}>
+              <Video size={17} aria-hidden="true" /> Join on Zoom
+            </a>
+            <a className={styles.secondary} href={googleCalendar}>
+              <CalendarPlus size={17} aria-hidden="true" /> Google Calendar
+            </a>
+            <a
+              className={styles.secondary}
+              href={`${assets}/demo-day.ics`}
+              download="care-matcha-demo-day.ics"
+            >
+              <CalendarPlus size={17} aria-hidden="true" /> Apple / Outlook
+            </a>
           </div>
-          <div className={styles.schedule}>
-            <div className={styles.scheduleItem}>
-              <span className={styles.scheduleIcon}>
-                <CalendarDays aria-hidden="true" />
-              </span>
-              <div>
-                <span className={styles.caption}>Date</span>
-                <time dateTime="2026-12-03">Thu, 3 Dec 2026</time>
-              </div>
-            </div>
-            <div className={styles.scheduleItem}>
-              <span className={styles.scheduleIcon}>
-                <Clock3 aria-hidden="true" />
-              </span>
-              <div>
-                <span className={styles.caption}>Time</span>
-                <time dateTime="2026-12-03T15:00:00+05:30">3:00 PM IST</time>
-              </div>
-            </div>
-            <div className={styles.actions}>
-              <a className={styles.join} href={zoomUrl}>
-                <Video aria-hidden="true" /> Join on Zoom
-              </a>
-              <a
-                className={styles.calendar}
-                href={`${assets}/demo-day.ics`}
-                download="care-matcha-demo-day.ics"
-              >
-                <CalendarPlus aria-hidden="true" /> Add to calendar
-              </a>
-            </div>
+          <div className={styles.frame}>
+            <Clip
+              slug="ws-teleicu"
+              label="A TeleICU workspace in CARE 3.1"
+              priority
+            />
           </div>
         </section>
 
-        <div className={styles.details}>
-          <section aria-labelledby="release-title">
-            <h2 id="release-title">Inside the live demo</h2>
-            <ul className={styles.highlights}>
-              {highlights.map(({ icon: Icon, title, text }) => (
-                <li key={title}>
-                  <span className={styles.featureIcon}>
-                    <Icon aria-hidden="true" />
-                  </span>
-                  <div>
-                    <h3>{title}</h3>
-                    <p>{text}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <Link href="/releases/care-matcha" className={styles.releaseLink}>
-              Explore the Care Matcha release <ArrowRight aria-hidden="true" />
-            </Link>
-          </section>
+        <section className={styles.section} aria-labelledby="agenda-title">
+          <p className={styles.kicker}>On the agenda</p>
+          <h2 id="agenda-title">Six chapters. One patient journey.</h2>
+          <p className={styles.lead}>
+            Follow a patient from the front desk to discharge, and see what
+            changes for the people caring for them at every step.
+          </p>
+          <ol className={styles.agenda}>
+            {agenda.map((a) => (
+              <li key={a.n}>
+                <Clip slug={a.slug} label={`${a.title} preview`} />
+                <div>
+                  <span>{a.n}</span>
+                  <h3>{a.title}</h3>
+                  <p>{a.text}</p>
+                  <Link href={a.href}>
+                    See the demos <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-          <aside className={styles.meeting} aria-labelledby="meeting-title">
-            <h2 id="meeting-title">Joining details</h2>
-            <p>Hosted by Open Healthcare Network Foundation.</p>
-            <dl>
+        <section className={styles.section} aria-labelledby="join-title">
+          <div className={styles.joinGrid}>
+            <div>
+              <p className={styles.kicker}>Joining details</p>
+              <h2 id="join-title">See you on Zoom.</h2>
+              <p className={styles.lead}>
+                Hosted by Open Healthcare Network Foundation. A recording will
+                be shared after the session.
+              </p>
+            </div>
+            <dl className={styles.details}>
+              <div>
+                <dt>Date</dt>
+                <dd>Thursday, 3 December 2026</dd>
+              </div>
+              <div>
+                <dt>Time</dt>
+                <dd>3:00 PM IST (09:30 UTC)</dd>
+              </div>
               <div>
                 <dt>Platform</dt>
                 <dd>
@@ -205,40 +241,60 @@ export default function MatchaDemoPage() {
                 <dd>ohcn</dd>
               </div>
             </dl>
-            <p className={styles.recording}>
-              A recording will be shared after the session.
-            </p>
-          </aside>
-        </div>
-
-        <section className={styles.impact} aria-labelledby="impact-title">
-          <div>
-            <h2 id="impact-title">Care across India</h2>
-            <p>Hospital management, palliative care and TeleICU.</p>
           </div>
-          <dl>
+        </section>
+
+        <section className={styles.section} aria-labelledby="impact-title">
+          <p className={styles.kicker}>CARE today</p>
+          <h2 id="impact-title">193M people. 16 deployments.</h2>
+          <dl className={styles.stats}>
             <div>
-              <dt>Live deployments</dt>
-              <dd>16</dd>
+              <dd>4.7M</dd>
+              <dt>patient-care records</dt>
             </div>
             <div>
-              <dt>Healthcare facilities</dt>
-              <dd>3,400+</dd>
+              <dd>1.9M</dd>
+              <dt>patients</dt>
             </div>
             <div>
-              <dt>Patient care encounters</dt>
-              <dd>4.7M+</dd>
+              <dd>3,456</dd>
+              <dt>facilities</dt>
+            </div>
+            <div>
+              <dd>20,375</dd>
+              <dt>care-team users</dt>
             </div>
           </dl>
+          <p className={styles.source}>
+            Source:{' '}
+            <a href="https://metrics.ohc.network/">metrics.ohc.network</a>, 3
+            December 2026
+          </p>
+        </section>
+
+        <section className={styles.finale} aria-labelledby="finale-title">
+          <div className={styles.glow} aria-hidden="true" />
+          <h2 id="finale-title">Can’t wait?</h2>
+          <p className={styles.lead}>
+            Every CARE 3.1 feature is already on the release page, with a short
+            demo for each.
+          </p>
+          <div className={styles.actions}>
+            <Link className={styles.primary} href={release}>
+              Explore CARE Matcha <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+            <a className={styles.secondary} href={keynote}>
+              <Presentation size={17} aria-hidden="true" /> The keynote deck
+            </a>
+          </div>
         </section>
       </main>
+
       <footer className={styles.footer}>
-        <div className={`${styles.container} ${styles.footerInner}`}>
-          <span>Open Healthcare Network Foundation</span>
-          <Link href="/">
-            ohc.network <ArrowUpRight size={14} aria-hidden="true" />
-          </Link>
-        </div>
+        <span>Open Healthcare Network Foundation</span>
+        <Link href="/">
+          ohc.network <ArrowUpRight size={14} aria-hidden="true" />
+        </Link>
       </footer>
     </div>
   )
