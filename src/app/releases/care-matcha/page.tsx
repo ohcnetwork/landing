@@ -6,7 +6,6 @@ import {
   Presentation,
 } from 'lucide-react'
 import type { Metadata } from 'next'
-import { Inter, Inter_Tight } from 'next/font/google'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Clip } from './clip'
@@ -22,17 +21,10 @@ import {
 import styles from './page.module.css'
 import { ReleaseNotes } from './release-notes'
 
-const display = Inter_Tight({
-  subsets: ['latin'],
-  weight: ['600', '700', '800'],
-  variable: '--font-display',
-  display: 'swap',
-})
-const text = Inter({
-  subsets: ['latin'],
-  variable: '--font-text',
-  display: 'swap',
-})
+// Fonts load in the browser: next/font's build-time download fails on
+// Cloudflare Pages for Inter Tight.
+const fonts =
+  'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap'
 
 const release = '/releases/care-matcha'
 const keynote = 'https://decks.ohc.network/core/care-3-1-keynote/'
@@ -70,7 +62,8 @@ export const metadata: Metadata = {
 
 export default function CareMatchaRelease() {
   return (
-    <div className={`${display.variable} ${text.variable} ${styles.page}`}>
+    <div className={styles.page}>
+      <link rel="stylesheet" href={fonts} precedence="default" />
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <Link

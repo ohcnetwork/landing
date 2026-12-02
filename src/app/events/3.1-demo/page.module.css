@@ -1,4 +1,6 @@
 .page {
+  --font-display: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  --font-text: 'Inter', system-ui, sans-serif;
   --ink: #0a0a0c;
   --ink-2: #141417;
   --line: #26262c;
