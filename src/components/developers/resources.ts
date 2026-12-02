@@ -76,3 +76,19 @@ Inspect the prerequisites and my local environment. Explain the planned setup, r
 Choose a frontend app, backend plugin, or integration based on the feature. Use the scaffold's current guidance and templates. Check the target Care version and supported extension points; explain any core changes the feature might need.
 
 Use synthetic data only. Do not send patient records, secrets, or credentials to third-party AI tools. Build a small end-to-end demo, check permissions and failure states, and document setup steps and known limitations. Treat the result as a prototype requiring review before clinical use.`
+
+// Repositories and community links shared by the developer pages.
+export const links = {
+  github: 'https://github.com/ohcnetwork',
+  backendRepo: 'https://github.com/ohcnetwork/care',
+  frontendRepo: 'https://github.com/ohcnetwork/care_fe',
+  backendSetup:
+    'https://github.com/ohcnetwork/care?tab=readme-ov-file#getting-started',
+  frontendSetup:
+    'https://github.com/ohcnetwork/care_fe?tab=readme-ov-file#getting-started',
+  issues: 'https://github.com/ohcnetwork/care_fe/issues',
+  docs: 'https://docs.ohc.network',
+  slack: 'https://slack.ohc.network',
+  contributors: 'https://contributors.ohc.network',
+  metrics: 'https://metrics.ohc.network',
+} as const
