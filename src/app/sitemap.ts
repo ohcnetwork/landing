@@ -13,6 +13,7 @@ const routes = [
   ['/foundation/governance', 0.8],
   ['/about/security-compliance', 0.7],
   ['/product/care-core', 0.95],
+  ['/releases', 0.7, '2026-12-03'],
   ['/releases/care-matcha', 0.85, '2026-12-03'],
   ['/product/care-ai', 0.95],
   ['/product/apps-integrations', 0.85],
