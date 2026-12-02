@@ -354,6 +354,7 @@ export default function CareMatchaRelease() {
 
       <footer className={styles.footer}>
         <span>Open Healthcare Network Foundation</span>
+        <Link href="/releases">All releases</Link>
         <Link href="/">
           ohc.network <ArrowUpRight size={14} aria-hidden="true" />
         </Link>
