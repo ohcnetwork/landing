@@ -1,215 +1,378 @@
-import { BentoCard } from '@/components/bento-card'
-import { Button } from '@/components/button'
-import { Container } from '@/components/container'
-import { CorePluginCloud } from '@/components/core-plugin-cloud'
-import { Footer } from '@/components/footer'
-import { Navbar } from '@/components/navbar'
-import { Heading, Subheading } from '@/components/text'
-import { TopGradient } from '@/components/TopGradient'
+import {
+  BarChart3,
+  Blocks,
+  Camera,
+  CreditCard,
+  Fingerprint,
+  FlaskConical,
+  LayoutPanelTop,
+  MessageSquare,
+  Mic2,
+  MonitorPlay,
+  Pill,
+  ScanLine,
+  Server,
+  Store,
+  Video,
+  type LucideIcon,
+} from 'lucide-react'
 import type { Metadata } from 'next'
 
+import {
+  ButtonLink,
+  CtaBand,
+  DemoClip,
+  DemoFeature,
+  FeatureCard,
+  FeatureGrid,
+  PageHero,
+  Section,
+  SectionHeader,
+} from '@/components/site'
+import { Badge } from '@/components/ui/badge'
+import { SubsectionTitle } from '@/components/ui/typography'
+import { CheckList, DemoTile, DemoTileGrid } from '../_components'
+
 export const metadata: Metadata = {
-  title: 'Care Apps & Integrations — Extend CARE',
+  title: 'CARE Apps & Integrations — Extend CARE',
   description:
-    'Add ABDM, TeleICU, AI Scribe, and more with Care Apps—plugins that extend CARE without changing the core.',
+    'Install CARE Apps at runtime from the App Store: questionnaire plugins (dental, vision prescription, pressure sore, intake and output), Zoom virtual encounters, Google Analytics and Microsoft Clarity, ABDM, TeleICU and AI, without changing the core.',
   keywords:
-    'healthcare integrations, ABDM plugin, ONVIF TeleICU, AI scribe, FHIR plugins',
+    'CARE App Store, healthcare plugins, healthcare integrations, ABDM plugin, ONVIF TeleICU, Zoom virtual consultations, questionnaire plugins, dental odontogram, FHIR plugins',
+  alternates: {
+    canonical: '/product/apps-integrations',
+  },
+  openGraph: {
+    title: 'CARE Apps & Integrations — Extend CARE',
+    description:
+      'Plugins installed at runtime from the App Store add question types, widgets, video, analytics, AI and national integrations to CARE without forking it.',
+    url: '/product/apps-integrations',
+    images: [
+      {
+        url: '/releases/care-matcha/app-store.jpg',
+        width: 1280,
+        height: 720,
+        alt: 'The CARE App Store',
+      },
+    ],
+  },
 }
 
-function Hero() {
-  return (
-    <div className="relative">
-      <TopGradient />
-      <Container className="relative">
-        <Navbar />
-        <div className="pt-16 pb-24 sm:pt-24 sm:pb-32 md:pt-32 md:pb-38">
-          <h1 className="font-display text-6xl/[0.9] font-medium tracking-normal text-balance text-gray-950 sm:text-8xl/[0.8] md:text-9xl/[0.8]">
-            Plugins extend the healthcare OS without forking the core.
-          </h1>
-          <p className="mt-8 max-w-4xl text-xl/7 font-medium text-gray-950/75 sm:text-2xl/8">
-            CARE Apps connect national rails, telemetry, documentation, labs,
-            pharmacy, billing, analytics, messaging, video, and AI workflows to
-            the same shared foundation.
-          </p>
-          <div className="mt-12 flex flex-col gap-x-6 gap-y-4 sm:flex-row">
-            <Button href="/build-on-care">Build on Care</Button>
-            <Button variant="secondary" href="#integrations">
-              Explore integrations
-            </Button>
-            <Button variant="secondary" href="/contact">
-              Discuss an integration
-            </Button>
-          </div>
-        </div>
-      </Container>
-    </div>
-  )
-}
+const howItWorks: { title: string; text: string; icon: LucideIcon }[] = [
+  {
+    title: 'App Store',
+    text: 'Browse, install and configure plugins from inside CARE under Admin › Apps. No rebuild, no redeploy.',
+    icon: Store,
+  },
+  {
+    title: 'Frontend plugins',
+    text: 'React apps declare their extension points in a manifest and load through module federation.',
+    icon: Blocks,
+  },
+  {
+    title: 'Backend plugins',
+    text: 'Django apps register with CARE’s plugin manager and expose namespaced APIs. Credentials stay on the server.',
+    icon: Server,
+  },
+  {
+    title: 'Slots & widgets',
+    text: 'Plugins add question types, workspace widgets and page actions, and can hide or replace core links.',
+    icon: LayoutPanelTop,
+  },
+]
 
-function ArchitectureCloudSection() {
-  return (
-    <Container className="pb-24">
-      <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-center">
-        <div>
-          <Subheading>Architecture</Subheading>
-          <Heading as="h2" className="mt-2">
-            CARE Core stays stable. Plugins move around it.
-          </Heading>
-          <p className="mt-6 text-lg/7 text-gray-600">
-            Apps and integrations extend CARE for national rails, TeleICU, AI
-            documentation, labs, pharmacy, billing, messaging, video, devices,
-            and analytics without fragmenting the shared clinical core.
-          </p>
-        </div>
-        <CorePluginCloud className="shadow-[0_32px_90px_rgba(5,46,36,0.24)]" />
-      </div>
-    </Container>
-  )
-}
-
-function FeaturedSection() {
-  return (
-    <Container className="py-24">
-      <Subheading id="integrations" className="scroll-mt-8">
-        Featured
-      </Subheading>
-      <Heading as="h2" className="mt-2 max-w-4xl font-display tracking-normal">
-        Most popular integrations deployed across multiple states.
-      </Heading>
-
-      <div className="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-3">
-        <BentoCard
-          eyebrow="National Rails"
-          title="ABDM Integration"
-          description="M1, M2, M3 style workflows for demographic and biometric authentication through a plugin model."
-          graphic={
-            <div className="flex h-80 items-center justify-center bg-gradient-to-br from-[#f3f8f5] to-[#e8f2ed]">
-              <div className="text-center">
-                <div className="text-4xl font-bold text-[#052e24]">ABDM</div>
-                <div className="mt-2 text-sm text-[#12806a]">
-                  National rails
-                </div>
-              </div>
-            </div>
-          }
-          fade={['bottom']}
-          className="max-lg:rounded-t-4xl lg:col-span-1 lg:rounded-tl-4xl"
-        />
-        <BentoCard
-          eyebrow="Telemetry"
-          title="TeleICU"
-          description="ONVIF camera and vitals monitor integration patterns for hub-and-spoke critical care workflows."
-          graphic={
-            <div className="flex h-80 items-center justify-center bg-gradient-to-br from-[#f3f8f5] to-[#e8f2ed]">
-              <div className="text-center">
-                <div className="text-4xl font-bold text-[#052e24]">ONVIF</div>
-                <div className="mt-2 text-sm text-[#12806a]">
-                  Real-time Monitoring
-                </div>
-              </div>
-            </div>
-          }
-          fade={['bottom']}
-          className="lg:col-span-1"
-        />
-        <BentoCard
-          eyebrow="AI & Documentation"
-          title="Care Scribe"
-          description="Multilingual AI voice fill for forms/notes with support for multiple languages and clinical terminology."
-          graphic={
-            <div className="flex h-80 items-center justify-center bg-gradient-to-br from-[#f3f8f5] to-[#e8f2ed]">
-              <div className="text-center">
-                <div className="text-4xl font-bold text-[#052e24]">AI</div>
-                <div className="mt-2 text-sm text-[#12806a]">Voice Fill</div>
-              </div>
-            </div>
-          }
-          fade={['bottom']}
-          className="max-lg:rounded-b-4xl lg:col-span-1 lg:rounded-tr-4xl"
-        />
-      </div>
-    </Container>
-  )
-}
-
-function CategoriesSection() {
-  const categories = [
-    {
-      name: 'National & ID',
-      description: 'ABDM, Aadhaar, National ID systems',
-    },
-    {
-      name: 'Telemetry & Video',
-      description: 'ONVIF, RTSP, medical device integration',
-    },
-    {
-      name: 'Documentation & AI',
-      description: 'Voice-to-text, AI scribe, clinical notes',
-    },
-    {
-      name: 'Labs & Diagnostics',
-      description: 'Lab equipment, diagnostic tools, results',
-    },
-    {
-      name: 'Pharmacy & Supply',
-      description: 'Inventory, procurement, supply chain',
-    },
-    { name: 'Imaging', description: 'DICOM, PACS, medical imaging systems' },
-    { name: 'Payments', description: 'Billing, insurance, payment gateways' },
-    { name: 'Messaging', description: 'SMS, email, notification systems' },
-    {
-      name: 'Data & Dashboards',
-      description: 'Analytics, reporting, business intelligence',
-    },
-  ]
-
-  return (
-    <div className="bg-[#f7f9f6] py-24">
-      <Container>
-        <Subheading>Categories</Subheading>
-        <Heading
-          as="h2"
-          className="mt-2 max-w-4xl font-display tracking-normal"
-        >
-          Browse integrations by category
-        </Heading>
-        <p className="mt-6 max-w-4xl text-lg text-gray-600">
-          Pattern inspired by best‑practice plugin galleries with verified,
-          production-ready integrations.
-        </p>
-
-        <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {categories.map((category, index) => (
-            <div
-              key={index}
-              className="rounded-lg border border-[#dfe6e2] bg-white p-6 transition-colors hover:border-[#bdd0c5]"
-            >
-              <h3 className="mb-2 text-lg font-semibold text-gray-900">
-                {category.name}
-              </h3>
-              <p className="text-sm text-gray-600">{category.description}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-12 text-center">
-          <Button href="/contact">Browse all integrations</Button>
-        </div>
-      </Container>
-    </div>
-  )
-}
+const categories: { name: string; description: string; icon: LucideIcon }[] = [
+  {
+    name: 'National & ID',
+    description: 'ABDM, Aadhaar, national ID systems',
+    icon: Fingerprint,
+  },
+  {
+    name: 'Telemetry & video',
+    description: 'ONVIF, RTSP, medical device integration, video visits',
+    icon: Camera,
+  },
+  {
+    name: 'Documentation & AI',
+    description: 'AI scribe, document extraction, clinical notes',
+    icon: Mic2,
+  },
+  {
+    name: 'Labs & diagnostics',
+    description: 'Lab equipment, diagnostic tools, results',
+    icon: FlaskConical,
+  },
+  {
+    name: 'Pharmacy & supply',
+    description: 'Inventory, procurement, supply chain',
+    icon: Pill,
+  },
+  {
+    name: 'Imaging',
+    description: 'DICOM, PACS, medical imaging systems',
+    icon: ScanLine,
+  },
+  {
+    name: 'Payments',
+    description: 'Billing, insurance, payment gateways',
+    icon: CreditCard,
+  },
+  {
+    name: 'Messaging',
+    description: 'SMS, email, notification systems',
+    icon: MessageSquare,
+  },
+  {
+    name: 'Data & dashboards',
+    description: 'Product analytics, reporting, business intelligence',
+    icon: BarChart3,
+  },
+]
 
 export default function AppsIntegrations() {
   return (
-    <div className="overflow-hidden">
-      <Hero />
-      <main>
-        <ArchitectureCloudSection />
-        <FeaturedSection />
-        <CategoriesSection />
-      </main>
-      <Footer />
-    </div>
+    <main>
+      <PageHero
+        eyebrow="CARE Apps & Integrations"
+        title="Extend CARE without forking it."
+        lead="Install plugins at runtime from the App Store. Add new question types, workspace widgets, video visits, analytics, AI and national integrations, while CARE Core stays stable."
+        actions={
+          <>
+            <ButtonLink href="/build-on-care" size="xl">
+              Build on CARE
+            </ButtonLink>
+            <ButtonLink href="#integrations" variant="outline" size="xl">
+              Explore integrations
+            </ButtonLink>
+          </>
+        }
+        media={
+          <DemoClip
+            slug="app-store"
+            label="Browsing and installing a plugin from the CARE App Store"
+            priority
+          />
+        }
+      />
+
+      <Section aria-labelledby="how-title">
+        <SectionHeader
+          titleId="how-title"
+          eyebrow="How plugins work"
+          title="CARE Core stays stable. Plugins move around it."
+          lead="Apps extend CARE for national rails, TeleICU, AI documentation, labs, pharmacy, billing, messaging, video, devices and analytics, without fragmenting the shared clinical core. One build serves every deployment; each turns on the apps it needs."
+        />
+        <FeatureGrid columns={4} className="mt-12">
+          {howItWorks.map((item) => (
+            <FeatureCard key={item.title} icon={item.icon} title={item.title}>
+              {item.text}
+            </FeatureCard>
+          ))}
+        </FeatureGrid>
+      </Section>
+
+      <Section tone="muted" aria-labelledby="questionnaire-title">
+        <SectionHeader
+          titleId="questionnaire-title"
+          eyebrow="Questionnaire plugins"
+          title="New question types, for any form."
+          lead="Specialties need charts a generic form can’t draw. Questionnaire plugins add them as question types you place in Questionnaire Studio like any other, and their answers are saved with the encounter."
+        />
+        <div className="mt-16">
+          <DemoFeature
+            title="Pick a plugin question type in Questionnaire Studio."
+            clip="questionnaire-plugin"
+            clipLabel="Adding a plugin question type to a form in Questionnaire Studio"
+            points={[
+              'Appears in the question type list once the app is installed',
+              'Works in drafts, amendments and every form that uses it',
+              'Answers stored as structured data, not screenshots',
+            ]}
+          >
+            A plugin only has to draw the question and return its answer. CARE
+            does the rest: the form, permissions, history and audit trail.
+          </DemoFeature>
+        </div>
+        <DemoTileGrid columns={2} className="mt-20 sm:mt-28">
+          <DemoTile
+            slug="dental"
+            label="Recording a tooth condition on an interactive dental odontogram in CARE"
+            title="Dental chart"
+          >
+            An interactive odontogram. Tap a tooth, record its condition, save
+            it with the encounter.
+          </DemoTile>
+          <DemoTile
+            slug="vision-prescription"
+            label="Entering a spectacle prescription for each eye in CARE"
+            title="Vision prescription"
+          >
+            Spectacle and contact-lens prescriptions for each eye, saved as
+            structured FHIR data.
+          </DemoTile>
+          <DemoTile
+            slug="pressure-sore"
+            label="Marking a pressure sore on a body map in CARE"
+            title="Pressure sore chart"
+          >
+            Tap the body map, record each sore’s size, exudate and tissue, and
+            see them charted.
+          </DemoTile>
+          <DemoTile
+            slug="io-balance"
+            label="Charting fluid intake and output through the day in CARE"
+            title="Intake & output balance"
+          >
+            Chart fluid intake and output through the day, and see the balance
+            at a glance.
+          </DemoTile>
+        </DemoTileGrid>
+      </Section>
+
+      <Section id="integrations" aria-labelledby="integrations-title">
+        <SectionHeader
+          titleId="integrations-title"
+          eyebrow="Integrations"
+          title="New in CARE 3.1: video visits and privacy-safe analytics."
+        />
+        <div className="mt-12 grid gap-4 sm:gap-6 lg:grid-cols-2">
+          <article className="flex flex-col rounded-xl border border-border bg-card p-6 shadow-xs sm:p-8">
+            <div className="flex items-center gap-3">
+              <div className="flex size-10 items-center justify-center rounded-lg bg-primary-50 text-primary-800 ring-1 ring-primary-100 ring-inset">
+                <Video
+                  className="size-5"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+              </div>
+              <Badge variant="neutral">Zoom</Badge>
+            </div>
+            <SubsectionTitle className="mt-5">
+              Virtual encounters
+            </SubsectionTitle>
+            <p className="mt-2 text-base/7 text-muted-foreground">
+              Switch any practitioner schedule to video calls. No changes to the
+              core.
+            </p>
+            <CheckList
+              className="mt-6"
+              items={[
+                'The doctor gets a Join Video Call button on the appointment',
+                'The patient joins from a secure link with a passcode, or the patient portal',
+                'Camera and microphone check before joining; picture-in-picture during the call',
+                'Open the appointment’s encounter form without leaving the call',
+              ]}
+            />
+          </article>
+          <article className="flex flex-col rounded-xl border border-border bg-card p-6 shadow-xs sm:p-8">
+            <div className="flex items-center gap-3">
+              <div className="flex size-10 items-center justify-center rounded-lg bg-primary-50 text-primary-800 ring-1 ring-primary-100 ring-inset">
+                <BarChart3
+                  className="size-5"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+              </div>
+              <Badge variant="neutral">GA4</Badge>
+              <Badge variant="neutral">Microsoft Clarity</Badge>
+            </div>
+            <SubsectionTitle className="mt-5">
+              Product analytics, without patient data
+            </SubsectionTitle>
+            <p className="mt-2 text-base/7 text-muted-foreground">
+              Understand how CARE is actually used. Add a project ID in Admin ›
+              Apps; one build serves every deployment.
+            </p>
+            <CheckList
+              className="mt-6"
+              items={[
+                'Google Analytics sees route shapes only, never patient IDs, names or searches',
+                'IDs in URLs become placeholders; query strings are dropped and titles replaced',
+                'Ad personalisation and Google signals are off',
+                'Microsoft Clarity adds heatmaps and session recordings when switched on',
+              ]}
+            />
+          </article>
+        </div>
+
+        <h3 className="mt-20 text-xl/8 font-semibold tracking-tight text-foreground sm:text-2xl/9">
+          Deployed across multiple states
+        </h3>
+        <FeatureGrid columns={3} className="mt-6">
+          <FeatureCard icon={Fingerprint} title="ABDM integration">
+            M1, M2 and M3 style workflows for demographic and biometric
+            authentication, delivered through a plugin.
+          </FeatureCard>
+          <FeatureCard
+            icon={MonitorPlay}
+            title="TeleICU"
+            href="/solutions/teleicu"
+            linkLabel="Explore TeleICU"
+          >
+            ONVIF camera and vitals monitor integration for hub-and-spoke
+            critical care, with a TeleICU workspace in the encounter.
+          </FeatureCard>
+          <FeatureCard
+            icon={Mic2}
+            title="AI documentation"
+            href="/product/care-ai"
+            linkLabel="Explore CARE AI"
+          >
+            Filly fills forms from the consultation and Vision reads lab reports
+            and registration forms, with human review before save.
+          </FeatureCard>
+        </FeatureGrid>
+      </Section>
+
+      <Section tone="muted" aria-labelledby="categories-title">
+        <SectionHeader
+          titleId="categories-title"
+          eyebrow="Categories"
+          title="Integrate by category."
+          lead="Each category connects through the same plugin model, so an integration built for one deployment can be reused by the next."
+          actions={
+            <ButtonLink href="/contact" variant="outline">
+              Discuss an integration
+            </ButtonLink>
+          }
+        />
+        <FeatureGrid columns={3} className="mt-12">
+          {categories.map((category) => (
+            <FeatureCard
+              key={category.name}
+              icon={category.icon}
+              title={category.name}
+            >
+              {category.description}
+            </FeatureCard>
+          ))}
+        </FeatureGrid>
+      </Section>
+
+      <Section tone="primary-dark">
+        <DemoFeature
+          eyebrow="Build on CARE"
+          title="From an idea to your first plugin."
+          clip="build-on-care"
+          clipLabel="The Build on CARE developer hub with scaffolds, docs and reference plugins"
+          points={[
+            'A plugin scaffold with frontend and backend templates',
+            'Plugin docs and AI coding skills for your coding agent',
+            'Reference plugins: Care Filly (backend) and Care AI Vision (frontend)',
+            'Build and demo with synthetic data',
+          ]}
+          link={{ href: '/build-on-care', label: 'Open Build on CARE' }}
+        >
+          Everything a team needs to build a CARE plugin, in one place.
+        </DemoFeature>
+      </Section>
+
+      <CtaBand
+        title="Have a workflow CARE doesn’t cover yet?"
+        lead="Build it as an app, or tell us what your deployment needs. Either way the core stays shared."
+        primary={{ href: '/build-on-care', label: 'Build on CARE' }}
+        secondary={{ href: '/contact', label: 'Discuss an integration' }}
+      />
+    </main>
   )
 }

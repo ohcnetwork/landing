@@ -1,208 +1,169 @@
-import { Button } from '@/components/button'
-import { Container } from '@/components/container'
-import { CorePluginCloud } from '@/components/core-plugin-cloud'
-import { Footer } from '@/components/footer'
-import { Navbar } from '@/components/navbar'
-import { Heading, Subheading } from '@/components/text'
-import { TopGradient } from '@/components/TopGradient'
 import {
-  ArrowRight,
-  BadgeCheck,
-  BarChart3,
-  BrainCircuit,
-  Building2,
-  Calendar,
-  Cloud,
+  BedDouble,
+  Boxes,
+  CalendarClock,
+  ClipboardList,
   CreditCard,
   Database,
-  Edit3,
-  FileText,
-  GitBranch,
-  HeartPulse,
-  Hospital,
-  Layers3,
-  Link,
-  LockKeyhole,
+  FileBarChart,
+  FlaskConical,
+  LayoutDashboard,
   Pill,
   Plug,
-  Smartphone,
-  Stethoscope,
-  TestTube,
-  TrendingUp,
+  Printer,
+  Settings2,
 } from 'lucide-react'
 import type { Metadata } from 'next'
 
+import {
+  ButtonLink,
+  CtaBand,
+  DemoClip,
+  DemoFeature,
+  FeatureCard,
+  FeatureGrid,
+  PageHero,
+  Section,
+  SectionHeader,
+  StatBand,
+} from '@/components/site'
+import { Muted } from '@/components/ui/typography'
+import { ChipList, DemoTile, DemoTileGrid, JsonLd } from '../_components'
+
+const title = 'CARE Core - The Open Clinical and Operational Platform'
+const description =
+  'CARE Core is the open, MIT-licensed, FHIR-aligned platform behind CARE: admission and bed board, encounters, Questionnaire Studio, Workspace Studio, diagnostics, medications and pharmacy, scheduling, billing, printing and accessibility, in one self-hostable system.'
+
 export const metadata: Metadata = {
-  title: 'CARE Core - The Open Healthcare OS Layer',
-  description:
-    'CARE Core is the open, MIT-licensed, FHIR R5-aligned operating layer for healthcare: shared primitives, APIs, role-based access, audit trails, forms, encounters, orders, labs, pharmacy, billing, analytics, and plugin-ready workflows.',
+  title,
+  description,
   keywords: [
     'CARE Core',
-    'open healthcare OS',
-    'open source healthcare platform',
-    'FHIR R5 healthcare platform',
-    'open source HIS',
-    'open source HMIS',
     'open source EMR',
-    'healthcare interoperability',
+    'open source HMIS',
+    'open source HIS',
+    'hospital management system',
+    'bed board',
+    'patient admission',
+    'Questionnaire Studio',
+    'Workspace Studio',
+    'FHIR healthcare platform',
     'Digital Public Good healthcare',
     'MIT licensed healthcare software',
-    'FHIR native healthcare platform',
-    'healthcare API',
-    'SNOMED CT',
-    'LOINC',
-    'UCUM',
-    'ICD-10',
-    'healthcare plugin architecture',
     'self-hostable healthcare infrastructure',
+    'CARE 3.1',
   ],
   alternates: {
     canonical: '/product/care-core',
   },
   openGraph: {
-    title: 'CARE Core - The Open Healthcare OS Layer',
+    title,
     description:
-      'The stable standards-based core behind CARE: primitives, APIs, workflows, plugins, and AI-ready health data infrastructure.',
+      'Encounters, admission and beds, forms that act, workspaces per department, diagnostics, pharmacy, scheduling, billing and printing on one open, standards-aligned core.',
     url: '/product/care-core',
     images: [
       {
-        url: '/screenshots/hmis-encounter-overview.jpeg',
-        width: 1600,
-        height: 900,
-        alt: 'CARE Core clinical workflow interface',
+        url: '/releases/care-matcha/admission.jpg',
+        width: 1280,
+        height: 720,
+        alt: 'Admitting a patient on one screen in CARE',
       },
     ],
   },
   twitter: {
-    title: 'CARE Core - The Open Healthcare OS Layer',
+    title,
     description:
-      'Open, standards-based healthcare infrastructure for hospitals, public health programs, and care coordination.',
-    images: ['/screenshots/hmis-encounter-overview.jpeg'],
+      'The open clinical and operational platform for hospitals, clinics and public health programs.',
+    images: ['/releases/care-matcha/admission.jpg'],
   },
 }
 
-const coreModules = [
-  ['Administration', 'Patients / Facilities / Users'],
-  ['Definitions', 'ValueSets / Questionnaires'],
-  ['Clinical', 'Encounters / Observations'],
-  ['Scheduling', 'Schedules / Slots / Bookings'],
-  ['Pharmacy', 'Dispense / Inventory'],
-  ['Labs', 'Service requests / Diagnostics'],
-  ['Billing', 'Claims / Coverage / Invoice'],
-  ['Coordination', 'Tasks / Care plans / Referrals'],
-]
-
-const proofPoints = [
-  'Verified Digital Public Good',
-  'MIT licensed',
-  'FHIR R5-aligned',
-  'API-first',
-  'Self-hostable',
-]
-
-const architecturePrinciples = [
+const modules = [
   {
-    title: 'Stable shared core',
-    text: 'Patients, facilities, providers, encounters, observations, orders, forms, tasks, care plans, reports, roles, and audit trails live in one reusable foundation.',
+    title: 'Encounters & beds',
+    text: 'One-screen admission, a live bed board, full-screen encounters, referrals and ⌘K search.',
+    icon: BedDouble,
+    href: '#clinical',
+  },
+  {
+    title: 'Forms',
+    text: 'Questionnaire Studio, rules that run on submit, drafts, amendments and templates.',
+    icon: ClipboardList,
+    href: '#forms',
+  },
+  {
+    title: 'Workspaces',
+    text: 'Compose each department’s encounter screen from clinical widgets, without code.',
+    icon: LayoutDashboard,
+    href: '#workspaces',
+  },
+  {
+    title: 'Diagnostics',
+    text: 'Order from a test tree, collect specimens in a batch, attach many reports per order.',
+    icon: FlaskConical,
+    href: '#operations',
+  },
+  {
+    title: 'Medications & pharmacy',
+    text: 'Prescribe, administer and dispense with FEFO batch selection and one-step billing.',
+    icon: Pill,
+    href: '#operations',
+  },
+  {
+    title: 'Scheduling',
+    text: 'Schedules, slots, tokens and appointments that open the right encounter and form.',
+    icon: CalendarClock,
+    href: '#operations',
+  },
+  {
+    title: 'Billing & accounts',
+    text: 'Accounts, charge items, invoices and payments tied to the care that was given.',
+    icon: CreditCard,
+    href: '#operations',
+  },
+  {
+    title: 'Printing & reports',
+    text: 'Typst-powered PDFs from your own print templates, and reports for any patient or account.',
+    icon: Printer,
+    href: '#operations',
+  },
+]
+
+const architecture = [
+  {
+    title: 'A stable shared core',
+    text: 'Patients, facilities, users, encounters, observations, orders, forms, tasks, roles and audit trails live in one reusable foundation.',
     icon: Database,
   },
   {
-    title: 'Configurable workflows',
-    text: 'Programs can model clinical and operational workflows through questionnaires, forms, terminology bindings, and deployment-specific configuration.',
-    icon: Edit3,
+    title: 'Configured, not forked',
+    text: 'Questionnaires, value sets, workspaces, print templates and runtime settings shape each deployment without a new codebase.',
+    icon: Settings2,
   },
   {
-    title: 'Plugin-ready surface',
-    text: 'Apps and integrations add AI scribe, TeleICU, devices, labs, pharmacy, billing, messaging, claims, analytics, and national rails without fragmenting the core.',
+    title: 'Extended by plugins',
+    text: 'Apps add question types, widgets, AI, video, analytics and national integrations, installed at runtime from the App Store.',
     icon: Plug,
   },
 ]
 
 const primitives = [
-  { title: 'Patients and identity', icon: Stethoscope },
-  { title: 'Facilities and hierarchy', icon: Building2 },
-  { title: 'Providers and teams', icon: Hospital },
-  { title: 'Encounters and episodes', icon: HeartPulse },
-  { title: 'Questionnaires and forms', icon: FileText },
-  { title: 'Observations and vitals', icon: BarChart3 },
-  { title: 'Orders and requests', icon: GitBranch },
-  { title: 'Medications and pharmacy', icon: Pill },
-  { title: 'Labs and diagnostics', icon: TestTube },
-  { title: 'Scheduling and slots', icon: Calendar },
-  { title: 'Access control and audit', icon: LockKeyhole },
-  { title: 'Reports and analytics', icon: TrendingUp },
-]
-
-const demos = [
-  {
-    title: 'Clinical data capture',
-    text: 'Structured forms, observations, notes, terminology, and clinical context captured inside the longitudinal record.',
-    video: '/core/clinical_data_capture.mp4',
-    poster: '/core/posters/clinical_data_capture.jpg',
-    icon: FileText,
-  },
-  {
-    title: 'Configurable EMR forms',
-    text: 'Program and hospital teams can shape workflows without turning every deployment into a new product fork.',
-    video: '/core/Customizable_EMR_Forms.mp4',
-    poster: '/core/posters/Customizable_EMR_Forms.jpg',
-    icon: Edit3,
-  },
-  {
-    title: 'Lab management',
-    text: 'Orders, samples, diagnostic reports, values, units, and results flow back into the same patient timeline.',
-    video: '/core/lab_management.mp4',
-    poster: '/core/posters/lab_management.jpg',
-    icon: TestTube,
-  },
-  {
-    title: 'Pharmacy and inventory',
-    text: 'Prescriptions connect to dispense, stock movement, substitutions, alerts, procurement, and inventory visibility.',
-    video: '/core/pharmacy_and_inventory.mp4',
-    poster: '/core/posters/pharmacy_and_inventory.jpg',
-    icon: Pill,
-  },
-  {
-    title: 'Billing and accounting',
-    text: 'Invoices, payments, claims, coverage, scheme support, and reconciliation stay connected to real care activity.',
-    video: '/core/billing_and_accounting.mp4',
-    poster: '/core/posters/billing_and_accounting.jpg',
-    icon: CreditCard,
-  },
-  {
-    title: 'Dynamic reports',
-    text: 'Clinical and operational reports are generated from the same structured workflows, not rebuilt in spreadsheets later.',
-    video: '/core/dynamic_reports.mp4',
-    poster: '/core/posters/dynamic_reports.jpg',
-    icon: BarChart3,
-  },
-]
-
-const standards = [
-  ['FHIR R5', 'resource model and APIs'],
-  ['SNOMED CT', 'clinical terminology direction'],
-  ['LOINC', 'labs and observations'],
-  ['UCUM', 'units of measure'],
-  ['ICD-10', 'classification support'],
-  ['Open APIs', 'integration by design'],
-]
-
-const deploymentModes = [
-  {
-    title: 'Sovereign hosting',
-    text: 'Deploy in a government cloud, hospital VPC, managed cloud, hybrid model, or on-prem environment.',
-    icon: Cloud,
-  },
-  {
-    title: 'Mobile-first care',
-    text: 'Support wards, clinics, home visits, field teams, and frontline workflows from the same platform primitives.',
-    icon: Smartphone,
-  },
-  {
-    title: 'AI-ready records',
-    text: 'Assistive AI works best when patient context, forms, encounters, permissions, and audit trails already exist.',
-    icon: BrainCircuit,
-  },
+  'Patients & identifiers',
+  'Facilities & departments',
+  'Users, roles & permissions',
+  'Encounters',
+  'Observations & vitals',
+  'Conditions & procedures',
+  'Questionnaires & value sets',
+  'Service requests & specimens',
+  'Diagnostic reports',
+  'Medication requests & dispense',
+  'Schedules, slots & tokens',
+  'Accounts, invoices & payments',
+  'Locations & beds',
+  'Inventory & supply',
+  'Tags, tasks & referrals',
+  'Audit trails',
 ]
 
 const structuredData = {
@@ -212,523 +173,497 @@ const structuredData = {
   applicationCategory: 'HealthApplication',
   operatingSystem: 'Web',
   url: 'https://ohc.network/product/care-core',
-  description:
-    'CARE Core is the open, MIT-licensed, FHIR R5-aligned operating layer for healthcare workflows across hospitals, public health programs, and care coordination.',
+  description,
   license: 'https://opensource.org/license/mit/',
+  softwareVersion: '3.1',
   publisher: {
     '@type': 'Organization',
     name: 'Open Healthcare Network Foundation',
     url: 'https://ohc.network',
   },
   featureList: [
-    'Patients, facilities, users, roles, and access control',
-    'Encounters, observations, clinical documentation, orders, and reports',
-    'Questionnaires, configurable forms, terminology bindings, and APIs',
-    'Labs, pharmacy, inventory, billing, scheduling, and analytics workflows',
-    'Plugin-ready integrations for AI, TeleICU, devices, messaging, claims, and national rails',
-    'Self-hostable deployment models with audit trails and standards-aligned data',
+    'One-screen patient admission and live bed board',
+    'Full-screen encounters, referrals, immunizations and detected issues',
+    'Questionnaire Studio, Questionnaire Actions, drafts, amend and form templates',
+    'Workspace Studio for role- and department-specific encounter screens',
+    'Diagnostics with batch specimen collection and multiple reports per order',
+    'Medications, administration and FEFO dispensing',
+    'Schedule-driven encounters, billing, Typst printouts and print templates',
+    'Appearance and accessibility settings for every user',
   ],
-}
-
-function CoreSlab() {
-  return (
-    <div className="relative overflow-hidden rounded-lg border border-white/15 bg-[linear-gradient(145deg,rgba(104,224,157,0.46),rgba(10,92,68,0.86)_42%,rgba(3,27,21,0.98))] p-4 text-white shadow-[0_34px_92px_rgba(4,40,30,0.42)] sm:p-5">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_20%,rgba(218,255,226,0.34),transparent_30%),radial-gradient(circle_at_84%_22%,rgba(184,243,111,0.18),transparent_26%)]" />
-      <div className="relative">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div className="flex items-center gap-3">
-            <div className="flex size-11 items-center justify-center rounded-lg border border-white/15 bg-white/12">
-              <Database className="size-5 text-[#e8fff0]" />
-            </div>
-            <div>
-              <p className="font-mono text-xs font-semibold text-white/58 uppercase">
-                Platform core
-              </p>
-              <h2 className="mt-1 text-4xl/[0.9] font-semibold tracking-normal sm:text-6xl/[0.85]">
-                CARE Core
-              </h2>
-            </div>
-          </div>
-          <div className="w-fit rounded-lg border border-white/10 bg-white/10 px-3 py-2 font-mono text-xs font-semibold text-white/72">
-            v3.0.0 / FHIR R5
-          </div>
-        </div>
-
-        <div className="mt-8 grid grid-cols-2 gap-2 lg:grid-cols-4">
-          {coreModules.map(([name, detail]) => (
-            <div
-              key={name}
-              className="rounded-lg border border-white/10 bg-white/[0.075] p-3"
-            >
-              <p className="truncate text-sm font-semibold text-white">
-                {name}
-              </p>
-              <p className="mt-1 truncate text-xs text-white/48">{detail}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-5 grid gap-2 rounded-lg border border-white/10 bg-[#031b15]/45 p-4 text-sm text-white/62 sm:grid-cols-2">
-          <p>
-            Persistence /{' '}
-            <b className="font-semibold text-white/82">PostgreSQL</b> /{' '}
-            <b className="font-semibold text-white/82">Redis</b> /{' '}
-            <b className="font-semibold text-white/82">Object Storage</b>
-          </p>
-          <p className="sm:text-right">
-            Runtime / <b className="font-semibold text-white/82">Django</b> /{' '}
-            <b className="font-semibold text-white/82">DRF</b> /{' '}
-            <b className="font-semibold text-white/82">Celery</b>
-          </p>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function HeroVisual() {
-  return (
-    <div className="relative mx-auto mt-16 max-w-6xl">
-      <div className="absolute inset-x-10 top-12 h-40 rounded-full bg-[#b8f36f]/24 blur-3xl" />
-      <div className="relative rounded-lg border border-[#dce7df] bg-white/64 p-3 shadow-[0_34px_110px_rgba(7,24,19,0.13)] backdrop-blur-xl">
-        <div className="rounded-lg bg-[#041611] p-3 shadow-[0_1px_0_rgba(255,255,255,0.08)_inset]">
-          <div className="grid gap-3 lg:grid-cols-[1.28fr_0.72fr]">
-            <CoreSlab />
-            <div className="grid gap-3">
-              <div className="rounded-lg border border-white/10 bg-white/[0.055] p-4">
-                <div className="flex items-center gap-2">
-                  <Plug className="size-4 text-[#b8f36f]" />
-                  <p className="font-mono text-xs font-semibold text-[#b8f36f] uppercase">
-                    Plugin surface
-                  </p>
-                </div>
-                <div className="mt-4 grid grid-cols-2 gap-2">
-                  {[
-                    'AI Scribe',
-                    'TeleICU',
-                    'Devices',
-                    'Claims',
-                    'Messaging',
-                    'Analytics',
-                  ].map((item) => (
-                    <div
-                      key={item}
-                      className="rounded-lg border border-white/10 bg-white/[0.07] px-3 py-2 text-xs font-semibold text-white/72"
-                    >
-                      {item}
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div className="rounded-lg border border-white/10 bg-white/[0.055] p-4">
-                <div className="flex items-center gap-2">
-                  <Layers3 className="size-4 text-[#b8f36f]" />
-                  <p className="font-mono text-xs font-semibold text-[#b8f36f] uppercase">
-                    Enabled solutions
-                  </p>
-                </div>
-                <div className="mt-4 grid gap-2">
-                  {[
-                    'Hospital OS',
-                    'Critical care',
-                    'Palliative care',
-                    'Clinic networks',
-                    'Public health programs',
-                  ].map((item) => (
-                    <div
-                      key={item}
-                      className="flex items-center gap-2 rounded-lg border border-white/10 bg-[#061f19]/82 px-3 py-2 text-sm font-semibold text-white"
-                    >
-                      <BadgeCheck className="size-4 text-[#b8f36f]" />
-                      {item}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function Hero() {
-  return (
-    <div className="relative overflow-hidden bg-[#f7f9f6]">
-      <TopGradient />
-      <Container className="relative">
-        <Navbar />
-        <div className="pt-16 pb-20 sm:pt-24 sm:pb-28 md:pt-32">
-          <div className="mx-auto max-w-6xl text-center">
-            <Subheading as="div">CARE Core</Subheading>
-            <h1 className="mx-auto mt-5 max-w-6xl font-display text-6xl/[0.9] font-semibold tracking-normal text-balance text-[#05070c] sm:text-8xl/[0.84] md:text-9xl/[0.82]">
-              The open healthcare OS starts with Core.
-            </h1>
-            <p className="mx-auto mt-8 max-w-4xl text-xl/7 font-medium text-gray-950/72 sm:text-2xl/8">
-              CARE Core is the stable, standards-based operating layer behind
-              CARE: shared healthcare primitives, APIs, permissions, audit
-              trails, modules, and plugin surfaces that let many solutions run
-              on one trusted foundation.
-            </p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:justify-center">
-              <Button href="/product/apps-integrations">
-                <span>See Core + plugins</span>
-                <ArrowRight className="ml-2 size-4" />
-              </Button>
-              <Button variant="secondary" href="/developers">
-                Developer docs
-              </Button>
-            </div>
-          </div>
-
-          <HeroVisual />
-
-          <div className="mx-auto mt-10 grid max-w-6xl grid-cols-2 gap-2 sm:grid-cols-5">
-            {proofPoints.map((point) => (
-              <div
-                key={point}
-                className="rounded-lg border border-[#dfe6e2] bg-white/72 px-3 py-3 text-center text-sm font-semibold text-[#173d34] shadow-[0_10px_30px_rgba(7,24,19,0.04)] backdrop-blur-xl"
-              >
-                {point}
-              </div>
-            ))}
-          </div>
-        </div>
-      </Container>
-    </div>
-  )
-}
-
-function ArchitectureSection() {
-  return (
-    <Container className="py-20 sm:py-24">
-      <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
-        <div>
-          <Subheading>Architecture</Subheading>
-          <Heading as="h2" className="mt-3 max-w-4xl">
-            A kernel for healthcare workflows.
-          </Heading>
-        </div>
-        <p className="max-w-3xl text-lg/7 text-gray-600 lg:justify-self-end">
-          CARE Core keeps the primitives stable so hospitals, public health
-          programs, implementation partners, and AI tools can build on the same
-          record, the same permissions, and the same integration surface.
-        </p>
-      </div>
-
-      <div className="mt-12 grid gap-5 lg:grid-cols-3">
-        {architecturePrinciples.map((item) => (
-          <article
-            key={item.title}
-            className="rounded-lg border border-[#dfe6e2] bg-white p-7 shadow-[0_18px_58px_rgba(7,24,19,0.04)]"
-          >
-            <item.icon className="size-6 text-[#12806a]" />
-            <h3 className="mt-10 text-2xl/[1.05] font-semibold tracking-normal text-gray-950">
-              {item.title}
-            </h3>
-            <p className="mt-4 text-sm/6 text-gray-600">{item.text}</p>
-          </article>
-        ))}
-      </div>
-    </Container>
-  )
-}
-
-function PrimitivesSection() {
-  return (
-    <div className="bg-white py-20 sm:py-24">
-      <Container>
-        <div className="mx-auto max-w-4xl text-center">
-          <Subheading as="div">Core primitives</Subheading>
-          <Heading as="h2" className="mt-3">
-            Reusable building blocks, not one-off screens.
-          </Heading>
-          <p className="mt-6 text-lg/7 text-gray-600">
-            Each CARE deployment can look different at the workflow layer while
-            sharing the same data model, access model, audit trail, and API
-            surface underneath.
-          </p>
-        </div>
-
-        <div className="mt-14 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {primitives.map((item) => (
-            <div
-              key={item.title}
-              className="group rounded-lg border border-[#e0e8e3] bg-[#fbfcfb] p-5 transition hover:border-[#b9cbc2] hover:bg-white hover:shadow-[0_16px_42px_rgba(7,24,19,0.06)]"
-            >
-              <item.icon className="size-5 text-[#12806a]" />
-              <p className="mt-8 text-base/5 font-semibold text-gray-950">
-                {item.title}
-              </p>
-            </div>
-          ))}
-        </div>
-      </Container>
-    </div>
-  )
-}
-
-function DemoVideo({
-  video,
-  poster,
-  title,
-}: {
-  video: string
-  poster: string
-  title: string
-}) {
-  return (
-    <video
-      aria-label={`CARE Core ${title} demo`}
-      autoPlay
-      muted
-      loop
-      playsInline
-      disablePictureInPicture
-      poster={poster}
-      preload="metadata"
-      className="aspect-[1280/868] w-full object-cover"
-    >
-      <source src={video} type="video/mp4" />
-    </video>
-  )
-}
-
-function ProductDemosSection() {
-  return (
-    <Container className="py-20 sm:py-24">
-      <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:items-end">
-        <div>
-          <Subheading>Workflow modules</Subheading>
-          <Heading as="h2" className="mt-3">
-            The Core becomes visible where work happens.
-          </Heading>
-        </div>
-        <p className="max-w-3xl text-lg/7 text-gray-600 lg:justify-self-end">
-          CARE Core is not a blank data platform. It ships with real clinical,
-          operational, and financial workflows that can be composed into HMIS,
-          EMR, care coordination, and public health deployments.
-        </p>
-      </div>
-
-      <div className="mt-12 grid gap-5 lg:grid-cols-3">
-        {demos.map((demo) => (
-          <article
-            key={demo.title}
-            className="overflow-hidden rounded-lg border border-[#dfe6e2] bg-white shadow-[0_18px_58px_rgba(7,24,19,0.05)]"
-          >
-            <div className="overflow-hidden bg-[#eef5f0]">
-              <DemoVideo
-                video={demo.video}
-                poster={demo.poster}
-                title={demo.title}
-              />
-            </div>
-            <div className="p-6">
-              <demo.icon className="size-5 text-[#12806a]" />
-              <h3 className="mt-7 text-xl/6 font-semibold text-gray-950">
-                {demo.title}
-              </h3>
-              <p className="mt-3 text-sm/6 text-gray-600">{demo.text}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-    </Container>
-  )
-}
-
-function PluginArchitectureSection() {
-  return (
-    <div className="bg-[#f5f8f5] py-20 sm:py-24">
-      <Container>
-        <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-center">
-          <div>
-            <Subheading>Core + plugins</Subheading>
-            <Heading as="h2" className="mt-3">
-              Keep the foundation stable. Let solutions move faster.
-            </Heading>
-            <p className="mt-6 text-lg/7 text-gray-600">
-              CARE Apps extend the platform for AI documentation, TeleICU,
-              devices, messaging, claims, analytics, terminology, national
-              rails, and deployment-specific workflows. The result is reuse
-              without lock-in, and extension without fragmentation.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button href="/product/apps-integrations">
-                Explore apps and integrations
-              </Button>
-              <Button variant="secondary" href="/product/care-ai">
-                CARE AI
-              </Button>
-            </div>
-          </div>
-          <CorePluginCloud className="shadow-[0_34px_100px_rgba(5,46,36,0.22)]" />
-        </div>
-      </Container>
-    </div>
-  )
-}
-
-function StandardsSection() {
-  return (
-    <div className="bg-[#052e24] py-20 text-white sm:py-24">
-      <Container>
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
-          <div>
-            <Subheading dark>Standards layer</Subheading>
-            <Heading as="h2" dark className="mt-3">
-              Designed for interoperability before the first integration.
-            </Heading>
-            <p className="mt-6 text-lg/7 text-white/62">
-              CARE Core models healthcare data and workflows around open
-              standards, open APIs, configurable terminology, and deployment
-              patterns that institutions can own.
-            </p>
-          </div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {standards.map(([name, detail]) => (
-              <div
-                key={name}
-                className="rounded-lg border border-white/10 bg-white/[0.055] p-5"
-              >
-                <Link className="size-5 text-[#b8f36f]" />
-                <p className="mt-8 text-2xl/[1] font-semibold text-white">
-                  {name}
-                </p>
-                <p className="mt-2 text-sm/5 text-white/52">{detail}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </Container>
-    </div>
-  )
-}
-
-function DeploymentSection() {
-  return (
-    <Container className="py-20 sm:py-24">
-      <div className="mx-auto max-w-4xl text-center">
-        <Subheading as="div">Deployment model</Subheading>
-        <Heading as="h2" className="mt-3">
-          Built for institutions that need ownership.
-        </Heading>
-        <p className="mt-6 text-lg/7 text-gray-600">
-          CARE Core is open-source and self-hostable. Governments, hospitals,
-          and implementation partners can deploy it locally, integrate it with
-          their ecosystem, and keep improving the shared core.
-        </p>
-      </div>
-
-      <div className="mt-12 grid gap-5 lg:grid-cols-3">
-        {deploymentModes.map((mode) => (
-          <article
-            key={mode.title}
-            className="rounded-lg border border-[#dfe6e2] bg-white p-7 shadow-[0_18px_58px_rgba(7,24,19,0.04)]"
-          >
-            <mode.icon className="size-6 text-[#12806a]" />
-            <h3 className="mt-10 text-2xl/[1.05] font-semibold text-gray-950">
-              {mode.title}
-            </h3>
-            <p className="mt-4 text-sm/6 text-gray-600">{mode.text}</p>
-          </article>
-        ))}
-      </div>
-    </Container>
-  )
-}
-
-function StewardshipSection() {
-  return (
-    <div className="bg-white py-20 sm:py-24">
-      <Container>
-        <div className="rounded-lg border border-[#dfe6e2] bg-[#fbfcfb] p-8 shadow-[0_24px_80px_rgba(7,24,19,0.05)] sm:p-12">
-          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-            <div>
-              <Subheading>Foundation stewardship</Subheading>
-              <Heading as="h2" className="mt-3">
-                Open healthcare infrastructure needs more than code.
-              </Heading>
-            </div>
-            <div>
-              <p className="text-lg/7 text-gray-600">
-                OHC Foundation stewards CARE Core so it can serve as durable
-                public-good infrastructure: release discipline, security,
-                documentation, standards alignment, implementation guidance,
-                contributor pathways, and a neutral home for governments,
-                hospitals, funders, developers, and implementation partners.
-              </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Button href="/foundation/governance">Governance model</Button>
-                <Button variant="secondary" href="/support">
-                  Fund the commons
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </Container>
-    </div>
-  )
-}
-
-function FinalSection() {
-  return (
-    <div className="bg-[#f7f9f6] py-20 sm:py-24">
-      <Container>
-        <div className="mx-auto max-w-5xl text-center">
-          <Subheading as="div">Build on CARE Core</Subheading>
-          <Heading as="h2" className="mt-3">
-            One open foundation. Many healthcare systems.
-          </Heading>
-          <p className="mx-auto mt-6 max-w-3xl text-lg/7 text-gray-600">
-            Use CARE Core to deploy hospital systems, critical care networks,
-            palliative care grids, clinic workflows, public health programs, and
-            AI-assisted healthcare tools without starting from scratch.
-          </p>
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:justify-center">
-            <Button href="/solutions/hospital-management">
-              Explore CARE HMIS
-            </Button>
-            <Button variant="secondary" href="/contact">
-              Talk to OHC
-            </Button>
-          </div>
-        </div>
-      </Container>
-    </div>
-  )
-}
-
-function StructuredData() {
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
-      }}
-    />
-  )
 }
 
 export default function CareCore() {
   return (
-    <div className="overflow-hidden bg-[#fbfcfb]">
-      <StructuredData />
-      <Hero />
-      <main>
-        <ArchitectureSection />
-        <PrimitivesSection />
-        <ProductDemosSection />
-        <PluginArchitectureSection />
-        <StandardsSection />
-        <DeploymentSection />
-        <StewardshipSection />
-        <FinalSection />
-      </main>
-      <Footer />
-    </div>
+    <main>
+      <JsonLd data={structuredData} />
+
+      <PageHero
+        eyebrow="CARE Core · now 3.1"
+        title="The open platform for clinical care and hospital operations."
+        lead="Admission to discharge, the lab to the pharmacy, the appointment to the invoice. CARE Core runs it on one record, with forms and screens your teams shape themselves."
+        actions={
+          <>
+            <ButtonLink href="/releases/care-matcha" size="xl">
+              See what’s new in CARE 3.1
+            </ButtonLink>
+            <ButtonLink href="/contact" variant="outline" size="xl">
+              Talk to us
+            </ButtonLink>
+          </>
+        }
+        media={
+          <DemoClip
+            slug="admission"
+            label="Admitting a patient in CARE: choosing a bed, care team and billing account on one screen"
+            priority
+          />
+        }
+      >
+        <ChipList
+          align="center"
+          items={[
+            'Verified Digital Public Good',
+            'MIT licensed',
+            'FHIR-aligned',
+            'Self-hostable',
+            'API-first',
+          ]}
+        />
+      </PageHero>
+
+      <Section aria-labelledby="modules-title">
+        <SectionHeader
+          titleId="modules-title"
+          eyebrow="What’s in CARE Core"
+          title="Front desk to discharge, in one system."
+          lead="Every module works on the same patient record, the same permissions and the same audit trail. Pick one to jump to it."
+        />
+        <FeatureGrid columns={4} className="mt-12">
+          {modules.map((module) => (
+            <FeatureCard
+              key={module.title}
+              icon={module.icon}
+              title={module.title}
+              href={module.href}
+              linkLabel="See it"
+            >
+              {module.text}
+            </FeatureCard>
+          ))}
+        </FeatureGrid>
+      </Section>
+
+      <Section id="clinical" tone="muted" aria-labelledby="clinical-title">
+        <SectionHeader
+          titleId="clinical-title"
+          eyebrow="Clinical care"
+          title="From the front desk to the bedside."
+          lead="Find any patient, admit them on one screen, and keep every bed, referral, vaccine and safety alert in view."
+        />
+        <div className="mt-16 space-y-20 sm:space-y-28">
+          <DemoFeature
+            eyebrow="Admission"
+            title="Admit, assign a bed and open an account. One form."
+            clip="bed-board"
+            clipLabel="The CARE bed board showing occupied, vacant and reserved beds in a ward"
+            points={[
+              'Encounter, bed, care team and billing account chosen together',
+              'A bed board with every ward and every bed, live',
+              'Occupied, vacant and reserved beds at a glance; book a free bed in two clicks',
+            ]}
+          >
+            Admission used to take several pages. In CARE it starts from the
+            patient’s home and ends in the new inpatient encounter, with the bed
+            already on the board.
+          </DemoFeature>
+          <DemoFeature
+            reverse
+            eyebrow="Medication safety"
+            title="Safety alerts next to the orders they concern."
+            clip="detected-issues"
+            clipLabel="A detected drug interaction shown as an alert on a prescription in CARE"
+            points={[
+              'Drug, food, allergy, interaction and reaction issues with severity',
+              'Linked issues show on the affected medications and referrals',
+              'Mitigations and resolution recorded on the encounter',
+            ]}
+          >
+            Detected issues put clinical risks where decisions are made, so a
+            drug interaction or allergy clash cannot hide in a different tab.
+          </DemoFeature>
+        </div>
+        <DemoTileGrid columns={2} className="mt-20 sm:mt-28">
+          <DemoTile
+            slug="cmdk-search"
+            label="Opening global patient search with Command K in CARE"
+            title="Global search, ⌘K"
+          >
+            Jump to any patient from any screen, by name, phone or identifier.
+          </DemoTile>
+          <DemoTile
+            slug="full-screen-encounter"
+            label="A full-screen encounter in CARE without the app sidebar"
+            title="Full-screen encounters"
+          >
+            The whole encounter and nothing else. Built for the bedside.
+          </DemoTile>
+          <DemoTile
+            slug="referrals"
+            label="Creating a referral to another facility in CARE"
+            title="Referrals"
+          >
+            Hand care between facilities and teams, with shared records and the
+            conversation attached.
+          </DemoTile>
+          <DemoTile
+            slug="immunizations"
+            label="A patient immunization schedule with due and overdue doses in CARE"
+            title="Immunizations"
+          >
+            Policies become schedules. Due and overdue doses tracked for every
+            patient.
+          </DemoTile>
+        </DemoTileGrid>
+      </Section>
+
+      <Section id="forms" aria-labelledby="forms-title">
+        <SectionHeader
+          titleId="forms-title"
+          eyebrow="Forms"
+          title="Forms that act."
+          lead="Build clinical forms visually, fill them faster, and let them do the follow-up."
+        />
+        <div className="mt-16 space-y-20 sm:space-y-28">
+          <DemoFeature
+            eyebrow="Questionnaire Studio"
+            title="Design clinical forms with a live preview."
+            clip="questionnaire-studio"
+            clipLabel="Building a clinical form in Questionnaire Studio with a live preview"
+            points={[
+              'Question types, conditions and layout in a visual builder',
+              'Versioned forms, owned by an instance, facility or department',
+              'Value sets scoped to a facility, with preferences',
+            ]}
+          >
+            Program teams and hospitals shape their own forms, and every answer
+            is still structured data on the patient record.
+          </DemoFeature>
+          <DemoFeature
+            reverse
+            eyebrow="Questionnaire Actions"
+            title="Submit a form and it does the follow-up."
+            clip="questionnaire-actions"
+            clipLabel="A form submission in CARE raising encounter priority and tagging the patient"
+            points={[
+              'SpO2 below 92%: set priority to Urgent and ask to escalate',
+              'HbA1c 6.5% or higher: tag the patient “Diabetes”',
+              'Fall-risk score 45 or more: tag the encounter and show a reminder',
+            ]}
+          >
+            Rules run on submit: show a message, set encounter priority, or tag
+            the patient or encounter. The form remembers the protocol so the
+            care team doesn’t have to.
+          </DemoFeature>
+        </div>
+        <DemoTileGrid className="mt-20 sm:mt-28">
+          <DemoTile
+            slug="drafts"
+            label="A partly filled form restored from a saved draft in CARE"
+            title="Drafts"
+          >
+            Pulled away mid-form? Your answers wait as a draft.
+          </DemoTile>
+          <DemoTile
+            slug="amend"
+            label="Amending a submitted form response in CARE"
+            title="Amend"
+          >
+            Correct a submitted form. The original stays on record, marked as
+            replaced.
+          </DemoTile>
+          <DemoTile
+            slug="form-templates"
+            label="Inserting a saved text template into a form field in CARE"
+            title="Form templates"
+          >
+            Save the text you write every day once, insert it in a keystroke.
+          </DemoTile>
+          <DemoTile
+            slug="form-filling"
+            label="Starting a form from the last response in CARE"
+            title="Copy the last response"
+          >
+            Start from the last answers and change only what’s new.
+          </DemoTile>
+          <DemoTile
+            slug="forms-for-anything"
+            label="Filling a form for a ward location in CARE"
+            title="Forms for everything"
+          >
+            Fill forms for a facility, a ward or a device, not only a patient.
+          </DemoTile>
+          <DemoTile
+            slug="procedures"
+            label="Recording a structured procedure inside a CARE form"
+            title="Procedures"
+          >
+            Structured procedure records, captured inside any form.
+          </DemoTile>
+        </DemoTileGrid>
+      </Section>
+
+      <Section id="workspaces" tone="muted" aria-labelledby="workspaces-title">
+        <SectionHeader
+          titleId="workspaces-title"
+          eyebrow="Workspace Studio"
+          title="One encounter, shaped for every bedside."
+          lead="Admins compose the encounter screen from clinical widgets, per role and per department. Different layouts, the same patient record."
+        />
+        <div className="mt-16 space-y-20 sm:space-y-28">
+          <DemoFeature
+            title="Compose the encounter screen from widgets."
+            clip="workspace-studio"
+            clipLabel="Adding a vitals widget to an encounter workspace in Workspace Studio"
+            points={[
+              'Vitals with history charts, summaries, orders, forms and plugin widgets',
+              'Live preview, per-section settings and status-based visibility',
+              'Clinicians pick a workspace per encounter class',
+            ]}
+          >
+            Every department gets a clinical screen built around how it actually
+            works, without writing code.
+          </DemoFeature>
+          <DemoFeature
+            reverse
+            eyebrow="TeleICU"
+            title="A remote ICU review on one screen."
+            clip="ws-teleicu"
+            clipLabel="A TeleICU workspace with a live bedside camera and monitor in CARE"
+          >
+            A live bedside camera with the monitor one click away, and vitals
+            and alerts down both sides.
+          </DemoFeature>
+        </div>
+        <DemoTileGrid columns={2} className="mt-20 sm:mt-28">
+          <DemoTile
+            slug="ws-wardround"
+            label="A ward round workspace in CARE"
+            title="Ward round"
+          >
+            Vitals trends, fluid balance, medicines due and forms to fill.
+          </DemoTile>
+          <DemoTile
+            slug="ws-opd"
+            label="An outpatient consultation workspace in CARE"
+            title="OPD consultation"
+          >
+            Summary, symptoms, diagnoses and prescriptions where the doctor
+            looks first.
+          </DemoTile>
+          <DemoTile
+            slug="ws-emergency"
+            label="An emergency department workspace in CARE"
+            title="Emergency"
+          >
+            Allergies and safety alerts first, then vitals, STAT orders and the
+            working diagnosis.
+          </DemoTile>
+          <DemoTile
+            slug="ws-specialty"
+            label="A mother and child clinic workspace with growth charts in CARE"
+            title="Mother & child clinic"
+          >
+            Birth details, growth charts, milestones, feeding and every vaccine
+            dose.
+          </DemoTile>
+        </DemoTileGrid>
+      </Section>
+
+      <Section id="operations" aria-labelledby="operations-title">
+        <SectionHeader
+          titleId="operations-title"
+          eyebrow="Operations"
+          title="Labs, pharmacy, scheduling, billing and printing."
+          lead="Tightened end to end, from the appointment to the printout."
+        />
+        <div className="mt-16 space-y-20 sm:space-y-28">
+          <DemoFeature
+            eyebrow="Diagnostics"
+            title="Collect specimens for many tests in one batch."
+            clip="diagnostics"
+            clipLabel="Scanning and collecting specimens for several lab tests in one batch in CARE"
+            points={[
+              'Order many tests from a category tree',
+              'Scan, label and collect specimens together',
+              'Many diagnostic reports per service request, printed at once',
+            ]}
+          >
+            A redesigned service request page guides the lab from order to
+            specimen to report, with results back on the patient’s timeline.
+          </DemoFeature>
+          <DemoFeature
+            reverse
+            eyebrow="Medications & pharmacy"
+            title="Prescribe, administer and dispense in clear tabs."
+            clip="medications"
+            clipLabel="The rebuilt medication tabs on a CARE encounter"
+            points={[
+              'Rebuilt prescription and administration tabs',
+              'First-expiry-first-out batches picked automatically on dispense',
+              'Bill and collect payment for medicines in one step',
+            ]}
+          >
+            Prescriptions flow into administration, dispensing, stock and the
+            invoice, so the pharmacy and the ward see the same order.
+          </DemoFeature>
+        </div>
+        <DemoTileGrid columns={2} className="mt-20 sm:mt-28">
+          <DemoTile
+            slug="schedule-encounter"
+            label="An appointment opening a pre-filled encounter in CARE"
+            title="Schedule-driven encounters"
+          >
+            The appointment fills in the encounter type, department, care team
+            and the form to open.
+          </DemoTile>
+          <DemoTile
+            slug="printouts"
+            label="Printing a PDF invoice from a print template in CARE"
+            title="Printouts"
+          >
+            Crisp Typst PDFs for invoices, prescriptions, slips and reports,
+            from your own templates.
+          </DemoTile>
+        </DemoTileGrid>
+        <FeatureGrid columns={3} className="mt-16">
+          <FeatureCard icon={CreditCard} title="Billing & accounts">
+            Move charges and payments between accounts, filter accounts by
+            encounter class, and issue invoices validated before they go out.
+          </FeatureCard>
+          <FeatureCard icon={Boxes} title="Inventory & supply">
+            Stock follows each location’s usage, deliveries are easier to
+            record, and products are searchable by alternate names.
+          </FeatureCard>
+          <FeatureCard icon={FileBarChart} title="Reports">
+            Generate template-based reports for a patient, an encounter or a
+            billing account, and view them on their own pages.
+          </FeatureCard>
+        </FeatureGrid>
+      </Section>
+
+      <Section tone="muted" aria-labelledby="experience-title">
+        <SectionHeader
+          titleId="experience-title"
+          eyebrow="Experience & accessibility"
+          title="A friendlier front door, for everyone."
+          lead="A new sign-in, a facility overview that works for you, and appearance settings each user chooses for themselves."
+        />
+        <DemoTileGrid className="mt-12">
+          <DemoTile
+            slug="sign-in"
+            label="The new CARE sign-in and landing page"
+            title="A new front door"
+          >
+            A new sign-in, landing page and dashboard.
+          </DemoTile>
+          <DemoTile
+            slug="facility-overview"
+            label="The redesigned facility overview in CARE"
+            title="Facility overview"
+          >
+            Your facility at a glance, with the links your team uses every day.
+          </DemoTile>
+          <DemoTile
+            slug="appearance"
+            label="Switching to a colour-blind-friendly palette and larger text in CARE"
+            title="Appearance & accessibility"
+          >
+            Colour-blind palettes, higher contrast, larger text and reduced
+            motion, saved to each user’s account.
+          </DemoTile>
+        </DemoTileGrid>
+      </Section>
+
+      <Section tone="primary-dark" aria-labelledby="proof-title">
+        <SectionHeader
+          titleId="proof-title"
+          eyebrow="In use today"
+          title="Running across entire regions, every day."
+          lead="Governments and hospitals run CARE for palliative care, hospital management and TeleICU: 16 live deployments covering 193 million people."
+        />
+        <StatBand
+          className="mt-12"
+          stats={[
+            { value: '4.7M', label: 'Patient-care records' },
+            { value: '1.9M', label: 'Patients' },
+            { value: '3,456', label: 'Facilities' },
+            { value: '20,375', label: 'Care-team users' },
+          ]}
+        />
+        <Muted className="mt-6">
+          Source: metrics.ohc.network, 3 December 2026.
+        </Muted>
+      </Section>
+
+      <Section aria-labelledby="architecture-title">
+        <SectionHeader
+          titleId="architecture-title"
+          eyebrow="Under the hood"
+          title="A kernel for healthcare workflows."
+          lead="CARE Core keeps the primitives stable, so hospitals, public health programs, partners and AI tools build on the same record, permissions and APIs."
+          actions={
+            <>
+              <ButtonLink href="/product/standards-architecture">
+                Standards & architecture
+              </ButtonLink>
+              <ButtonLink href="/product/apps-integrations" variant="outline">
+                Apps & integrations
+              </ButtonLink>
+            </>
+          }
+        />
+        <FeatureGrid columns={3} className="mt-12">
+          {architecture.map((item) => (
+            <FeatureCard key={item.title} icon={item.icon} title={item.title}>
+              {item.text}
+            </FeatureCard>
+          ))}
+        </FeatureGrid>
+        <div className="mt-12 rounded-2xl border border-border bg-soft-background p-6 sm:p-8">
+          <h3 className="text-base/7 font-semibold text-foreground sm:text-lg/7">
+            Shared primitives under every deployment
+          </h3>
+          <ChipList className="mt-4" items={primitives} />
+        </div>
+      </Section>
+
+      <Section tone="muted" aria-labelledby="stewardship-title">
+        <SectionHeader
+          titleId="stewardship-title"
+          eyebrow="Foundation stewardship"
+          title="Open healthcare infrastructure needs more than code."
+          lead="OHC Foundation stewards CARE Core as durable public-good infrastructure: release discipline, security, documentation, standards alignment, implementation guidance, contributor pathways, and a neutral home for governments, hospitals, funders, developers and implementation partners."
+          actions={
+            <>
+              <ButtonLink href="/foundation/governance">
+                Governance model
+              </ButtonLink>
+              <ButtonLink href="/support" variant="outline">
+                Fund the commons
+              </ButtonLink>
+            </>
+          }
+        />
+      </Section>
+
+      <CtaBand
+        eyebrow="CARE 3.1"
+        title="127 new features. See every one."
+        lead="The CARE 3.1 release page walks through admission, forms, workspaces, operations, plugins and AI, with a demo of each."
+        primary={{ href: '/releases/care-matcha', label: 'Explore CARE 3.1' }}
+        secondary={{ href: '/contact', label: 'Bring CARE to your hospital' }}
+      />
+    </main>
   )
 }
