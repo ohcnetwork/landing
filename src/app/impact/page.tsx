@@ -1,413 +1,356 @@
-import { Button } from '@/components/button'
-import { Container } from '@/components/container'
-import { Footer } from '@/components/footer'
-import { Map } from '@/components/map'
-import { Navbar } from '@/components/navbar'
-import { Heading, Subheading } from '@/components/text'
-import { TopGradient } from '@/components/TopGradient'
 import {
-  ArrowRight,
   BadgeCheck,
   Code2,
-  Download,
   HeartPulse,
   Hospital,
-  MapPinned,
   MonitorDot,
   ShieldCheck,
+  Siren,
+  type LucideIcon,
 } from 'lucide-react'
 import type { Metadata } from 'next'
+
+import { RowList } from '@/components/company'
+import {
+  ButtonLink,
+  CtaBand,
+  DemoClip,
+  MediaFrame,
+  PageHero,
+  Section,
+  SectionHeader,
+  StatBand,
+} from '@/components/site'
+import { Badge } from '@/components/ui/badge'
+import { Muted } from '@/components/ui/typography'
 
 export const metadata: Metadata = {
   title: 'Impact - CARE in the Field',
   description:
-    'CARE impact across Kerala Palliative Care, TeleICU, CARE HMIS deployments, open-source contributors, and Digital Public Good validation.',
+    'CARE is live for 193 million people: 16 deployments, 3,456 facilities, 4.7 million patient-care records and 1.9 million patients across palliative care, hospital management and TeleICU.',
   keywords:
-    'OHC impact, CARE deployments, TeleICU, Kerala Palliative Care Grid, CARE HMIS, open source healthcare impact',
+    'OHC impact, CARE deployments, TeleICU, Kerala Palliative Care Grid, CARE HMIS, open source healthcare impact, CARE metrics',
 }
 
-const heroMetrics = [
-  ['1.3M+', 'home-care consultations'],
-  ['120+', 'TeleICU hospitals'],
-  ['100+', 'HMIS hospitals'],
-  ['1,385+', 'GitHub contributors'],
+const METRICS_URL = 'https://metrics.ohc.network'
+
+interface Programme {
+  name: string
+  icon: LucideIcon
+  title: string
+  text: string
+  status?: string
+  stats: { value: string; label: string }[]
+  facts?: string[]
+}
+
+const programmes: Programme[] = [
+  {
+    name: 'Palliative care',
+    icon: HeartPulse,
+    title: 'A statewide grid for home-based care.',
+    text: 'CARE runs daily operations for the Kerala Palliative Care Grid and other palliative programmes: primary care centres, NGOs, clinicians and field teams serving patients who need continuity beyond the hospital.',
+    stats: [
+      { value: '4', label: 'deployments' },
+      { value: '2.8M', label: 'patient-care records' },
+      { value: '537K', label: 'patients' },
+    ],
+    facts: ['1,300+ primary care centres', '1,300+ NGOs'],
+  },
+  {
+    name: 'Hospital management (HMIS)',
+    icon: Hospital,
+    title: 'A modern HMIS layer, live across states.',
+    text: 'CARE HMIS supports registration, encounters, notes, orders, labs, pharmacy, billing, reporting and analytics, with live deployments in Kerala, Karnataka, Jharkhand, Assam and Manipur.',
+    stats: [
+      { value: '5', label: 'deployments' },
+      { value: '1.3M', label: 'patient-care records' },
+      { value: '927.6K', label: 'patients' },
+    ],
+    facts: ['100+ hospitals'],
+  },
+  {
+    name: 'TeleICU',
+    icon: MonitorDot,
+    title: 'Specialist critical care, extended through open infrastructure.',
+    text: 'CARE supports hub-and-spoke ICU workflows: live bedside cameras and monitors let specialists review patients in hospitals across states.',
+    stats: [
+      { value: '7', label: 'deployments' },
+      { value: '100.5K', label: 'patient-care records' },
+      { value: '98.1K', label: 'patients' },
+    ],
+    facts: ['120+ hospitals', '7 states'],
+  },
+  {
+    name: 'Pandemic response',
+    icon: Siren,
+    status: 'Retired',
+    title: 'Where CARE began, in March 2020.',
+    text: 'CARE was first deployed for COVID-19 response on care.coronasafe.network, live from 8 March 2020. That deployment has since been retired.',
+    stats: [
+      { value: '535K', label: 'patient-care records' },
+      { value: '334K', label: 'patients' },
+      { value: '465', label: 'facilities' },
+    ],
+  },
 ]
 
-const programPanels = [
-  {
-    eyebrow: 'Kerala Palliative Care',
-    title: 'A statewide grid for home-based care.',
-    text: 'CARE powers daily operations across primary care centers, NGOs, clinicians, and field teams serving patients who need continuity beyond the hospital.',
-    icon: HeartPulse,
-    metrics: [
-      ['1,300+', 'primary care centers'],
-      ['1,300+', 'NGOs'],
-      ['330,000+', 'registered patients'],
-      ['1.3M+', 'home-care consultations'],
-      ['12,000+', 'daily users'],
-    ],
-  },
-  {
-    eyebrow: 'TeleICU',
-    title: 'Specialist critical care, extended through open infrastructure.',
-    text: 'CARE supports hub-and-spoke ICU workflows across hospitals, states, patients, and daily clinical users.',
-    icon: MonitorDot,
-    metrics: [
-      ['120+', 'hospitals'],
-      ['7', 'states'],
-      ['150,000+', 'patients'],
-      ['1,696', 'daily active users'],
-    ],
-  },
-  {
-    eyebrow: 'CARE HMIS 3.0',
-    title: 'A modern HMIS layer already live across multiple deployments.',
-    text: 'CARE HMIS 3.0 supports hospital workflows across registration, encounters, notes, orders, labs, pharmacy, billing, reporting, and analytics.',
-    icon: Hospital,
-    metrics: [
-      ['5', 'deployment states'],
-      ['100+', 'hospitals'],
-      ['Kerala', 'live deployment'],
-      ['Karnataka', 'live deployment'],
-      ['Jharkhand, Assam, Manipur', 'live deployments'],
-    ],
-  },
+const careTypes = [
+  { label: 'Home health', share: 64, count: '2.7M' },
+  { label: 'Ambulatory (outpatient)', share: 29, count: '1.2M' },
+  { label: 'Inpatient', share: 4.5, count: '190.3K' },
+  { label: 'Emergency', share: 1.0, count: '40.8K' },
+  { label: 'Virtual, including TeleICU', share: 0.8, count: '32.3K' },
+  { label: 'Observation', share: 0.4, count: '17.9K' },
 ]
 
 const validationSignals = [
   {
-    label: 'Verified Digital Public Good',
-    detail:
-      'CARE is listed in the DPGA registry and was last evaluated on 01.07.2025.',
+    title: 'Verified Digital Public Good',
+    text: 'CARE is listed in the DPGA registry and was last evaluated on 01.07.2025.',
     icon: BadgeCheck,
   },
   {
-    label: 'MIT licensed',
-    detail:
-      'The core remains reusable for governments, hospitals, NGOs, and implementation partners.',
+    title: 'MIT licensed',
+    text: 'The core stays reusable for governments, hospitals, NGOs and implementation partners.',
     icon: ShieldCheck,
   },
   {
-    label: 'Open-source community',
-    detail:
-      '1,385+ code contributors have helped build the CARE ecosystem on GitHub.',
+    title: 'Open-source community',
+    text: '1,491 contributors have built CARE in public over six years.',
     icon: Code2,
   },
 ]
 
-function Hero() {
+function MetricsSource({ className }: { className?: string }) {
   return (
-    <div className="relative overflow-hidden bg-[#f7f9f6]">
-      <TopGradient />
-      <Container className="relative">
-        <Navbar />
-        <div className="pt-16 pb-20 sm:pt-24 sm:pb-28 md:pt-32 md:pb-34">
-          <Subheading>Impact</Subheading>
-          <h1 className="mt-5 max-w-6xl font-display text-5xl/[0.92] font-bold tracking-normal text-balance text-gray-950 sm:text-7xl/[0.88] md:text-8xl/[0.84]">
-            Open healthcare infrastructure, proven in care delivery.
-          </h1>
-          <p className="mt-8 max-w-4xl text-xl/7 font-medium text-gray-950/75 sm:text-2xl/8">
-            CARE is no longer only a promising open-source project. It is
-            running palliative care, critical care, hospital workflows, and
-            public-good infrastructure across real health systems.
-          </p>
-          <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-            <Button
-              href="/care_deployment_map.png"
-              className="flex w-full items-center gap-2 sm:w-auto"
-            >
-              <span>Care deployments map</span>
-              <Download className="size-4" />
-            </Button>
-            <Button
-              variant="secondary"
-              href="/blog"
-              className="flex w-full items-center gap-2 sm:w-auto"
-            >
-              <span>Updates of 2026</span>
-              <ArrowRight className="size-4" />
-            </Button>
-          </div>
-        </div>
-      </Container>
-    </div>
-  )
-}
-
-function SnapshotSection() {
-  return (
-    <Container className="py-16 sm:py-20">
-      <div className="grid overflow-hidden rounded-lg border border-[#dfe6e2] bg-white shadow-[0_24px_80px_rgba(7,24,19,0.06)] sm:grid-cols-2 lg:grid-cols-4">
-        {heroMetrics.map(([value, label]) => (
-          <div
-            key={label}
-            className="border-[#dfe6e2] p-6 sm:p-8 lg:border-l first:lg:border-l-0 [&:not(:first-child)]:border-t sm:[&:not(:first-child)]:border-t-0"
-          >
-            <p className="text-4xl/[0.95] font-semibold tracking-normal text-gray-950 sm:text-5xl/[0.9]">
-              {value}
-            </p>
-            <p className="mt-3 text-sm/6 font-medium text-gray-600">{label}</p>
-          </div>
-        ))}
-      </div>
-    </Container>
-  )
-}
-
-function ProgramPanel({
-  program,
-  featured = false,
-}: {
-  program: (typeof programPanels)[number]
-  featured?: boolean
-}) {
-  return (
-    <article
-      className={
-        featured
-          ? 'overflow-hidden rounded-lg bg-[#052e24] text-white shadow-[0_32px_90px_rgba(5,46,36,0.22)]'
-          : 'overflow-hidden rounded-lg border border-[#dfe6e2] bg-white shadow-[0_18px_56px_rgba(7,24,19,0.05)]'
-      }
-    >
-      <div
-        className={
-          featured
-            ? 'grid gap-12 p-8 sm:p-10 lg:grid-cols-[0.8fr_1.2fr] lg:p-12'
-            : 'grid gap-8 p-8 sm:p-10 lg:grid-cols-[0.86fr_1.14fr]'
-        }
+    <Muted className={className}>
+      Source:{' '}
+      <a
+        href={METRICS_URL}
+        className="font-medium text-primary underline-offset-4 hover:underline"
       >
-        <div>
-          <div
-            className={
-              featured
-                ? 'flex size-12 items-center justify-center rounded-lg border border-white/10 bg-white/10'
-                : 'flex size-12 items-center justify-center rounded-lg bg-[#e8f3ed] text-[#0b6b55]'
-            }
-          >
-            <program.icon className="size-6" />
-          </div>
-          <p
-            className={
-              featured
-                ? 'mt-8 font-mono text-xs font-semibold tracking-[0.18em] text-[#b8f36f] uppercase'
-                : 'mt-8 font-mono text-xs font-semibold tracking-[0.18em] text-[#12806a] uppercase'
-            }
-          >
-            {program.eyebrow}
-          </p>
-          <h2
-            className={
-              featured
-                ? 'mt-3 max-w-2xl text-4xl/[0.98] font-semibold tracking-normal text-balance sm:text-6xl/[0.92]'
-                : 'mt-3 max-w-2xl text-3xl/[1] font-semibold tracking-normal text-balance text-gray-950 sm:text-5xl/[0.94]'
-            }
-          >
-            {program.title}
-          </h2>
-          <p
-            className={
-              featured
-                ? 'mt-6 max-w-2xl text-lg/7 text-white/68'
-                : 'mt-6 max-w-2xl text-lg/7 text-gray-600'
-            }
-          >
-            {program.text}
-          </p>
-        </div>
-
-        <div
-          className={
-            featured
-              ? 'grid content-end gap-3 sm:grid-cols-2'
-              : 'grid content-end gap-3 sm:grid-cols-2'
-          }
-        >
-          {program.metrics.map(([value, label]) => (
-            <div
-              key={`${program.eyebrow}-${value}-${label}`}
-              className={
-                featured
-                  ? 'rounded-lg border border-white/10 bg-white/[0.055] p-5'
-                  : 'rounded-lg border border-[#dfe6e2] bg-[#fbfcfb] p-5'
-              }
-            >
-              <p
-                className={
-                  featured
-                    ? 'text-3xl/[0.96] font-semibold tracking-normal text-white'
-                    : 'text-3xl/[0.96] font-semibold tracking-normal text-gray-950'
-                }
-              >
-                {value}
-              </p>
-              <p
-                className={
-                  featured
-                    ? 'mt-2 text-sm/5 font-medium text-white/55'
-                    : 'mt-2 text-sm/5 font-medium text-gray-600'
-                }
-              >
-                {label}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </article>
-  )
-}
-
-function ProgramsSection() {
-  return (
-    <section className="py-10 sm:py-16">
-      <Container>
-        <div className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-end">
-          <div>
-            <Subheading>Where CARE runs</Subheading>
-            <Heading as="h2" className="mt-3">
-              One core. Many care delivery systems.
-            </Heading>
-          </div>
-          <p className="max-w-3xl text-lg/7 text-gray-600 lg:justify-self-end">
-            These are not separate products. They are deployment patterns built
-            on the same open healthcare operating layer.
-          </p>
-        </div>
-
-        <div className="mt-12 space-y-5">
-          {programPanels.map((program, index) => (
-            <ProgramPanel
-              key={program.eyebrow}
-              program={program}
-              featured={index === 0}
-            />
-          ))}
-        </div>
-      </Container>
-    </section>
-  )
-}
-
-function MapSection() {
-  return (
-    <Container className="py-20 sm:py-24">
-      <div className="grid gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
-        <div className="overflow-hidden rounded-lg border border-[#dfe6e2] bg-white shadow-[0_22px_70px_rgba(8,20,31,0.08)]">
-          <div className="h-[420px]">
-            <Map />
-          </div>
-        </div>
-
-        <div>
-          <Subheading>Care deployments map</Subheading>
-          <Heading as="h2" className="mt-3">
-            Deployment proof should be visible, navigable, and current.
-          </Heading>
-          <p className="mt-6 text-lg/7 text-gray-600">
-            The map shows where CARE-powered programs have run across public
-            health, hospitals, critical care, and community care. The 2026
-            updates page carries the current narrative as deployments mature.
-          </p>
-          <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-            <Button
-              href="/care_deployment_map.png"
-              className="flex w-full items-center gap-2 sm:w-auto"
-            >
-              <span>Download map</span>
-              <Download className="size-4" />
-            </Button>
-            <Button
-              variant="secondary"
-              href="/blog"
-              className="flex w-full items-center gap-2 sm:w-auto"
-            >
-              <span>Updates of 2026</span>
-              <ArrowRight className="size-4" />
-            </Button>
-          </div>
-        </div>
-      </div>
-    </Container>
-  )
-}
-
-function ValidationSection() {
-  return (
-    <div className="bg-[#f7f9f6] py-20 sm:py-24">
-      <Container>
-        <div className="grid gap-12 lg:grid-cols-[0.84fr_1.16fr] lg:items-start">
-          <div>
-            <Subheading>Beyond deployments</Subheading>
-            <Heading as="h2" className="mt-3">
-              Public-good signals that outlast any one program.
-            </Heading>
-            <p className="mt-6 text-lg/7 text-gray-600">
-              OHC&apos;s impact is not only the software running in the field.
-              It is the open-source community, licence, standards discipline,
-              and external validation that make CARE reusable.
-            </p>
-          </div>
-
-          <div className="grid gap-3">
-            {validationSignals.map((signal) => (
-              <div
-                key={signal.label}
-                className="grid gap-4 rounded-lg border border-[#dfe6e2] bg-white p-6 sm:grid-cols-[44px_0.42fr_1fr] sm:items-start"
-              >
-                <signal.icon className="size-5 text-[#12806a]" />
-                <h3 className="font-semibold text-gray-950">{signal.label}</h3>
-                <p className="text-sm/6 text-gray-600">{signal.detail}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </Container>
-    </div>
-  )
-}
-
-function FinalSection() {
-  return (
-    <Container className="py-20 sm:py-24">
-      <div className="relative overflow-hidden rounded-lg border border-[#dfe6e2] bg-white p-8 text-center shadow-[0_28px_90px_rgba(7,24,19,0.07)] sm:p-12">
-        <MapPinned className="mx-auto size-6 text-[#12806a]" />
-        <Heading as="h2" className="mx-auto mt-6 max-w-4xl">
-          The point is not one deployment. It is reusable capacity.
-        </Heading>
-        <p className="mx-auto mt-6 max-w-3xl text-lg/7 text-gray-600">
-          CARE gives health systems a shared operating layer they can adapt,
-          own, and extend. OHC Foundation exists to keep that layer open,
-          governed, and ready for the next program.
-        </p>
-        <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
-          <Button href="/product/care-core" className="w-full sm:w-auto">
-            Explore CARE Core
-          </Button>
-          <Button
-            variant="secondary"
-            href="/contact"
-            className="w-full sm:w-auto"
-          >
-            Start a deployment conversation
-          </Button>
-        </div>
-      </div>
-    </Container>
+        metrics.ohc.network
+      </a>
+      , daily snapshots of each deployment&apos;s public metrics, 3 December
+      2026.
+    </Muted>
   )
 }
 
 export default function Impact() {
   return (
-    <div className="overflow-hidden bg-[#fbfcfb]">
-      <Hero />
-      <main>
-        <SnapshotSection />
-        <ProgramsSection />
-        <MapSection />
-        <ValidationSection />
-        <FinalSection />
-      </main>
-      <Footer />
-    </div>
+    <main>
+      <PageHero
+        eyebrow="Impact"
+        title="Open healthcare infrastructure, live for 193 million people."
+        lead="Governments run CARE across entire regions for palliative care, hospital management and TeleICU. Every number on this page comes from the deployments' own public metrics."
+        actions={
+          <>
+            <ButtonLink href={METRICS_URL} external size="xl">
+              Explore live metrics
+            </ButtonLink>
+            <ButtonLink
+              href="/releases/care-matcha"
+              size="xl"
+              variant="outline"
+            >
+              What&apos;s new in CARE 3.1
+            </ButtonLink>
+          </>
+        }
+        media={
+          <DemoClip
+            slug="metrics"
+            label="The CARE metrics site: a live counter of patient-care records, coverage of 193 million people, and breakdowns by care type and deployment"
+            priority
+          />
+        }
+      />
+
+      <Section aria-labelledby="snapshot-title">
+        <SectionHeader
+          titleId="snapshot-title"
+          eyebrow="Snapshot"
+          title="CARE today, by the numbers."
+        />
+        <StatBand
+          className="mt-12 lg:grid-cols-3"
+          stats={[
+            { value: '193M', label: 'People in the coverage area' },
+            { value: '16', label: 'Live deployments' },
+            { value: '3,456', label: 'Facilities' },
+            { value: '4.7M', label: 'Patient-care records' },
+            { value: '1.9M', label: 'Patients registered' },
+            { value: '20,375', label: 'Care-team users' },
+          ]}
+        />
+        <MetricsSource className="mt-4" />
+      </Section>
+
+      <Section tone="muted" aria-labelledby="programmes-title">
+        <SectionHeader
+          titleId="programmes-title"
+          eyebrow="Where CARE runs"
+          title="One core. Many care delivery systems."
+          lead="These are not separate products. They are deployment patterns built on the same open healthcare operating layer."
+        />
+        <ul role="list" className="mt-12 grid gap-4 sm:gap-6 lg:grid-cols-2">
+          {programmes.map((programme) => (
+            <li
+              key={programme.name}
+              className="flex flex-col rounded-xl border border-border bg-card p-6 shadow-xs sm:p-8"
+            >
+              <div className="flex items-center gap-3">
+                <div className="flex size-10 items-center justify-center rounded-lg bg-primary-50 text-primary-800 ring-1 ring-primary-100 ring-inset">
+                  <programme.icon
+                    className="size-5"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                </div>
+                <p className="text-sm/6 font-semibold text-primary">
+                  {programme.name}
+                </p>
+                {programme.status && (
+                  <Badge variant="neutral" size="sm">
+                    {programme.status}
+                  </Badge>
+                )}
+              </div>
+              <h3 className="mt-5 text-xl/7 font-semibold tracking-tight text-balance text-foreground sm:text-2xl/8">
+                {programme.title}
+              </h3>
+              <p className="mt-3 grow text-base/7 text-pretty text-muted-foreground">
+                {programme.text}
+              </p>
+              <dl className="mt-6 grid grid-cols-3 gap-px overflow-hidden rounded-lg bg-border ring-1 ring-border">
+                {programme.stats.map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="flex flex-col-reverse gap-1 bg-soft-background p-3 sm:p-4"
+                  >
+                    <dt className="text-xs/5 text-muted-foreground sm:text-sm/5">
+                      {stat.label}
+                    </dt>
+                    <dd className="text-lg font-bold tracking-tight text-foreground tabular-nums sm:text-2xl">
+                      {stat.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              {programme.facts && (
+                <ul role="list" className="mt-4 flex flex-wrap gap-2">
+                  {programme.facts.map((fact) => (
+                    <li key={fact}>
+                      <Badge variant="primary" size="md">
+                        {fact}
+                      </Badge>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+        <MetricsSource className="mt-6" />
+      </Section>
+
+      <Section aria-labelledby="care-types-title">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <SectionHeader
+            className="lg:col-span-5"
+            titleId="care-types-title"
+            eyebrow="From hospital wards to patients' homes"
+            title="Most care recorded on CARE happens at home."
+            lead="Share of 4.2 million patient-care records by type of care, across all deployments."
+          />
+          <ul role="list" className="space-y-5 lg:col-span-7 lg:pt-10">
+            {careTypes.map((type) => (
+              <li key={type.label}>
+                <div className="flex items-baseline justify-between gap-4 text-sm/6 sm:text-base/7">
+                  <span className="font-medium text-foreground">
+                    {type.label}
+                  </span>
+                  <span className="text-muted-foreground tabular-nums">
+                    {type.count} · {type.share}%
+                  </span>
+                </div>
+                <div
+                  aria-hidden="true"
+                  className="mt-2 h-2.5 overflow-hidden rounded-full bg-muted"
+                >
+                  <div
+                    className="h-full rounded-full bg-primary"
+                    style={{ width: `${Math.max(type.share, 1)}%` }}
+                  />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+
+      <Section tone="muted" aria-labelledby="map-title">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-7">
+            <MediaFrame>
+              <img
+                src="/impact/care-deployment-map.jpg"
+                alt="Map of India highlighting states with CARE deployments: Telangana, Karnataka, Andhra Pradesh, Kerala, Puducherry, Jharkhand, Assam, Sikkim, Nagaland, Manipur and Meghalaya, with the facilities in each"
+                width={1600}
+                height={1220}
+                loading="lazy"
+                className="h-auto w-full rounded-xl bg-card"
+              />
+            </MediaFrame>
+          </div>
+          <SectionHeader
+            className="lg:col-span-5"
+            titleId="map-title"
+            eyebrow="CARE deployments map"
+            title="Deployment proof should be visible and current."
+            lead="The map shows where CARE-powered programmes run across public health, hospitals, critical care and community care. For live, per-deployment figures, use the metrics site."
+            actions={
+              <>
+                <ButtonLink href="/care_deployment_map.png" variant="outline">
+                  Download full map
+                </ButtonLink>
+                <ButtonLink href={METRICS_URL} external variant="outline">
+                  Per-deployment metrics
+                </ButtonLink>
+              </>
+            }
+          />
+        </div>
+      </Section>
+
+      <Section tone="primary-dark" aria-labelledby="signals-title">
+        <SectionHeader
+          titleId="signals-title"
+          eyebrow="Beyond deployments"
+          title="Public-good signals that outlast any one programme."
+          lead="OHC's impact is not only the software in the field. It is the community, licence, standards discipline and external validation that make CARE reusable."
+        />
+        <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <RowList className="lg:col-span-5" rows={validationSignals} />
+          <div className="lg:col-span-7">
+            <MediaFrame>
+              <DemoClip
+                slug="contributors"
+                label="The contributors site: 1,491 contributors over six years, an activity trend chart and recent merged pull requests"
+              />
+            </MediaFrame>
+          </div>
+        </div>
+      </Section>
+
+      <CtaBand
+        title="The point is not one deployment. It is reusable capacity."
+        lead="CARE gives health systems a shared operating layer they can adapt, own and extend. OHC Foundation keeps that layer open, governed and ready for the next programme."
+        primary={{ href: '/contact', label: 'Start a deployment conversation' }}
+        secondary={{ href: '/product/care-core', label: 'Explore CARE Core' }}
+      />
+    </main>
   )
 }

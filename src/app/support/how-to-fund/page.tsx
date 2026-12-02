@@ -1,24 +1,27 @@
-import { Button } from '@/components/button'
-import { Container } from '@/components/container'
-import { Footer } from '@/components/footer'
-import { Navbar } from '@/components/navbar'
-import { Heading, Subheading } from '@/components/text'
-import { TopGradient } from '@/components/TopGradient'
 import {
-  ArrowRight,
   BadgeIndianRupee,
   Building2,
-  CheckCircle2,
-  ExternalLink,
   FileText,
   Globe2,
   HeartHandshake,
   Layers3,
+  ReceiptText,
   ShieldCheck,
   Sparkles,
   Users,
 } from 'lucide-react'
 import type { Metadata } from 'next'
+
+import { DetailList, RowList } from '@/components/company'
+import {
+  ButtonLink,
+  FeatureCard,
+  FeatureGrid,
+  PageHero,
+  Section,
+  SectionHeader,
+} from '@/components/site'
+import { Muted, SubsectionTitle } from '@/components/ui/typography'
 
 export const metadata: Metadata = {
   title: 'How to Fund OHC Foundation',
@@ -57,37 +60,37 @@ const whatYouFund = [
     icon: Layers3,
     title: 'CARE Core',
     description:
-      'Shared healthcare primitives, APIs, workflows, FHIR-aligned data models, and platform reliability that every deployment depends on.',
+      'Shared healthcare primitives, APIs, workflows, FHIR-aligned data models and platform reliability that every deployment depends on.',
   },
   {
     icon: ShieldCheck,
     title: 'Security and LTS',
     description:
-      'Release discipline, quality assurance, vulnerability response, auditability, and long-term support across active deployments.',
+      'Release discipline, quality assurance, vulnerability response, auditability and long-term support across active deployments.',
   },
   {
     icon: FileText,
     title: 'Documentation and guides',
     description:
-      'Implementation guides, deployment packs, technical references, training material, and reusable playbooks for new deployments.',
+      'Implementation guides, deployment packs, technical references, training material and reusable playbooks for new deployments.',
   },
   {
     icon: Users,
     title: 'Implementation ecosystem',
     description:
-      'System integrator enablement, plugin compatibility, contribution pathways, and localization support across languages and regions.',
+      'System integrator enablement, plugin compatibility, contribution pathways and localisation support across languages and regions.',
   },
   {
     icon: Sparkles,
     title: 'Assistive AI for health',
     description:
-      'Human-in-the-loop documentation, voice-native forms, summarization, and safe workflow support for clinicians and staff.',
+      'Human-in-the-loop documentation, voice-native forms, summarisation and safe workflow support for clinicians and staff.',
   },
   {
     icon: Globe2,
     title: 'South-to-South reuse',
     description:
-      'Deployment patterns and country-ready infrastructure that can be adapted beyond one state or program.',
+      'Deployment patterns and country-ready infrastructure that can be adapted beyond one state or programme.',
   },
 ]
 
@@ -101,13 +104,13 @@ const sponsorTiers = [
   {
     title: 'Foundation Member',
     description:
-      'Annual membership for companies, healthcare providers, implementation partners, and ecosystem organizations.',
+      'Annual membership for companies, healthcare providers, implementation partners and ecosystem organisations.',
     note: 'Includes governance participation rights.',
   },
   {
     title: 'Program Sponsor',
     description:
-      'Targeted support for CARE Core, security, AI documentation, palliative care, TeleICU, or deployment packs.',
+      'Targeted support for CARE Core, security, AI documentation, palliative care, TeleICU or deployment packs.',
     note: 'Defined scope with regular reporting.',
   },
   {
@@ -121,362 +124,198 @@ const sponsorTiers = [
 const taxBenefits = [
   {
     title: '80G deduction',
-    description:
-      'Indian resident donors can claim deduction on the donated amount under Section 80G of the Income Tax Act, 1961.',
+    text: 'Indian resident donors can claim deduction on the donated amount under Section 80G of the Income Tax Act, 1961.',
+    icon: BadgeIndianRupee,
   },
   {
     title: 'Donation receipts',
-    description:
-      'Official receipts for all donations are issued by the foundation. Contact finance@ohc.network after transferring funds.',
+    text: 'The foundation issues official receipts for all donations. Write to finance@ohc.network after transferring funds.',
+    icon: ReceiptText,
   },
   {
     title: 'FCRA status',
-    description:
-      'For international wire transfers, contact us to confirm current FCRA status and applicable compliance requirements.',
+    text: 'For international wire transfers, contact us to confirm current FCRA status and applicable compliance requirements.',
+    icon: Globe2,
   },
 ]
 
-function Hero() {
-  return (
-    <div className="relative">
-      <TopGradient />
-      <Container className="relative">
-        <Navbar />
-        <div className="pt-16 pb-24 sm:pt-24 sm:pb-32 md:pt-32 md:pb-38">
-          <Subheading>Open Healthcare Network Foundation</Subheading>
-          <h1 className="mt-4 max-w-5xl font-display text-5xl/[0.92] font-bold tracking-normal text-balance text-gray-950 sm:text-7xl/[0.9] md:text-8xl/[0.85]">
-            How to fund us.
-          </h1>
-          <p className="mt-8 max-w-3xl text-xl/7 font-medium text-gray-950/75 sm:text-2xl/8">
-            Send a direct bank transfer or international wire to OHC Foundation.
-            Donations support open healthcare infrastructure used by hospitals,
-            public health programs, and governments.
-          </p>
-          <div className="mt-12 flex flex-col gap-4 sm:flex-row">
-            <Button
-              href="mailto:finance@ohc.network"
-              className="flex w-full items-center gap-2 sm:w-auto"
-            >
-              <span>Contact finance team</span>
-              <ArrowRight className="size-4" />
-            </Button>
-            <Button
-              variant="secondary"
-              href="/foundation/documents"
-              className="w-full sm:w-auto"
-            >
-              View legal documents
-            </Button>
-          </div>
-        </div>
-      </Container>
-    </div>
-  )
-}
-
-function BankTransferSection() {
-  return (
-    <Container className="py-24">
-      <div className="grid gap-16 lg:grid-cols-2">
-        {/* Bank Transfer */}
-        <div>
-          <Subheading>Bank transfer</Subheading>
-          <Heading as="h2" className="mt-2">
-            NEFT / RTGS / IMPS
-          </Heading>
-          <p className="mt-4 text-base/7 text-gray-600">
-            Transfer directly to the foundation&apos;s current account. Use your
-            organisation name or donor name as the reference.
-          </p>
-          <div className="mt-8 overflow-hidden rounded-xl border border-[#dfe6e2] bg-white">
-            {bankDetails.map((item, index) => (
-              <div
-                key={item.label}
-                className={`grid grid-cols-[1fr_1.4fr] items-center gap-4 px-5 py-4 ${
-                  index !== 0 ? 'border-t border-[#dfe6e2]' : ''
-                }`}
-              >
-                <p className="text-sm/6 text-gray-500">{item.label}</p>
-                <div className="flex items-center">
-                  <p className="font-mono text-sm/6 font-semibold text-gray-950">
-                    {item.value}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <p className="mt-4 text-xs/5 text-gray-400">
-            * Contact{' '}
-            <a
-              href="mailto:finance@ohc.network"
-              className="underline hover:text-gray-600"
-            >
-              finance@ohc.network
-            </a>{' '}
-            after transfer to receive a donation receipt.
-          </p>
-        </div>
-
-        {/* International */}
-        <div>
-          <Subheading>International wire</Subheading>
-          <Heading as="h2" className="mt-2">
-            From outside India
-          </Heading>
-          <p className="mt-4 text-base/7 text-gray-600">
-            For international donors and institutional funders, please contact
-            the finance team before initiating a transfer. We will confirm
-            current FCRA status and provide the correct wire details.
-          </p>
-          <div className="mt-6">
-            <a
-              href="mailto:finance@ohc.network"
-              className="inline-flex items-center gap-2 rounded-lg border border-[#dfe6e2] bg-white px-5 py-3 text-sm font-semibold text-gray-950 transition hover:border-[#12806a] hover:text-[#12806a]"
-            >
-              <HeartHandshake className="size-4 text-[#12806a]" />
-              finance@ohc.network
-            </a>
-          </div>
-        </div>
-      </div>
-    </Container>
-  )
-}
-
-function OrgDetailsSection() {
-  return (
-    <div className="bg-[#f7f9f6] py-24">
-      <Container>
-        <div className="max-w-4xl">
-          <Subheading>Foundation details</Subheading>
-          <Heading as="h2" className="mt-2">
-            Payee and compliance identifiers.
-          </Heading>
-          <p className="mt-4 text-base/7 text-gray-600">
-            Use these for grant applications, wire transfers, donation forms, or
-            when your compliance team needs to verify the receiving entity.
-          </p>
-        </div>
-        <div className="mt-12 overflow-hidden rounded-xl border border-[#dfe6e2] bg-white">
-          {orgDetails.map((item, index) => (
-            <div
-              key={item.label}
-              className={`grid grid-cols-1 gap-2 px-6 py-4 sm:grid-cols-[0.45fr_1fr] sm:gap-8 ${
-                index !== 0 ? 'border-t border-[#dfe6e2]' : ''
-              }`}
-            >
-              <p className="text-sm/6 font-medium text-gray-500">
-                {item.label}
-              </p>
-              <p className="font-mono text-sm/6 font-semibold text-gray-950">
-                {item.value}
-              </p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <a
-            href="/foundation/documents"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#12806a] hover:text-[#0f6b58]"
-          >
-            <FileText className="size-4" />
-            View all foundation documents
-            <ExternalLink className="size-3.5" />
-          </a>
-        </div>
-      </Container>
-    </div>
-  )
-}
-
-function TaxBenefitsSection() {
-  return (
-    <Container className="py-24">
-      <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-        <div>
-          <Subheading>Tax benefits</Subheading>
-          <Heading as="h2" className="mt-2">
-            80G deduction for Indian donors.
-          </Heading>
-          <p className="mt-6 text-base/7 text-gray-600">
-            OHC Foundation holds a provisional 80G registration. Indian resident
-            individuals and companies can claim deduction on donations
-            under Section 80G of the Income Tax Act, 1961.
-          </p>
-          <div className="mt-8">
-            <a
-              href="mailto:finance@ohc.network"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#12806a] hover:text-[#0f6b58]"
-            >
-              Request a donation receipt
-              <ArrowRight className="size-3.5" />
-            </a>
-          </div>
-        </div>
-        <div className="flex flex-col gap-4">
-          {taxBenefits.map((item) => (
-            <div
-              key={item.title}
-              className="flex gap-4 rounded-xl border border-[#dfe6e2] bg-white p-6"
-            >
-              <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-[#12806a]" />
-              <div>
-                <h3 className="text-sm font-semibold text-gray-950">
-                  {item.title}
-                </h3>
-                <p className="mt-1.5 text-sm/6 text-gray-600">
-                  {item.description}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </Container>
-  )
-}
-
-function WhatYouFundSection() {
-  return (
-    <div className="bg-[#f7f9f6] py-24">
-      <Container>
-        <div className="max-w-4xl">
-          <Subheading>What your funding supports</Subheading>
-          <Heading as="h2" className="mt-2">
-            The institutional work behind every deployment.
-          </Heading>
-          <p className="mt-4 max-w-3xl text-base/7 text-gray-600">
-            Funding OHC Foundation is not funding one hospital or one
-            deployment. It funds the shared platform, governance, release
-            practices, documentation, security, and implementation ecosystem
-            that make many deployments safer and less expensive to repeat.
-          </p>
-        </div>
-        <div className="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {whatYouFund.map((item) => (
-            <div
-              key={item.title}
-              className="rounded-xl border border-[#dfe6e2] bg-white p-6"
-            >
-              <item.icon className="size-6 text-[#12806a]" />
-              <h3 className="mt-6 text-base font-semibold text-gray-950">
-                {item.title}
-              </h3>
-              <p className="mt-3 text-sm/6 text-gray-600">{item.description}</p>
-            </div>
-          ))}
-        </div>
-      </Container>
-    </div>
-  )
-}
-
-function SponsorTiersSection() {
-  return (
-    <Container className="py-24">
-      <div className="max-w-4xl">
-        <Subheading>Funding structures</Subheading>
-        <Heading as="h2" className="mt-2">
-          Flexible arrangements for any funder type.
-        </Heading>
-        <p className="mt-4 text-base/7 text-gray-600">
-          Funding can be structured as a one-time grant, annual sponsorship,
-          institutional membership, or program-targeted support. Contact the
-          finance team to discuss the arrangement that fits your organisation.
-        </p>
-      </div>
-      <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {sponsorTiers.map((tier) => (
-          <div
-            key={tier.title}
-            className="flex flex-col rounded-xl border border-[#dfe6e2] bg-white p-6"
-          >
-            <BadgeIndianRupee className="size-6 text-[#12806a]" />
-            <h3 className="mt-6 text-base font-semibold text-gray-950">
-              {tier.title}
-            </h3>
-            <p className="mt-3 grow text-sm/6 text-gray-600">
-              {tier.description}
-            </p>
-            <p className="mt-4 text-xs font-medium text-[#12806a]">
-              {tier.note}
-            </p>
-          </div>
-        ))}
-      </div>
-    </Container>
-  )
-}
-
-function ContactSection() {
-  return (
-    <div className="bg-[#052e24] py-24 text-white">
-      <Container>
-        <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-center">
-          <div>
-            <Subheading dark>Get in touch</Subheading>
-            <Heading as="h2" dark className="mt-2">
-              We&apos;ll guide you through the process.
-            </Heading>
-            <p className="mt-6 text-base/7 text-white/70">
-              Whether you&apos;re sending a small individual contribution or
-              structuring a large institutional grant, the finance team is
-              available to help with receipts, documentation, compliance, and
-              reporting.
-            </p>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <a
-              href="mailto:finance@ohc.network"
-              className="rounded-xl border border-white/10 bg-white/5 p-6 transition hover:bg-white/10"
-            >
-              <HeartHandshake className="size-6 text-lime-200" />
-              <h3 className="mt-6 text-base font-semibold text-white">
-                Finance team
-              </h3>
-              <p className="mt-2 text-sm/6 text-white/65">
-                Receipts, wire instructions, grant documentation.
-              </p>
-              <p className="mt-3 text-sm font-semibold text-lime-200">
-                finance@ohc.network
-              </p>
-            </a>
-            <a
-              href="/foundation/documents"
-              className="rounded-xl border border-white/10 bg-white/5 p-6 transition hover:bg-white/10"
-            >
-              <Building2 className="size-6 text-lime-200" />
-              <h3 className="mt-6 text-base font-semibold text-white">
-                Foundation documents
-              </h3>
-              <p className="mt-2 text-sm/6 text-white/65">
-                COI, MOA, PAN, 80G, 12A, GST, and other legal certificates.
-              </p>
-              <p className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-lime-200">
-                View all documents
-                <ExternalLink className="size-3.5" />
-              </p>
-            </a>
-          </div>
-        </div>
-      </Container>
-    </div>
-  )
-}
-
 export default function HowToFund() {
   return (
-    <div className="overflow-hidden">
-      <Hero />
-      <main>
-        <BankTransferSection />
-        <OrgDetailsSection />
-        <TaxBenefitsSection />
-        <WhatYouFundSection />
-        <SponsorTiersSection />
-        <ContactSection />
-      </main>
-      <Footer />
-    </div>
+    <main>
+      <PageHero
+        size="page"
+        align="left"
+        eyebrow="Open Healthcare Network Foundation"
+        title="How to fund us."
+        lead="Send a direct bank transfer or international wire to OHC Foundation. Donations support open healthcare infrastructure used by hospitals, public health programmes and governments."
+        actions={
+          <>
+            <ButtonLink href="mailto:finance@ohc.network" size="xl">
+              Contact the finance team
+            </ButtonLink>
+            <ButtonLink
+              href="/foundation/documents"
+              size="xl"
+              variant="outline"
+            >
+              View legal documents
+            </ButtonLink>
+          </>
+        }
+      />
+
+      <Section spacing="compact" className="pt-0 sm:pt-0">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-7">
+            <SectionHeader
+              eyebrow="Bank transfer"
+              title="NEFT / RTGS / IMPS"
+              lead="Transfer directly to the foundation's current account. Use your organisation or donor name as the reference."
+            />
+            <DetailList className="mt-8" items={bankDetails} />
+            <Muted className="mt-4">
+              Write to{' '}
+              <a
+                href="mailto:finance@ohc.network"
+                className="font-medium text-primary underline underline-offset-4"
+              >
+                finance@ohc.network
+              </a>{' '}
+              after your transfer to receive a donation receipt.
+            </Muted>
+          </div>
+          <div className="lg:col-span-5">
+            <div className="rounded-xl border border-border bg-soft-background p-6 sm:p-8">
+              <div className="flex size-10 items-center justify-center rounded-lg bg-primary-50 text-primary-800 ring-1 ring-primary-100 ring-inset">
+                <Globe2
+                  className="size-5"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+              </div>
+              <p className="mt-5 text-sm/6 font-semibold text-primary">
+                International wire
+              </p>
+              <SubsectionTitle as="h2" className="mt-1">
+                From outside India
+              </SubsectionTitle>
+              <p className="mt-3 text-base/7 text-muted-foreground">
+                International donors and institutional funders: please contact
+                the finance team before starting a transfer. We will confirm
+                current FCRA status and send the correct wire details.
+              </p>
+              <ButtonLink
+                href="mailto:finance@ohc.network"
+                variant="outline"
+                className="mt-6"
+              >
+                <HeartHandshake aria-hidden="true" />
+                finance@ohc.network
+              </ButtonLink>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="muted">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <SectionHeader
+            className="lg:col-span-5"
+            eyebrow="Foundation details"
+            title="Payee and compliance identifiers."
+            lead="For grant applications, wire transfers, donation forms, or when your compliance team needs to verify the receiving entity."
+            actions={
+              <ButtonLink href="/foundation/documents" variant="outline">
+                All foundation documents
+              </ButtonLink>
+            }
+          />
+          <DetailList className="lg:col-span-7" items={orgDetails} />
+        </div>
+      </Section>
+
+      <Section>
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <SectionHeader
+            className="lg:col-span-5"
+            eyebrow="Tax benefits"
+            title="80G deduction for Indian donors."
+            lead="OHC Foundation holds a provisional 80G registration. Indian resident individuals and companies can claim deduction on donations under Section 80G of the Income Tax Act, 1961."
+            actions={
+              <ButtonLink href="mailto:finance@ohc.network" variant="outline">
+                Request a donation receipt
+              </ButtonLink>
+            }
+          />
+          <RowList className="lg:col-span-7" rows={taxBenefits} />
+        </div>
+      </Section>
+
+      <Section tone="muted">
+        <SectionHeader
+          eyebrow="What your funding supports"
+          title="The institutional work behind every deployment."
+          lead="Funding OHC Foundation is not funding one hospital or one deployment. It funds the shared platform, governance, release practices, documentation, security and implementation ecosystem that make many deployments safer and less expensive to repeat."
+        />
+        <FeatureGrid columns={3} className="mt-12">
+          {whatYouFund.map((item) => (
+            <FeatureCard key={item.title} icon={item.icon} title={item.title}>
+              {item.description}
+            </FeatureCard>
+          ))}
+        </FeatureGrid>
+      </Section>
+
+      <Section>
+        <SectionHeader
+          eyebrow="Funding structures"
+          title="Flexible arrangements for any funder."
+          lead="A one-time grant, annual sponsorship, institutional membership or programme-targeted support. Contact the finance team to discuss what fits your organisation."
+        />
+        <FeatureGrid columns={4} className="mt-12">
+          {sponsorTiers.map((tier) => (
+            <FeatureCard
+              key={tier.title}
+              icon={BadgeIndianRupee}
+              title={tier.title}
+            >
+              <p>{tier.description}</p>
+              <p className="mt-4 text-sm/6 font-medium text-primary">
+                {tier.note}
+              </p>
+            </FeatureCard>
+          ))}
+        </FeatureGrid>
+      </Section>
+
+      <Section tone="primary-dark">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <SectionHeader
+            className="lg:col-span-5"
+            eyebrow="Get in touch"
+            title="We'll guide you through the process."
+            lead="From a small individual contribution to a large institutional grant, the finance team helps with receipts, documentation, compliance and reporting."
+          />
+          <FeatureGrid columns={2} className="lg:col-span-7 lg:self-center">
+            <FeatureCard
+              icon={HeartHandshake}
+              title="Finance team"
+              href="mailto:finance@ohc.network"
+              linkLabel="finance@ohc.network"
+            >
+              Receipts, wire instructions and grant documentation.
+            </FeatureCard>
+            <FeatureCard
+              icon={Building2}
+              title="Foundation documents"
+              href="/foundation/documents"
+              linkLabel="View all documents"
+            >
+              COI, MOA, PAN, 80G, 12A, GST and other legal certificates.
+            </FeatureCard>
+          </FeatureGrid>
+        </div>
+      </Section>
+    </main>
   )
 }

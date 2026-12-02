@@ -1,100 +1,160 @@
-import { Button } from '@/components/button'
-import { Container } from '@/components/container'
-import { Footer } from '@/components/footer'
-import { Navbar } from '@/components/navbar'
-import { Heading, Subheading } from '@/components/text'
-import { TopGradient } from '@/components/TopGradient'
-import careersData from '@/data/careers.json'
+import { Check, Clock, Code2, Globe2, MapPin } from 'lucide-react'
 import type { Metadata } from 'next'
+
+import {
+  ButtonLink,
+  CtaBand,
+  FeatureCard,
+  FeatureGrid,
+  PageHero,
+  Section,
+  SectionHeader,
+} from '@/components/site'
+import { Badge } from '@/components/ui/badge'
+import careersData from '@/data/careers.json'
 
 export const metadata: Metadata = {
   title: 'Careers — Join Open Healthcare Network',
   description:
-    'Join the Open Healthcare Network team. We are hiring a Clinical Product Specialist with 5+ years of clinical experience.',
+    'Join the Open Healthcare Network Foundation team building CARE, open healthcare infrastructure live for 193 million people. See open roles and internships.',
 }
 
-function Hero() {
-  const hasPositions = careersData.positions.length > 0
-
-  return (
-    <div className="relative">
-      <TopGradient />
-      <Container className="relative">
-        <Navbar />
-        <div className="pt-16 pb-24 sm:pt-24 sm:pb-32 md:pt-32 md:pb-38">
-          <h1 className="font-display text-6xl/[0.9] font-medium tracking-normal text-balance text-gray-950 sm:text-8xl/[0.8] md:text-9xl/[0.8]">
-            {hasPositions ? "We're Hiring!" : "Not Hiring!"}
-          </h1>
-          <p className="mt-8 max-w-4xl text-xl/7 font-medium text-gray-950/75 sm:text-2xl/8">
-            {hasPositions
-              ? "Join our mission to build open, interoperable Digital Public Goods for healthcare. We're looking for passionate people who want to make a difference."
-              : "There are no open positions at the moment. Check back soon!"}
-          </p>
-        </div>
-      </Container>
-    </div>
-  )
-}
-
-function OpenPositions() {
-  return (
-    <Container className="py-24">
-      <Subheading>Open Positions</Subheading>
-      <Heading as="h2" className="mt-2 max-w-4xl">
-        Current Opportunities
-      </Heading>
-
-      <div className="mt-12 grid gap-8">
-        {careersData.positions.map((position, index) => (
-          <div
-            key={index}
-            className="rounded-lg border border-[#dfe6e2] bg-white p-8 shadow-sm"
-          >
-            <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
-              <div>
-                <h3 className="text-2xl font-semibold text-gray-950">
-                  {position.title}
-                </h3>
-                <p className="mt-1 text-sm font-medium text-[#12806a]">
-                  {position.type} • {position.location}
-                </p>
-              </div>
-              <Button href={position.applyUrl}>Apply Now</Button>
-            </div>
-
-            <div className="mt-6">
-              <h4 className="text-sm font-semibold tracking-wide text-gray-500 uppercase">
-                Requirements
-              </h4>
-              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                {position.requirements.map((req, reqIndex) => (
-                  <li
-                    key={reqIndex}
-                    className="flex items-center gap-3 text-gray-700"
-                  >
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#e8f2ed] text-[#12806a]">
-                      ✓
-                    </span>
-                    {req}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        ))}
-      </div>
-    </Container>
-  )
-}
+const positions = careersData.positions
 
 export default function Careers() {
-  const hasPositions = careersData.positions.length > 0
+  const hasPositions = positions.length > 0
 
   return (
-    <main className="overflow-hidden">
-      <Hero />
-      {hasPositions && <OpenPositions />}
-      <Footer />
+    <main>
+      <PageHero
+        size="page"
+        align="left"
+        eyebrow="Careers"
+        title={
+          hasPositions
+            ? 'Build healthcare infrastructure that stays open.'
+            : 'No open roles right now.'
+        }
+        lead={
+          hasPositions
+            ? 'Join our mission to build open, interoperable Digital Public Goods for healthcare. CARE runs across 16 live deployments covering 193 million people, and every release is built in public.'
+            : 'There are no open positions at the moment. Check back soon, or start contributing on GitHub today.'
+        }
+        actions={
+          <>
+            {hasPositions && (
+              <ButtonLink href="#open-roles" size="xl">
+                See open roles
+              </ButtonLink>
+            )}
+            <ButtonLink
+              href="https://github.com/ohcnetwork"
+              external
+              size="xl"
+              variant="outline"
+            >
+              Contribute on GitHub
+            </ButtonLink>
+          </>
+        }
+      />
+
+      {hasPositions && (
+        <Section id="open-roles" spacing="compact" className="pt-0 sm:pt-0">
+          <SectionHeader
+            eyebrow="Open positions"
+            title="Current opportunities."
+            lead={`${positions.length} open ${positions.length === 1 ? 'role' : 'roles'}.`}
+          />
+          <ul role="list" className="mt-10 space-y-4 sm:space-y-6">
+            {positions.map((position) => (
+              <li
+                key={position.title}
+                className="rounded-xl border border-border bg-card p-6 shadow-xs sm:p-8"
+              >
+                <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+                  <div>
+                    <h3 className="text-xl/7 font-semibold tracking-tight text-foreground sm:text-2xl/8">
+                      {position.title}
+                    </h3>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      <Badge variant="neutral" size="sm">
+                        <Clock aria-hidden="true" />
+                        {position.type}
+                      </Badge>
+                      <Badge variant="neutral" size="sm">
+                        <MapPin aria-hidden="true" />
+                        {position.location}
+                      </Badge>
+                    </div>
+                  </div>
+                  <ButtonLink
+                    href={position.applyUrl}
+                    external
+                    className="self-start"
+                    aria-label={`Apply for ${position.title}`}
+                  >
+                    Apply now
+                  </ButtonLink>
+                </div>
+                <h4 className="mt-8 text-sm/6 font-semibold text-foreground">
+                  What we look for
+                </h4>
+                <ul role="list" className="mt-3 grid gap-3 sm:grid-cols-2">
+                  {position.requirements.map((requirement) => (
+                    <li
+                      key={requirement}
+                      className="flex gap-3 text-sm/6 text-muted-foreground sm:text-base/7"
+                    >
+                      <Check
+                        className="mt-1 size-4 shrink-0 text-primary"
+                        aria-hidden="true"
+                      />
+                      {requirement}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
+      <Section tone="muted">
+        <SectionHeader
+          eyebrow="Working at OHC"
+          title="Small team, public work, real deployments."
+        />
+        <FeatureGrid columns={3} className="mt-12">
+          <FeatureCard icon={Code2} title="Built in the open">
+            CARE is MIT licensed. Your work ships in public repositories that
+            1,491 contributors have shaped over six years.
+          </FeatureCard>
+          <FeatureCard icon={Globe2} title="Used at public scale">
+            Governments run CARE across entire regions for palliative care,
+            hospital management and TeleICU.
+          </FeatureCard>
+          <FeatureCard
+            icon={Check}
+            title="See what we just shipped"
+            href="/releases/care-matcha"
+            linkLabel="CARE 3.1 release"
+          >
+            127 features and 115 fixes from 35+ contributors in one release.
+          </FeatureCard>
+        </FeatureGrid>
+      </Section>
+
+      <CtaBand
+        title="Not the right role? Contribute anyway."
+        lead="Every CARE release is shaped by open-source contributors. Pick an issue and open a pull request."
+        primary={{
+          href: 'https://github.com/ohcnetwork/care_fe',
+          label: 'Start on GitHub',
+          external: true,
+        }}
+        secondary={{ href: '/contact', label: 'Get in touch' }}
+      />
     </main>
   )
 }
