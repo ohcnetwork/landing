@@ -1,41 +1,78 @@
-import { Button } from '@/components/button'
-import { Container } from '@/components/container'
-import { Footer } from '@/components/footer'
-import { Navbar } from '@/components/navbar'
-import { Heading, Subheading } from '@/components/text'
-import { TopGradient } from '@/components/TopGradient'
 import {
-  ArrowRight,
+  Activity,
   Braces,
   BrainCircuit,
-  CloudCog,
   DatabaseZap,
   FileJson2,
+  FileLock2,
+  Gauge,
   KeyRound,
   Languages,
+  LockKeyhole,
+  LogOut,
   Network,
   ShieldCheck,
+  type LucideIcon,
 } from 'lucide-react'
 import type { Metadata } from 'next'
+
+import {
+  ButtonLink,
+  CtaBand,
+  FeatureCard,
+  FeatureGrid,
+  PageHero,
+  Section,
+  SectionHeader,
+  StatBand,
+} from '@/components/site'
+import { Muted } from '@/components/ui/typography'
+import { CheckList, ChipList } from '../_components'
 
 export const metadata: Metadata = {
   title: 'Standards & Architecture - CARE Platform',
   description:
-    'CARE is designed around FHIR R5, SNOMED CT, LOINC, UCUM, ICD-10, ABDM alignment, open APIs, terminology services, and self-hostable deployment models.',
+    'CARE is built on a FHIR-aligned data model with SNOMED CT, LOINC, UCUM, ICD-10 and ABDM alignment, open APIs, runtime configuration, plugins and security by default. Open source under MIT and self-hostable.',
   keywords:
-    'CARE standards architecture, FHIR R5, SNOMED CT, LOINC, UCUM, ICD-10, ABDM, open healthcare APIs, terminology services',
+    'CARE standards architecture, FHIR, FHIR R5, SNOMED CT, LOINC, UCUM, ICD-10, ABDM, open healthcare APIs, terminology services, self-hosted EMR, MIT licensed',
+  alternates: {
+    canonical: '/product/standards-architecture',
+  },
+  openGraph: {
+    title: 'Standards & Architecture - CARE Platform',
+    description:
+      'A FHIR-aligned, open source, self-hostable core: deploy once, configure anywhere, secure by default.',
+    url: '/product/standards-architecture',
+  },
 }
+
+const fhirMap = [
+  ['Patients & identifiers', 'Patient'],
+  ['Encounters & care teams', 'Encounter'],
+  ['Vitals & observations', 'Observation'],
+  ['Symptoms & diagnoses', 'Condition'],
+  ['Procedures', 'Procedure'],
+  ['Forms & answers', 'Questionnaire · QuestionnaireResponse'],
+  ['Coded answers', 'ValueSet'],
+  ['Prescriptions & dispensing', 'MedicationRequest · MedicationDispense'],
+  ['Lab & imaging orders', 'ServiceRequest · Specimen · DiagnosticReport'],
+  ['Vaccines', 'Immunization'],
+  ['Safety alerts', 'DetectedIssue'],
+  ['Schedules & appointments', 'Schedule · Slot · Appointment'],
+  ['Billing', 'Account · ChargeItem · Invoice'],
+  ['Wards & beds', 'Location'],
+]
 
 const standards = [
   {
     name: 'FHIR R5',
     description:
-      'FHIR-aligned resources and APIs for modern health data exchange and workflow modeling.',
+      'FHIR-aligned resources and APIs for modern health data exchange and workflow modelling.',
   },
   {
     name: 'SNOMED CT',
     description:
-      'Clinical terminology direction for structured observations, findings, procedures, and concepts.',
+      'Clinical terminology for structured observations, findings, procedures and concepts.',
   },
   {
     name: 'LOINC',
@@ -45,12 +82,12 @@ const standards = [
   {
     name: 'UCUM',
     description:
-      'Standard units for measurements, vitals, labs, and quantitative observations.',
+      'Standard units for measurements, vitals, labs and quantitative observations.',
   },
   {
     name: 'ICD-10',
     description:
-      'Classification support for diagnosis grouping, reporting, and program analytics.',
+      'Classification support for diagnosis grouping, reporting and program analytics.',
   },
   {
     name: 'ABDM',
@@ -59,30 +96,66 @@ const standards = [
   },
 ]
 
-const architecture = [
+const architecture: { title: string; description: string; icon: LucideIcon }[] =
+  [
+    {
+      title: 'Configurable forms',
+      description:
+        'Questionnaires map operational workflows to structured clinical data, versioned and scoped to an instance, facility or department.',
+      icon: FileJson2,
+    },
+    {
+      title: 'Terminology bindings',
+      description:
+        'Value sets, bring-your-own terminology and shared terminology services align local workflows with standards.',
+      icon: Languages,
+    },
+    {
+      title: 'Open APIs',
+      description:
+        'API-first, so hospitals, governments and partners integrate without closed vendor gates.',
+      icon: Braces,
+    },
+    {
+      title: 'Plugin extensibility',
+      description:
+        'Apps extend CARE for national rails, TeleICU, AI, labs, pharmacy, billing and analytics, installed at runtime.',
+      icon: Network,
+    },
+  ]
+
+const security: { title: string; description: string; icon: LucideIcon }[] = [
   {
-    title: 'Configurable forms',
-    description:
-      'Questionnaires and EMR forms map operational workflows to structured clinical data.',
-    icon: FileJson2,
+    title: 'Two-factor admin',
+    description: 'The admin site asks for a second factor.',
+    icon: KeyRound,
   },
   {
-    title: 'Terminology bindings',
-    description:
-      'Bring-your-own terminology and shared terminology services can align local workflows with standards.',
-    icon: Languages,
+    title: 'Sessions end cleanly',
+    description: 'Tokens are revoked the moment a user signs out.',
+    icon: LogOut,
   },
   {
-    title: 'Open APIs',
-    description:
-      'API-first architecture lets hospitals, governments, and partners integrate without closed vendor gates.',
-    icon: Braces,
+    title: 'Rate limits',
+    description: 'Repeated attempts are slowed down at the door.',
+    icon: Gauge,
   },
   {
-    title: 'Plugin extensibility',
+    title: 'Prometheus metrics',
     description:
-      'Apps and integrations extend CARE for national rails, TeleICU, AI documentation, labs, pharmacy, billing, and analytics.',
-    icon: Network,
+      'Operators watch the health of every deployment with standard tooling.',
+    icon: Activity,
+  },
+  {
+    title: 'Private error reports',
+    description: 'Error reports never carry request bodies off the server.',
+    icon: FileLock2,
+  },
+  {
+    title: 'Roles and audit trails',
+    description:
+      'Role-based access on every record, and an audit trail of who did what.',
+    icon: LockKeyhole,
   },
 ]
 
@@ -95,195 +168,276 @@ const deployment = [
   'Mobile-first workflows',
 ]
 
-function Hero() {
-  return (
-    <div className="relative">
-      <TopGradient />
-      <Container className="relative">
-        <Navbar />
-        <div className="pt-16 pb-24 sm:pt-24 sm:pb-32 md:pt-32 md:pb-38">
-          <Subheading>CARE standards and architecture</Subheading>
-          <h1 className="mt-4 max-w-5xl font-display text-5xl/[0.92] font-bold tracking-normal text-balance text-gray-950 sm:text-7xl/[0.9] md:text-8xl/[0.85]">
-            Standards-first by design, not integration as an afterthought.
-          </h1>
-          <p className="mt-8 max-w-4xl text-xl/7 font-medium text-gray-950/75 sm:text-2xl/8">
-            CARE is designed as a standards-first core: configurable forms,
-            FHIR-aligned resources, terminology bindings, plugins, open APIs,
-            sovereign hosting, and AI-ready structured data.
-          </p>
-          <div className="mt-12 flex flex-col gap-4 sm:flex-row">
-            <Button
-              href="/product/care-core"
-              className="flex w-full items-center gap-2 sm:w-auto"
-            >
-              <span>Explore CARE Core</span>
-              <ArrowRight className="size-4" />
-            </Button>
-            <Button
-              variant="secondary"
-              href="/about/security-compliance"
-              className="w-full sm:w-auto"
-            >
-              Security & compliance
-            </Button>
-          </div>
-        </div>
-      </Container>
-    </div>
-  )
-}
-
-function StandardsSection() {
-  return (
-    <Container className="py-24">
-      <Subheading>Standards layer</Subheading>
-      <Heading as="h2" className="mt-2 max-w-4xl">
-        CARE speaks the language of modern health systems.
-      </Heading>
-      <div className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {standards.map((standard) => (
-          <div
-            key={standard.name}
-            className="rounded-lg border border-[#dfe6e2] bg-white p-6"
-          >
-            <DatabaseZap className="size-6 text-[#12806a]" />
-            <h3 className="mt-6 text-xl font-semibold text-gray-950">
-              {standard.name}
-            </h3>
-            <p className="mt-3 text-sm/6 text-gray-600">
-              {standard.description}
-            </p>
-          </div>
-        ))}
-      </div>
-    </Container>
-  )
-}
-
-function ArchitectureSection() {
-  return (
-    <div className="bg-[#f7f9f6] py-24">
-      <Container>
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-          <div>
-            <Subheading>Architecture principles</Subheading>
-            <Heading as="h2" className="mt-2">
-              Modular workflows on a shared clinical data foundation.
-            </Heading>
-            <p className="mt-6 text-lg/7 text-gray-600">
-              CARE avoids treating interoperability as a later integration
-              project. The platform uses structured resources, configurable
-              forms, terminology, and APIs so deployments can adapt locally
-              while preserving data reuse.
-            </p>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {architecture.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-lg border border-[#dfe6e2] bg-white p-6"
-              >
-                <item.icon className="size-6 text-[#12806a]" />
-                <h3 className="mt-6 text-lg font-semibold text-gray-950">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm/6 text-gray-600">
-                  {item.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </Container>
-    </div>
-  )
-}
-
-function DeploymentSection() {
-  return (
-    <Container className="py-24">
-      <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-start">
-        <div>
-          <Subheading>Sovereign deployment</Subheading>
-          <Heading as="h2" className="mt-2">
-            Health systems should be able to own their infrastructure and data.
-          </Heading>
-          <p className="mt-6 text-lg/7 text-gray-600">
-            CARE is self-hostable and cloud-agnostic. Governments and
-            institutions can run it in their own infrastructure, integrate with
-            national systems, and maintain local control over data and
-            operations.
-          </p>
-        </div>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {deployment.map((item) => (
-            <div
-              key={item}
-              className="rounded-lg border border-[#dfe6e2] bg-white p-5"
-            >
-              <CloudCog className="mb-4 size-5 text-[#12806a]" />
-              <p className="text-sm/6 font-semibold text-gray-900">{item}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </Container>
-  )
-}
-
-function AISection() {
-  return (
-    <div className="bg-[#052e24] py-24 text-white">
-      <Container>
-        <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-center">
-          <div>
-            <Subheading dark>AI-readiness</Subheading>
-            <Heading as="h2" dark className="mt-2">
-              AI works best when the underlying health record is structured,
-              traceable, and interoperable.
-            </Heading>
-            <p className="mt-6 text-lg/7 text-white/65">
-              OHC frames AI as assistive and human-in-the-loop. CARE can support
-              voice-native forms, documentation drafts, summarization, and
-              document understanding because workflows are connected to
-              structured data and audit trails.
-            </p>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {[
-              { title: 'AI draft flags', icon: BrainCircuit },
-              { title: 'Auditability', icon: ShieldCheck },
-              { title: 'Role-based access', icon: KeyRound },
-              { title: 'Structured clinical data', icon: DatabaseZap },
-            ].map((item) => (
-              <div
-                key={item.title}
-                className="rounded-lg border border-white/10 bg-white/5 p-6"
-              >
-                <item.icon className="size-6 text-lime-200" />
-                <h3 className="mt-6 text-lg font-semibold text-white">
-                  {item.title}
-                </h3>
-              </div>
-            ))}
-          </div>
-        </div>
-      </Container>
-    </div>
-  )
-}
-
 export default function StandardsArchitecture() {
   return (
-    <div className="overflow-hidden">
-      <Hero />
-      <main>
-        <StandardsSection />
-        <ArchitectureSection />
-        <DeploymentSection />
-        <AISection />
-      </main>
-      <Footer />
-    </div>
+    <main>
+      <PageHero
+        eyebrow="Standards & architecture"
+        title="Standards-first by design, not integration as an afterthought."
+        lead="CARE is a FHIR-aligned, open source core: configurable forms, terminology bindings, open APIs, runtime configuration, plugins, sovereign hosting and structured data that AI can work from."
+        actions={
+          <>
+            <ButtonLink href="/product/care-core" size="xl">
+              Explore CARE Core
+            </ButtonLink>
+            <ButtonLink
+              href="/about/security-compliance"
+              variant="outline"
+              size="xl"
+            >
+              Security & compliance
+            </ButtonLink>
+          </>
+        }
+      >
+        <ChipList
+          align="center"
+          items={['FHIR R5', 'SNOMED CT', 'LOINC', 'UCUM', 'ICD-10', 'ABDM']}
+        />
+      </PageHero>
+
+      <Section aria-labelledby="fhir-title">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <SectionHeader
+              titleId="fhir-title"
+              eyebrow="Data model"
+              title="A FHIR-aligned record, from the ground up."
+              lead="CARE 3.0 re-architected the platform around FHIR resources. Every workflow in CARE writes to the same structured, standards-shaped record, so data captured at the bedside can be exchanged, analysed and reused without a translation project."
+            />
+            <CheckList
+              className="mt-8"
+              items={[
+                'One shared record for every module and plugin',
+                'Coded answers bound to value sets',
+                'Amended answers keep the original on record',
+              ]}
+            />
+          </div>
+          <div className="lg:col-span-7">
+            <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
+              <table className="w-full text-left text-sm/6 sm:text-base/7">
+                <caption className="sr-only">
+                  How CARE concepts map to FHIR resources
+                </caption>
+                <thead className="bg-soft-background">
+                  <tr>
+                    <th
+                      scope="col"
+                      className="px-4 py-3 font-semibold text-foreground sm:px-6"
+                    >
+                      In CARE
+                    </th>
+                    <th
+                      scope="col"
+                      className="px-4 py-3 font-semibold text-foreground sm:px-6"
+                    >
+                      FHIR resource
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {fhirMap.map(([concept, resource]) => (
+                    <tr key={concept}>
+                      <th
+                        scope="row"
+                        className="px-4 py-3 align-top font-medium text-foreground sm:px-6"
+                      >
+                        {concept}
+                      </th>
+                      <td className="px-4 py-3 align-top font-mono text-xs/6 break-words text-primary-800 sm:px-6 sm:text-sm/7">
+                        {resource}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="muted" aria-labelledby="standards-title">
+        <SectionHeader
+          titleId="standards-title"
+          eyebrow="Standards layer"
+          title="CARE speaks the language of modern health systems."
+        />
+        <FeatureGrid columns={3} className="mt-12">
+          {standards.map((standard) => (
+            <FeatureCard
+              key={standard.name}
+              icon={DatabaseZap}
+              title={standard.name}
+            >
+              {standard.description}
+            </FeatureCard>
+          ))}
+        </FeatureGrid>
+      </Section>
+
+      <Section aria-labelledby="architecture-title">
+        <SectionHeader
+          titleId="architecture-title"
+          eyebrow="Architecture principles"
+          title="Modular workflows on a shared clinical data foundation."
+          lead="CARE doesn’t treat interoperability as a later integration project. Structured resources, configurable forms, terminology and APIs let deployments adapt locally while preserving data reuse."
+        />
+        <FeatureGrid columns={4} className="mt-12">
+          {architecture.map((item) => (
+            <FeatureCard key={item.title} icon={item.icon} title={item.title}>
+              {item.description}
+            </FeatureCard>
+          ))}
+        </FeatureGrid>
+        <div className="mt-12 grid gap-4 sm:gap-6 lg:grid-cols-2">
+          <div className="rounded-2xl border border-border bg-soft-background p-6 sm:p-8">
+            <h3 className="text-base/7 font-semibold text-foreground sm:text-lg/7">
+              Backend
+            </h3>
+            <ChipList
+              className="mt-4"
+              items={[
+                'Django',
+                'Django REST Framework',
+                'Celery',
+                'PostgreSQL',
+                'Redis',
+                'Object storage',
+              ]}
+            />
+          </div>
+          <div className="rounded-2xl border border-border bg-soft-background p-6 sm:p-8">
+            <h3 className="text-base/7 font-semibold text-foreground sm:text-lg/7">
+              Frontend
+            </h3>
+            <ChipList
+              className="mt-4"
+              items={[
+                'React',
+                'TypeScript',
+                'Vite',
+                'Module federation plugins',
+                'Type-checked routing',
+              ]}
+            />
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="muted" aria-labelledby="deploy-title">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <SectionHeader
+            className="lg:col-span-6"
+            titleId="deploy-title"
+            eyebrow="Deploy once, configure anywhere"
+            title="Health systems should own their infrastructure and data."
+            lead="CARE is self-hostable and cloud-agnostic. Governments and institutions run it in their own infrastructure, integrate it with national systems, and keep local control over data and operations."
+          />
+          <div className="space-y-6 lg:col-span-6">
+            <CheckList
+              items={[
+                'One build serves every state: settings load at runtime',
+                'Plugins are installed and configured at runtime from the App Store',
+                'Plugins can add slots and hide or replace core links per deployment',
+                'Forms, value sets, workspaces and print templates are configuration, not code',
+              ]}
+            />
+            <ChipList items={deployment} />
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="primary-dark" aria-labelledby="security-title">
+        <SectionHeader
+          titleId="security-title"
+          eyebrow="Secure by default"
+          title="Security that ships with the platform."
+          lead="CARE 3.1 tightened the defaults every deployment gets, from sign-in to error reporting."
+          actions={
+            <ButtonLink href="/about/security-compliance" variant="outline">
+              Security & compliance
+            </ButtonLink>
+          }
+        />
+        <FeatureGrid columns={3} className="mt-12">
+          {security.map((item) => (
+            <FeatureCard key={item.title} icon={item.icon} title={item.title}>
+              {item.description}
+            </FeatureCard>
+          ))}
+        </FeatureGrid>
+      </Section>
+
+      <Section aria-labelledby="ai-title">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <SectionHeader
+            className="lg:col-span-6"
+            titleId="ai-title"
+            eyebrow="AI-readiness"
+            title="AI works best on a structured, traceable, interoperable record."
+            lead="OHC frames AI as assistive and human-in-the-loop. CARE can support voice-filled forms, documentation drafts, summaries and document understanding because workflows are connected to structured data and audit trails."
+            actions={
+              <ButtonLink href="/product/care-ai" variant="outline">
+                Explore CARE AI
+              </ButtonLink>
+            }
+          />
+          <FeatureGrid columns={2} className="self-center lg:col-span-6">
+            <FeatureCard icon={BrainCircuit} title="AI drafts, flagged">
+              Generated content is a draft until a person accepts it.
+            </FeatureCard>
+            <FeatureCard icon={ShieldCheck} title="Auditability">
+              Who generated, edited and saved what, on the record.
+            </FeatureCard>
+            <FeatureCard icon={KeyRound} title="Role-based access">
+              AI sees only what the user’s role allows.
+            </FeatureCard>
+            <FeatureCard icon={DatabaseZap} title="Structured clinical data">
+              Coded, unit-aware data AI can read and write back.
+            </FeatureCard>
+          </FeatureGrid>
+        </div>
+      </Section>
+
+      <Section tone="muted" aria-labelledby="open-title">
+        <SectionHeader
+          titleId="open-title"
+          eyebrow="Open source"
+          title="MIT licensed. Built in the open."
+          lead="CARE is a verified Digital Public Good. Anyone can read, run, modify and redistribute it, and every change is reviewed in public."
+          actions={
+            <>
+              <ButtonLink href="https://github.com/ohcnetwork/care_fe" external>
+                CARE on GitHub
+              </ButtonLink>
+              <ButtonLink href="/developers" variant="outline">
+                Developer docs
+              </ButtonLink>
+            </>
+          }
+        />
+        <StatBand
+          className="mt-12"
+          stats={[
+            { value: 'MIT', label: 'Open source licence' },
+            { value: '1,491', label: 'Contributors over six years' },
+            { value: '16', label: 'Live deployments' },
+            { value: '193M', label: 'People covered' },
+          ]}
+        />
+        <Muted className="mt-6">
+          Sources: contributors.ohc.network and metrics.ohc.network, 3 December
+          2026.
+        </Muted>
+      </Section>
+
+      <CtaBand
+        title="Build on an open, standards-aligned core."
+        lead="Talk to us about deploying CARE in your infrastructure, or start building a plugin today."
+        primary={{ href: '/contact', label: 'Talk to us' }}
+        secondary={{ href: '/build-on-care', label: 'Build on CARE' }}
+      />
+    </main>
   )
 }
