@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="7.2 3.9 17.6 29.1" width="176" height="291" fill="none">
+  <!-- Sprig geometry from https://careui.ohc.network/care-ui-logo-mark.svg -->
+  <defs>
+    <linearGradient id="sprig" x1="12" y1="5" x2="20" y2="32" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b6ffe0"/>
+      <stop offset=".45" stop-color="#41dda0"/>
+      <stop offset="1" stop-color="#108161"/>
+    </linearGradient>
+    <linearGradient id="facet" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="white" stop-opacity=".44"/>
+      <stop offset=".48" stop-color="white" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#004b39" stop-opacity=".32"/>
+    </linearGradient>
+    <linearGradient id="rim" x1=".14" y1="0" x2=".75" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#eafff1" stop-opacity=".76"/>
+      <stop offset=".5" stop-color="#bdffe2" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#004f46" stop-opacity=".6"/>
+    </linearGradient>
+    <path id="top" d="M14.4517 6.50804C14.4517 5.66007 15.1391 4.97266 15.987 4.97266V4.97266C16.835 4.97266 17.5224 5.66007 17.5224 6.50804V8.04343H14.4517V6.50804Z"/>
+    <path id="upper-left" d="M11.3818 9.99365C11.3818 8.92117 12.2512 8.05176 13.3237 8.05176H14.4526V11.1225H11.3818V9.99365Z"/>
+    <path id="upper-right" d="M17.5239 11.1162L17.5239 8.04117V8.04117C18.5813 8.04117 19.11 8.04117 19.5162 8.24157C19.8994 8.4306 20.2096 8.74074 20.3986 9.12392C20.599 9.53012 20.599 10.0588 20.599 11.1162V11.1162L17.5239 11.1162Z"/>
+    <path id="left-tip" d="M8.31055 12.6565C8.31055 11.8085 8.99796 11.1211 9.84593 11.1211H11.3813V14.1919H9.84593C8.99796 14.1919 8.31055 13.5044 8.31055 12.6565V12.6565Z"/>
+    <path id="right-tip" d="M20.6001 14.1904L20.6001 11.1154L22.1376 11.1154C22.9868 11.1154 23.6752 11.8038 23.6752 12.6529V12.6529C23.6752 13.5021 22.9868 14.1904 22.1376 14.1904L20.6001 14.1904Z"/>
+    <path id="lower-left" d="M11.3789 14.1934H14.4497V17.2641H13.3208C12.2483 17.2641 11.3789 16.3947 11.3789 15.3222V14.1934Z"/>
+    <path id="lower-right" d="M20.6035 14.1875V14.1875C20.6035 15.2449 20.6035 15.7736 20.4031 16.1798C20.2141 16.563 19.904 16.8731 19.5208 17.0621C19.1146 17.2625 18.5859 17.2625 17.5285 17.2625V17.2625L17.5285 14.1875L20.6035 14.1875Z"/>
+    <path id="lower-petal" d="M17.5269 17.2617L17.5269 18.7992C17.5269 19.6484 16.8385 20.3368 15.9893 20.3368V20.3368C15.1402 20.3368 14.4518 19.6484 14.4518 18.7992L14.4518 17.2617L17.5269 17.2617Z"/>
+    <path id="stem" d="M11.3896 23.0527H14.457V21.5234H17.5322V26.1357H20.6064V27.2686C20.6064 28.341 19.7375 29.21 18.665 29.21H17.5322V31.95H14.457V26.127C13.4043 26.127 12.877 26.1267 12.4717 25.9268C12.0887 25.7378 11.7789 25.4279 11.5898 25.0449C11.3895 24.6388 11.3887 24.1099 11.3887 23.0527H9.85254C9.0035 23.0527 8.31463 22.3646 8.31445 21.5156C8.31445 20.6665 9.00339 19.9775 9.85254 19.9775H11.3896V23.0527ZM22.1445 23.0615C22.9936 23.0615 23.6825 23.7496 23.6826 24.5986C23.6826 25.4478 22.9937 26.1367 22.1445 26.1367H20.6074V23.0615H22.1445Z"/>
+    <clipPath id="stem-clip"><use href="#stem"/></clipPath>
+  </defs>
+  <g fill="url(#sprig)">
+    <use href="#top"/>
+    <use href="#upper-left"/>
+    <use href="#upper-right"/>
+    <use href="#left-tip"/>
+    <use href="#right-tip"/>
+    <use href="#lower-left"/>
+    <use href="#lower-right"/>
+    <use href="#lower-petal"/>
+    <use href="#stem"/>
+  </g>
+  <g clip-path="url(#stem-clip)">
+    <path d="M8.3 19.96h3.1v3.1H8.3z" fill="#7ce6b3"/>
+    <path d="M11.39 23.05h3.07v3.09h-3.07z" fill="#35ae88"/>
+    <path d="M20.60 23.05h3.1v3.1h-3.1z" fill="#49c78e"/>
+    <path d="M17.53 26.13h3.08v3.08h-3.08z" fill="#288d6b"/>
+    <path d="M14.46 21.52h3.07v10.43l-3.07-1.32z" fill="url(#facet)" opacity=".82"/>
+  </g>
+  <g fill="url(#facet)" stroke="url(#rim)" stroke-width=".045" stroke-linejoin="round">
+    <use href="#top"/>
+    <use href="#upper-left"/>
+    <use href="#upper-right"/>
+    <use href="#left-tip"/>
+    <use href="#right-tip"/>
+    <use href="#lower-left"/>
+    <use href="#lower-right"/>
+    <use href="#lower-petal"/>
+    <use href="#stem"/>
+  </g>
+</svg>
