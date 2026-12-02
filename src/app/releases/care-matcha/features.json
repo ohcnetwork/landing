@@ -1,0 +1,637 @@
+[
+  {
+    "title": "One-screen patient admission",
+    "category": "Clinical care",
+    "summary": "Admit a patient, assign a bed and choose a care team and billing account on one form."
+  },
+  {
+    "title": "Questionnaire Studio",
+    "category": "Questionnaires and forms",
+    "summary": "Build clinical forms visually, add conditions and nested questions, and preview the result as you work."
+  },
+  {
+    "title": "Workspace Studio",
+    "category": "Clinical care",
+    "summary": "Arrange clinical widgets into a department’s encounter screen, set visibility rules and preview the layout."
+  },
+  {
+    "title": "Live bed board",
+    "category": "Clinical care",
+    "summary": "See occupied, vacant and reserved beds by ward, inspect the current occupant or assign a patient to a free bed."
+  },
+  {
+    "title": "Clinical alerts in the encounter",
+    "category": "Clinical care",
+    "summary": "Record a clinical issue and its severity. Linked prescriptions and referrals display the alert and its resolution."
+  },
+  {
+    "title": "Batch specimen collection",
+    "category": "Diagnostics",
+    "summary": "Collect specimens for several requests together and review the specimens, charges and results on the request page."
+  },
+  {
+    "title": "Referrals between care teams",
+    "category": "Clinical care",
+    "summary": "Share selected patient records with a receiving team, discuss the referral and link an appointment."
+  },
+  {
+    "title": "First-expiry-first-out dispensing",
+    "category": "Pharmacy",
+    "summary": "The dispensing form selects the batch with the earliest expiry first."
+  },
+  {
+    "title": "Global patient search",
+    "category": "Platform and navigation",
+    "summary": "Use a keyboard shortcut to find a patient by phone number, identifier or barcode from anywhere in Care."
+  },
+  {
+    "title": "Combined encounter search",
+    "category": "Clinical care",
+    "summary": "Search encounters by patient, phone number or identifier, then narrow the list by encounter class or date."
+  },
+  {
+    "title": "Order tests by category",
+    "category": "Diagnostics",
+    "summary": "Browse the lab and imaging test tree and select several tests in one order."
+  },
+  {
+    "title": "Review pending orders",
+    "category": "Diagnostics",
+    "summary": "See the encounter’s pending tests and cancel a pending order while placing new requests."
+  },
+  {
+    "title": "Amend a submitted form",
+    "category": "Questionnaires and forms",
+    "summary": "Reopen an existing questionnaire response, correct the answers and resubmit it."
+  },
+  {
+    "title": "Reuse a previous response",
+    "category": "Questionnaires and forms",
+    "summary": "Copy answers from the patient’s last response to the same form and update what has changed."
+  },
+  {
+    "title": "Text templates for forms",
+    "category": "Questionnaires and forms",
+    "summary": "Form authors can attach reusable text to a question for clinicians to insert and edit."
+  },
+  {
+    "title": "Filter form responses by date",
+    "category": "Questionnaires and forms",
+    "summary": "Narrow an encounter’s responses or the patient’s form history to a date range."
+  },
+  {
+    "title": "Body sites on symptoms and diagnoses",
+    "category": "Clinical care",
+    "summary": "Choose a body site when entering a symptom or diagnosis and see it in the clinical record."
+  },
+  {
+    "title": "Medication views",
+    "category": "Pharmacy",
+    "summary": "Find active medicines, prescriptions, medication statements and dispensing history in dedicated views."
+  },
+  {
+    "title": "Renew a past prescription",
+    "category": "Pharmacy",
+    "summary": "A prescription renewed from an earlier order starts with today’s date and an active status."
+  },
+  {
+    "title": "Medication administration records",
+    "category": "Pharmacy",
+    "summary": "Record the amount given and see the last administered dose, excluding refusals and cancellations."
+  },
+  {
+    "title": "Prescription print shortcut",
+    "category": "Printing and reports",
+    "summary": "Press P in the prescription view to print."
+  },
+  {
+    "title": "Batch-print diagnostic reports",
+    "category": "Printing and reports",
+    "summary": "Select several diagnostic reports from an encounter and print them together."
+  },
+  {
+    "title": "Manage print templates",
+    "category": "Printing and reports",
+    "summary": "Facility administrators can manage templates by document type and use tables that fit their content."
+  },
+  {
+    "title": "Reports for patients and accounts",
+    "category": "Printing and reports",
+    "summary": "Generate a report from a template for a patient, encounter or billing account."
+  },
+  {
+    "title": "Invoice notes on printouts",
+    "category": "Billing",
+    "summary": "Notes added to an invoice appear on the printed copy."
+  },
+  {
+    "title": "Appointments that open the right form",
+    "category": "Scheduling",
+    "summary": "Starting an appointment applies its schedule defaults and opens the associated encounter form."
+  },
+  {
+    "title": "Upcoming visits in the slot picker",
+    "category": "Scheduling",
+    "summary": "See a patient’s upcoming appointments while choosing a new time slot."
+  },
+  {
+    "title": "Complete an encounter from the list",
+    "category": "Clinical care",
+    "summary": "Close a visit from its patient card or encounter list, or use the keyboard shortcut."
+  },
+  {
+    "title": "Searchable ward navigation",
+    "category": "Facility administration",
+    "summary": "Find a ward using a searchable location tree shared by the bed board and location settings."
+  },
+  {
+    "title": "Pin external links",
+    "category": "Platform and navigation",
+    "summary": "Add a frequently used website directly to the quick links on a facility’s overview."
+  },
+  {
+    "title": "Search products by alternate name",
+    "category": "Inventory and supply",
+    "summary": "Find drugs and supplies by another name in pharmacy and inventory pickers, and tag catalogue entries."
+  },
+  {
+    "title": "Staff roles and departments",
+    "category": "Facility administration",
+    "summary": "See each staff member’s role in the user list and search their departments when editing an assignment."
+  },
+  {
+    "title": "Custom sidebar navigation",
+    "category": "Platform and navigation",
+    "summary": "Care plugins can hide built-in links to tailor the sidebar to a deployment."
+  },
+  {
+    "title": "Remembered scroll position",
+    "category": "Platform and navigation",
+    "summary": "Return to the same place in a list when navigating back."
+  },
+  {
+    "title": "Superuser-only administration",
+    "category": "Facility administration",
+    "summary": "Only superusers can open administrative pages, including those added by plugins."
+  },
+  {
+    "title": "Mobile drawers and keyboards",
+    "category": "Mobile and accessibility",
+    "summary": "Drawers adjust around the on-screen keyboard, keeping mobile forms and filters in view."
+  },
+  {
+    "title": "Location settings",
+    "category": "Facility administration",
+    "summary": "Browse locations and update their details and management settings from a list-and-detail view."
+  },
+  {
+    "title": "PDF printouts",
+    "category": "Printing and reports",
+    "summary": "Generate invoices, receipts, appointment slips, diagnostic reports and other documents from templates with embedded fonts."
+  },
+  {
+    "title": "Patient files and reports",
+    "category": "Clinical care",
+    "summary": "Find files and reports with improved filters, see which items are archived and add files from the record."
+  },
+  {
+    "title": "Manage staff responsibilities",
+    "category": "Facility administration",
+    "summary": "Create responsibilities and edit the connections between roles and organisations in one place."
+  },
+  {
+    "title": "Department hierarchy picker",
+    "category": "Facility administration",
+    "summary": "Search or browse the facility’s department tree when assigning an encounter, device, questionnaire or workspace."
+  },
+  {
+    "title": "Default encounter type by schedule",
+    "category": "Scheduling",
+    "summary": "Set the expected encounter type on a schedule so it is filled in for new appointments."
+  },
+  {
+    "title": "Appointment token cancellation",
+    "category": "Scheduling",
+    "summary": "Review a token’s status and cancel it from the appointment card when your role permits."
+  },
+  {
+    "title": "Keyboard-friendly date ranges",
+    "category": "Platform and navigation",
+    "summary": "Type a date range or select dates from a calendar when filtering records and setting schedule validity."
+  },
+  {
+    "title": "Move payments and charges",
+    "category": "Billing",
+    "summary": "Authorised billing staff can move a charge or payment to another patient account."
+  },
+  {
+    "title": "Specimen collection definitions",
+    "category": "Diagnostics",
+    "summary": "Specify containers and handling instructions in the definition that staff use to collect specimens."
+  },
+  {
+    "title": "Favourite forms by context",
+    "category": "Questionnaires and forms",
+    "summary": "The encounter’s quick actions show favourite forms for the current context."
+  },
+  {
+    "title": "Conditional questions",
+    "category": "Questionnaires and forms",
+    "summary": "Choose a trigger answer from a dropdown to control when a question appears."
+  },
+  {
+    "title": "Outstanding order status",
+    "category": "Clinical care",
+    "summary": "See the recorded status next to each outstanding order in an encounter workspace."
+  },
+  {
+    "title": "Runtime configuration",
+    "category": "Platform and navigation",
+    "summary": "Configure a prebuilt Care deployment through its environment without rebuilding the application."
+  },
+  {
+    "title": "Host plugins alongside Care",
+    "category": "Platform and navigation",
+    "summary": "Plugins can use relative addresses so a facility can serve them from the same host as Care."
+  },
+  {
+    "title": "History-aware navigation",
+    "category": "Platform and navigation",
+    "summary": "Back buttons follow browser history, and links retain validated list filters and searches."
+  },
+  {
+    "title": "Inventory access by location",
+    "category": "Inventory and supply",
+    "summary": "Locations configured without inventory cannot open the inventory and pharmacy pages."
+  },
+  {
+    "title": "Clear a patient identifier",
+    "category": "Patient registration",
+    "summary": "Remove an existing identifier value while editing the patient record."
+  },
+  {
+    "title": "Mobile workspace hints",
+    "category": "Mobile and accessibility",
+    "summary": "Read workspace hints and review service requests in a layout adjusted for smaller screens."
+  },
+  {
+    "title": "Mobile clinical coding",
+    "category": "Mobile and accessibility",
+    "summary": "Coding actions fit on smaller screens and the response search has a clearer focus indicator."
+  },
+  {
+    "title": "Full-screen encounters",
+    "category": "Clinical care",
+    "summary": "Give the encounter the full screen during a consult, with appointment actions below the patient header."
+  },
+  {
+    "title": "Procedure and referral shortcuts",
+    "category": "Clinical care",
+    "summary": "Record a procedure or start a referral with keyboard shortcuts from the encounter."
+  },
+  {
+    "title": "Discharge disposition",
+    "category": "Clinical care",
+    "summary": "See the patient’s discharge disposition alongside other discharge details in the encounter summary."
+  },
+  {
+    "title": "Procedure questions",
+    "category": "Questionnaires and forms",
+    "summary": "Capture a procedure’s code, status, timing and performer from a clinical form."
+  },
+  {
+    "title": "Find forms by subject",
+    "category": "Questionnaires and forms",
+    "summary": "Filter the questionnaire list to forms for a patient, encounter, referral or another subject."
+  },
+  {
+    "title": "Feedback on form actions",
+    "category": "Questionnaires and forms",
+    "summary": "See the outcome of automated actions after submitting a form and confirm before removing a rule."
+  },
+  {
+    "title": "Drawer-based selection",
+    "category": "Mobile and accessibility",
+    "summary": "Select tags, charge definitions and other records in consistent drawers that also fit smaller screens."
+  },
+  {
+    "title": "Default departments and care teams",
+    "category": "Scheduling",
+    "summary": "Starting a visit from an appointment can fill in the department and add the schedule’s care team."
+  },
+  {
+    "title": "Queue token categories",
+    "category": "Scheduling",
+    "summary": "Group token categories by practitioner, location or service, set a default and preview the token shorthand."
+  },
+  {
+    "title": "Filter accounts by encounter class",
+    "category": "Billing",
+    "summary": "Show billing accounts for a particular encounter class, such as inpatient or outpatient."
+  },
+  {
+    "title": "Closing a settled account",
+    "category": "Billing",
+    "summary": "A settled account defaults to “completed” as its closing reason."
+  },
+  {
+    "title": "Location-aware supply workflows",
+    "category": "Inventory and supply",
+    "summary": "Show the relevant inventory tabs and filter ordering and delivery locations by how they handle stock."
+  },
+  {
+    "title": "Batch-print prescriptions",
+    "category": "Printing and reports",
+    "summary": "Print several prescriptions together from the pharmacy queue, dispensing view or prescription preview."
+  },
+  {
+    "title": "Consistent print headers",
+    "category": "Printing and reports",
+    "summary": "Patient details appear in the same header across clinical and billing print previews."
+  },
+  {
+    "title": "Visible tag expiry",
+    "category": "Facility administration",
+    "summary": "Set expiry intervals for patient and encounter tags and see when an assigned tag expires."
+  },
+  {
+    "title": "Facility overview",
+    "category": "Facility administration",
+    "summary": "Reach appointments, encounters, services and custom shortcuts from the facility home page."
+  },
+  {
+    "title": "Facility settings",
+    "category": "Facility administration",
+    "summary": "Manage the facility’s details, image and common actions in a refreshed settings page."
+  },
+  {
+    "title": "Organisation directories",
+    "category": "Facility administration",
+    "summary": "Search an organisation’s facilities and open users and patients from their directory tables."
+  },
+  {
+    "title": "Staff profile editor",
+    "category": "Facility administration",
+    "summary": "Edit languages and qualifications on a staff member’s profile while retaining credential history."
+  },
+  {
+    "title": "Staff and patient sign-in",
+    "category": "Platform and navigation",
+    "summary": "Separate staff and patient sign-in forms and a refreshed password recovery flow welcome people into Care."
+  },
+  {
+    "title": "User dashboard",
+    "category": "Platform and navigation",
+    "summary": "The updated dashboard brings users back into Care after sign-in."
+  },
+  {
+    "title": "Preferred encounter list",
+    "category": "Platform and navigation",
+    "summary": "Choose an encounter type from the sidebar and save your preferred list to your account."
+  },
+  {
+    "title": "Persistent encounter tabs",
+    "category": "Platform and navigation",
+    "summary": "Switch tabs while keeping patient and encounter pages in place, with standard navigation links throughout."
+  },
+  {
+    "title": "Workspace layout and sidebar",
+    "category": "Platform and navigation",
+    "summary": "Pages scroll within the layout, with aligned header actions and a sidebar that adapts to the theme."
+  },
+  {
+    "title": "Care loading indicator",
+    "category": "Platform and navigation",
+    "summary": "See a Care animation while the application starts."
+  },
+  {
+    "title": "Extend supply delivery forms",
+    "category": "Platform and navigation",
+    "summary": "Plugins can add actions to the form staff use to enter a supply delivery."
+  },
+  {
+    "title": "High-contrast keyboard focus",
+    "category": "Mobile and accessibility",
+    "summary": "A stronger focus outline makes keyboard navigation easier to follow in light and colour-blind themes."
+  },
+  {
+    "title": "Questionnaire Actions",
+    "category": "Questionnaires and forms",
+    "summary": "Attach conditional actions to a form, such as tagging a record when a response is submitted."
+  },
+  {
+    "title": "Form filling with saved drafts",
+    "category": "Questionnaires and forms",
+    "summary": "Resume a saved response, fill repeating groups and review validation messages before submitting."
+  },
+  {
+    "title": "Build facility-specific value sets",
+    "category": "Questionnaires and forms",
+    "summary": "Combine terminology lists, preview the resulting codes and choose a facility’s preferred variant."
+  },
+  {
+    "title": "Forms for facilities, locations and devices",
+    "category": "Questionnaires and forms",
+    "summary": "Complete a ward checklist or equipment form and browse the responses by author role."
+  },
+  {
+    "title": "Switch encounter workspaces",
+    "category": "Platform and navigation",
+    "summary": "Choose between workspaces with different combinations of vitals, responses, service requests and plugin widgets."
+  },
+  {
+    "title": "Consistent workspace navigation",
+    "category": "Platform and navigation",
+    "summary": "Use the same navigation and page headers when switching facilities, locations, services and patients."
+  },
+  {
+    "title": "Encounter summary",
+    "category": "Clinical care",
+    "summary": "Find the care team, locations, billing account, discharge summary and reports in the reorganised encounter overview."
+  },
+  {
+    "title": "Immunization policy templates",
+    "category": "Clinical care",
+    "summary": "Create reusable vaccination schedules with vaccine groups, doses and intervals."
+  },
+  {
+    "title": "Patient immunization schedules",
+    "category": "Clinical care",
+    "summary": "Apply a policy, review due and overdue doses, and record vaccinations given, historical or missed."
+  },
+  {
+    "title": "Personal accessibility settings",
+    "category": "Mobile and accessibility",
+    "summary": "Choose a colour-blind-friendly palette, larger text, higher contrast or reduced motion and save those preferences."
+  },
+  {
+    "title": "Mobile command palette",
+    "category": "Mobile and accessibility",
+    "summary": "Use clearer shortcut dialogs and focus indicators when navigating encounter commands on mobile."
+  },
+  {
+    "title": "Multiple reports on one request",
+    "category": "Diagnostics",
+    "summary": "Create, review and print several diagnostic reports for one lab or imaging request."
+  },
+  {
+    "title": "Guided diagnostic workflow",
+    "category": "Diagnostics",
+    "summary": "Move from specimen collection through processing to reporting with actions for each step."
+  },
+  {
+    "title": "One-step pharmacy billing",
+    "category": "Billing",
+    "summary": "Issue an invoice and move straight into payment collection while tracking the dispense order’s payment status."
+  },
+  {
+    "title": "Supply delivery entry",
+    "category": "Inventory and supply",
+    "summary": "Select items by checkbox, edit draft delivery lines and see extension fields in their own columns."
+  },
+  {
+    "title": "Stock usage by location",
+    "category": "Inventory and supply",
+    "summary": "Classify locations by how they manage stock, including storage, consumption, supply and adjustments."
+  },
+  {
+    "title": "Find locations with beds",
+    "category": "Facility administration",
+    "summary": "Filter locations to those with beds or child locations when searching or choosing a location."
+  },
+  {
+    "title": "Facility service search",
+    "category": "Facility administration",
+    "summary": "Search the facility’s service list to find the service you need."
+  },
+  {
+    "title": "Referral destinations and intake",
+    "category": "Clinical care",
+    "summary": "Configure which teams or external organisations accept referrals, including their intake forms and assigned care teams."
+  },
+  {
+    "title": "Immunization dose details",
+    "category": "Clinical care",
+    "summary": "Record the product, dose, route and site of vaccination and track the dates recommended for the patient’s next doses."
+  },
+  {
+    "title": "Structured procedure records",
+    "category": "Clinical care",
+    "summary": "Save the procedure code, site, timing, outcome and notes as a clinical record on the encounter."
+  },
+  {
+    "title": "Mitigations for clinical issues",
+    "category": "Clinical care",
+    "summary": "Link a safety issue to the affected records and document the measures taken to address it."
+  },
+  {
+    "title": "Context-aware questionnaire rules",
+    "category": "Questionnaires and forms",
+    "summary": "Use patient or encounter details to set priority, display a message or tag a record on submission."
+  },
+  {
+    "title": "Permissions for operational forms",
+    "category": "Questionnaires and forms",
+    "summary": "Store responses and observations against a facility, location or device with permissions for that subject."
+  },
+  {
+    "title": "Versioned questionnaires",
+    "category": "Questionnaires and forms",
+    "summary": "Track form revisions and give facilities, organisations or individual users ownership of a questionnaire."
+  },
+  {
+    "title": "Preferred terminology lists",
+    "category": "Questionnaires and forms",
+    "summary": "Inherit a parent value set and save a preferred list for a facility or user."
+  },
+  {
+    "title": "Shared workspace templates",
+    "category": "Platform and navigation",
+    "summary": "Define templates for a facility or organisation and control which teams can access them."
+  },
+  {
+    "title": "Automatic tag removal",
+    "category": "Facility administration",
+    "summary": "Set a rule to remove expired tags automatically, with the option to allow staff to change the expiry."
+  },
+  {
+    "title": "Bed and location data",
+    "category": "Facility administration",
+    "summary": "Record which locations contain beds or child locations, and organise them using tags."
+  },
+  {
+    "title": "Custom fields on schedules and encounters",
+    "category": "Platform and navigation",
+    "summary": "Plugins can attach deployment-specific information to schedules and encounters."
+  },
+  {
+    "title": "Questionnaires linked to schedules",
+    "category": "Scheduling",
+    "summary": "Attach a questionnaire to a schedule so staff can open it directly from the booking workflow."
+  },
+  {
+    "title": "Staff languages and qualifications",
+    "category": "Facility administration",
+    "summary": "Store the languages a staff member uses and their professional qualifications as structured profile information."
+  },
+  {
+    "title": "Dedicated referral conversations",
+    "category": "Clinical care",
+    "summary": "Keep the discussion on a referral separate from notes on the patient."
+  },
+  {
+    "title": "Structured body sites",
+    "category": "Clinical care",
+    "summary": "Store the affected body site on a diagnosis or symptom record."
+  },
+  {
+    "title": "Product catalogue tags",
+    "category": "Inventory and supply",
+    "summary": "Group drugs and consumables using tags and filter the catalogue by tag."
+  },
+  {
+    "title": "Pharmacy order updates",
+    "category": "Pharmacy",
+    "summary": "Cancel a delivery order and handle return invoices while protecting billing records during dispensing."
+  },
+  {
+    "title": "Find deliveries by product",
+    "category": "Inventory and supply",
+    "summary": "Filter supply deliveries by the product supplied, with updated permissions on supply and request orders."
+  },
+  {
+    "title": "Charge validation before invoicing",
+    "category": "Billing",
+    "summary": "Edit and validate charges before issuing an invoice and calculate the account’s gross total from its invoices."
+  },
+  {
+    "title": "Closed-account safeguards",
+    "category": "Billing",
+    "summary": "Filter billing accounts and prevent charges from being transferred into a closed account."
+  },
+  {
+    "title": "Zero-rate GST",
+    "category": "Billing",
+    "summary": "Use the built-in 0% GST code when configuring taxes."
+  },
+  {
+    "title": "Clinical record filters",
+    "category": "Diagnostics",
+    "summary": "Filter service requests by facility or patient, diagnostic reports by request, and observations by status."
+  },
+  {
+    "title": "More fields for report templates",
+    "category": "Printing and reports",
+    "summary": "Include prescription tags and encounter audit data in reports built from templates."
+  },
+  {
+    "title": "Trusted report assets",
+    "category": "Printing and reports",
+    "summary": "Report templates load images, styles and fonts from trusted sources."
+  },
+  {
+    "title": "Facility service accounts",
+    "category": "Facility administration",
+    "summary": "Filter the facility’s user list to service accounts and use longer addresses for facility pages."
+  }
+]
