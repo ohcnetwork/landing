@@ -5,7 +5,6 @@ import {
   BadgeCheck,
   Boxes,
   Building2,
-  CalendarDays,
   FlaskConical,
   HeartPulse,
   Hospital,
@@ -167,15 +166,6 @@ const openness = [
 ]
 
 const standards = ['FHIR R5', 'SNOMED CT', 'LOINC', 'UCUM', 'ICD-10', 'ABDM']
-
-const agenda = [
-  'Clinical care',
-  'Forms that act',
-  'Workspaces',
-  'Operations',
-  'Plugins',
-  'CARE AI',
-]
 
 const releaseNumbers = [
   { value: '127', label: 'features' },
@@ -450,15 +440,15 @@ export default function Home() {
 
       {/* 7. Latest release */}
       <Section tone="muted" aria-labelledby="release-title">
-        <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
-          <article className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-xs lg:col-span-7">
-            <div className="border-b border-border bg-muted p-1.5 sm:p-2">
+        <div>
+          <article className="grid overflow-hidden rounded-2xl border border-border bg-card shadow-xs lg:grid-cols-12">
+            <div className="flex items-center border-b border-border bg-muted p-1.5 sm:p-2 lg:col-span-7 lg:border-r lg:border-b-0">
               <DemoClip
                 slug="bed-board"
                 label="The CARE 3.1 bed board showing occupied, vacant and reserved beds across wards"
               />
             </div>
-            <div className="flex flex-1 flex-col p-6 sm:p-8">
+            <div className="flex flex-col justify-center p-6 sm:p-8 lg:col-span-5 lg:p-10">
               <Eyebrow>Latest release · CARE 3.1</Eyebrow>
               <SubsectionTitle
                 as="h2"
@@ -487,54 +477,14 @@ export default function Home() {
                 <ButtonLink href={release} size="lg">
                   See what&apos;s new
                 </ButtonLink>
-                <ButtonLink href="/releases" variant="outline" size="lg">
+                <ButtonLink href={keynote} external variant="outline" size="lg">
+                  Keynote
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </ButtonLink>
+                <ButtonLink href="/releases" variant="ghost" size="lg">
                   All releases
                 </ButtonLink>
               </div>
-            </div>
-          </article>
-          <article className="flex flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-xs sm:p-8 lg:col-span-5">
-            <div>
-              <div className="flex size-10 items-center justify-center rounded-lg bg-primary-50 text-primary-800 ring-1 ring-primary-100 ring-inset">
-                <CalendarDays
-                  className="size-5"
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                />
-              </div>
-              <Eyebrow className="mt-6">Demo Day</Eyebrow>
-              <SubsectionTitle className="mt-2">
-                Watch CARE 3.1 follow one patient from the front desk to
-                discharge
-              </SubsectionTitle>
-              <p className="mt-3 text-base/7 text-muted-foreground">
-                <time dateTime="2026-12-03T15:00:00+05:30">
-                  3 December 2026 · 3:00 PM IST
-                </time>
-                , live on Zoom, in six chapters.
-              </p>
-              <ol className="mt-6 divide-y divide-border border-y border-border">
-                {agenda.map((item, index) => (
-                  <li
-                    key={item}
-                    className="flex items-center gap-4 py-3 text-sm/6 font-medium text-foreground sm:text-base/7"
-                  >
-                    <span className="w-6 font-mono text-xs text-muted-foreground tabular-nums">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    {item}
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:flex-col xl:flex-row">
-              <ButtonLink href="/events/3.1-demo" size="lg">
-                Demo Day
-              </ButtonLink>
-              <ButtonLink href={keynote} external variant="outline" size="lg">
-                Keynote deck
-                <ArrowUpRight className="size-4" aria-hidden="true" />
-              </ButtonLink>
             </div>
           </article>
         </div>
