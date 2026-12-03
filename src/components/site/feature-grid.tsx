@@ -28,6 +28,7 @@ export function FeatureGrid({
 }) {
   return (
     <div
+      data-reveal-children=""
       className={cn(
         'grid grid-cols-1 gap-4 sm:gap-6',
         columnClass[columns],
@@ -68,14 +69,15 @@ export function FeatureCard({
   return (
     <div
       className={cn(
-        'group/feature relative flex flex-col rounded-xl border border-border bg-card p-6 text-card-foreground shadow-xs transition-colors',
+        'group/feature relative flex flex-col overflow-hidden rounded-xl border border-border bg-card p-6 text-card-foreground shadow-xs transition duration-300 dark:shadow-none',
+        'before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-linear-to-r before:from-transparent before:via-primary-400/50 before:to-transparent before:opacity-0 before:transition-opacity hover:before:opacity-100',
         href &&
-          'hover:border-primary-300 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-indigo-500',
+          'hover:-translate-y-1 hover:border-primary-300 hover:shadow-xl hover:shadow-primary-950/8 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-indigo-500 dark:hover:border-primary-400/40 dark:hover:shadow-primary-500/10',
         className,
       )}
     >
       {Icon && (
-        <div className="mb-5 flex size-10 items-center justify-center rounded-lg bg-primary-50 text-primary-800 ring-1 ring-primary-100 ring-inset in-data-[tone=primary-dark]:bg-primary-900 in-data-[tone=primary-dark]:text-primary-200 in-data-[tone=primary-dark]:ring-primary-800">
+        <div className="mb-5 flex size-11 items-center justify-center rounded-xl bg-linear-to-br from-primary-50 to-primary-100 text-primary-800 ring-1 ring-primary-200/60 ring-inset in-data-[tone=primary-dark]:from-primary-900 in-data-[tone=primary-dark]:to-primary-800 in-data-[tone=primary-dark]:text-primary-200 in-data-[tone=primary-dark]:ring-primary-700 dark:from-primary-400/20 dark:to-primary-500/5 dark:text-primary-300 dark:ring-primary-400/25">
           <Icon className="size-5" strokeWidth={1.75} aria-hidden="true" />
         </div>
       )}

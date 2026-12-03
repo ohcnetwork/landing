@@ -1,4 +1,5 @@
 // Shared site kit. See ./README.md.
+export { Backdrop } from './backdrop'
 export { ButtonLink } from './button-link'
 export { Container } from './container'
 export { CtaBand, type CtaAction } from './cta-band'

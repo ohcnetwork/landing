@@ -6,14 +6,16 @@ import {
   SectionTitle,
 } from '@/components/ui/typography'
 import { cn } from '@/lib/utils'
+import { Backdrop } from './backdrop'
 import { Container } from './container'
 
-export type SectionTone = 'default' | 'muted' | 'primary-dark'
+export type SectionTone = 'default' | 'muted' | 'primary-dark' | 'ink'
 
 const toneClass: Record<SectionTone, string> = {
   default: 'bg-background text-foreground',
   muted: 'border-y border-border bg-soft-background text-foreground',
   'primary-dark': 'tone-primary-dark bg-background text-foreground',
+  ink: 'dark tone-ink bg-background text-foreground',
 }
 
 const spacingClass = {
@@ -28,7 +30,9 @@ const spacingClass = {
  *   <Section tone="muted" id="features">…</Section>
  *
  * `tone="primary-dark"` re-points the semantic tokens to a deep emerald
- * surface, so every primitive inside adapts automatically.
+ * surface, so every primitive inside adapts automatically. `tone="ink"` is
+ * the keynote-deck look: dark glass on a black-to-emerald gradient with glows
+ * and a CARE watermark.
  */
 export function Section({
   tone = 'default',
@@ -62,6 +66,10 @@ export function Section({
         className,
       )}
     >
+      {tone === 'ink' && <Backdrop glow="center" />}
+      {tone === 'primary-dark' && (
+        <Backdrop className="opacity-60 mix-blend-screen" grid={false} />
+      )}
       {container === 'none' ? (
         children
       ) : (
@@ -91,6 +99,7 @@ export function SectionHeader({
   size = 'section',
   titleId,
   className,
+  titleClassName,
 }: {
   eyebrow?: React.ReactNode
   title: React.ReactNode
@@ -101,6 +110,7 @@ export function SectionHeader({
   /** Pair with `<Section aria-labelledby>`. */
   titleId?: string
   className?: string
+  titleClassName?: string
 }) {
   const Title =
     size === 'display'
@@ -112,6 +122,7 @@ export function SectionHeader({
 
   return (
     <div
+      data-reveal={size === 'section' ? '' : undefined}
       className={cn(
         size === 'display' ? 'max-w-4xl' : 'max-w-3xl',
         centered && 'mx-auto text-center',
@@ -119,7 +130,7 @@ export function SectionHeader({
       )}
     >
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-      <Title id={titleId} className={cn(eyebrow && 'mt-3')}>
+      <Title id={titleId} className={cn(eyebrow && 'mt-3', titleClassName)}>
         {title}
       </Title>
       {lead && (

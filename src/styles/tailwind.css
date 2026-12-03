@@ -145,6 +145,25 @@
   color-scheme: dark;
 }
 
+/*
+ * The keynote-deck surface: CareUI's dark tokens on a near-black to emerald
+ * gradient (see <Backdrop>). Use with `dark`, so `dark:` variants apply:
+ * className="dark tone-ink". Cards turn into translucent glass.
+ */
+.tone-ink {
+  --background: var(--color-neutral-950);
+  --card: --alpha(var(--color-white) / 4%);
+  --muted: --alpha(var(--color-white) / 6%);
+  --soft-background: --alpha(var(--color-white) / 3%);
+  --muted-foreground: var(--color-neutral-300);
+  --soft-foreground: var(--color-neutral-400);
+  --primary: var(--color-primary-400);
+  --primary-foreground: var(--color-primary-950);
+  --border: --alpha(var(--color-white) / 10%);
+  --strong-border: --alpha(var(--color-white) / 16%);
+  --stronger-border: --alpha(var(--color-white) / 24%);
+}
+
 @theme inline {
   --font-sans: var(--font-figtree);
   /* Legacy pages use font-display for headings; it is Figtree now too. */
@@ -329,5 +348,36 @@
   from {
     opacity: 0;
     transform: translateY(2px);
+  }
+}
+
+/* Headline gradient: foreground fading into the primary colour. */
+@utility text-gradient {
+  background-image: linear-gradient(
+    180deg,
+    var(--foreground) 30%,
+    color-mix(in oklab, var(--primary) 85%, var(--foreground))
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Scroll reveal, CSS only: fades content up as it enters the viewport.
+   Skipped where scroll timelines are unsupported or motion is reduced. */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    [data-reveal],
+    [data-reveal-children] > * {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
   }
 }
