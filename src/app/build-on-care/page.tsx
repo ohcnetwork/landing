@@ -339,6 +339,21 @@ function WhatsNew() {
           A questionnaire plugin turns a chart or a calculator into a question
           type, so form builders can use it anywhere without code.
         </DemoFeature>
+        <DemoFeature
+          eyebrow="Workspace plugins"
+          title="Put your widget on the encounter screen."
+          clip="ws-teleicu"
+          clipLabel="A TeleICU workspace with a plugin widget showing the live bedside camera"
+          points={[
+            'Register encounter widgets in your plugin manifest',
+            'Give each widget a settings form from a JSON schema',
+            'Admins add it to any workspace in Workspace Studio',
+          ]}
+        >
+          A workspace plugin adds widgets that sit beside vitals, responses and
+          orders. The CARE 3.1 TeleICU demo uses one for the live bedside
+          camera; Care Widgets uses one for AI briefs and NEWS2.
+        </DemoFeature>
       </div>
       <SubsectionTitle as="h3" className="mt-20 sm:mt-28">
         Where your plugin can attach

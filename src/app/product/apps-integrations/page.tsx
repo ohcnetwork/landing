@@ -12,6 +12,7 @@ import {
   Pill,
   ScanLine,
   Server,
+  Sparkles,
   Store,
   Video,
   type LucideIcon,
@@ -229,7 +230,50 @@ export default function AppsIntegrations() {
         </DemoTileGrid>
       </Section>
 
-      <Section id="integrations" aria-labelledby="integrations-title">
+      <Section id="workspace-plugins" aria-labelledby="workspace-plugins-title">
+        <SectionHeader
+          titleId="workspace-plugins-title"
+          eyebrow="Workspace plugins"
+          title="Your own widgets, on any encounter screen."
+          lead="Workspace plugins add widgets to the Workspace Studio library, next to vitals, responses and service requests. Admins drop them into any workspace, for any role or department."
+        />
+        <div className="mt-16">
+          <DemoFeature
+            title="A live bedside camera, as a widget."
+            clip="ws-teleicu"
+            clipLabel="A TeleICU workspace with a plugin widget showing the live bedside camera next to vitals and charts"
+            points={[
+              'Plugin widgets appear in the Workspace Studio library once the app is installed',
+              'Each widget brings its own settings form, so admins configure it without code',
+              'Place it in any workspace, beside core widgets',
+            ]}
+          >
+            In the CARE 3.1 demo, a camera plugin puts the live bedside feed
+            into the TeleICU workspace, right next to the monitor readings and
+            vitals.
+          </DemoFeature>
+        </div>
+        <FeatureGrid columns={3} className="mt-16 sm:mt-20">
+          <FeatureCard icon={LayoutPanelTop} title="Built in Workspace Studio">
+            Admins compose encounter screens from widgets. Plugin widgets sit in
+            the same library and are placed the same way.
+          </FeatureCard>
+          <FeatureCard icon={Sparkles} title="Care Widgets">
+            AI widgets on the encounter: a cited encounter brief, ranked
+            clinical risks and NEWS2 scores, from the Care Widgets plugin.
+          </FeatureCard>
+          <FeatureCard icon={Camera} title="Devices and video">
+            Bring a camera, a monitor or any device feed into the screen where
+            the care team already works.
+          </FeatureCard>
+        </FeatureGrid>
+      </Section>
+
+      <Section
+        id="integrations"
+        tone="muted"
+        aria-labelledby="integrations-title"
+      >
         <SectionHeader
           titleId="integrations-title"
           eyebrow="Integrations"
@@ -324,7 +368,7 @@ export default function AppsIntegrations() {
         </FeatureGrid>
       </Section>
 
-      <Section tone="muted" aria-labelledby="categories-title">
+      <Section aria-labelledby="categories-title">
         <SectionHeader
           titleId="categories-title"
           eyebrow="Categories"
