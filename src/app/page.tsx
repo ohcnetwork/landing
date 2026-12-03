@@ -1,13 +1,20 @@
+import dayjs from 'dayjs'
 import {
   ArrowRight,
-  ArrowUpRight,
   Baby,
   BadgeCheck,
+  Blocks,
   Boxes,
+  BrainCircuit,
   Building2,
+  ClipboardList,
+  Code2,
+  FileText,
   FlaskConical,
   HeartPulse,
   Hospital,
+  Landmark,
+  Layers3,
   Monitor,
   Network,
   PawPrint,
@@ -15,6 +22,8 @@ import {
   Server,
   Siren,
   Stethoscope,
+  Wallet,
+  Workflow,
 } from 'lucide-react'
 import type { Metadata } from 'next'
 
@@ -25,17 +34,18 @@ import { Link } from '@/components/link'
 import {
   ButtonLink,
   CtaBand,
-  DemoClip,
-  DemoFeature,
   FeatureCard,
   FeatureGrid,
+  MediaFrame,
   PageHero,
   Section,
   SectionHeader,
   StatBand,
 } from '@/components/site'
 import { Badge } from '@/components/ui/badge'
-import { Eyebrow, Muted, SubsectionTitle } from '@/components/ui/typography'
+import { Muted } from '@/components/ui/typography'
+import { YouTubeVideo } from '@/components/youtube-video'
+import { getFeaturedPosts } from '@/lib/blog'
 
 export const metadata: Metadata = {
   title: 'Open Healthcare Network Foundation - Open Health Infrastructure',
@@ -65,7 +75,6 @@ export const metadata: Metadata = {
 }
 
 const release = '/releases/care-matcha'
-const keynote = 'https://decks.ohc.network/core/care-3-1-keynote/'
 
 const trust = [
   'Verified Digital Public Good',
@@ -167,11 +176,122 @@ const openness = [
 
 const standards = ['FHIR R5', 'SNOMED CT', 'LOINC', 'UCUM', 'ICD-10', 'ABDM']
 
-const releaseNumbers = [
-  { value: '127', label: 'features' },
-  { value: '115', label: 'fixes' },
-  { value: '487', label: 'commits' },
-  { value: '35+', label: 'contributors' },
+const foundationLayer = [
+  {
+    title: 'Core platform',
+    text: 'Stable primitives, APIs, forms, access control, audit trails, reports and extensibility.',
+  },
+  {
+    title: 'Standards',
+    text: 'FHIR-aligned modelling, terminology bindings, ABDM patterns and implementation guides.',
+  },
+  {
+    title: 'Quality and security',
+    text: 'Release discipline, vulnerability handling, testing expectations and documentation quality.',
+  },
+  {
+    title: 'Ecosystem',
+    text: 'Developer community, clinical review, implementation partners and public-good funding paths.',
+  },
+  {
+    title: 'AI readiness',
+    text: 'Assistive, human-reviewed documentation and summarisation on structured clinical data.',
+  },
+]
+
+const coreModules = [
+  {
+    title: 'Longitudinal patient records',
+    text: 'One record per patient across facilities, encounters and years of care.',
+    icon: FileText,
+  },
+  {
+    title: 'Every kind of encounter',
+    text: 'Outpatient, inpatient, emergency, observation and home visits.',
+    icon: Stethoscope,
+  },
+  {
+    title: 'Forms, notes and orders',
+    text: 'Configurable clinical forms, notes, orders and prescriptions.',
+    icon: ClipboardList,
+  },
+  {
+    title: 'Labs, pharmacy and billing',
+    text: 'Diagnostics, pharmacy, inventory, radiology and billing on the same record.',
+    icon: FlaskConical,
+  },
+  {
+    title: 'Care coordination',
+    text: 'Tasks, referrals, care plans, bed management and dashboards.',
+    icon: Workflow,
+  },
+  {
+    title: 'Open APIs and apps',
+    text: 'ABDM, TeleICU, AI documentation and plugins, all on open APIs.',
+    icon: Blocks,
+  },
+]
+
+const compounding = [
+  {
+    title: 'Software leverage',
+    text: 'Each reusable module, form and integration reduces the cost of the next public health deployment.',
+    icon: Layers3,
+  },
+  {
+    title: 'Open distribution',
+    text: 'Governments, hospitals, implementers, clinicians and developers can adopt without vendor permission.',
+    icon: Network,
+  },
+  {
+    title: 'Data foundation for AI',
+    text: 'Assistive AI becomes safer when it sits on structured, interoperable, auditable health data.',
+    icon: BrainCircuit,
+  },
+  {
+    title: 'Governance moat',
+    text: 'The foundation turns open source into infrastructure institutions can trust for long-term operations.',
+    icon: Landmark,
+  },
+]
+
+const audiences = [
+  {
+    title: 'Governments',
+    text: 'Own, adapt and scale health infrastructure locally.',
+    href: '/contact',
+    icon: Landmark,
+  },
+  {
+    title: 'Funders',
+    text: 'Back the shared core, not one-off software delivery.',
+    href: '/support',
+    icon: Wallet,
+  },
+  {
+    title: 'Hospitals',
+    text: 'Deploy practical HMIS and EMR workflows without licence lock-in.',
+    href: '/solutions/hospital-management',
+    icon: Hospital,
+  },
+  {
+    title: 'Implementation partners',
+    text: 'Localise CARE and contribute improvements back.',
+    href: '/ecosystem/implementation-partners',
+    icon: Building2,
+  },
+  {
+    title: 'Developers',
+    text: 'Build open-source healthcare infrastructure used in the field.',
+    href: '/developers',
+    icon: Code2,
+  },
+  {
+    title: 'Clinicians',
+    text: 'Shape workflows, forms, safety and AI documentation behaviour.',
+    href: '/ecosystem/clinicians',
+    icon: Stethoscope,
+  },
 ]
 
 function ReleaseChip() {
@@ -193,6 +313,7 @@ function ReleaseChip() {
 }
 
 export default function Home() {
+  const posts = getFeaturedPosts(3)
   return (
     <main>
       {/* 1. Hero */}
@@ -259,88 +380,78 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* 3. What CARE does */}
-      <Section aria-labelledby="care-title">
-        <SectionHeader
-          eyebrow="What CARE does"
-          titleId="care-title"
-          title="One open platform for the whole patient journey"
-          lead="Admit a patient, chart at the bedside, act on what the forms capture and let AI do the typing. Every screen below ships in CARE 3.1."
-        />
-        <div className="mt-16 space-y-20 sm:mt-20 sm:space-y-28">
-          <DemoFeature
-            eyebrow="Admissions & beds"
-            title="Admit on one screen. See every bed at a glance."
-            clip="admission"
-            clipLabel="Admitting a patient in CARE: bed, care team and account on one form"
-            points={[
-              'Bed, care team and account opened in a single form',
-              'A live bed board for every ward: occupied, vacant and reserved',
-              'Press ⌘K anywhere to jump straight to a patient',
-            ]}
-            link={{
-              href: '/solutions/hospital-management',
-              label: 'Hospital management',
-            }}
-          >
-            The front desk and the ward share one record, so a patient is
-            admitted, bedded and visible to the team in seconds.
-          </DemoFeature>
-          <DemoFeature
-            reverse
-            eyebrow="Forms that act"
-            title="Forms that do something when you submit them"
-            clip="questionnaire-actions"
-            clipLabel="A questionnaire in CARE setting encounter priority and tagging the patient on submit"
-            points={[
-              'Build any form in Questionnaire Studio, no code needed',
-              'Rules on submit: set priority, show a message, tag the patient',
-              'Drafts, amendments and reusable templates',
-            ]}
-            link={{ href: '/product/care-core', label: 'Explore CARE Core' }}
-          >
-            Clinical teams design their own forms, and the answers drive the
-            next step of care instead of sitting in a record.
-          </DemoFeature>
-          <DemoFeature
-            eyebrow="Workspaces"
-            title="Every department gets the screen it needs"
-            clip="workspace-studio"
-            clipLabel="Composing an encounter workspace from widgets in Workspace Studio"
-            points={[
-              'Compose encounter screens from widgets, per role or department',
-              'Ready-made workspaces for OPD, ward rounds, emergency and TeleICU',
-              'Full-screen encounters built for the bedside',
-            ]}
-            link={{
-              href: '/solutions/emergency-critical-care',
-              label: 'Emergency & critical care',
-            }}
-          >
-            Workspace Studio turns one platform into an emergency board, an ICU
-            station or a mother and child clinic.
-          </DemoFeature>
-          <DemoFeature
-            reverse
-            eyebrow="CARE AI"
-            title="AI that fills the form, with a clinician in charge"
-            clip="filly"
-            clipLabel="Filly, the CARE AI scribe, filling a consultation form from a conversation"
-            points={[
-              'Filly, an AI scribe that fills consultation forms',
-              'AI Vision reads lab reports and documents into fields',
-              'Every suggestion is reviewed before it is saved',
-            ]}
-            link={{ href: '/product/care-ai', label: 'Explore CARE AI' }}
-          >
-            Assistive AI works on structured, auditable data and leaves every
-            clinical decision with the care team.
-          </DemoFeature>
+      {/* 3. Foundation layer */}
+      <Section aria-labelledby="foundation-title">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <SectionHeader
+            className="lg:col-span-5"
+            eyebrow="Foundation layer"
+            titleId="foundation-title"
+            title="The institution around the healthcare OS"
+            lead="Health systems do not adopt source code alone. They need governance, releases, documentation, security and an ecosystem that keeps the shared core dependable over years."
+            actions={
+              <ButtonLink
+                href="/foundation/governance"
+                variant="outline"
+                size="lg"
+              >
+                Governance
+              </ButtonLink>
+            }
+          />
+          <ol className="divide-y divide-border border-y border-border lg:col-span-7">
+            {foundationLayer.map((item, index) => (
+              <li
+                key={item.title}
+                className="grid gap-2 py-5 sm:grid-cols-[14rem_minmax(0,1fr)] sm:gap-8"
+              >
+                <h3 className="flex items-center gap-3 text-base/7 font-semibold text-foreground">
+                  <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  {item.title}
+                </h3>
+                <p className="text-base/7 text-pretty text-muted-foreground">
+                  {item.text}
+                </p>
+              </li>
+            ))}
+          </ol>
         </div>
       </Section>
 
-      {/* 4. Solutions */}
-      <Section tone="muted" aria-labelledby="solutions-title">
+      {/* 4. CARE Core */}
+      <Section tone="muted" aria-labelledby="core-title">
+        <SectionHeader
+          align="center"
+          eyebrow="CARE Core"
+          titleId="core-title"
+          title="One open core. Many real workflows."
+          lead="CARE Core provides the common primitives every health system needs. Apps extend it for national rails, HMIS, TeleICU, palliative care, AI documentation, pharmacy, billing and analytics."
+        />
+        <FeatureGrid columns={3} className="mt-12">
+          {coreModules.map((m) => (
+            <FeatureCard key={m.title} icon={m.icon} title={m.title}>
+              {m.text}
+            </FeatureCard>
+          ))}
+        </FeatureGrid>
+        <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+          <ButtonLink href="/product/care-core" size="lg">
+            Explore CARE Core
+          </ButtonLink>
+          <ButtonLink
+            href="/product/apps-integrations"
+            variant="outline"
+            size="lg"
+          >
+            Apps & integrations
+          </ButtonLink>
+        </div>
+      </Section>
+
+      {/* 5. Solutions */}
+      <Section aria-labelledby="solutions-title">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeader
             eyebrow="Solutions"
@@ -372,7 +483,7 @@ export default function Home() {
         </FeatureGrid>
       </Section>
 
-      {/* 5. Open & interoperable */}
+      {/* 6. Open & interoperable */}
       <Section tone="primary-dark" aria-labelledby="open-title">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
@@ -416,7 +527,44 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* 6. Recognition */}
+      {/* 7. Why this can scale */}
+      <Section aria-labelledby="scale-title">
+        <SectionHeader
+          eyebrow="Why this can scale"
+          titleId="scale-title"
+          title="A nonprofit with product leverage"
+          lead="Each implementation makes the infrastructure better, each partner expands distribution, and each funded release makes the next adoption cheaper."
+        />
+        <FeatureGrid columns={4} className="mt-12">
+          {compounding.map((c) => (
+            <FeatureCard key={c.title} icon={c.icon} title={c.title}>
+              {c.text}
+            </FeatureCard>
+          ))}
+        </FeatureGrid>
+      </Section>
+
+      {/* 8. GitHub story */}
+      <Section tone="muted" aria-labelledby="github-title">
+        <SectionHeader
+          align="center"
+          eyebrow="Built in the open"
+          titleId="github-title"
+          title="Open-source collaboration, shown through the work"
+          lead="Clinicians, engineers and institutions building healthcare infrastructure together, in public, on GitHub."
+        />
+        <div className="mx-auto mt-12 max-w-5xl">
+          <MediaFrame elevated>
+            <YouTubeVideo
+              videoId="-wxIzaqvkQA"
+              title="Open Healthcare Network: the GitHub story"
+              className="rounded-xl"
+            />
+          </MediaFrame>
+        </div>
+      </Section>
+
+      {/* 9. Recognition */}
       <Section aria-labelledby="voices-title">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeader
@@ -438,64 +586,73 @@ export default function Home() {
         <Testimonials className="mt-12" />
       </Section>
 
-      {/* 7. Latest release */}
-      <Section tone="muted" aria-labelledby="release-title">
-        <div>
-          <article className="grid overflow-hidden rounded-2xl border border-border bg-card shadow-xs lg:grid-cols-12">
-            <div className="flex items-center border-b border-border bg-muted p-1.5 sm:p-2 lg:col-span-7 lg:border-r lg:border-b-0">
-              <DemoClip
-                slug="bed-board"
-                label="The CARE 3.1 bed board showing occupied, vacant and reserved beds across wards"
-              />
-            </div>
-            <div className="flex flex-col justify-center p-6 sm:p-8 lg:col-span-5 lg:p-10">
-              <Eyebrow>Latest release · CARE 3.1</Eyebrow>
-              <SubsectionTitle
-                as="h2"
-                id="release-title"
-                className="mt-2 sm:text-3xl/10"
+      {/* 10. Blog */}
+      {posts.length > 0 && (
+        <Section tone="muted" aria-labelledby="blog-title">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <SectionHeader
+              eyebrow="Blog"
+              titleId="blog-title"
+              title="Notes for builders of public-good health infrastructure"
+            />
+            <ButtonLink
+              href="/blog"
+              variant="outline"
+              size="lg"
+              className="shrink-0 self-start lg:self-auto"
+            >
+              Read the blog
+            </ButtonLink>
+          </div>
+          <FeatureGrid columns={3} className="mt-12">
+            {posts.map((post) => (
+              <FeatureCard
+                key={post.slug}
+                title={post.title}
+                href={`/blog/${post.slug}`}
+                linkLabel="Read"
               >
-                Matcha: the biggest CARE release yet
-              </SubsectionTitle>
-              <p className="mt-3 text-base/7 text-pretty text-muted-foreground">
-                One-screen admission, forms that act, workspaces for every
-                department, a plugin App Store and CARE AI.
-              </p>
-              <dl className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-                {releaseNumbers.map((n) => (
-                  <div key={n.label} className="flex flex-col-reverse">
-                    <dt className="text-sm/6 text-muted-foreground">
-                      {n.label}
-                    </dt>
-                    <dd className="text-2xl font-bold tracking-tight text-foreground tabular-nums">
-                      {n.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <ButtonLink href={release} size="lg">
-                  See what&apos;s new
-                </ButtonLink>
-                <ButtonLink href={keynote} external variant="outline" size="lg">
-                  Keynote
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
-                </ButtonLink>
-                <ButtonLink href="/releases" variant="ghost" size="lg">
-                  All releases
-                </ButtonLink>
-              </div>
-            </div>
-          </article>
-        </div>
+                <time
+                  dateTime={post.publishedAt}
+                  className="block text-sm/6 font-medium text-foreground"
+                >
+                  {dayjs(post.publishedAt).format('D MMM YYYY')}
+                </time>
+                {post.excerpt}
+              </FeatureCard>
+            ))}
+          </FeatureGrid>
+        </Section>
+      )}
+
+      {/* 11. Who works with OHC */}
+      <Section aria-labelledby="paths-title">
+        <SectionHeader
+          eyebrow="Work with OHC"
+          titleId="paths-title"
+          title="One foundation, many ways in"
+          lead="Governments deploy, funders support, implementation partners localise, developers contribute and clinicians shape the workflows."
+        />
+        <FeatureGrid columns={3} className="mt-12">
+          {audiences.map((a) => (
+            <FeatureCard
+              key={a.title}
+              icon={a.icon}
+              title={a.title}
+              href={a.href}
+            >
+              {a.text}
+            </FeatureCard>
+          ))}
+        </FeatureGrid>
       </Section>
 
-      {/* 8. CTA */}
+      {/* 12. CTA */}
       <CtaBand
-        title="Bring CARE to your health system"
-        lead="Deploy it, fund the open core, or build on it. The foundation keeps the commons secure, documented and dependable."
-        primary={{ href: '/contact', label: 'Partner with us' }}
-        secondary={{ href: '/support', label: 'Fund the commons' }}
+        title="Build the open healthcare commons"
+        lead="Help the foundation maintain the shared core, governance, security, documentation and ecosystem that let health systems run modern software without vendor lock-in."
+        primary={{ href: '/support', label: 'Fund the commons' }}
+        secondary={{ href: '/contact', label: 'Start a conversation' }}
       />
     </main>
   )
