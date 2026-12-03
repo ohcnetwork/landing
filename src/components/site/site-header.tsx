@@ -63,7 +63,7 @@ export function SiteHeader() {
       >
         Skip to content
       </a>
-      <header className="dark tone-ink sticky top-0 z-50 border-b border-border bg-background/80 text-foreground backdrop-blur-md backdrop-saturate-150">
+      <header className="dark tone-ink sticky top-0 z-50 border-b border-border bg-background text-foreground">
         <Container className="flex h-16 items-center gap-6">
           <Link
             href="/"
