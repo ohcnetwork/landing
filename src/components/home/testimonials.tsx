@@ -10,27 +10,27 @@ interface Testimonial {
 }
 
 const featured: Testimonial = {
-  img: '/testimonials/sandeep.jpg',
-  name: 'Sandeep Singhal',
-  title: 'Board Member, ACT Grants',
+  img: '/testimonials/satya_nadella.jpg',
+  name: 'Satya Nadella',
+  title: 'Chairman and CEO, Microsoft',
   quote:
-    'With CARE, we hope every healthcare provider, whether government or private, across the world has access to the best and most relevant technology to scale delivery and improve health outcomes at the lowest cost.',
+    'I had a chance to meet with the Open Healthcare Network, its fantastic to see what they are doing.',
 }
 
 const testimonials: Testimonial[] = [
+  {
+    img: '/testimonials/sandeep.jpg',
+    name: 'Sandeep Singhal',
+    title: 'Board Member, ACT Grants',
+    quote:
+      'With CARE, we hope every healthcare provider, whether government or private, across the world has access to the best and most relevant technology to scale delivery and improve health outcomes at the lowest cost.',
+  },
   {
     img: '/testimonials/kyle_daigle.jpg',
     name: 'Kyle Daigle',
     title: 'COO, GitHub',
     quote:
       'The Open Healthcare Network in India is a powerful example of people coming together to advance human progress – solving the problems that matter.',
-  },
-  {
-    img: '/testimonials/satya_nadella.jpg',
-    name: 'Satya Nadella',
-    title: 'CEO, Microsoft',
-    quote:
-      'I had a chance to meet with the Open Healthcare Network, its fantastic to see what they are doing.',
   },
   {
     img: '/testimonials/vinod_khosla.jpeg',
@@ -62,17 +62,14 @@ const testimonials: Testimonial[] = [
   },
 ]
 
-function Person({ t, size = 'sm' }: { t: Testimonial; size?: 'sm' | 'lg' }) {
+function Person({ t }: { t: Testimonial }) {
   return (
     <figcaption className="flex items-center gap-3">
       <img
         src={t.img}
         alt=""
         loading="lazy"
-        className={cn(
-          'shrink-0 rounded-full object-cover ring-1 ring-border',
-          size === 'lg' ? 'size-12' : 'size-10',
-        )}
+        className="size-10 shrink-0 rounded-full object-cover ring-1 ring-border"
       />
       <div className="min-w-0">
         <p className="text-sm/6 font-semibold text-foreground">{t.name}</p>
@@ -88,21 +85,35 @@ function Person({ t, size = 'sm' }: { t: Testimonial; size?: 'sm' | 'lg' }) {
  */
 export function Testimonials({ className }: { className?: string }) {
   return (
-    <div className={cn('grid gap-6 lg:grid-cols-12 lg:gap-8', className)}>
-      <figure className="relative flex flex-col self-start overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-xs sm:p-10 lg:sticky lg:top-28 lg:col-span-5">
-        <Quote
-          className="size-8 text-primary-300"
-          strokeWidth={1.5}
+    <div className={cn('space-y-6 lg:space-y-8', className)}>
+      <figure className="relative overflow-hidden rounded-3xl bg-primary-950 px-6 py-10 text-white shadow-xl sm:px-12 sm:py-14 lg:px-16 lg:py-20">
+        <div
           aria-hidden="true"
+          className="pointer-events-none absolute -top-32 -right-24 size-[28rem] rounded-full bg-primary-500/25 blur-3xl"
         />
-        <blockquote className="mt-6 text-xl/8 font-medium tracking-tight text-pretty text-foreground sm:text-2xl/9">
-          <p>{featured.quote}</p>
-        </blockquote>
-        <div className="mt-10">
-          <Person t={featured} size="lg" />
+        <div className="relative grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+          <img
+            src={featured.img}
+            alt={featured.name}
+            className="size-28 rounded-2xl object-cover object-top ring-1 ring-white/15 sm:size-36 lg:col-span-3 lg:aspect-square lg:size-auto lg:w-full"
+          />
+          <div className="lg:col-span-9">
+            <Quote
+              className="size-10 text-primary-300"
+              strokeWidth={1.5}
+              aria-hidden="true"
+            />
+            <blockquote className="mt-6 text-3xl/tight font-semibold tracking-tight text-balance sm:text-4xl/tight lg:text-5xl/tight">
+              <p>{featured.quote}</p>
+            </blockquote>
+            <figcaption className="mt-8">
+              <p className="text-lg/7 font-semibold">{featured.name}</p>
+              <p className="text-base/7 text-primary-200">{featured.title}</p>
+            </figcaption>
+          </div>
         </div>
       </figure>
-      <div className="columns-1 gap-6 sm:columns-2 lg:col-span-7 lg:gap-8">
+      <div className="columns-1 gap-6 sm:columns-2 lg:columns-3 lg:gap-8">
         {testimonials.map((t) => (
           <figure
             key={t.name}

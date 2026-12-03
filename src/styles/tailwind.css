@@ -316,3 +316,18 @@
     transform: translateX(var(--move-x-to));
   }
 }
+
+@keyframes reel-fill {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+@keyframes reel-in {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+}

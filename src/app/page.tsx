@@ -19,6 +19,7 @@ import {
 } from 'lucide-react'
 import type { Metadata } from 'next'
 
+import { HeroReel } from '@/components/home/hero-reel'
 import { SupporterLogos } from '@/components/home/supporter-logos'
 import { Testimonials } from '@/components/home/testimonials'
 import { Link } from '@/components/link'
@@ -219,13 +220,7 @@ export default function Home() {
             </ButtonLink>
           </>
         }
-        media={
-          <DemoClip
-            slug="ws-teleicu"
-            label="A TeleICU workspace in CARE 3.1, with the live bedside camera and patient monitor beside the clinical record"
-            priority
-          />
-        }
+        media={<HeroReel />}
       >
         <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm/6 font-medium text-muted-foreground">
           {trust.map((item) => (
