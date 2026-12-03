@@ -383,12 +383,7 @@ export const footerNav: { label: string; items: NavLink[] }[] = [
 export function hasOwnChrome(pathname: string | null): boolean {
   if (!pathname) return false
   const path = pathname.replace(/\/$/, '') || '/'
-  return (
-    path === '/releases' ||
-    path.startsWith('/releases/') ||
-    path === '/events/3.1-demo' ||
-    path.startsWith('/events/3.1-demo/')
-  )
+  return path === '/events/3.1-demo' || path.startsWith('/events/3.1-demo/')
 }
 
 export function isActive(href: string, pathname: string | null): boolean {

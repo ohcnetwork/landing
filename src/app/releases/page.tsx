@@ -1,14 +1,16 @@
-import { ArrowRight, ArrowUpRight, Github, Presentation } from 'lucide-react'
+import { ArrowUpRight, Presentation } from 'lucide-react'
 import type { Metadata } from 'next'
-import Image from 'next/image'
-import Link from 'next/link'
-import { Clip } from './care-matcha/clip'
-import styles from './releases.module.css'
 
-// Fonts load in the browser: next/font's build-time download fails on
-// Cloudflare Pages for Inter Tight.
-const fonts =
-  'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap'
+import {
+  ButtonLink,
+  DemoClip,
+  MediaFrame,
+  PageHero,
+  Section,
+  SectionHeader,
+} from '@/components/site'
+import { Badge } from '@/components/ui/badge'
+import { Eyebrow, SubsectionTitle } from '@/components/ui/typography'
 
 const title = 'CARE releases'
 const description =
@@ -70,90 +72,91 @@ const past = [
 
 export default function Releases() {
   return (
-    <div className={styles.page}>
-      <link rel="stylesheet" href={fonts} precedence="default" />
-      <header className={styles.header}>
-        <div className={styles.headerInner}>
-          <Link
-            href="/"
-            className={styles.logo}
-            aria-label="Open Healthcare Network home"
-          >
-            <Image
-              src="/releases/care-matcha/care-logo.svg"
-              alt="CARE"
-              width={108}
-              height={28}
-              priority
-            />
-            <span>Releases</span>
-          </Link>
-          <a
-            className={styles.headerLink}
-            href="https://github.com/ohcnetwork/care_fe"
-          >
-            <Github size={15} aria-hidden="true" /> GitHub
-          </a>
-        </div>
-      </header>
+    <main>
+      <PageHero
+        size="page"
+        align="left"
+        eyebrow="Releases"
+        title="Every major version of CARE"
+        lead="What changed in the open-source EMR, release by release."
+      />
 
-      <main className={styles.main}>
-        <div className={styles.intro}>
-          <h1>Releases</h1>
-          <p>Every major version of CARE, the open-source EMR.</p>
-        </div>
-
-        <article className={styles.latest} aria-labelledby="v31">
-          <div className={styles.latestCopy}>
-            <p className={styles.meta}>
-              <span className={styles.badge}>Latest</span> Version 3.1 ·
-              December 2026
-            </p>
-            <h2 id="v31">
-              CARE <span>Matcha</span>
-            </h2>
-            <p className={styles.lead}>
+      <Section spacing="compact" aria-labelledby="v31">
+        <article className="grid overflow-hidden rounded-2xl border border-border bg-card shadow-xs lg:grid-cols-12">
+          <div className="flex flex-col justify-center p-6 sm:p-8 lg:col-span-5 lg:p-10">
+            <div className="flex items-center gap-3">
+              <Badge solid size="sm">
+                Latest
+              </Badge>
+              <Eyebrow as="span">Version 3.1 · December 2026</Eyebrow>
+            </div>
+            <SubsectionTitle
+              as="h2"
+              id="v31"
+              className="mt-3 text-3xl/10 sm:text-4xl/12"
+            >
+              CARE Matcha
+            </SubsectionTitle>
+            <p className="mt-3 text-base/7 text-pretty text-muted-foreground sm:text-lg/8">
               One-screen admissions, forms that act, encounter workspaces for
               every bedside, a plugin App Store and CARE AI. 127 new features
               and 115 fixes in nine weeks.
             </p>
-            <div className={styles.actions}>
-              <Link className={styles.primary} href="/releases/care-matcha">
-                Explore CARE 3.1 <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-              <a
-                className={styles.secondary}
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <ButtonLink href="/releases/care-matcha" size="lg">
+                Explore CARE 3.1
+              </ButtonLink>
+              <ButtonLink
                 href="https://decks.ohc.network/core/care-3-1-keynote/"
+                external
+                variant="outline"
+                size="lg"
               >
-                <Presentation size={16} aria-hidden="true" /> Keynote
-              </a>
-              <Link className={styles.secondary} href="/events/3.1-demo">
-                Demo Day
-              </Link>
+                <Presentation className="size-4" aria-hidden="true" />
+                Keynote
+              </ButtonLink>
             </div>
           </div>
-          <div className={styles.latestMedia}>
-            <Clip
-              slug="ws-teleicu"
-              label="A TeleICU workspace in CARE 3.1"
-              priority
-            />
+          <div className="flex items-center border-t border-border bg-muted p-1.5 sm:p-2 lg:col-span-7 lg:border-t-0 lg:border-l">
+            <MediaFrame className="w-full">
+              <DemoClip
+                slug="ws-teleicu"
+                label="A TeleICU workspace in CARE 3.1"
+                priority
+              />
+            </MediaFrame>
           </div>
         </article>
+      </Section>
 
-        <h2 className={styles.pastTitle}>Earlier versions</h2>
-        <ol className={styles.past}>
+      <Section tone="muted" aria-labelledby="past-title">
+        <SectionHeader titleId="past-title" title="Earlier versions" />
+        <ol className="mt-10 divide-y divide-border border-y border-border">
           {past.map((r) => (
-            <li key={r.version}>
-              <div className={styles.version}>{r.version}</div>
+            <li
+              key={r.version}
+              className="grid gap-4 py-10 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-8"
+            >
+              <p className="text-5xl font-bold tracking-tight text-muted-foreground/70 tabular-nums">
+                {r.version}
+              </p>
               <div>
-                <p className={styles.meta}>{r.date}</p>
-                <h3>{r.name}</h3>
-                <p>{r.text}</p>
-                <div className={styles.links}>
+                <Eyebrow>{r.date}</Eyebrow>
+                <h3 className="mt-1 text-2xl/9 font-semibold tracking-tight text-foreground">
+                  {r.name}
+                </h3>
+                <p className="mt-2 max-w-2xl text-base/7 text-pretty text-muted-foreground">
+                  {r.text}
+                </p>
+                <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
                   {r.links.map((l) => (
-                    <a key={l.label} href={l.href}>
-                      {l.label} <ArrowUpRight size={14} aria-hidden="true" />
+                    <a
+                      key={l.label}
+                      href={l.href}
+                      className="inline-flex items-center gap-1 text-sm/6 font-semibold text-primary hover:underline hover:underline-offset-4"
+                    >
+                      {l.label}
+                      <ArrowUpRight className="size-4" aria-hidden="true" />
                     </a>
                   ))}
                 </div>
@@ -161,14 +164,7 @@ export default function Releases() {
             </li>
           ))}
         </ol>
-      </main>
-
-      <footer className={styles.footer}>
-        <span>Open Healthcare Network Foundation</span>
-        <Link href="/">
-          ohc.network <ArrowUpRight size={14} aria-hidden="true" />
-        </Link>
-      </footer>
-    </div>
+      </Section>
+    </main>
   )
 }

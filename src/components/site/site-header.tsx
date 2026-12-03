@@ -45,7 +45,7 @@ const triggerClass = cn(
  * returns to the trigger); below `lg` a full-screen dialog menu.
  *
  * Rendered once in the root layout. Routes with their own chrome
- * (/releases, /events/3.1-demo) get nothing.
+ * (/events/3.1-demo) get nothing.
  */
 export function SiteHeader() {
   const pathname = usePathname()

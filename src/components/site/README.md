@@ -10,7 +10,7 @@ render a header or footer in a page.
 
 - The IA lives in `nav.ts` (`siteNav` for the header, `footerNav` for the
   footer). Add a page to the menus there, once.
-- `/releases`, `/releases/*` and `/events/3.1-demo` keep their own dark chrome
+- `/events/3.1-demo` keeps its own dark chrome
   (`hasOwnChrome()` in `nav.ts`).
 - `src/components/navbar.tsx` is a stub that renders nothing, and
   `src/components/footer.tsx` now renders only the old closing CTA as a

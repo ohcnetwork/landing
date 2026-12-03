@@ -1,14 +1,23 @@
-import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUpRight,
-  Github,
-  Presentation,
-} from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Github, Presentation } from 'lucide-react'
 import type { Metadata } from 'next'
-import Image from 'next/image'
-import Link from 'next/link'
-import { Clip } from './clip'
+
+import { HeroReel } from '@/components/home/hero-reel'
+import {
+  ButtonLink,
+  CtaBand,
+  DemoClip,
+  DemoFeature,
+  FeatureCard,
+  FeatureGrid,
+  MediaFrame,
+  PageHero,
+  Section,
+  SectionHeader,
+  StatBand,
+} from '@/components/site'
+import { Badge } from '@/components/ui/badge'
+import { Muted } from '@/components/ui/typography'
+
 import {
   actionRules,
   careToday,
@@ -18,16 +27,11 @@ import {
   releaseNumbers,
   thanks,
 } from './content'
-import styles from './page.module.css'
 import { ReleaseNotes } from './release-notes'
-
-// Fonts load in the browser: next/font's build-time download fails on
-// Cloudflare Pages for Inter Tight.
-const fonts =
-  'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap'
 
 const release = '/releases/care-matcha'
 const keynote = 'https://decks.ohc.network/core/care-3-1-keynote/'
+const github = 'https://github.com/ohcnetwork/care_fe'
 const title = 'CARE Matcha · CARE 3.1 release'
 const description =
   'CARE 3.1, Matcha: one-screen admissions, forms that act, customisable encounter workspaces, a plugin App Store and CARE AI. See every feature in short demos.'
@@ -60,305 +64,302 @@ export const metadata: Metadata = {
   },
 }
 
+function DemoCard({
+  slug,
+  title,
+  children,
+}: {
+  slug: string
+  title: React.ReactNode
+  children: React.ReactNode
+}) {
+  return (
+    <article className="flex flex-col">
+      <MediaFrame>
+        <DemoClip slug={slug} label={`${title} demo`} />
+      </MediaFrame>
+      <h3 className="mt-5 text-lg/7 font-semibold tracking-tight text-foreground">
+        {title}
+      </h3>
+      <p className="mt-1.5 text-base/7 text-pretty text-muted-foreground">
+        {children}
+      </p>
+    </article>
+  )
+}
+
+function ActionRules() {
+  return (
+    <div className="mt-16">
+      <h3 className="text-xl/8 font-semibold tracking-tight text-foreground sm:text-2xl/9">
+        When the form says this, CARE does that.
+      </h3>
+      <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {actionRules.map((r) => (
+          <li
+            key={r.when}
+            className="rounded-xl border border-border bg-card p-5 shadow-xs"
+          >
+            <p className="flex items-start gap-2 text-base/7 font-medium text-foreground">
+              <Badge variant="primary" size="sm" className="mt-0.5">
+                If
+              </Badge>
+              {r.when}
+            </p>
+            <ul className="mt-3 space-y-2 border-t border-border pt-3">
+              {r.then.map((t) => (
+                <li
+                  key={t}
+                  className="flex gap-2 text-sm/6 text-muted-foreground"
+                >
+                  <ArrowRight
+                    className="mt-1 size-4 shrink-0 text-primary"
+                    aria-hidden="true"
+                  />
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 export default function CareMatchaRelease() {
   return (
-    <div className={styles.page}>
-      <link rel="stylesheet" href={fonts} precedence="default" />
-      <header className={styles.header}>
-        <div className={styles.headerInner}>
-          <Link
-            href="/"
-            className={styles.logo}
-            aria-label="Open Healthcare Network home"
+    <main>
+      <PageHero
+        eyebrow={
+          <Badge variant="primary" size="sm">
+            Release 3.1 · December 2026
+          </Badge>
+        }
+        title="CARE Matcha"
+        lead="The open-source EMR, rebuilt around the bedside. One-screen admissions, forms that act, workspaces for every department, a plugin App Store and CARE AI."
+        actions={
+          <>
+            <ButtonLink href="#clinical" size="xl">
+              See what&apos;s new
+            </ButtonLink>
+            <ButtonLink href={keynote} external variant="outline" size="xl">
+              <Presentation className="size-4" aria-hidden="true" />
+              Watch the keynote
+            </ButtonLink>
+          </>
+        }
+        media={<HeroReel />}
+      >
+        <nav aria-label="Release chapters">
+          <ul className="flex flex-wrap justify-center gap-2">
+            {[
+              ...chapters.map((c) => ({ id: c.id, name: c.name })),
+              { id: 'notes', name: 'Release notes' },
+            ].map((c) => (
+              <li key={c.id}>
+                <a
+                  href={`#${c.id}`}
+                  className="inline-flex rounded-full border border-border bg-card px-3 py-1 text-sm/6 font-medium text-muted-foreground shadow-xs transition-colors hover:border-primary-300 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+                >
+                  {c.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </PageHero>
+
+      <Section tone="muted" aria-labelledby="numbers-title">
+        <SectionHeader
+          eyebrow="CARE 3.1 in numbers"
+          titleId="numbers-title"
+          title="Three months of planning. Nine weeks of shipping."
+        />
+        <StatBand className="mt-12" stats={releaseNumbers} />
+      </Section>
+
+      {chapters.map((chapter, index) => {
+        const [lead, ...rest] = chapter.demos
+        return (
+          <Section
+            key={chapter.id}
+            id={chapter.id}
+            tone={index % 2 ? 'muted' : 'default'}
+            aria-labelledby={`${chapter.id}-title`}
+            className="scroll-mt-16"
           >
-            <Image
-              src={`${release}/care-logo.svg`}
-              alt="CARE"
-              width={108}
-              height={28}
-              priority
+            <SectionHeader
+              eyebrow={`${chapter.number} · ${chapter.name}`}
+              titleId={`${chapter.id}-title`}
+              title={chapter.title}
+              lead={chapter.lead}
             />
-            <span>3.1</span>
-          </Link>
-          <nav className={styles.chapterNav} aria-label="Release chapters">
-            {chapters.map((c) => (
-              <a key={c.id} href={`#${c.id}`}>
-                {c.name}
-              </a>
-            ))}
-            <a href="#notes">Release notes</a>
-          </nav>
-          <a className={styles.headerCta} href={keynote}>
-            Keynote <ArrowUpRight size={14} aria-hidden="true" />
-          </a>
-        </div>
-      </header>
-
-      <main>
-        <section className={styles.hero} aria-labelledby="release-title">
-          <div className={styles.glow} aria-hidden="true" />
-          <p className={styles.eyebrow}>Release 3.1 · December 2026</p>
-          <h1 id="release-title" className={styles.heroTitle}>
-            CARE <span>Matcha</span>
-          </h1>
-          <p className={styles.heroLead}>
-            The open-source EMR, rebuilt around the bedside.
-          </p>
-          <div className={styles.heroActions}>
-            <a className={styles.primary} href="#clinical">
-              See what’s new <ArrowDown size={16} aria-hidden="true" />
-            </a>
-            <a className={styles.secondary} href={keynote}>
-              <Presentation size={16} aria-hidden="true" /> Watch the keynote
-            </a>
-          </div>
-          <div className={styles.heroFrame}>
-            <Clip
-              slug="ws-teleicu"
-              label="A TeleICU workspace with a live bedside camera and vitals"
-              priority
-            />
-          </div>
-        </section>
-
-        <section className={styles.numbers} aria-labelledby="numbers-title">
-          <h2 id="numbers-title" className={styles.statement}>
-            <span>3 months of planning.</span> Nine weeks of shipping.
-          </h2>
-          <dl className={styles.stats}>
-            {releaseNumbers.map((n) => (
-              <div key={n.label}>
-                <dd>{n.value}</dd>
-                <dt>{n.label}</dt>
-              </div>
-            ))}
-          </dl>
-        </section>
-
-        {chapters.map((chapter) => {
-          const [lead, ...rest] = chapter.demos
-          return (
-            <section
-              key={chapter.id}
-              id={chapter.id}
-              className={styles.chapter}
-              aria-labelledby={`${chapter.id}-title`}
+            <DemoFeature
+              className="mt-12 sm:mt-16"
+              title={lead.title}
+              clip={lead.slug}
+              clipLabel={`${lead.title} demo`}
             >
-              <div className={styles.chapterHead}>
-                <p className={styles.chapterNum}>
-                  {chapter.number} · {chapter.name}
-                </p>
-                <h2 id={`${chapter.id}-title`}>{chapter.title}</h2>
-                <p>{chapter.lead}</p>
-              </div>
+              {lead.text}
+            </DemoFeature>
 
-              <article className={styles.leadDemo}>
-                <div className={styles.leadCopy}>
-                  <h3>{lead.title}</h3>
-                  <p>{lead.text}</p>
-                </div>
-                <Clip slug={lead.slug} label={`${lead.title} demo`} />
-              </article>
+            {chapter.id === 'forms' && <ActionRules />}
 
-              {chapter.id === 'forms' && (
-                <div className={styles.rules} aria-labelledby="rules-title">
-                  <h3 id="rules-title">
-                    When the form says this, CARE does that.
-                  </h3>
-                  <ul>
-                    {actionRules.map((r) => (
-                      <li key={r.when}>
-                        <p className={styles.ruleIf}>
-                          <span>If</span> {r.when}
-                        </p>
-                        {r.then.map((t) => (
-                          <p key={t} className={styles.ruleThen}>
-                            {t}
-                          </p>
-                        ))}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              <div className={styles.demoGrid}>
+            {rest.length > 0 && (
+              <div className="mt-16 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
                 {rest.map((d) => (
-                  <article key={d.slug} className={styles.demo}>
-                    <Clip slug={d.slug} label={`${d.title} demo`} />
-                    <h3>{d.title}</h3>
-                    <p>{d.text}</p>
-                  </article>
+                  <DemoCard key={d.slug} slug={d.slug} title={d.title}>
+                    {d.text}
+                  </DemoCard>
                 ))}
               </div>
+            )}
 
-              {chapter.cards && (
-                <div className={styles.cards}>
-                  {chapter.cards.map((c) => (
-                    <article key={c.title} className={styles.card}>
-                      <h3>{c.title}</h3>
-                      <p>{c.text}</p>
-                    </article>
-                  ))}
-                </div>
-              )}
+            {chapter.cards && (
+              <FeatureGrid className="mt-12" columns={3}>
+                {chapter.cards.map((c) => (
+                  <FeatureCard key={c.title} title={c.title}>
+                    {c.text}
+                  </FeatureCard>
+                ))}
+              </FeatureGrid>
+            )}
 
-              {chapter.id === 'plugins' && (
-                <a
-                  className={styles.inlineLink}
-                  href="https://ohc.network/build-on-care"
-                >
-                  Build your own plugin{' '}
-                  <ArrowRight size={16} aria-hidden="true" />
-                </a>
-              )}
-            </section>
-          )
-        })}
+            {chapter.id === 'plugins' && (
+              <ButtonLink
+                href="/build-on-care"
+                variant="outline"
+                size="lg"
+                className="mt-10"
+              >
+                Build your own plugin
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </ButtonLink>
+            )}
+          </Section>
+        )
+      })}
 
-        <section
-          id="metrics"
-          className={styles.chapter}
-          aria-labelledby="metrics-title"
-        >
-          <div className={styles.chapterHead}>
-            <p className={styles.chapterNum}>08 · Metrics</p>
-            <h2 id="metrics-title">193M people. 16 deployments.</h2>
-            <p>Built in the open, measured in the open.</p>
-          </div>
-          <dl className={styles.stats}>
-            {careToday.map((n) => (
-              <div key={n.label}>
-                <dd>{n.value}</dd>
-                <dt>{n.label}</dt>
-              </div>
-            ))}
-          </dl>
-          <p className={styles.source}>
-            Source: metrics.ohc.network, 3 December 2026
-          </p>
-          <div className={styles.demoGrid}>
-            <article className={styles.demo}>
-              <Clip slug="metrics" label="The public CARE metrics dashboard" />
-              <h3>
-                <a href="https://metrics.ohc.network/">
-                  metrics.ohc.network{' '}
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
-              </h3>
-              <p>
-                Live and public. Anyone can see how CARE is used, as it happens.
-              </p>
-            </article>
-            <article className={styles.demo}>
-              <Clip
-                slug="contributors"
-                label="The OHC contributors leaderboard"
-              />
-              <h3>
-                <a href="https://contributors.ohc.network/">
-                  contributors.ohc.network{' '}
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
-              </h3>
-              <p>
-                1,491 contributors over six years. 54 active in the last 30 days
-                alone.
-              </p>
-            </article>
-          </div>
-        </section>
-
-        <section className={styles.chapter} aria-labelledby="platform-title">
-          <div className={styles.chapterHead}>
-            <p className={styles.chapterNum}>Under the hood</p>
-            <h2 id="platform-title">
-              A stronger foundation. Secure by default.
-            </h2>
-          </div>
-          <div className={`${styles.cards} ${styles.cardsFour}`}>
-            {platform.map((c) => (
-              <article key={c.title} className={styles.card}>
-                <h3>{c.title}</h3>
-                <p>{c.text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section
-          id="notes"
-          className={styles.chapter}
-          aria-labelledby="notes-title"
-        >
-          <div className={styles.chapterHead}>
-            <p className={styles.chapterNum}>Release notes</p>
-            <h2 id="notes-title">And 200+ more.</h2>
-            <p>Every feature in CARE 3.1, searchable by area.</p>
-          </div>
-          <ReleaseNotes />
-          <a
-            className={styles.inlineLink}
-            href="https://github.com/ohcnetwork/care_fe"
+      <Section
+        id="metrics"
+        tone={chapters.length % 2 ? 'muted' : 'default'}
+        aria-labelledby="metrics-title"
+        className="scroll-mt-16"
+      >
+        <SectionHeader
+          eyebrow="Metrics"
+          titleId="metrics-title"
+          title="193M people. 16 deployments."
+          lead="Built in the open, measured in the open."
+        />
+        <StatBand className="mt-12" stats={careToday} />
+        <Muted className="mt-4 text-sm/6 sm:text-sm/6">
+          Source: metrics.ohc.network, 3 December 2026
+        </Muted>
+        <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2">
+          <DemoCard
+            slug="metrics"
+            title={
+              <a
+                href="https://metrics.ohc.network/"
+                className="inline-flex items-center gap-1 hover:text-primary"
+              >
+                metrics.ohc.network
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </a>
+            }
           >
-            <Github size={16} aria-hidden="true" /> View the source on GitHub
-          </a>
-        </section>
+            Live and public. Anyone can see how CARE is used, as it happens.
+          </DemoCard>
+          <DemoCard
+            slug="contributors"
+            title={
+              <a
+                href="https://contributors.ohc.network/"
+                className="inline-flex items-center gap-1 hover:text-primary"
+              >
+                contributors.ohc.network
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </a>
+            }
+          >
+            1,491 contributors over six years. 54 active in the last 30 days
+            alone.
+          </DemoCard>
+        </div>
+      </Section>
 
-        <section className={styles.chapter} aria-labelledby="thanks-title">
-          <div className={styles.chapterHead}>
-            <p className={styles.chapterNum}>Thank you</p>
-            <h2 id="thanks-title">CARE is built together.</h2>
-          </div>
-          <div className={`${styles.cards} ${styles.cardsFour}`}>
-            {thanks.map((c) => (
-              <article key={c.title} className={styles.card}>
-                <h3>{c.title}</h3>
-                <p>{c.text}</p>
-              </article>
-            ))}
-          </div>
-          <p className={styles.names}>
-            <span>And to everyone who shipped 3.1: </span>
-            {contributors.join(' · ')}
-          </p>
-        </section>
+      <Section
+        tone={chapters.length % 2 ? 'default' : 'muted'}
+        aria-labelledby="platform-title"
+      >
+        <SectionHeader
+          eyebrow="Under the hood"
+          titleId="platform-title"
+          title="A stronger foundation. Secure by default."
+        />
+        <FeatureGrid className="mt-12" columns={4}>
+          {platform.map((c) => (
+            <FeatureCard key={c.title} title={c.title}>
+              {c.text}
+            </FeatureCard>
+          ))}
+        </FeatureGrid>
+      </Section>
 
-        <section className={styles.finale} aria-labelledby="finale-title">
-          <div className={styles.glow} aria-hidden="true" />
-          <Image
-            src={`${release}/care-logo.svg`}
-            alt="CARE"
-            width={240}
-            height={62}
-          />
-          <h2 id="finale-title" className={styles.heroTitle}>
-            CARE <span>Matcha</span>
-          </h2>
-          <div className={styles.heroActions}>
-            <a className={styles.primary} href={keynote}>
-              <Presentation size={16} aria-hidden="true" /> Watch the keynote
-            </a>
-            <Link className={styles.secondary} href="/events/3.1-demo">
-              Demo Day <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-            <a
-              className={styles.secondary}
-              href="https://github.com/ohcnetwork/care_fe"
-            >
-              <Github size={16} aria-hidden="true" /> GitHub
-            </a>
-          </div>
-        </section>
-      </main>
+      <Section
+        id="notes"
+        tone={chapters.length % 2 ? 'muted' : 'default'}
+        aria-labelledby="notes-title"
+        className="scroll-mt-16"
+      >
+        <SectionHeader
+          eyebrow="Release notes"
+          titleId="notes-title"
+          title="And 200+ more."
+          lead="Every feature in CARE 3.1, searchable by area."
+          actions={
+            <ButtonLink href={github} external variant="outline" size="lg">
+              <Github className="size-4" aria-hidden="true" />
+              Source on GitHub
+            </ButtonLink>
+          }
+        />
+        <ReleaseNotes />
+      </Section>
 
-      <footer className={styles.footer}>
-        <span>Open Healthcare Network Foundation</span>
-        <Link href="/releases">All releases</Link>
-        <Link href="/">
-          ohc.network <ArrowUpRight size={14} aria-hidden="true" />
-        </Link>
-      </footer>
-    </div>
+      <Section
+        tone={chapters.length % 2 ? 'default' : 'muted'}
+        aria-labelledby="thanks-title"
+      >
+        <SectionHeader
+          eyebrow="Thank you"
+          titleId="thanks-title"
+          title="CARE is built together."
+        />
+        <FeatureGrid className="mt-12" columns={4}>
+          {thanks.map((c) => (
+            <FeatureCard key={c.title} title={c.title}>
+              {c.text}
+            </FeatureCard>
+          ))}
+        </FeatureGrid>
+        <p className="mt-10 max-w-4xl text-sm/7 text-pretty text-muted-foreground">
+          <span className="font-semibold text-foreground">
+            And to everyone who shipped 3.1:{' '}
+          </span>
+          {contributors.join(' · ')}
+        </p>
+      </Section>
+
+      <CtaBand
+        eyebrow="CARE 3.1 Matcha"
+        title="Bring CARE 3.1 to your health system"
+        lead="Run it on your own servers, extend it with plugins, or talk to us about a deployment."
+        primary={{ href: '/contact', label: 'Partner with us' }}
+        secondary={{ href: '/releases', label: 'All releases' }}
+      />
+    </main>
   )
 }
