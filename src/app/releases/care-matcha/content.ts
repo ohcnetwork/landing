@@ -210,7 +210,7 @@ export const chapters: Chapter[] = [
     number: '06',
     name: 'Plugins',
     title: 'Extend CARE without forking it.',
-    lead: 'Install plugins at runtime from the App Store, and add new question types, widgets and integrations.',
+    lead: 'Install plugins at runtime from the App Store, and add new question types, workspace widgets and integrations.',
     demos: [
       {
         slug: 'app-store',
@@ -241,6 +241,11 @@ export const chapters: Chapter[] = [
         slug: 'io-balance',
         title: 'Intake and output balance',
         text: 'Chart fluid intake and output through the day, and see the balance at a glance.',
+      },
+      {
+        slug: 'ws-teleicu',
+        title: 'Workspace plugins',
+        text: 'Plugins add widgets to Workspace Studio. Here, a camera plugin puts the live bedside feed in the TeleICU workspace.',
       },
       {
         slug: 'build-on-care',
