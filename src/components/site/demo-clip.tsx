@@ -2,25 +2,45 @@
 
 import { Pause, Play } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import styles from './page.module.css'
 
-const assets = '/releases/care-matcha'
+import { cn } from '@/lib/utils'
 
-// A muted, looping demo clip. It loads and plays only while on screen, and is
-// unloaded again when scrolled away, so a page of ~40 clips stays light on
-// phones. With reduced motion it waits for the viewer to press play.
-export function Clip({
+const defaultBase = '/releases/care-matcha'
+
+export interface DemoClipProps {
+  /** File name without extension: `<base>/<slug>.mp4` and `<slug>.jpg`. */
+  slug: string
+  /** Accessible description of what the clip shows. */
+  label: string
+  /** Folder holding the clips. Defaults to the CARE 3.1 demo clips. */
+  base?: string
+  /** Preload the clip (only for the first clip above the fold). */
+  priority?: boolean
+  className?: string
+  toggleClassName?: string
+  /** Drop the default styles, for callers that bring their own CSS. */
+  unstyled?: boolean
+}
+
+/**
+ * A muted, looping demo clip. It loads and plays only while on screen, and is
+ * unloaded again when scrolled far away, so a page of many clips stays light
+ * on phones (eager video crashed iPhone Safari tabs). With reduced motion it
+ * shows the poster and waits for the viewer to press play.
+ */
+export function DemoClip({
   slug,
   label,
+  base = defaultBase,
   priority = false,
-}: {
-  slug: string
-  label: string
-  priority?: boolean
-}) {
+  className,
+  toggleClassName,
+  unstyled = false,
+}: DemoClipProps) {
   const ref = useRef<HTMLVideoElement>(null)
   const [paused, setPaused] = useState(true)
   const [reducedMotion, setReducedMotion] = useState(false)
+  const src = `${base}/${slug}.mp4`
 
   useEffect(() => {
     const video = ref.current
@@ -29,7 +49,7 @@ export function Clip({
     setReducedMotion(motion.matches)
 
     const load = () => {
-      if (!video.getAttribute('src')) video.src = `${assets}/${slug}.mp4`
+      if (!video.getAttribute('src')) video.src = src
     }
     const unload = () => {
       if (!video.getAttribute('src')) return
@@ -63,34 +83,45 @@ export function Clip({
       near.disconnect()
       far.disconnect()
     }
-  }, [slug])
+  }, [src])
 
   function toggle() {
     const video = ref.current
     if (!video) return
-    if (!video.getAttribute('src')) video.src = `${assets}/${slug}.mp4`
+    if (!video.getAttribute('src')) video.src = src
     if (video.paused) void video.play().catch(() => {})
     else video.pause()
   }
 
   return (
-    <div className={styles.clip}>
+    <div
+      className={cn(
+        !unstyled &&
+          'group/clip relative aspect-video overflow-hidden rounded-xl bg-muted',
+        className,
+      )}
+    >
       <video
         ref={ref}
         muted
         loop
         playsInline
         preload={priority ? 'auto' : 'none'}
-        poster={`${assets}/${slug}.jpg`}
+        poster={`${base}/${slug}.jpg`}
         width={1280}
         height={720}
         aria-label={label}
+        className={cn(!unstyled && 'block size-full object-cover')}
         onPlay={() => setPaused(false)}
         onPause={() => setPaused(true)}
       />
       <button
         type="button"
-        className={styles.clipToggle}
+        className={cn(
+          !unstyled &&
+            'absolute right-3 bottom-3 grid size-9 cursor-pointer place-items-center rounded-full bg-background text-foreground opacity-0 shadow-sm ring-1 ring-border transition-opacity group-hover/clip:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 data-visible:opacity-100',
+          toggleClassName,
+        )}
         data-visible={reducedMotion || !paused ? 'true' : undefined}
         onClick={toggle}
         aria-label={paused ? `Play ${label}` : `Pause ${label}`}

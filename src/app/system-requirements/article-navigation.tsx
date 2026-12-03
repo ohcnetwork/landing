@@ -1,9 +1,11 @@
 'use client'
 
-import { Link } from '@/components/link'
 import { Check, ChevronDown, Link as LinkIcon, Printer } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import s from './system-requirements.module.css'
+
+import { TextLink } from '@/components/developers/text-link'
+import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 export const sections = [
   { id: 'general-requirements', title: 'Using CARE in your browser' },
@@ -15,8 +17,48 @@ export const sections = [
   { id: 'getting-started', title: 'Ready to use CARE' },
 ]
 
+function TocLinks({
+  active,
+  onNavigate,
+}: {
+  active: string
+  onNavigate?: () => void
+}) {
+  return (
+    <ol className="space-y-1">
+      {sections.map((section, index) => {
+        const current = active === section.id
+        return (
+          <li key={section.id}>
+            <a
+              href={`#${section.id}`}
+              onClick={onNavigate}
+              aria-current={current ? 'location' : undefined}
+              className={cn(
+                'flex gap-3 rounded-lg px-3 py-2 text-sm/6 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500',
+                current
+                  ? 'bg-primary-50 font-semibold text-primary-900'
+                  : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+              )}
+            >
+              <span
+                aria-hidden="true"
+                className="font-mono text-xs/6 tabular-nums opacity-70"
+              >
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              {section.title}
+            </a>
+          </li>
+        )
+      })}
+    </ol>
+  )
+}
+
 export function ArticleNavigation() {
   const [active, setActive] = useState(sections[0].id)
+  const [open, setOpen] = useState(false)
 
   useEffect(() => {
     let frame = 0
@@ -39,44 +81,53 @@ export function ArticleNavigation() {
     }
   }, [])
 
-  const links = sections.map((section, index) => (
-    <a
-      key={section.id}
-      href={`#${section.id}`}
-      aria-current={active === section.id ? 'location' : undefined}
-      className={s.tocLink}
-    >
-      <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-      {section.title}
-    </a>
-  ))
-
   return (
     <>
-      <nav aria-label="In this article" className={s.desktopToc}>
-        <p className={s.tocTitle}>In this article</p>
-        <div className={s.tocLinks}>{links}</div>
-        <div className={s.sidebarHelp}>
-          <p>Need help accessing CARE?</p>
-          <span>Get help with your browser or device.</span>
-          <Link href="/contact">Contact OHC ↗</Link>
+      <nav
+        aria-label="In this article"
+        className="hidden lg:sticky lg:top-28 lg:block"
+      >
+        <p className="px-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+          In this article
+        </p>
+        <div className="mt-3">
+          <TocLinks active={active} />
+        </div>
+        <div className="mt-8 rounded-xl border border-border bg-card p-4 shadow-xs">
+          <p className="text-sm font-semibold text-foreground">
+            Need help accessing CARE?
+          </p>
+          <p className="mt-1 text-sm/6 text-muted-foreground">
+            Get help with your browser or device.
+          </p>
+          <TextLink href="/contact" className="mt-3 text-sm">
+            Contact OHC
+          </TextLink>
         </div>
       </nav>
-      <details className={s.mobileToc}>
-        <summary>
-          In this article <ChevronDown size={16} aria-hidden="true" />
-        </summary>
-        <nav
-          aria-label="In this article"
-          onClick={(event) => {
-            if ((event.target as HTMLElement).closest('a')) {
-              event.currentTarget.closest('details')?.removeAttribute('open')
-            }
-          }}
+      <div className="rounded-xl border border-border bg-card shadow-xs lg:hidden">
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls="mobile-toc"
+          onClick={() => setOpen((value) => !value)}
+          className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
         >
-          {links}
+          In this article
+          <ChevronDown
+            className={cn('size-4 transition-transform', open && 'rotate-180')}
+            aria-hidden="true"
+          />
+        </button>
+        <nav
+          id="mobile-toc"
+          aria-label="In this article"
+          hidden={!open}
+          className="border-t border-border p-2"
+        >
+          <TocLinks active={active} onNavigate={() => setOpen(false)} />
         </nav>
-      </details>
+      </div>
     </>
   )
 }
@@ -104,12 +155,12 @@ export function ArticleActions() {
   }
 
   return (
-    <div className={s.articleActions}>
-      <button type="button" onClick={copyLink}>
+    <div className="flex flex-wrap gap-2 print:hidden">
+      <Button type="button" variant="outline" size="sm" onClick={copyLink}>
         {copyState === 'copied' ? (
-          <Check size={15} aria-hidden="true" />
+          <Check className="size-4" aria-hidden="true" />
         ) : (
-          <LinkIcon size={15} aria-hidden="true" />
+          <LinkIcon className="size-4" aria-hidden="true" />
         )}
         <span aria-live="polite">
           {copyState === 'copied'
@@ -118,10 +169,15 @@ export function ArticleActions() {
               ? 'Copy the URL from your browser'
               : 'Copy link'}
         </span>
-      </button>
-      <button type="button" onClick={() => window.print()}>
-        <Printer size={15} aria-hidden="true" /> Print
-      </button>
+      </Button>
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        onClick={() => window.print()}
+      >
+        <Printer className="size-4" aria-hidden="true" /> Print
+      </Button>
     </div>
   )
 }

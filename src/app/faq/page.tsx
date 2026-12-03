@@ -1,120 +1,168 @@
-import { Button } from '@/components/button'
-import { Container } from '@/components/container'
-import { Footer } from '@/components/footer'
-import { Navbar } from '@/components/navbar'
-import { Heading } from '@/components/text'
-import { TopGradient } from '@/components/TopGradient'
-import { FaqSection } from '@/components/faq-section'
 import type { Metadata } from 'next'
+
+import { FaqAccordion, type Faq } from '@/components/company'
+import { CtaBand, PageHero, Section } from '@/components/site'
 
 export const metadata: Metadata = {
   title: 'FAQ — CARE & OHC',
   description:
-    'Answers about implementation speed, licensing, customization, and integrations for CARE and Care Apps.',
+    'Answers about implementation, licensing, customisation, integrations, CARE 3.1, plugins and the App Store, and CARE AI.',
   keywords:
-    'HMIS FAQ, open source EMR questions, FHIR customization BYOT, ABDM plugin FAQ',
+    'HMIS FAQ, open source EMR questions, FHIR customization BYOT, ABDM plugin FAQ, CARE 3.1, CARE App Store, CARE AI',
 }
 
-function Hero() {
-  return (
-    <div className="relative">
-      <TopGradient />
-      <Container className="relative">
-        <Navbar />
-        <div className="pt-16 pb-24 sm:pt-24 sm:pb-32 md:pt-32 md:pb-38">
-          <h1 className="font-display text-6xl/[0.9] font-medium tracking-normal text-balance text-gray-950 sm:text-8xl/[0.8] md:text-9xl/[0.8]">
-            Frequently Asked Questions
-          </h1>
-          <p className="mt-8 max-w-4xl text-xl/7 font-medium text-gray-950/75 sm:text-2xl/8">
-            Common questions about CARE implementation, licensing,
-            customization, and integrations.
-          </p>
-        </div>
-      </Container>
-    </div>
-  )
-}
-
-function FAQSection() {
-  const faqs = [
-    {
-      question: 'How fast can we implement?',
-      answer:
-        'Implementation timelines depend on scope, integrations, hosting, data migration, training, and governance. OHC focuses on reusable playbooks so deployments do not begin from scratch each time.',
-    },
-    {
-      question: 'What about data ownership and licensing?',
-      answer:
-        'MIT license; governments own code and data; no vendor lock‑in. You have complete control over your infrastructure and data sovereignty with zero ongoing licensing costs.',
-    },
-    {
-      question: 'Can we localize forms and terminologies?',
-      answer:
-        'Yes—custom EMR forms map to FHIR; BYOT (Bring Your Own Terminology) supported. You can configure local terminologies, forms, and workflows while maintaining FHIR compliance.',
-    },
-    {
-      question: 'Does CARE support national programs like ABDM?',
-      answer:
-        'Yes—ABDM workflows can be supported through CARE Apps and integration patterns. Deployment claims should be checked against current program metrics before publication.',
-    },
-    {
-      question: 'Can we add remote monitoring and AI tools?',
-      answer:
-        'Yes—TeleICU (ONVIF), Care Scribe (AI voice fill) are available as Care Apps. AI tools integrate as plugins without modifying the core platform.',
-    },
-    {
-      question: 'What about security and compliance?',
-      answer:
-        'CARE implements FHIR R5 compliance with RBAC, audit trails, and sovereign hosting options. Built-in security measures ensure data protection and regulatory compliance.',
-    },
-    {
-      question: 'How does CARE handle different healthcare settings?',
-      answer:
-        'CARE adapts to various settings—hospitals, clinics, palliative care, veterinary practice. The modular architecture allows customization for different healthcare workflows.',
-    },
-    {
-      question: 'What support is available for implementation?',
-      answer:
-        'We provide implementation guides, training materials, and community support. The global developer corps offers technical assistance and best practices sharing.',
-    },
-  ]
-
-  return <FaqSection faqs={faqs} />
-}
-
-function ContactSection() {
-  return (
-    <div className="bg-[#f7f9f6] py-24">
-      <Container>
-        <div className="text-center">
-          <Heading as="h2" className="max-w-4xl font-display tracking-normal">
-            Still have questions?
-          </Heading>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-gray-600">
-            Our team is here to help. Contact us for technical support,
-            implementation guidance, or partnership opportunities.
-          </p>
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center">
-            <Button href="/contact">Contact us</Button>
-            <Button variant="secondary" href="/developers">
-              Join the community
-            </Button>
-          </div>
-        </div>
-      </Container>
-    </div>
-  )
-}
+const groups: { id: string; title: string; faqs: Faq[] }[] = [
+  {
+    id: 'adopting',
+    title: 'Adopting CARE',
+    faqs: [
+      {
+        question: 'How fast can we implement?',
+        answer:
+          'Timelines depend on scope, integrations, hosting, data migration, training and governance. OHC focuses on reusable playbooks so deployments do not begin from scratch each time.',
+      },
+      {
+        question: 'What about data ownership and licensing?',
+        answer:
+          'CARE is MIT licensed. Governments and institutions own their code and data, with no vendor lock-in, full control over infrastructure and no ongoing licence fees.',
+      },
+      {
+        question: 'How does CARE handle different healthcare settings?',
+        answer:
+          'CARE adapts to hospitals, clinics, palliative care, TeleICU and veterinary practice. Its modular architecture lets each setting shape its own workflows.',
+      },
+      {
+        question: 'What support is available for implementation?',
+        answer:
+          'Implementation guides, training material and community support. The global developer community offers technical help and shares practice across deployments.',
+      },
+    ],
+  },
+  {
+    id: 'standards',
+    title: 'Standards, integrations and security',
+    faqs: [
+      {
+        question: 'Can we localise forms and terminologies?',
+        answer:
+          'Yes. Custom forms map to FHIR, and you can bring your own terminology (BYOT). In CARE 3.1, Questionnaire Studio lets teams build forms without code, and form templates and Questionnaire Actions add rules that run on submit.',
+      },
+      {
+        question: 'Does CARE support national programmes like ABDM?',
+        answer:
+          'Yes. ABDM workflows can be supported through CARE Apps and integration patterns. Check deployment claims against current programme metrics before publication.',
+      },
+      {
+        question: 'What about security and compliance?',
+        answer:
+          'CARE uses FHIR-aligned data models with role-based access, audit trails and sovereign hosting. CARE 3.1 adds two-factor login for admins, token revocation on logout, rate-limited sign-in, Prometheus metrics and error reports that leave out request bodies. OHC Foundation holds ISO 27001 and ISO 82304 certifications.',
+      },
+    ],
+  },
+  {
+    id: 'care-3-1',
+    title: 'CARE 3.1, plugins and the App Store',
+    faqs: [
+      {
+        question: 'What is new in CARE 3.1?',
+        answer:
+          'CARE 3.1 brings 127 features and 115 fixes: one-screen admission, a live bed board, ⌘K global search, referrals, immunisation schedules, drug and allergy safety alerts, Questionnaire Studio, Workspace Studio, rebuilt medications and dispensing, PDF printouts and a plugin App Store. See the CARE 3.1 release page for the full list.',
+      },
+      {
+        question: 'Can we add features without forking CARE?',
+        answer:
+          'Yes. Plugins (CARE Apps) extend the frontend and backend through extension points, so core code stays untouched. In CARE 3.1 admins can browse, install and configure plugins at runtime from the App Store, with no rebuild or redeploy.',
+      },
+      {
+        question: 'What plugins are available?',
+        answer:
+          'Examples include question types for a dental odontogram, vision prescription, pressure sore chart and intake/output balance; Zoom video consultations; and privacy-minded Google Analytics and Microsoft Clarity. TeleICU (ONVIF cameras) runs as a CARE App too.',
+      },
+      {
+        question: 'How do we build our own plugin?',
+        answer:
+          'Start at Build on CARE (ohc.network/build-on-care): a plugin scaffold, documentation, AI coding skills and two reference plugins take a team from idea to a working plugin, built with synthetic data.',
+      },
+    ],
+  },
+  {
+    id: 'ai',
+    title: 'CARE AI',
+    faqs: [
+      {
+        question: 'What can CARE AI do?',
+        answer:
+          'Filly is an AI scribe that fills the consultation form while the clinician talks with the patient. AI Vision reads photographed forms and lab reports into fields. Care Ask is a copilot on the encounter, Care Widgets add a cited brief, ranked risks and scores like NEWS2, and the AI discharge summary drafts from the actual stay.',
+      },
+      {
+        question: 'Does AI make clinical decisions?',
+        answer:
+          'No. CARE AI drafts and suggests; clinicians review, correct and sign. AI features ship as plugins, outside the core, with role-based access and clear draft and review states.',
+      },
+      {
+        question: 'Do we have to use AI to use CARE?',
+        answer:
+          'No. AI features are optional plugins. Each deployment decides whether to enable them.',
+      },
+    ],
+  },
+]
 
 export default function FAQ() {
   return (
-    <div className="overflow-hidden">
-      <Hero />
-      <main>
-        <FAQSection />
-        <ContactSection />
-      </main>
-      <Footer />
-    </div>
+    <main>
+      <PageHero
+        size="page"
+        align="left"
+        eyebrow="FAQ"
+        title="Frequently asked questions."
+        lead="Common questions about CARE implementation, licensing, customisation, integrations, CARE 3.1 and CARE AI."
+      >
+        <nav aria-label="Question groups">
+          <ul role="list" className="flex flex-wrap gap-2">
+            {groups.map((group) => (
+              <li key={group.id}>
+                <a
+                  href={`#${group.id}`}
+                  className="inline-flex rounded-full border border-border bg-card px-3 py-1 text-sm/6 font-medium text-muted-foreground transition-colors hover:border-primary-300 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+                >
+                  {group.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </PageHero>
+
+      <Section spacing="compact" className="pt-0 sm:pt-0">
+        <div className="space-y-16">
+          {groups.map((group) => (
+            <section
+              key={group.id}
+              id={group.id}
+              aria-labelledby={`${group.id}-title`}
+              className="grid gap-6 lg:grid-cols-12 lg:gap-16"
+            >
+              <div className="lg:col-span-4">
+                <h2
+                  id={`${group.id}-title`}
+                  className="text-2xl/8 font-semibold tracking-tight text-foreground sm:text-3xl/10"
+                >
+                  {group.title}
+                </h2>
+              </div>
+              <FaqAccordion className="lg:col-span-8" faqs={group.faqs} />
+            </section>
+          ))}
+        </div>
+      </Section>
+
+      <CtaBand
+        title="Still have questions?"
+        lead="Contact us for technical support, implementation guidance or partnership opportunities."
+        primary={{ href: '/contact', label: 'Contact us' }}
+        secondary={{ href: '/developers', label: 'Join the community' }}
+      />
+    </main>
   )
 }

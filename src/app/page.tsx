@@ -1,50 +1,62 @@
-import { Button } from '@/components/button'
-import { Container } from '@/components/container'
-import { CorePluginCloud } from '@/components/core-plugin-cloud'
-import { Footer } from '@/components/footer'
-import { Link } from '@/components/link'
-import { LogoCloud } from '@/components/logo-cloud'
-import { Map } from '@/components/map'
-import { Navbar } from '@/components/navbar'
-import { Testimonials } from '@/components/testimonials'
-import { Heading, Subheading } from '@/components/text'
-import { TopGradient } from '@/components/TopGradient'
-import { YouTubeVideo } from '@/components/youtube-video'
-import { getFeaturedPosts } from '@/lib/blog'
 import dayjs from 'dayjs'
 import {
   ArrowRight,
+  Baby,
   BadgeCheck,
-  BookOpenCheck,
-  Braces,
+  Blocks,
+  Boxes,
   BrainCircuit,
   Building2,
-  CircleCheck,
+  ClipboardList,
   Code2,
-  FileCheck2,
-  Globe2,
+  FileText,
+  FlaskConical,
+  HeartPulse,
   Hospital,
   Landmark,
   Layers3,
+  Monitor,
   Network,
-  ShieldCheck,
-  Sparkles,
+  PawPrint,
+  Scale,
+  Server,
+  Siren,
   Stethoscope,
   Wallet,
   Workflow,
 } from 'lucide-react'
 import type { Metadata } from 'next'
 
+import { HeroReel } from '@/components/home/hero-reel'
+import { SupporterLogos } from '@/components/home/supporter-logos'
+import { Testimonials } from '@/components/home/testimonials'
+import { Link } from '@/components/link'
+import {
+  ButtonLink,
+  CtaBand,
+  FeatureCard,
+  FeatureGrid,
+  MediaFrame,
+  PageHero,
+  Section,
+  SectionHeader,
+  StatBand,
+} from '@/components/site'
+import { Badge } from '@/components/ui/badge'
+import { Muted } from '@/components/ui/typography'
+import { YouTubeVideo } from '@/components/youtube-video'
+import { getFeaturedPosts } from '@/lib/blog'
+
 export const metadata: Metadata = {
   title: 'Open Healthcare Network Foundation - Open Health Infrastructure',
   description:
-    'Open Healthcare Network Foundation stewards CARE, an MIT-licensed Digital Public Good for self-hostable, standards-based health infrastructure without vendor lock-in.',
+    'Open Healthcare Network Foundation stewards CARE, an MIT-licensed Digital Public Good: a self-hostable, FHIR-aligned EMR and hospital platform live across 16 deployments covering 193 million people.',
   keywords:
-    'Open Healthcare Network Foundation, CARE, Digital Public Goods, open source health infrastructure, healthcare DPI, FHIR R5, MIT license, ABDM, TeleICU, HMIS',
+    'Open Healthcare Network Foundation, CARE, CARE 3.1, Digital Public Goods, open source health infrastructure, healthcare DPI, EMR, HMIS, FHIR R5, MIT license, ABDM, TeleICU',
   openGraph: {
     title: 'Open Healthcare Network Foundation - Open Health Infrastructure',
     description:
-      'The neutral foundation stewarding CARE and the open-source health infrastructure layer.',
+      'The neutral foundation stewarding CARE, open digital public infrastructure for healthcare. CARE 3.1 Matcha is out now.',
     images: [
       {
         url: '/og/ohc-landing-cover.png',
@@ -57,718 +69,591 @@ export const metadata: Metadata = {
   twitter: {
     title: 'Open Healthcare Network Foundation - Open Health Infrastructure',
     description:
-      'CARE is the flagship open-source Digital Public Good stewarded by OHC Foundation.',
+      'CARE is the flagship open-source Digital Public Good stewarded by OHC Foundation. CARE 3.1 Matcha is out now.',
     images: ['/og/ohc-landing-cover.png'],
   },
 }
 
-const credibilityPoints = [
-  ['Verified DPG', 'CARE is listed in the Digital Public Goods registry.'],
-  ['MIT licensed', 'Reusable by governments, hospitals, NGOs, and partners.'],
-  ['FHIR-native', 'Built around standards, terminology, and open APIs.'],
+const release = '/releases/care-matcha'
+
+const trust = [
+  'Verified Digital Public Good',
+  'MIT licensed',
+  'FHIR-aligned',
+  'Self-hostable',
 ]
 
-const operatingSystem = [
-  [
-    'Core platform',
-    'Stable primitives, APIs, forms, access control, audit trails, reports, and extensibility.',
-  ],
-  [
-    'Standards',
-    'FHIR-aligned modeling, terminology bindings, ABDM patterns, and implementation guides.',
-  ],
-  [
-    'Quality and security',
-    'Release discipline, vulnerability handling, testing expectations, and documentation quality.',
-  ],
-  [
-    'Ecosystem',
-    'Developer community, clinical review, implementation partners, and public-good funding paths.',
-  ],
-  [
-    'AI readiness',
-    'Assistive, human-reviewed documentation and summarization on structured clinical data.',
-  ],
+const stats = [
+  { value: '193M', label: 'People covered by live deployments' },
+  { value: '16', label: 'Live deployments' },
+  { value: '3,456', label: 'Facilities running CARE' },
+  { value: '4.7M', label: 'Patient-care records' },
 ]
 
-const careModules = [
-  'Longitudinal patient records',
-  'OP, IP, emergency, observation, home visits',
-  'Clinical notes, forms, orders, prescriptions',
-  'Labs, pharmacy, inventory, radiology, billing',
-  'Tasks, referrals, care plans, dashboards',
-  'ABDM, TeleICU, AI documentation, open APIs',
+const solutions = [
+  {
+    href: '/solutions/hospital-management',
+    title: 'Hospital Management',
+    text: 'Registration to discharge in one record: admissions, beds, orders, pharmacy and billing.',
+    icon: Hospital,
+  },
+  {
+    href: '/solutions/emergency-critical-care',
+    title: 'Emergency & Critical Care',
+    text: 'Triage, resuscitation and ICU workflows on workspaces built for the bedside.',
+    icon: Siren,
+  },
+  {
+    href: '/solutions/teleicu',
+    title: 'TeleICU',
+    text: 'Hub-and-spoke critical care with remote rounds, live bedside cameras and monitors.',
+    icon: Monitor,
+  },
+  {
+    href: '/solutions/mother-child-health',
+    title: 'Mother & Child Health',
+    text: 'Antenatal care, growth charts, milestones and immunization schedules from policy.',
+    icon: Baby,
+  },
+  {
+    href: '/solutions/palliative-care',
+    title: 'Palliative Care',
+    text: 'Home-based care across the community, with longitudinal records and follow-up.',
+    icon: HeartPulse,
+  },
+  {
+    href: '/solutions/specialty-clinics',
+    title: 'Specialty Clinics',
+    text: 'Dental, vision and specialty workspaces, with charts that plug into any form.',
+    icon: Stethoscope,
+  },
+  {
+    href: '/solutions/care-clinics',
+    title: 'CARE Clinics',
+    text: 'Free, open-source clinic software that runs on your own computer, on Mac and Windows.',
+    icon: Building2,
+  },
+  {
+    href: '/solutions/diagnostics-pharmacy',
+    title: 'Diagnostics & Pharmacy',
+    text: 'Batch specimen collection, multiple reports per order and FEFO dispensing.',
+    icon: FlaskConical,
+  },
+  {
+    href: '/solutions/care-janwar',
+    title: 'Care Janwar',
+    text: 'Veterinary and animal health on the same open core, for facilities and field programs.',
+    icon: PawPrint,
+  },
 ]
 
-const standards = [
-  ['FHIR R5', Braces],
-  ['SNOMED CT', FileCheck2],
-  ['LOINC', BookOpenCheck],
-  ['UCUM', Code2],
-  ['ICD-10', ShieldCheck],
-  ['ABDM', Globe2],
-] as const
+const openness = [
+  {
+    title: 'FHIR-aligned by design',
+    text: 'Re-architected on FHIR in CARE 3.0, with SNOMED CT, LOINC, UCUM and ICD-10 bindings and ABDM support.',
+    icon: Network,
+    href: '/product/standards-architecture',
+  },
+  {
+    title: 'Self-host anywhere',
+    text: 'Run CARE on your own servers, in your own country, under your own policies. Your data stays yours.',
+    icon: Server,
+    href: '/developers',
+  },
+  {
+    title: 'MIT licensed, verified DPG',
+    text: 'Free to use, adapt and redistribute. Listed in the Digital Public Goods registry. No licence fees, no lock-in.',
+    icon: Scale,
+    href: '/foundation/governance',
+  },
+  {
+    title: 'Extend with plugins',
+    text: 'Install apps at runtime from the App Store, or build your own questionnaire types, workspaces and integrations.',
+    icon: Boxes,
+    href: '/build-on-care',
+  },
+]
+
+const standards = ['FHIR R5', 'SNOMED CT', 'LOINC', 'UCUM', 'ICD-10', 'ABDM']
+
+const foundationLayer = [
+  {
+    title: 'Core platform',
+    text: 'Stable primitives, APIs, forms, access control, audit trails, reports and extensibility.',
+  },
+  {
+    title: 'Standards',
+    text: 'FHIR-aligned modelling, terminology bindings, ABDM patterns and implementation guides.',
+  },
+  {
+    title: 'Quality and security',
+    text: 'Release discipline, vulnerability handling, testing expectations and documentation quality.',
+  },
+  {
+    title: 'Ecosystem',
+    text: 'Developer community, clinical review, implementation partners and public-good funding paths.',
+  },
+  {
+    title: 'AI readiness',
+    text: 'Assistive, human-reviewed documentation and summarisation on structured clinical data.',
+  },
+]
+
+const coreModules = [
+  {
+    title: 'Longitudinal patient records',
+    text: 'One record per patient across facilities, encounters and years of care.',
+    icon: FileText,
+  },
+  {
+    title: 'Every kind of encounter',
+    text: 'Outpatient, inpatient, emergency, observation and home visits.',
+    icon: Stethoscope,
+  },
+  {
+    title: 'Forms, notes and orders',
+    text: 'Configurable clinical forms, notes, orders and prescriptions.',
+    icon: ClipboardList,
+  },
+  {
+    title: 'Labs, pharmacy and billing',
+    text: 'Diagnostics, pharmacy, inventory, radiology and billing on the same record.',
+    icon: FlaskConical,
+  },
+  {
+    title: 'Care coordination',
+    text: 'Tasks, referrals, care plans, bed management and dashboards.',
+    icon: Workflow,
+  },
+  {
+    title: 'Open APIs and apps',
+    text: 'ABDM, TeleICU, AI documentation and plugins, all on open APIs.',
+    icon: Blocks,
+  },
+]
 
 const compounding = [
   {
     title: 'Software leverage',
-    description:
-      'Each reusable module, form, and integration reduces the cost of the next public health deployment.',
+    text: 'Each reusable module, form and integration reduces the cost of the next public health deployment.',
     icon: Layers3,
   },
   {
     title: 'Open distribution',
-    description:
-      'Governments, hospitals, implementers, clinicians, and developers can adopt without vendor permission.',
+    text: 'Governments, hospitals, implementers, clinicians and developers can adopt without vendor permission.',
     icon: Network,
   },
   {
     title: 'Data foundation for AI',
-    description:
-      'Assistive AI becomes safer when it sits on structured, interoperable, auditable health data.',
+    text: 'Assistive AI becomes safer when it sits on structured, interoperable, auditable health data.',
     icon: BrainCircuit,
   },
   {
     title: 'Governance moat',
-    description:
-      'The foundation turns open source into infrastructure institutions can trust for long-term operations.',
+    text: 'The foundation turns open source into infrastructure institutions can trust for long-term operations.',
     icon: Landmark,
   },
 ]
 
 const audiences = [
-  [
-    'Governments',
-    'Own, adapt, and scale health infrastructure locally.',
-    '/contact',
-  ],
-  [
-    'Funders',
-    'Back the shared core, not one-off software delivery.',
-    '/support',
-  ],
-  [
-    'Hospitals',
-    'Deploy practical HMIS and EMR workflows without license lock-in.',
-    '/solutions/hospital-management',
-  ],
-  [
-    'Implementation partners',
-    'Localize CARE and contribute improvements back.',
-    '/ecosystem/implementation-partners',
-  ],
-  [
-    'Developers',
-    'Build open-source healthcare infrastructure used in the field.',
-    '/developers',
-  ],
-  [
-    'Clinicians',
-    'Shape workflows, forms, safety, and AI documentation behavior.',
-    '/ecosystem/clinicians',
-  ],
-]
-
-const solutionListing = [
   {
-    title: 'CARE HMIS',
-    description:
-      'Hospital management workflows for registration, encounters, labs, pharmacy, billing, reports, and patient portal.',
-    logo: '/logos/care-hmis.svg',
+    title: 'Governments',
+    text: 'Own, adapt and scale health infrastructure locally.',
+    href: '/contact',
+    icon: Landmark,
+  },
+  {
+    title: 'Funders',
+    text: 'Back the shared core, not one-off software delivery.',
+    href: '/support',
+    icon: Wallet,
+  },
+  {
+    title: 'Hospitals',
+    text: 'Deploy practical HMIS and EMR workflows without licence lock-in.',
     href: '/solutions/hospital-management',
+    icon: Hospital,
   },
   {
-    title: 'TeleICU',
-    description:
-      'Hub-and-spoke critical care workflows with remote rounds, escalation, devices, and video context.',
-    logo: '/logos/care-teleicu.svg',
-    href: '/solutions/teleicu',
+    title: 'Implementation partners',
+    text: 'Localise CARE and contribute improvements back.',
+    href: '/ecosystem/implementation-partners',
+    icon: Building2,
   },
   {
-    title: 'Palliative Care Grid',
-    description:
-      'Home-based care coordination, longitudinal records, tasks, referrals, follow-up, and field workflows.',
-    logo: '/logos/care-palliative.svg',
-    href: '/solutions/palliative-care',
+    title: 'Developers',
+    text: 'Build open-source healthcare infrastructure used in the field.',
+    href: '/developers',
+    icon: Code2,
   },
   {
-    title: 'CARE Clinic',
-    description:
-      'Free, open-source clinic software for Mac and Windows. Run CARE on your own computer, with core workflows on the clinic network after online setup.',
-    logo: '/logos/care-logo.svg',
-    href: '/solutions/care-clinics',
-  },
-  {
-    title: 'Care Janwar',
-    description:
-      'Animal health workflows built on the same open-core pattern for facilities and field programs.',
-    logo: '/logos/care-janwar.svg',
-    href: '/solutions/care-janwar',
+    title: 'Clinicians',
+    text: 'Shape workflows, forms, safety and AI documentation behaviour.',
+    href: '/ecosystem/clinicians',
+    icon: Stethoscope,
   },
 ]
 
-function GridField({ dark = false }: { dark?: boolean }) {
-  const color = dark ? 'rgba(130, 217, 229, 0.10)' : 'rgba(9, 35, 50, 0.055)'
-
+function ReleaseChip() {
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0"
-      style={{
-        backgroundImage: `linear-gradient(${color} 1px, transparent 1px), linear-gradient(90deg, ${color} 1px, transparent 1px)`,
-        backgroundSize: '48px 48px',
-        maskImage:
-          'linear-gradient(to bottom, rgba(0,0,0,0.65), rgba(0,0,0,0.13), transparent)',
-        WebkitMaskImage:
-          'linear-gradient(to bottom, rgba(0,0,0,0.65), rgba(0,0,0,0.13), transparent)',
-      }}
-    />
-  )
-}
-
-function ProductStage() {
-  return (
-    <div className="relative mx-auto mt-16 mb-12 max-w-6xl px-0 sm:mt-20 sm:mb-16">
-      <div className="absolute inset-x-6 top-10 bottom-0 bg-[linear-gradient(180deg,rgba(18,128,106,0.26),rgba(9,35,50,0.08)_44%,transparent)] blur-3xl" />
-      <CorePluginCloud />
-    </div>
-  )
-}
-
-function Hero() {
-  return (
-    <div className="relative isolate overflow-hidden bg-[#f7f9f6]">
-      <TopGradient />
-      <GridField />
-      <Container className="relative">
-        <Navbar />
-        <div className="mx-auto max-w-6xl pt-16 pb-8 text-center sm:pt-24">
-          <div className="mx-auto mb-8 flex w-fit max-w-full flex-wrap items-center justify-center gap-2 rounded-lg border border-[#cad8cf] bg-white/78 px-3 py-2 text-sm font-semibold text-[#173d34] shadow-[0_10px_30px_rgba(8,20,31,0.08)] backdrop-blur-xl">
-            <BadgeCheck className="size-4 text-[#12806a]" />
-            <span>Verified DPG</span>
-            <span className="text-gray-400">/</span>
-            <span>MIT licensed</span>
-            <span className="text-gray-400">/</span>
-            <span>Self-hostable</span>
-          </div>
-          <h1 className="mx-auto max-w-6xl font-display text-5xl/[0.94] font-bold tracking-normal text-balance text-[#05070c] sm:text-7xl/[0.9] md:text-8xl/[0.86] lg:text-9xl/[0.84]">
-            The open operating system for healthcare.
-          </h1>
-          <p className="mx-auto mt-8 max-w-3xl text-xl/8 font-medium text-gray-700 sm:text-2xl/9">
-            OHC Foundation stewards CARE Core, apps, standards, and integrations
-            so governments, hospitals, and implementers can run interoperable
-            health systems without vendor lock-in.
-          </p>
-          <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row sm:flex-wrap">
-            <Button
-              href="/product/care-core"
-              className="flex w-full items-center gap-2 sm:w-auto"
-            >
-              <span>Explore CARE</span>
-              <ArrowRight className="size-4" />
-            </Button>
-            <Button
-              variant="secondary"
-              href="/support"
-              className="flex w-full items-center gap-2 sm:w-auto"
-            >
-              <span>Fund the commons</span>
-              <ArrowRight className="size-4" />
-            </Button>
-            <Button
-              variant="secondary"
-              href="/contact"
-              className="flex w-full items-center gap-2 sm:w-auto"
-            >
-              <span>Partner with OHC</span>
-              <ArrowRight className="size-4" />
-            </Button>
-          </div>
-        </div>
-        <ProductStage />
-      </Container>
-    </div>
-  )
-}
-
-function CredibilityBand() {
-  return (
-    <div className="border-y border-[#dfe6e2] bg-white/76 backdrop-blur-xl">
-      <Container className="py-12 sm:py-14">
-        <div className="grid gap-10 lg:grid-cols-[0.64fr_1.36fr] lg:items-center">
-          <div>
-            <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#12806a] uppercase">
-              Public proof
-            </p>
-            <p className="mt-3 max-w-xl text-xl/7 font-semibold tracking-normal text-gray-950 sm:text-2xl/8">
-              Open infrastructure, supported by real institutions and verifiable
-              public-good signals.
-            </p>
-          </div>
-
-          <div className="space-y-8">
-            <div className="grid gap-6 sm:grid-cols-3">
-              {credibilityPoints.map(([label, detail]) => (
-                <div key={label} className="flex gap-3">
-                  <CircleCheck className="mt-1 size-4 shrink-0 text-[#12806a]" />
-                  <div>
-                    <p className="text-sm font-semibold text-gray-950">
-                      {label}
-                    </p>
-                    <p className="mt-1 text-sm/5 text-gray-600">{detail}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="grid gap-5 border-t border-[#dfe6e2] pt-7 lg:grid-cols-[140px_1fr] lg:items-center">
-              <p className="font-mono text-xs font-semibold tracking-[0.18em] text-gray-500 uppercase">
-                Supported by
-              </p>
-              <LogoCloud />
-            </div>
-          </div>
-        </div>
-      </Container>
-    </div>
-  )
-}
-
-function FoundationLayerSection() {
-  return (
-    <Container className="py-28 sm:py-32">
-      <div className="grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
-        <div>
-          <Subheading>Foundation layer</Subheading>
-          <Heading as="h2" className="mt-4">
-            The institution around the healthcare OS.
-          </Heading>
-          <p className="mt-7 text-lg/7 text-gray-600">
-            Healthcare systems do not adopt source code alone. They need
-            governance, releases, documentation, security, and an ecosystem that
-            keeps the shared core dependable over years.
-          </p>
-        </div>
-        <div className="border-y border-[#dfe6e2]">
-          {operatingSystem.map(([title, description], index) => (
-            <div
-              key={title}
-              className="grid gap-4 border-[#dfe6e2] py-5 md:grid-cols-[0.42fr_1fr] md:gap-8 [&:not(:first-child)]:border-t"
-            >
-              <div className="flex items-center gap-3">
-                <span className="font-mono text-xs text-gray-400">
-                  0{index + 1}
-                </span>
-                <h3 className="text-base font-semibold text-gray-950">
-                  {title}
-                </h3>
-              </div>
-              <p className="text-sm/6 text-gray-600">{description}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </Container>
-  )
-}
-
-function CareSection() {
-  return (
-    <div className="relative overflow-hidden bg-[#052e24] py-28 text-white">
-      <GridField dark />
-      <Container className="relative">
-        <div className="mx-auto max-w-5xl text-center">
-          <Subheading dark>CARE is the product proof</Subheading>
-          <Heading as="h2" dark className="mt-4">
-            One open core. Many real workflows.
-          </Heading>
-          <p className="mx-auto mt-7 max-w-3xl text-lg/7 text-white/68">
-            CARE Core provides the common primitives. CARE Apps extend the
-            platform for national rails, HMIS, TeleICU, palliative care, AI
-            documentation, LMIS, pharmacy, billing, and analytics.
-          </p>
-        </div>
-        <div className="mt-14 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-          {careModules.map((module, index) => (
-            <div
-              key={module}
-              className="group rounded-lg border border-white/10 bg-white/[0.055] p-5 transition hover:border-[#b8f36f]/45 hover:bg-white/[0.075]"
-            >
-              <div className="flex items-center justify-between">
-                <Workflow className="size-5 text-[#b8f36f]" />
-                <span className="font-mono text-xs text-white/35">
-                  0{index + 1}
-                </span>
-              </div>
-              <p className="mt-8 text-base/6 font-semibold text-white">
-                {module}
-              </p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
-          <Button href="/product/care-core" className="w-full sm:w-auto">
-            CARE Core
-          </Button>
-          <Button
-            variant="secondary"
-            href="/product/apps-integrations"
-            className="w-full sm:w-auto"
-          >
-            Apps & integrations
-          </Button>
-        </div>
-      </Container>
-    </div>
-  )
-}
-
-function SolutionListingSection() {
-  return (
-    <div className="border-y border-[#dfe6e2] bg-[#f7f9f6] py-28">
-      <Container>
-        <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-end">
-          <div>
-            <Subheading>Solutions</Subheading>
-            <Heading as="h2" className="mt-4">
-              Deployable workflows on the healthcare OS.
-            </Heading>
-          </div>
-          <p className="text-lg/7 text-gray-600">
-            CARE Core is the shared foundation. Solutions package that core into
-            practical workflows for hospitals, critical care, home care,
-            clinics, public health programs, and specialized field operations.
-          </p>
-        </div>
-
-        <div className="mt-14 grid gap-px overflow-hidden rounded-lg border border-[#dfe6e2] bg-[#dfe6e2] md:grid-cols-2 lg:grid-cols-5">
-          {solutionListing.map((solution) => (
-            <Link
-              key={solution.title}
-              href={solution.href}
-              className="group flex min-h-[320px] flex-col bg-white p-6 transition hover:bg-[#fbfcfb]"
-            >
-              <div className="flex h-28 items-center justify-center rounded-lg border border-[#dfe6e2] bg-[#f7f9f6] p-5">
-                <img
-                  src={solution.logo}
-                  alt=""
-                  className="max-h-full max-w-full object-contain"
-                />
-              </div>
-              <h3 className="mt-8 text-xl/7 font-semibold text-gray-950">
-                {solution.title}
-              </h3>
-              <p className="mt-3 flex-1 text-sm/6 text-gray-600">
-                {solution.description}
-              </p>
-              <p className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#12806a]">
-                Explore
-                <ArrowRight className="size-4 transition group-hover:translate-x-1" />
-              </p>
-            </Link>
-          ))}
-        </div>
-
-        <div className="mt-10">
-          <Button variant="secondary" href="/solutions">
-            View all solutions
-          </Button>
-        </div>
-      </Container>
-    </div>
-  )
-}
-
-function StandardsSection() {
-  return (
-    <Container className="py-28">
-      <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-        <div>
-          <Subheading>Architecture</Subheading>
-          <Heading as="h2" className="mt-4">
-            AI-ready because the data layer is structured first.
-          </Heading>
-          <p className="mt-7 text-lg/7 text-gray-600">
-            CARE is designed around configurable forms, FHIR-aligned resources,
-            terminology bindings, open APIs, audit trails, and role-based
-            access. AI is framed as assistive and human-reviewed because
-            clinical accountability cannot be automated away.
-          </p>
-        </div>
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
-          {standards.map(([name, Icon]) => (
-            <div
-              key={name}
-              className="rounded-lg border border-[#dfe6e2] bg-white p-5 shadow-sm transition hover:border-[#bdd0c5] hover:shadow-[0_18px_45px_rgba(8,20,31,0.08)]"
-            >
-              <Icon className="size-5 text-[#0f8b6c]" />
-              <p className="mt-10 text-xl font-semibold text-gray-950">
-                {name}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </Container>
-  )
-}
-
-function CompoundingSection() {
-  return (
-    <div className="border-y border-[#dfe6e2] bg-[#f7f9f6] py-28">
-      <Container>
-        <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-end">
-          <div>
-            <Subheading>Why this can scale</Subheading>
-            <Heading as="h2" className="mt-4">
-              A nonprofit with product leverage.
-            </Heading>
-          </div>
-          <p className="text-lg/7 text-gray-600">
-            The best nonprofit technology organizations compound: each
-            implementation makes the infrastructure better, each partner expands
-            distribution, and each funded release makes future adoption cheaper.
-          </p>
-        </div>
-        <div className="mt-14 grid gap-px overflow-hidden rounded-lg border border-[#dfe6e2] bg-[#dfe6e2] md:grid-cols-2 lg:grid-cols-4">
-          {compounding.map((item, index) => (
-            <div key={item.title} className="bg-white p-6">
-              <div className="flex items-center justify-between">
-                <item.icon className="size-6 text-[#12806a]" />
-                <span className="font-mono text-xs text-gray-400">
-                  0{index + 1}
-                </span>
-              </div>
-              <h3 className="mt-10 text-lg font-semibold text-gray-950">
-                {item.title}
-              </h3>
-              <p className="mt-3 text-sm/6 text-gray-600">{item.description}</p>
-            </div>
-          ))}
-        </div>
-      </Container>
-    </div>
-  )
-}
-
-function ImpactSection() {
-  return (
-    <Container className="py-28">
-      <div className="grid gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
-        <div>
-          <Subheading>Evidence</Subheading>
-          <Heading as="h2" className="mt-4">
-            Field proof, handled with discipline.
-          </Heading>
-          <p className="mt-7 text-lg/7 text-gray-600">
-            OHC has public proof across the DPG registry, open-source
-            repositories, standards architecture, and program deployments. The
-            site keeps metrics dated and program-specific so funders,
-            governments, and media see disciplined claims instead of impact
-            theater.
-          </p>
-          <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-            <Button href="/impact" className="w-full sm:w-auto">
-              View impact
-            </Button>
-            <Button
-              variant="secondary"
-              href="/press-media"
-              className="w-full sm:w-auto"
-            >
-              Press facts
-            </Button>
-          </div>
-        </div>
-        <div className="overflow-hidden rounded-lg border border-[#dfe6e2] bg-white shadow-[0_22px_70px_rgba(8,20,31,0.09)]">
-          <div className="h-80 border-b border-[#dfe6e2]">
-            <Map />
-          </div>
-          <div className="grid divide-y divide-[#dfe6e2] md:grid-cols-3 md:divide-x md:divide-y-0">
-            {[
-              ['DPG', 'Externally listed'],
-              ['MIT', 'Reusable by default'],
-              ['Open APIs', 'Built for integration'],
-            ].map(([label, text]) => (
-              <div key={label} className="p-5">
-                <p className="text-xl font-semibold text-gray-950">{label}</p>
-                <p className="mt-2 text-sm/6 text-gray-600">{text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </Container>
-  )
-}
-
-function GitHubVideoSection() {
-  return (
-    <div className="border-y border-[#dfe6e2] bg-[#f7f9f6] py-28">
-      <Container>
-        <div className="mx-auto mb-12 max-w-4xl text-center">
-          <Subheading>GitHub Story</Subheading>
-          <Heading as="h2" className="mt-4">
-            Open-source collaboration, shown through the work.
-          </Heading>
-          <p className="mx-auto mt-6 max-w-3xl text-lg/7 text-gray-600">
-            The GitHub story is useful proof because it shows OHC as a real
-            contributor network: clinicians, engineers, and institutions
-            building healthcare infrastructure in the open.
-          </p>
-        </div>
-        <div className="mx-auto max-w-5xl overflow-hidden rounded-lg border border-[#dfe6e2] bg-white p-2 shadow-[0_28px_90px_rgba(6,63,50,0.12)]">
-          <YouTubeVideo
-            videoId="-wxIzaqvkQA"
-            title="Open Healthcare Network - GitHub Story"
-            className="overflow-hidden rounded-lg"
-          />
-        </div>
-      </Container>
-    </div>
-  )
-}
-
-function BlogSection() {
-  const posts = getFeaturedPosts(3)
-
-  if (posts.length === 0) return null
-
-  return (
-    <Container className="py-28">
-      <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-end">
-        <div>
-          <Subheading>Blog</Subheading>
-          <Heading as="h2" className="mt-4">
-            Notes for builders of public-good health infrastructure.
-          </Heading>
-        </div>
-        <div className="lg:justify-self-end">
-          <Button variant="secondary" href="/blog">
-            Read the blog
-          </Button>
-        </div>
-      </div>
-
-      <div className="mt-14 grid gap-px overflow-hidden rounded-lg border border-[#dfe6e2] bg-[#dfe6e2] lg:grid-cols-3">
-        {posts.map((post) => (
-          <Link
-            key={post.slug}
-            href={`/blog/${post.slug}`}
-            className="group bg-white p-6 transition hover:bg-[#fbfcfb]"
-          >
-            <p className="font-mono text-xs font-semibold tracking-wide text-[#6b7880] uppercase">
-              {dayjs(post.publishedAt).format('MMM D, YYYY')}
-            </p>
-            <h3 className="mt-8 text-2xl/7 font-semibold text-gray-950">
-              {post.title}
-            </h3>
-            <p className="mt-4 text-sm/6 text-gray-600">{post.excerpt}</p>
-            <p className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#12806a]">
-              Read essay
-              <ArrowRight className="size-4 transition group-hover:translate-x-1" />
-            </p>
-          </Link>
-        ))}
-      </div>
-    </Container>
-  )
-}
-
-function AudienceSection() {
-  const icons = [Landmark, Wallet, Hospital, Building2, Code2, Stethoscope]
-
-  return (
-    <div className="relative overflow-hidden bg-[#052e24] py-28 text-white">
-      <GridField dark />
-      <Container className="relative">
-        <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
-          <div>
-            <Subheading dark>Who should work with OHC</Subheading>
-            <Heading as="h2" dark className="mt-4">
-              One foundation, multiple high-leverage paths.
-            </Heading>
-            <p className="mt-7 text-lg/7 text-white/65">
-              Governments can deploy, funders can support, implementation
-              partners can localize, developers can contribute, and clinicians
-              can shape workflows.
-            </p>
-          </div>
-          <div className="overflow-hidden rounded-lg border border-white/10">
-            {audiences.map(([title, text, href], index) => {
-              const Icon = icons[index]
-              return (
-                <a
-                  key={title}
-                  href={href}
-                  className="group grid gap-4 border-white/10 bg-white/[0.045] p-5 transition hover:bg-white/[0.075] md:grid-cols-[38px_0.35fr_1fr_24px] md:items-center [&:not(:first-child)]:border-t"
-                >
-                  <Icon className="size-5 text-[#b8f36f]" />
-                  <h3 className="text-lg font-semibold text-white">{title}</h3>
-                  <p className="text-sm/6 text-white/62">{text}</p>
-                  <ArrowRight className="size-4 text-[#b8f36f] transition group-hover:translate-x-1" />
-                </a>
-              )
-            })}
-          </div>
-        </div>
-      </Container>
-    </div>
-  )
-}
-
-function FinalCtaSection() {
-  return (
-    <Container className="py-28">
-      <div className="relative overflow-hidden rounded-lg border border-[#dfe6e2] bg-[#f7f9f6] p-8 shadow-sm sm:p-12">
-        <GridField />
-        <div className="relative mx-auto max-w-4xl text-center">
-          <Sparkles className="mx-auto size-6 text-[#0f8b6c]" />
-          <Heading as="h2" className="mt-6">
-            Build the open healthcare commons.
-          </Heading>
-          <p className="mx-auto mt-6 max-w-3xl text-lg/7 text-gray-600">
-            Help OHC Foundation maintain the shared core, governance, security,
-            documentation, and ecosystem that let health systems deploy modern
-            software without vendor lock-in.
-          </p>
-          <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
-            <Button href="/support" className="w-full sm:w-auto">
-              Fund the commons
-            </Button>
-            <Button
-              variant="secondary"
-              href="/contact"
-              className="w-full sm:w-auto"
-            >
-              Start a conversation
-            </Button>
-          </div>
-        </div>
-      </div>
-    </Container>
+    <Link
+      href={release}
+      className="group inline-flex max-w-full items-center gap-2 rounded-full border border-primary-200 bg-card py-1 pr-3 pl-1 text-sm/6 font-medium text-foreground shadow-xs transition-colors hover:border-primary-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+    >
+      <Badge solid size="sm">
+        New
+      </Badge>
+      <span className="truncate">CARE 3.1 Matcha is here</span>
+      <ArrowRight
+        className="size-4 shrink-0 text-primary transition-transform group-hover:translate-x-0.5"
+        aria-hidden="true"
+      />
+    </Link>
   )
 }
 
 export default function Home() {
+  const posts = getFeaturedPosts(3)
   return (
-    <div className="overflow-hidden bg-[#fbfcfb]">
-      <Hero />
-      <main>
-        <CredibilityBand />
-        <FoundationLayerSection />
-        <CareSection />
-        <SolutionListingSection />
-        <StandardsSection />
-        <CompoundingSection />
-        <GitHubVideoSection />
-        <ImpactSection />
-        <Testimonials />
-        <BlogSection />
-        <AudienceSection />
-        <FinalCtaSection />
-      </main>
-      <Footer />
-    </div>
+    <main>
+      {/* 1. Hero */}
+      <PageHero
+        eyebrow={<ReleaseChip />}
+        title="Open digital public infrastructure for healthcare"
+        lead="Open Healthcare Network Foundation stewards CARE, the open-source EMR and hospital platform that governments, hospitals and clinics run themselves, from the front desk to the ICU."
+        actions={
+          <>
+            <ButtonLink href="/product/care-core" size="xl">
+              Explore CARE
+            </ButtonLink>
+            <ButtonLink href="/contact" variant="outline" size="xl">
+              Partner with us
+            </ButtonLink>
+          </>
+        }
+        media={<HeroReel />}
+      >
+        <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm/6 font-medium text-muted-foreground">
+          {trust.map((item) => (
+            <li key={item} className="inline-flex items-center gap-1.5">
+              <BadgeCheck
+                className="size-4 text-primary"
+                strokeWidth={2}
+                aria-hidden="true"
+              />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </PageHero>
+
+      {/* 2. Proof */}
+      <Section tone="muted" aria-labelledby="proof-title">
+        <SectionHeader
+          eyebrow="In the field"
+          titleId="proof-title"
+          title="Health systems already run on CARE"
+          lead="Live deployments run CARE every day, and the numbers behind them are published openly."
+        />
+        <StatBand className="mt-12" stats={stats} />
+        <Muted className="mt-4 text-sm/6 sm:text-sm/6">
+          Source:{' '}
+          <a
+            href="https://metrics.ohc.network"
+            className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
+          >
+            metrics.ohc.network
+          </a>
+          , 3 December 2026.{' '}
+          <Link
+            href="/impact"
+            className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
+          >
+            See our impact
+          </Link>
+        </Muted>
+        <div className="mt-16 border-t border-border pt-10">
+          <p className="text-center text-sm/6 font-semibold text-muted-foreground">
+            Supported by institutions that back open infrastructure
+          </p>
+          <SupporterLogos className="mt-8" />
+        </div>
+      </Section>
+
+      {/* 3. Foundation layer */}
+      <Section aria-labelledby="foundation-title">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <SectionHeader
+            className="lg:col-span-5"
+            eyebrow="Foundation layer"
+            titleId="foundation-title"
+            title="The institution around the healthcare OS"
+            lead="Health systems do not adopt source code alone. They need governance, releases, documentation, security and an ecosystem that keeps the shared core dependable over years."
+            actions={
+              <ButtonLink
+                href="/foundation/governance"
+                variant="outline"
+                size="lg"
+              >
+                Governance
+              </ButtonLink>
+            }
+          />
+          <ol className="divide-y divide-border border-y border-border lg:col-span-7">
+            {foundationLayer.map((item, index) => (
+              <li
+                key={item.title}
+                className="grid gap-2 py-5 sm:grid-cols-[14rem_minmax(0,1fr)] sm:gap-8"
+              >
+                <h3 className="flex items-center gap-3 text-base/7 font-semibold text-foreground">
+                  <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  {item.title}
+                </h3>
+                <p className="text-base/7 text-pretty text-muted-foreground">
+                  {item.text}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </Section>
+
+      {/* 4. CARE Core */}
+      <Section tone="muted" aria-labelledby="core-title">
+        <SectionHeader
+          align="center"
+          eyebrow="CARE Core"
+          titleId="core-title"
+          title="One open core. Many real workflows."
+          lead="CARE Core provides the common primitives every health system needs. Apps extend it for national rails, HMIS, TeleICU, palliative care, AI documentation, pharmacy, billing and analytics."
+        />
+        <FeatureGrid columns={3} className="mt-12">
+          {coreModules.map((m) => (
+            <FeatureCard key={m.title} icon={m.icon} title={m.title}>
+              {m.text}
+            </FeatureCard>
+          ))}
+        </FeatureGrid>
+        <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+          <ButtonLink href="/product/care-core" size="lg">
+            Explore CARE Core
+          </ButtonLink>
+          <ButtonLink
+            href="/product/apps-integrations"
+            variant="outline"
+            size="lg"
+          >
+            Apps & integrations
+          </ButtonLink>
+        </div>
+      </Section>
+
+      {/* 5. Solutions */}
+      <Section aria-labelledby="solutions-title">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeader
+            eyebrow="Solutions"
+            titleId="solutions-title"
+            title="Built for every kind of care"
+            lead="One core, packaged into workflows for hospitals, critical care, clinics, community programs and more."
+          />
+          <ButtonLink
+            href="/solutions"
+            variant="outline"
+            size="lg"
+            className="shrink-0 self-start lg:self-auto"
+          >
+            All solutions
+          </ButtonLink>
+        </div>
+        <FeatureGrid columns={3} className="mt-12">
+          {solutions.map((s) => (
+            <FeatureCard
+              key={s.href}
+              icon={s.icon}
+              title={s.title}
+              href={s.href}
+              linkLabel="Explore"
+            >
+              {s.text}
+            </FeatureCard>
+          ))}
+        </FeatureGrid>
+      </Section>
+
+      {/* 6. Open & interoperable */}
+      <Section tone="primary-dark" aria-labelledby="open-title">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <SectionHeader
+              eyebrow="Open by design"
+              titleId="open-title"
+              title="Infrastructure you own, not software you rent"
+              lead="CARE is stewarded by a neutral foundation with open governance, so health systems can adopt it, adapt it and keep running it for decades."
+              actions={
+                <ButtonLink href="/build-on-care" size="lg">
+                  Build on CARE
+                </ButtonLink>
+              }
+            />
+            <ul
+              aria-label="Standards CARE supports"
+              className="mt-10 flex flex-wrap gap-2"
+            >
+              {standards.map((s) => (
+                <li
+                  key={s}
+                  className="rounded-full border border-border px-3 py-1 text-sm/6 font-medium text-foreground"
+                >
+                  {s}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <FeatureGrid columns={2} className="lg:col-span-7">
+            {openness.map((o) => (
+              <FeatureCard
+                key={o.title}
+                icon={o.icon}
+                title={o.title}
+                href={o.href}
+              >
+                {o.text}
+              </FeatureCard>
+            ))}
+          </FeatureGrid>
+        </div>
+      </Section>
+
+      {/* 7. Why this can scale */}
+      <Section aria-labelledby="scale-title">
+        <SectionHeader
+          eyebrow="Why this can scale"
+          titleId="scale-title"
+          title="A nonprofit with product leverage"
+          lead="Each implementation makes the infrastructure better, each partner expands distribution, and each funded release makes the next adoption cheaper."
+        />
+        <FeatureGrid columns={4} className="mt-12">
+          {compounding.map((c) => (
+            <FeatureCard key={c.title} icon={c.icon} title={c.title}>
+              {c.text}
+            </FeatureCard>
+          ))}
+        </FeatureGrid>
+      </Section>
+
+      {/* 8. GitHub story */}
+      <Section tone="muted" aria-labelledby="github-title">
+        <SectionHeader
+          align="center"
+          eyebrow="Built in the open"
+          titleId="github-title"
+          title="Open-source collaboration, shown through the work"
+          lead="Clinicians, engineers and institutions building healthcare infrastructure together, in public, on GitHub."
+        />
+        <div className="mx-auto mt-12 max-w-5xl">
+          <MediaFrame elevated>
+            <YouTubeVideo
+              videoId="-wxIzaqvkQA"
+              title="Open Healthcare Network: the GitHub story"
+              className="rounded-xl"
+            />
+          </MediaFrame>
+        </div>
+      </Section>
+
+      {/* 9. Recognition */}
+      <Section aria-labelledby="voices-title">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeader
+            eyebrow="Recognition"
+            titleId="voices-title"
+            title="Recognised by people who build infrastructure"
+          />
+          <Link
+            href="/network"
+            className="group inline-flex shrink-0 items-center gap-1 rounded-sm text-sm font-semibold text-primary hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 sm:text-base"
+          >
+            Meet the network
+            <ArrowRight
+              className="size-4 transition-transform group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </Link>
+        </div>
+        <Testimonials className="mt-12" />
+      </Section>
+
+      {/* 10. Blog */}
+      {posts.length > 0 && (
+        <Section tone="muted" aria-labelledby="blog-title">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <SectionHeader
+              eyebrow="Blog"
+              titleId="blog-title"
+              title="Notes for builders of public-good health infrastructure"
+            />
+            <ButtonLink
+              href="/blog"
+              variant="outline"
+              size="lg"
+              className="shrink-0 self-start lg:self-auto"
+            >
+              Read the blog
+            </ButtonLink>
+          </div>
+          <FeatureGrid columns={3} className="mt-12">
+            {posts.map((post) => (
+              <FeatureCard
+                key={post.slug}
+                title={post.title}
+                href={`/blog/${post.slug}`}
+                linkLabel="Read"
+              >
+                <time
+                  dateTime={post.publishedAt}
+                  className="block text-sm/6 font-medium text-foreground"
+                >
+                  {dayjs(post.publishedAt).format('D MMM YYYY')}
+                </time>
+                {post.excerpt}
+              </FeatureCard>
+            ))}
+          </FeatureGrid>
+        </Section>
+      )}
+
+      {/* 11. Who works with OHC */}
+      <Section aria-labelledby="paths-title">
+        <SectionHeader
+          eyebrow="Work with OHC"
+          titleId="paths-title"
+          title="One foundation, many ways in"
+          lead="Governments deploy, funders support, implementation partners localise, developers contribute and clinicians shape the workflows."
+        />
+        <FeatureGrid columns={3} className="mt-12">
+          {audiences.map((a) => (
+            <FeatureCard
+              key={a.title}
+              icon={a.icon}
+              title={a.title}
+              href={a.href}
+            >
+              {a.text}
+            </FeatureCard>
+          ))}
+        </FeatureGrid>
+      </Section>
+
+      {/* 12. CTA */}
+      <CtaBand
+        title="Build the open healthcare commons"
+        lead="Help the foundation maintain the shared core, governance, security, documentation and ecosystem that let health systems run modern software without vendor lock-in."
+        primary={{ href: '/support', label: 'Fund the commons' }}
+        secondary={{ href: '/contact', label: 'Start a conversation' }}
+      />
+    </main>
   )
 }

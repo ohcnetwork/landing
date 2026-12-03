@@ -1,11 +1,12 @@
-import { Container } from '@/components/container'
-import { Footer } from '@/components/footer'
-import { Navbar } from '@/components/navbar'
-import { Heading, Subheading } from '@/components/text'
-import { TopGradient } from '@/components/TopGradient'
-import { ArrowRight, ExternalLink, FileText, ShieldCheck } from 'lucide-react'
+import { ShieldCheck } from 'lucide-react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+
+import {
+  DetailList,
+  DocumentGrid,
+  type FoundationDocument,
+} from '@/components/company'
+import { ButtonLink, PageHero, Section, SectionHeader } from '@/components/site'
 
 export const metadata: Metadata = {
   title: 'Foundation Documents - Open Healthcare Network Foundation',
@@ -31,13 +32,7 @@ const registrationDetails = [
   { label: 'PAN Number', value: 'AAECO9546J' },
 ]
 
-type Document = {
-  title: string
-  description: string
-  file: string
-}
-
-const incorporationDocs: Document[] = [
+const incorporationDocs: FoundationDocument[] = [
   {
     title: 'Certificate of Incorporation',
     description:
@@ -47,13 +42,13 @@ const incorporationDocs: Document[] = [
   {
     title: 'Memorandum of Association (MOA)',
     description:
-      "Defines the foundation's objects, scope, purpose, and the limits within which it may operate.",
+      "Defines the foundation's objects, scope, purpose and the limits within which it may operate.",
     file: 'MOA.pdf',
   },
   {
     title: 'Articles of Association (AOA)',
     description:
-      "Governs the foundation's internal management, meeting rules, officer roles, and operational procedures.",
+      "Governs the foundation's internal management, meeting rules, officer roles and operational procedures.",
     file: 'AOA.pdf',
   },
   {
@@ -64,7 +59,7 @@ const incorporationDocs: Document[] = [
   },
 ]
 
-const taxDocs: Document[] = [
+const taxDocs: FoundationDocument[] = [
   {
     title: 'PAN Card',
     description:
@@ -109,7 +104,7 @@ const taxDocs: Document[] = [
   },
 ]
 
-const otherDocs: Document[] = [
+const otherDocs: FoundationDocument[] = [
   {
     title: 'NGO Darpan Registration',
     description:
@@ -123,190 +118,114 @@ const otherDocs: Document[] = [
   },
 ]
 
-function docUrl(filename: string) {
-  return `/docs/${encodeURIComponent(filename)}`
-}
+const sections = [
+  { id: 'registration', label: 'Registration details' },
+  { id: 'incorporation', label: 'Incorporation' },
+  { id: 'tax', label: 'Tax & compliance' },
+  { id: 'other', label: 'Other registrations' },
+  { id: 'iso', label: 'ISO certifications' },
+]
 
-function DocumentCard({ doc }: { doc: Document }) {
+export default function FoundationDocumentsPage() {
   return (
-    <div className="flex flex-col rounded-lg border border-[#dfe6e2] bg-white p-6">
-      <FileText className="size-6 shrink-0 text-[#12806a]" />
-      <h3 className="mt-4 text-base font-semibold text-gray-950">
-        {doc.title}
-      </h3>
-      <p className="mt-2 grow text-sm/6 text-gray-600">{doc.description}</p>
-      <a
-        href={docUrl(doc.file)}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#12806a] hover:text-[#0f6b58]"
+    <main>
+      <PageHero
+        size="page"
+        align="left"
+        eyebrow="Open Healthcare Network Foundation"
+        title="Foundation documents."
+        lead="Legal, compliance and certification documents for Open Healthcare Network Foundation, for funders, partners and implementation organisations."
       >
-        View document
-        <ExternalLink className="size-3.5" />
-      </a>
-    </div>
-  )
-}
+        <nav aria-label="On this page">
+          <ul role="list" className="flex flex-wrap gap-2">
+            {sections.map((section) => (
+              <li key={section.id}>
+                <a
+                  href={`#${section.id}`}
+                  className="inline-flex rounded-full border border-border bg-card px-3 py-1 text-sm/6 font-medium text-muted-foreground transition-colors hover:border-primary-300 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+                >
+                  {section.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </PageHero>
 
-function Hero() {
-  return (
-    <div className="relative">
-      <TopGradient />
-      <Container className="relative">
-        <Navbar />
-        <div className="pt-16 pb-24 sm:pt-24 sm:pb-32 md:pt-32 md:pb-38">
-          <div className="max-w-4xl">
-            <Subheading>Open Healthcare Network Foundation</Subheading>
-            <h1 className="mt-4 font-display text-5xl/[0.92] font-bold tracking-normal text-balance text-gray-950 sm:text-7xl/[0.9] md:text-8xl/[0.85]">
-              Foundation documents.
-            </h1>
-            <p className="mt-8 max-w-3xl text-xl/7 font-medium text-gray-950/75 sm:text-2xl/8">
-              Legal, compliance, and certification documents for Open Healthcare
-              Network Foundation — available for funders, partners, and
-              implementation organisations.
-            </p>
-          </div>
+      <Section id="registration" spacing="compact" className="pt-0 sm:pt-0">
+        <SectionHeader
+          eyebrow="Registration details"
+          title="Key identifiers at a glance."
+        />
+        <DetailList className="mt-10" items={registrationDetails} />
+      </Section>
+
+      <Section id="incorporation" tone="muted">
+        <SectionHeader
+          eyebrow="Incorporation & constitution"
+          title="Foundational legal documents."
+        />
+        <div className="mt-10">
+          <DocumentGrid docs={incorporationDocs} columns={4} />
         </div>
-      </Container>
-    </div>
-  )
-}
+      </Section>
 
-function RegistrationDetailsSection() {
-  return (
-    <Container className="pt-24 pb-0">
-      <div className="max-w-4xl">
-        <Subheading>Registration details</Subheading>
-        <Heading as="h2" className="mt-2">
-          Key identifiers at a glance.
-        </Heading>
-      </div>
-      <div className="mt-12 overflow-hidden rounded-lg border border-[#dfe6e2] bg-white">
-        {registrationDetails.map((item, index) => (
-          <div
-            key={item.label}
-            className={`grid grid-cols-1 gap-2 p-5 sm:grid-cols-[0.5fr_1fr] sm:gap-8 ${
-              index !== 0 ? 'border-t border-[#dfe6e2]' : ''
-            }`}
-          >
-            <p className="text-sm/6 font-medium text-gray-950/60">
-              {item.label}
-            </p>
-            <p className="font-mono text-sm/6 font-semibold text-gray-950">
-              {item.value}
-            </p>
-          </div>
-        ))}
-      </div>
-    </Container>
-  )
-}
-
-function IncorporationSection() {
-  return (
-    <Container className="py-24">
-      <Subheading>Incorporation &amp; constitution</Subheading>
-      <Heading as="h2" className="mt-2 max-w-2xl">
-        Foundational legal documents.
-      </Heading>
-      <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {incorporationDocs.map((doc) => (
-          <DocumentCard key={doc.title} doc={doc} />
-        ))}
-      </div>
-    </Container>
-  )
-}
-
-function TaxComplianceSection() {
-  return (
-    <div className="bg-[#f7f9f6] py-24">
-      <Container>
-        <Subheading>Tax &amp; compliance</Subheading>
-        <Heading as="h2" className="mt-2 max-w-2xl">
-          Tax registration and statutory compliance.
-        </Heading>
-        <p className="mt-4 max-w-2xl text-base/7 text-gray-600">
-          Donations to OHC Foundation are eligible for 80G tax deduction. For
-          donation receipts, contact{' '}
-          <a
-            href="mailto:finance@ohc.network"
-            className="font-medium text-[#12806a] underline underline-offset-2 hover:text-[#0f6b58]"
-          >
-            finance@ohc.network
-          </a>
-          .
-        </p>
-        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {taxDocs.map((doc) => (
-            <DocumentCard key={doc.title} doc={doc} />
-          ))}
+      <Section id="tax">
+        <SectionHeader
+          eyebrow="Tax & compliance"
+          title="Tax registration and statutory compliance."
+          lead={
+            <>
+              Donations to OHC Foundation are eligible for 80G tax deduction.
+              For donation receipts, write to{' '}
+              <a
+                href="mailto:finance@ohc.network"
+                className="font-medium text-primary underline underline-offset-4"
+              >
+                finance@ohc.network
+              </a>
+              .
+            </>
+          }
+        />
+        <div className="mt-10">
+          <DocumentGrid docs={taxDocs} columns={4} />
         </div>
-      </Container>
-    </div>
-  )
-}
+      </Section>
 
-function OtherRegistrationsSection() {
-  return (
-    <Container className="py-24">
-      <Subheading>Other registrations</Subheading>
-      <Heading as="h2" className="mt-2 max-w-2xl">
-        Portal and programme registrations.
-      </Heading>
-      <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {otherDocs.map((doc) => (
-          <DocumentCard key={doc.title} doc={doc} />
-        ))}
-      </div>
-    </Container>
-  )
-}
+      <Section id="other" tone="muted">
+        <SectionHeader
+          eyebrow="Other registrations"
+          title="Portal and programme registrations."
+        />
+        <div className="mt-10">
+          <DocumentGrid docs={otherDocs} columns={4} />
+        </div>
+      </Section>
 
-function IsoCalloutSection() {
-  return (
-    <div className="bg-[#052e24] py-20 text-white">
-      <Container>
-        <div className="flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
-          <div className="max-w-xl">
-            <div className="flex items-center gap-3">
-              <ShieldCheck className="size-6 text-lime-300" />
-              <Subheading dark>ISO Certifications</Subheading>
+      <Section id="iso">
+        <div className="tone-primary-dark grid gap-8 rounded-3xl bg-background p-6 text-foreground sm:p-12 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-8">
+            <div className="flex items-center gap-2 text-primary">
+              <ShieldCheck className="size-5" aria-hidden="true" />
+              <p className="text-sm/6 font-semibold">ISO certifications</p>
             </div>
-            <Heading as="h2" dark className="mt-3">
-              Certified for security and health software safety.
-            </Heading>
-            <p className="mt-4 text-base/7 text-white/70">
-              OHC Foundation holds ISO 27001:2022, ISO 82304-1:2016, and ISO
+            <h2 className="mt-3 text-2xl/8 font-semibold tracking-tight text-balance sm:text-3xl/10">
+              Certified for information security and health software safety.
+            </h2>
+            <p className="mt-4 text-base/7 text-muted-foreground">
+              OHC Foundation holds ISO 27001:2022, ISO 82304-1:2016 and ISO
               82304-2:2021 certifications covering information security
               management and health software safety requirements.
             </p>
           </div>
-          <Link
-            href="/foundation/iso"
-            className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-white/20 bg-white/10 px-6 py-3 text-sm font-semibold text-white hover:bg-white/15"
-          >
-            View ISO certifications
-            <ArrowRight className="size-4" />
-          </Link>
+          <div className="lg:col-span-4 lg:flex lg:justify-end">
+            <ButtonLink href="/foundation/iso" size="lg">
+              View ISO certifications
+            </ButtonLink>
+          </div>
         </div>
-      </Container>
-    </div>
-  )
-}
-
-export default function FoundationDocumentsPage() {
-  return (
-    <div className="overflow-hidden">
-      <Hero />
-      <main>
-        <RegistrationDetailsSection />
-        <IncorporationSection />
-        <TaxComplianceSection />
-        <OtherRegistrationsSection />
-        <IsoCalloutSection />
-      </main>
-      <Footer />
-    </div>
+      </Section>
+    </main>
   )
 }

@@ -1,11 +1,4 @@
-import { Button } from '@/components/button'
-import { Container } from '@/components/container'
-import { Footer } from '@/components/footer'
-import { Navbar } from '@/components/navbar'
-import { Heading, Subheading } from '@/components/text'
-import { TopGradient } from '@/components/TopGradient'
 import {
-  ArrowRight,
   BadgeIndianRupee,
   Building2,
   FileText,
@@ -17,6 +10,18 @@ import {
   Users,
 } from 'lucide-react'
 import type { Metadata } from 'next'
+
+import {
+  ButtonLink,
+  CtaBand,
+  FeatureCard,
+  FeatureGrid,
+  PageHero,
+  Section,
+  SectionHeader,
+  StatBand,
+} from '@/components/site'
+import { Lead } from '@/components/ui/typography'
 
 export const metadata: Metadata = {
   title: 'Support - Fund the Open Healthcare Commons',
@@ -30,37 +35,37 @@ const fundingSupports = [
   {
     title: 'CARE Core',
     description:
-      'Shared healthcare primitives, APIs, workflows, FHIR-aligned data models, and platform reliability.',
+      'Shared healthcare primitives, APIs, workflows, FHIR-aligned data models and platform reliability.',
     icon: Layers3,
   },
   {
     title: 'Security and LTS',
     description:
-      'Release discipline, quality assurance, vulnerability response, auditability, and long-term support direction.',
+      'Release discipline, quality assurance, vulnerability response, auditability and long-term support direction.',
     icon: ShieldCheck,
   },
   {
     title: 'Documentation and guides',
     description:
-      'Implementation guides, deployment packs, technical references, training material, and reusable playbooks.',
+      'Implementation guides, deployment packs, technical references, training material and reusable playbooks.',
     icon: FileText,
   },
   {
     title: 'Implementation ecosystem',
     description:
-      'System integrator enablement, plugin compatibility, contribution pathways, and localization support.',
+      'System integrator enablement, plugin compatibility, contribution pathways and localisation support.',
     icon: Users,
   },
   {
     title: 'Assistive AI for health',
     description:
-      'Human-in-the-loop documentation, voice-native forms, summarization, and safe workflow support.',
+      'Human-in-the-loop documentation, voice-native forms, summarisation and safe workflow support.',
     icon: Sparkles,
   },
   {
     title: 'South-to-South reuse',
     description:
-      'Deployment patterns and country-ready infrastructure that can be adapted beyond one state or program.',
+      'Deployment patterns and country-ready infrastructure that can be adapted beyond one state or programme.',
     icon: Globe2,
   },
 ]
@@ -74,12 +79,12 @@ const sponsorTypes = [
   {
     title: 'Foundation Member',
     description:
-      'Company, healthcare provider, implementation partner, or ecosystem organization support for long-term stewardship.',
+      'Company, healthcare provider, implementation partner or ecosystem organisation support for long-term stewardship.',
   },
   {
     title: 'Program Sponsor',
     description:
-      'Targeted support for CARE Core, security, AI documentation, palliative care, TeleICU, or deployment packs.',
+      'Targeted support for CARE Core, security, AI documentation, palliative care, TeleICU or deployment packs.',
   },
   {
     title: 'Individual Sponsor',
@@ -88,195 +93,134 @@ const sponsorTypes = [
   },
 ]
 
-function Hero() {
-  return (
-    <div className="relative">
-      <TopGradient />
-      <Container className="relative">
-        <Navbar />
-        <div className="pt-16 pb-24 sm:pt-24 sm:pb-32 md:pt-32 md:pb-38">
-          <Subheading>Support OHC Foundation</Subheading>
-          <h1 className="mt-4 max-w-5xl font-display text-5xl/[0.92] font-bold tracking-normal text-balance text-gray-950 sm:text-7xl/[0.9] md:text-8xl/[0.85]">
-            Fund the open healthcare commons.
-          </h1>
-          <p className="mt-8 max-w-4xl text-xl/7 font-medium text-gray-950/75 sm:text-2xl/8">
-            Help maintain the shared infrastructure, governance, security,
-            documentation, and ecosystem that make open healthcare systems
-            possible at scale.
-          </p>
-          <div className="mt-12 flex flex-col gap-4 sm:flex-row">
-            <Button
-              href="mailto:finance@ohc.network"
-              className="flex w-full items-center gap-2 sm:w-auto"
-            >
-              <span>Contact finance</span>
-              <ArrowRight className="size-4" />
-            </Button>
-            <Button
-              variant="secondary"
-              className="w-full sm:w-auto"
-              href="/support/how-to-fund"
-            >
-              How to fund us
-            </Button>
-            <Button
-              variant="outline"
-              href="/funding.json"
-              className="w-full sm:w-auto"
-            >
-              View funding.json
-            </Button>
-          </div>
-        </div>
-      </Container>
-    </div>
-  )
-}
-
-function WhyFundSection() {
-  return (
-    <Container className="py-24">
-      <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-        <div>
-          <Subheading>Why fund</Subheading>
-          <Heading as="h2" className="mt-2">
-            Funding OHC is not funding one deployment.
-          </Heading>
-        </div>
-        <div className="space-y-6 text-lg/8 text-gray-600">
-          <p>
-            It funds the shared platform, governance, release practices,
-            documentation, security, and implementation ecosystem that make many
-            deployments safer and less expensive to repeat.
-          </p>
-          <p>
-            The foundation model lets funders support public-good infrastructure
-            that governments, hospitals, NGOs, and implementation partners can
-            reuse without license lock-in.
-          </p>
-        </div>
-      </div>
-    </Container>
-  )
-}
-
-function SupportAreasSection() {
-  return (
-    <div className="bg-[#f7f9f6] py-24">
-      <Container>
-        <div className="max-w-4xl">
-          <Subheading>What support funds</Subheading>
-          <Heading as="h2" className="mt-2">
-            The institutional work behind reusable deployments.
-          </Heading>
-        </div>
-        <div className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {fundingSupports.map((item) => (
-            <div
-              key={item.title}
-              className="rounded-lg border border-[#dfe6e2] bg-white p-6"
-            >
-              <item.icon className="size-6 text-[#12806a]" />
-              <h3 className="mt-6 text-lg font-semibold text-gray-950">
-                {item.title}
-              </h3>
-              <p className="mt-3 text-sm/6 text-gray-600">{item.description}</p>
-            </div>
-          ))}
-        </div>
-      </Container>
-    </div>
-  )
-}
-
-function SponsorSection() {
-  return (
-    <Container className="py-24">
-      <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
-        <div>
-          <Subheading>Sponsor paths</Subheading>
-          <Heading as="h2" className="mt-2">
-            Institutional support for a public-good infrastructure layer.
-          </Heading>
-          <p className="mt-6 text-lg/7 text-gray-600">
-            Funding conversations can be structured around the public
-            funding.json plans while tailoring scope, governance, reporting, and
-            compliance needs directly with the foundation.
-          </p>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {sponsorTypes.map((type) => (
-            <div
-              key={type.title}
-              className="rounded-lg border border-[#dfe6e2] bg-white p-6"
-            >
-              <BadgeIndianRupee className="size-6 text-[#12806a]" />
-              <h3 className="mt-6 text-lg font-semibold text-gray-950">
-                {type.title}
-              </h3>
-              <p className="mt-3 text-sm/6 text-gray-600">{type.description}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </Container>
-  )
-}
-
-function ContactSection() {
-  return (
-    <div className="bg-[#052e24] py-24 text-white">
-      <Container>
-        <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-center">
-          <div>
-            <Subheading dark>Start the conversation</Subheading>
-            <Heading as="h2" dark className="mt-2">
-              Back the commons that health systems can own, adapt, and scale.
-            </Heading>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <a
-              href="mailto:finance@ohc.network"
-              className="rounded-lg border border-white/10 bg-white/5 p-6 transition hover:bg-white/10"
-            >
-              <HeartHandshake className="size-6 text-lime-200" />
-              <h3 className="mt-6 text-lg font-semibold text-white">
-                Grants and sponsorships
-              </h3>
-              <p className="mt-3 text-sm/6 text-white/65">
-                finance@ohc.network
-              </p>
-            </a>
-            <a
-              href="/contact"
-              className="rounded-lg border border-white/10 bg-white/5 p-6 transition hover:bg-white/10"
-            >
-              <Building2 className="size-6 text-lime-200" />
-              <h3 className="mt-6 text-lg font-semibold text-white">
-                Partnerships
-              </h3>
-              <p className="mt-3 text-sm/6 text-white/65">
-                Government, hospital, SI, and ecosystem conversations.
-              </p>
-            </a>
-          </div>
-        </div>
-      </Container>
-    </div>
-  )
-}
-
 export default function Support() {
   return (
-    <div className="overflow-hidden">
-      <Hero />
-      <main>
-        <WhyFundSection />
-        <SupportAreasSection />
-        <SponsorSection />
-        <ContactSection />
-      </main>
-      <Footer />
-    </div>
+    <main>
+      <PageHero
+        size="page"
+        align="left"
+        eyebrow="Support OHC Foundation"
+        title="Fund the open healthcare commons."
+        lead="Help maintain the shared infrastructure, governance, security, documentation and ecosystem that make open healthcare systems possible at scale."
+        actions={
+          <>
+            <ButtonLink href="/support/how-to-fund" size="xl">
+              How to fund us
+            </ButtonLink>
+            <ButtonLink
+              href="mailto:finance@ohc.network"
+              size="xl"
+              variant="outline"
+            >
+              Contact finance
+            </ButtonLink>
+            <ButtonLink href="/funding.json" size="xl" variant="ghost">
+              View funding.json
+            </ButtonLink>
+          </>
+        }
+      />
+
+      <Section spacing="compact" className="pt-0 sm:pt-0">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <SectionHeader
+            className="lg:col-span-5"
+            eyebrow="Why fund"
+            title="Funding OHC is not funding one deployment."
+          />
+          <div className="space-y-6 lg:col-span-7 lg:pt-10">
+            <Lead>
+              It funds the shared platform, governance, release practices,
+              documentation, security and implementation ecosystem that make
+              many deployments safer and less expensive to repeat.
+            </Lead>
+            <Lead>
+              The foundation model lets funders support public-good
+              infrastructure that governments, hospitals, NGOs and
+              implementation partners can reuse without licence lock-in.
+            </Lead>
+          </div>
+        </div>
+        <StatBand
+          className="mt-14"
+          stats={[
+            { value: '16', label: 'Live deployments on one shared core' },
+            { value: '193M', label: 'People covered' },
+            { value: '3,456', label: 'Facilities' },
+            { value: '127', label: 'Features in CARE 3.1' },
+          ]}
+        />
+      </Section>
+
+      <Section tone="muted">
+        <SectionHeader
+          eyebrow="What support funds"
+          title="The institutional work behind reusable deployments."
+        />
+        <FeatureGrid columns={3} className="mt-12">
+          {fundingSupports.map((item) => (
+            <FeatureCard key={item.title} icon={item.icon} title={item.title}>
+              {item.description}
+            </FeatureCard>
+          ))}
+        </FeatureGrid>
+      </Section>
+
+      <Section>
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <SectionHeader
+            className="lg:col-span-5"
+            eyebrow="Sponsor paths"
+            title="Institutional support for a public-good infrastructure layer."
+            lead="Funding conversations can follow the public funding.json plans while tailoring scope, governance, reporting and compliance needs with the foundation."
+          />
+          <FeatureGrid columns={2} className="lg:col-span-7">
+            {sponsorTypes.map((type) => (
+              <FeatureCard
+                key={type.title}
+                icon={BadgeIndianRupee}
+                title={type.title}
+              >
+                {type.description}
+              </FeatureCard>
+            ))}
+          </FeatureGrid>
+        </div>
+      </Section>
+
+      <Section tone="primary-dark">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <SectionHeader
+            className="lg:col-span-5"
+            eyebrow="Start the conversation"
+            title="Back the commons that health systems can own, adapt and scale."
+          />
+          <FeatureGrid columns={2} className="lg:col-span-7 lg:self-center">
+            <FeatureCard
+              icon={HeartHandshake}
+              title="Grants and sponsorships"
+              href="mailto:finance@ohc.network"
+              linkLabel="finance@ohc.network"
+            >
+              Grants, sponsorships, receipts and compliance documents.
+            </FeatureCard>
+            <FeatureCard
+              icon={Building2}
+              title="Partnerships"
+              href="/contact"
+              linkLabel="Contact us"
+            >
+              Government, hospital, SI and ecosystem conversations.
+            </FeatureCard>
+          </FeatureGrid>
+        </div>
+      </Section>
+
+      <CtaBand
+        title="Ready to fund? Bank, wire and tax details are on one page."
+        primary={{ href: '/support/how-to-fund', label: 'How to fund us' }}
+        secondary={{ href: '/supporters', label: 'See our supporters' }}
+      />
+    </main>
   )
 }

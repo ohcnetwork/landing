@@ -11,8 +11,12 @@
     "format": "prettier --write ."
   },
   "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@fontsource-variable/figtree": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
     "@headlessui/react": "^2.2.6",
     "@heroicons/react": "^2.2.0",
+    "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "dayjs": "^1.11.13",
     "feed": "^5.1.0",
@@ -25,7 +29,8 @@
     "react": "^19",
     "react-dom": "^19",
     "react-use-measure": "^2.1.7",
-    "styled-components": "^6.1.19"
+    "styled-components": "^6.1.19",
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

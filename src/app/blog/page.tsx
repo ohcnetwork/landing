@@ -1,11 +1,8 @@
-import { Container } from '@/components/container'
-import { Footer } from '@/components/footer'
-import { GradientBackground } from '@/components/gradient'
-import { Navbar } from '@/components/navbar'
-import { Heading, Lead, Subheading } from '@/components/text'
-import { getAllCategories, getAllPosts } from '@/lib/blog'
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
+
+import { ButtonLink, PageHero } from '@/components/site'
+import { getAllCategories, getAllPosts } from '@/lib/blog'
 import { BlogArchive, BlogArchiveView } from './blog-archive'
 
 export const metadata: Metadata = {
@@ -29,19 +26,25 @@ export default function Blog() {
   const categories = getAllCategories()
 
   return (
-    <main className="overflow-hidden">
-      <GradientBackground />
-      <Container>
-        <Navbar />
-        <Subheading className="mt-16">Blog</Subheading>
-        <Heading as="h1" className="mt-2">
-          Writing for the open healthcare commons.
-        </Heading>
-        <Lead className="mt-6 max-w-3xl">
-          Foundation essays, release notes, field stories, and implementation
-          guidance from Open Healthcare Network.
-        </Lead>
-      </Container>
+    <main>
+      <PageHero
+        size="page"
+        align="left"
+        eyebrow="Blog"
+        title="Writing for the open healthcare commons."
+        lead="Foundation essays, release notes, field stories and implementation guidance from Open Healthcare Network."
+        actions={
+          <>
+            <ButtonLink href="/releases/care-matcha" size="lg">
+              CARE 3.1 release notes
+            </ButtonLink>
+            <ButtonLink href="/blog/feed.xml" size="lg" variant="outline">
+              RSS feed
+            </ButtonLink>
+          </>
+        }
+        className="[&>div:last-child]:pb-8 sm:[&>div:last-child]:pb-12"
+      />
       <Suspense
         fallback={
           <BlogArchiveView allPosts={allPosts} categories={categories} />
@@ -49,7 +52,6 @@ export default function Blog() {
       >
         <BlogArchive allPosts={allPosts} categories={categories} />
       </Suspense>
-      <Footer />
     </main>
   )
 }

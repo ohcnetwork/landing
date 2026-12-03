@@ -1,10 +1,311 @@
 @import 'tailwindcss';
 
-@theme {
-  --font-sans: Switzer, system-ui, sans-serif;
-  --font-display: var(--font-bricolage);
+/*
+ * CareUI design tokens, mirrored from careui/src/index.css (light theme, plus
+ * the dark theme under `.dark`, unused for now). New code uses the semantic
+ * tokens (bg-background, text-muted-foreground, border-border, bg-primary...)
+ * and the primary-50..950 ramp only. See src/components/site/README.md.
+ */
 
-  --radius-4xl: 2rem;
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: light;
+  --font-figtree: 'Figtree Variable', 'Figtree', system-ui, sans-serif;
+  --font-geist-mono: 'Geist Mono Variable', ui-monospace, monospace;
+
+  /* Primary palette (emerald) */
+  --primary-50: var(--color-emerald-50);
+  --primary-100: var(--color-emerald-100);
+  --primary-200: var(--color-emerald-200);
+  --primary-300: var(--color-emerald-300);
+  --primary-400: var(--color-emerald-400);
+  --primary-500: var(--color-emerald-500);
+  --primary-600: var(--color-emerald-600);
+  --primary-700: var(--color-emerald-700);
+  --primary-800: var(--color-emerald-800);
+  --primary-900: var(--color-emerald-900);
+  --primary-950: var(--color-emerald-950);
+
+  --radius: 0.625rem;
+
+  --background: var(--color-white);
+  --soft-background: var(--color-neutral-50);
+  --muted-background: var(--color-neutral-100);
+  --strong-background: var(--color-neutral-200);
+
+  --muted: var(--color-neutral-100);
+
+  --foreground: var(--color-neutral-950);
+  --muted-foreground: var(--color-neutral-700);
+  --soft-foreground: var(--color-neutral-600);
+  --disabled-foreground: var(--color-neutral-300);
+  --placeholder-foreground: var(--color-neutral-500);
+  --inverse-foreground: var(--color-white);
+
+  --card: var(--color-white);
+  --card-foreground: var(--color-neutral-950);
+
+  --popover: var(--color-white);
+  --popover-foreground: var(--color-neutral-950);
+
+  --primary: var(--color-primary-800);
+  --primary-foreground: var(--color-primary-50);
+
+  --secondary: var(--color-neutral-100);
+  --secondary-foreground: var(--color-neutral-900);
+
+  --accent: var(--color-neutral-100);
+  --accent-foreground: var(--color-neutral-900);
+
+  --destructive: var(--color-red-600);
+  --destructive-foreground: var(--color-red-50);
+
+  --soft-border: var(--color-neutral-100);
+  --border: var(--color-neutral-200);
+  --strong-border: var(--color-neutral-300);
+  --stronger-border: var(--color-neutral-400);
+  --inverse-border: var(--color-white);
+
+  --input: var(--color-neutral-300);
+  --ring: --alpha(var(--color-indigo-500) / 75%);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: var(--color-neutral-950);
+  --soft-background: var(--color-neutral-900);
+  --muted-background: var(--color-neutral-800);
+  --strong-background: var(--color-neutral-700);
+
+  --muted: var(--color-neutral-800);
+
+  --foreground: var(--color-neutral-50);
+  --muted-foreground: var(--color-neutral-200);
+  --soft-foreground: var(--color-neutral-300);
+  --disabled-foreground: var(--color-neutral-700);
+  --placeholder-foreground: var(--color-neutral-600);
+  --inverse-foreground: var(--color-black);
+
+  --card: var(--color-neutral-900);
+  --card-foreground: var(--color-white);
+
+  --popover: var(--color-neutral-950);
+  --popover-foreground: var(--color-neutral-50);
+
+  --primary: var(--color-primary-400);
+  --primary-foreground: var(--color-primary-950);
+
+  --secondary: var(--color-neutral-800);
+  --secondary-foreground: var(--color-neutral-50);
+
+  --accent: var(--color-neutral-700);
+  --accent-foreground: var(--color-neutral-50);
+
+  --destructive: var(--color-red-400);
+  --destructive-foreground: var(--color-red-50);
+
+  --soft-border: --alpha(var(--color-white) / 5%);
+  --border: --alpha(var(--color-white) / 9%);
+  --strong-border: --alpha(var(--color-white) / 15%);
+  --stronger-border: --alpha(var(--color-white) / 22%);
+  --inverse-border: var(--color-neutral-50);
+
+  --input: --alpha(var(--color-white) / 15%);
+  --ring: --alpha(var(--color-indigo-500) / 75%);
+}
+
+/*
+ * A deep-emerald surface for hero bands, stat bands and CTAs. It re-points the
+ * semantic tokens, so everything inside (text, cards, borders, buttons) adapts
+ * with no per-component dark classes. Used by <Section tone="primary-dark">
+ * and <CtaBand>.
+ */
+.tone-primary-dark {
+  --background: var(--color-primary-950);
+  --soft-background: var(--color-primary-900);
+  --muted-background: var(--color-primary-900);
+  --muted: var(--color-primary-900);
+
+  --foreground: var(--color-primary-50);
+  --muted-foreground: var(--color-primary-200);
+  --soft-foreground: var(--color-primary-200);
+
+  --card: var(--color-primary-900);
+  --card-foreground: var(--color-white);
+
+  --primary: var(--color-primary-300);
+  --primary-foreground: var(--color-primary-950);
+
+  --soft-border: var(--color-primary-900);
+  --border: var(--color-primary-800);
+  --strong-border: var(--color-primary-700);
+  --stronger-border: var(--color-primary-600);
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-figtree);
+  /* Legacy pages use font-display for headings; it is Figtree now too. */
+  --font-display: var(--font-figtree);
+  --font-mono: var(--font-geist-mono);
+
+  --color-background: var(--background);
+  --color-soft-background: var(--soft-background);
+  --color-muted-background: var(--muted-background);
+  --color-strong-background: var(--strong-background);
+  --color-muted: var(--muted);
+
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-soft-foreground: var(--soft-foreground);
+  --color-disabled-foreground: var(--disabled-foreground);
+  --color-placeholder-foreground: var(--placeholder-foreground);
+  --color-inverse-foreground: var(--inverse-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+
+  --color-border: var(--border);
+  --color-soft-border: var(--soft-border);
+  --color-strong-border: var(--strong-border);
+  --color-stronger-border: var(--stronger-border);
+  --color-inverse-border: var(--inverse-border);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-primary-50: var(--primary-50);
+  --color-primary-100: var(--primary-100);
+  --color-primary-200: var(--primary-200);
+  --color-primary-300: var(--primary-300);
+  --color-primary-400: var(--primary-400);
+  --color-primary-500: var(--primary-500);
+  --color-primary-600: var(--primary-600);
+  --color-primary-700: var(--primary-700);
+  --color-primary-800: var(--primary-800);
+  --color-primary-900: var(--primary-900);
+  --color-primary-950: var(--primary-950);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--accordion-panel-height, auto);
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--accordion-panel-height, auto);
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+/* State variants used by the CareUI (Base UI) components. */
+@custom-variant data-open {
+  &:where([data-state='open']),
+  &:where([data-open]:not([data-open='false'])) {
+    @slot;
+  }
+}
+@custom-variant data-closed {
+  &:where([data-state='closed']),
+  &:where([data-closed]:not([data-closed='false'])) {
+    @slot;
+  }
+}
+@custom-variant data-active {
+  &:where([data-state='active']),
+  &:where([data-active]:not([data-active='false'])) {
+    @slot;
+  }
+}
+@custom-variant data-disabled {
+  &:where([data-disabled='true']),
+  &:where([data-disabled]:not([data-disabled='false'])) {
+    @slot;
+  }
+}
+@custom-variant data-horizontal {
+  &:where([data-orientation='horizontal']) {
+    @slot;
+  }
+}
+@custom-variant data-vertical {
+  &:where([data-orientation='vertical']) {
+    @slot;
+  }
+}
+
+@utility rounded-squircle-lg {
+  @supports (corner-shape: superellipse(1.6)) {
+    @apply rounded-lg!;
+    corner-shape: superellipse(1.6);
+  }
+}
+
+@utility touch-action-manipulation {
+  touch-action: manipulation;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  /* Anchor targets clear the sticky site header. */
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @keyframes move-x {
@@ -13,5 +314,20 @@
   }
   100% {
     transform: translateX(var(--move-x-to));
+  }
+}
+
+@keyframes reel-fill {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+@keyframes reel-in {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
   }
 }
