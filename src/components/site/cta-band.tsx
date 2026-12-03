@@ -1,5 +1,6 @@
-import { Eyebrow, Lead, SectionTitle } from '@/components/ui/typography'
+import { Eyebrow, Lead, PageTitle } from '@/components/ui/typography'
 import { cn } from '@/lib/utils'
+import { Backdrop } from './backdrop'
 import { ButtonLink } from './button-link'
 import { Container } from './container'
 
@@ -38,15 +39,21 @@ export function CtaBand({
   return (
     <section className={cn('bg-background py-16 sm:py-24', className)}>
       <Container>
-        <div className="tone-primary-dark relative isolate overflow-hidden rounded-3xl bg-background px-6 py-14 text-center text-foreground sm:px-12 sm:py-20">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 -z-10 bg-[radial-gradient(60%_80%_at_50%_0%,var(--color-primary-800),transparent)]"
-          />
+        <div
+          data-reveal=""
+          className="dark tone-ink relative isolate overflow-hidden rounded-3xl bg-background px-6 py-16 text-center text-foreground ring-1 ring-white/10 sm:px-12 sm:py-24"
+        >
+          <Backdrop glow="center" />
           {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-          <SectionTitle className={cn('mx-auto max-w-3xl', eyebrow && 'mt-3')}>
+          <PageTitle
+            as="h2"
+            className={cn(
+              'mx-auto max-w-3xl text-gradient pb-1',
+              eyebrow && 'mt-3',
+            )}
+          >
             {title}
-          </SectionTitle>
+          </PageTitle>
           {lead && <Lead className="mx-auto mt-4 max-w-2xl">{lead}</Lead>}
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <ButtonLink

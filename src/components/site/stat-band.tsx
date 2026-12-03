@@ -38,6 +38,7 @@ export function StatBand({
       {stats.map((stat) => (
         <div
           key={stat.label}
+          data-reveal=""
           className="flex flex-col-reverse justify-end gap-2 bg-background p-6 sm:p-8"
         >
           <dt className="text-sm/6 font-medium text-muted-foreground sm:text-base/7">
@@ -48,7 +49,7 @@ export function StatBand({
               </span>
             )}
           </dt>
-          <dd className="text-4xl font-bold tracking-[-0.04em] text-foreground tabular-nums sm:text-5xl">
+          <dd className="text-gradient text-5xl font-bold tracking-[-0.045em] tabular-nums sm:text-6xl">
             {stat.value}
           </dd>
         </div>

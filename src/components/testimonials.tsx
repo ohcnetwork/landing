@@ -246,7 +246,7 @@ export function Testimonials() {
                 className={clsx(
                   'size-2.5 rounded-full border border-transparent bg-gray-300 transition',
                   'hover:bg-gray-400 data-active:bg-gray-400',
-                  'forced-colors:data-active:bg-[Highlight] forced-colors:data-focus:outline-offset-4',
+                  'forced-colors:data-focus:outline-offset-4 forced-colors:data-active:bg-[Highlight]',
                 )}
               />
             ))}

@@ -421,7 +421,7 @@ export default function Home() {
       </Section>
 
       {/* 4. CARE Core */}
-      <Section tone="muted" aria-labelledby="core-title">
+      <Section tone="ink" aria-labelledby="core-title">
         <SectionHeader
           align="center"
           eyebrow="CARE Core"

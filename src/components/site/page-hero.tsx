@@ -1,11 +1,14 @@
 import { cn } from '@/lib/utils'
+import { Backdrop } from './backdrop'
 import { Container } from './container'
 import { MediaFrame } from './media-frame'
 import { SectionHeader } from './section'
 
 /**
  * The first band of every page: eyebrow, h1, lead, actions and optional
- * media, on a soft emerald wash with a faint grid.
+ * media. `tone="ink"` (default) is the keynote-deck look: gradient type on
+ * a black-to-emerald backdrop with glows and a CARE watermark; `"light"` is
+ * a soft emerald wash with a faint grid.
  *
  *   <PageHero
  *     eyebrow="CARE 3.1"
@@ -27,6 +30,7 @@ export function PageHero({
   align = 'center',
   size = 'display',
   layout = 'stacked',
+  tone = 'ink',
   className,
   children,
 }: {
@@ -39,6 +43,7 @@ export function PageHero({
   align?: 'left' | 'center'
   size?: 'display' | 'page'
   layout?: 'stacked' | 'split'
+  tone?: 'ink' | 'light'
   className?: string
   /** Extra content under the actions (logos, a badge row…). */
   children?: React.ReactNode
@@ -48,20 +53,29 @@ export function PageHero({
     <section
       className={cn(
         'relative isolate overflow-hidden bg-background text-foreground',
+        tone === 'ink' && 'dark tone-ink',
         className,
       )}
     >
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 -z-10 h-[40rem] bg-linear-to-b from-primary-50 to-background"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 -z-10 h-[40rem] bg-[linear-gradient(to_right,var(--color-primary-100)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-primary-100)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent)] bg-[size:56px_56px]"
-      />
+      {tone === 'ink' ? (
+        <Backdrop />
+      ) : (
+        <>
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 -z-10 h-[40rem] bg-linear-to-b from-primary-50 to-background"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 -z-10 h-[40rem] bg-[linear-gradient(to_right,var(--color-primary-100)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-primary-100)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent)] bg-[size:56px_56px]"
+          />
+        </>
+      )}
       <Container
         className={cn(
-          'pt-16 pb-16 sm:pt-24 sm:pb-24',
+          tone === 'ink'
+            ? 'pt-20 pb-20 sm:pt-28 sm:pb-28'
+            : 'pt-16 pb-16 sm:pt-24 sm:pb-24',
           split && 'grid items-center gap-12 lg:grid-cols-12 lg:gap-16',
         )}
       >
@@ -72,6 +86,7 @@ export function PageHero({
             lead={lead}
             actions={actions}
             size={size}
+            titleClassName={tone === 'ink' ? 'text-gradient pb-1' : undefined}
             align={split ? 'left' : align}
           />
           {children && (
