@@ -1,4 +1,10 @@
-import { ArrowRight, ArrowUpRight, Github, Presentation } from 'lucide-react'
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Github,
+  PlayCircle,
+  Presentation,
+} from 'lucide-react'
 import type { Metadata } from 'next'
 
 import { HeroReel } from '@/components/home/hero-reel'
@@ -31,6 +37,8 @@ import { ReleaseNotes } from './release-notes'
 
 const release = '/releases/care-matcha'
 const keynote = 'https://decks.ohc.network/core/care-3-1-keynote/'
+const keynoteVideo =
+  'https://www.loom.com/embed/235b63155780496a933f3786e57d9bdf?hide_owner=true&hide_share=true&hide_title=true&hideEmbedTopBar=true'
 const github = 'https://github.com/ohcnetwork/care_fe'
 const title = 'CARE Matcha · CARE 3.1 release'
 const description =
@@ -143,8 +151,8 @@ export default function CareMatchaRelease() {
             <ButtonLink href="#clinical" size="xl">
               See what&apos;s new
             </ButtonLink>
-            <ButtonLink href={keynote} external variant="outline" size="xl">
-              <Presentation className="size-4" aria-hidden="true" />
+            <ButtonLink href="#keynote" variant="outline" size="xl">
+              <PlayCircle className="size-4" aria-hidden="true" />
               Watch the keynote
             </ButtonLink>
           </>
@@ -154,6 +162,7 @@ export default function CareMatchaRelease() {
         <nav aria-label="Release chapters">
           <ul className="flex flex-wrap justify-center gap-2">
             {[
+              { id: 'keynote', name: 'Keynote' },
               ...chapters.map((c) => ({ id: c.id, name: c.name })),
               { id: 'notes', name: 'Release notes' },
             ].map((c) => (
@@ -169,6 +178,37 @@ export default function CareMatchaRelease() {
           </ul>
         </nav>
       </PageHero>
+
+      <Section
+        id="keynote"
+        aria-labelledby="keynote-title"
+        className="scroll-mt-16"
+      >
+        <SectionHeader
+          eyebrow="Keynote"
+          titleId="keynote-title"
+          title="Watch the CARE 3.1 keynote"
+          lead="A 33-minute walkthrough of every chapter of Matcha, with live demos."
+          actions={
+            <ButtonLink href={keynote} external variant="outline" size="lg">
+              <Presentation className="size-4" aria-hidden="true" />
+              View the slides
+            </ButtonLink>
+          }
+        />
+        <MediaFrame className="mx-auto mt-12 max-w-5xl">
+          <div className="relative aspect-video w-full">
+            <iframe
+              src={keynoteVideo}
+              title="CARE 3.1 Matcha keynote"
+              loading="lazy"
+              allow="fullscreen; picture-in-picture"
+              allowFullScreen
+              className="absolute inset-0 h-full w-full border-0"
+            />
+          </div>
+        </MediaFrame>
+      </Section>
 
       <Section tone="muted" aria-labelledby="numbers-title">
         <SectionHeader
