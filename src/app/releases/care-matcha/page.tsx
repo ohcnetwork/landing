@@ -40,6 +40,7 @@ const keynote = 'https://decks.ohc.network/core/care-3-1-keynote/'
 const keynoteVideo =
   'https://www.loom.com/embed/235b63155780496a933f3786e57d9bdf?hide_owner=true&hide_share=true&hide_title=true&hideEmbedTopBar=true'
 const github = 'https://github.com/ohcnetwork/care_fe'
+const experience = 'https://experience.ohc.network/'
 const title = 'CARE Matcha · CARE 3.1 release'
 const description =
   'CARE 3.1, Matcha: one-screen admissions, forms that act, customisable encounter workspaces, a plugin App Store and CARE AI. See every feature in short demos.'
@@ -154,6 +155,10 @@ export default function CareMatchaRelease() {
             <ButtonLink href="#keynote" variant="outline" size="xl">
               <PlayCircle className="size-4" aria-hidden="true" />
               Watch the keynote
+            </ButtonLink>
+            <ButtonLink href={experience} external variant="outline" size="xl">
+              Try CARE 3.1
+              <ArrowUpRight className="size-4" aria-hidden="true" />
             </ButtonLink>
           </>
         }
