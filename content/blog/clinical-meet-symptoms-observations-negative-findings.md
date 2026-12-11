@@ -55,7 +55,7 @@ The clinical lead argued for Observation. If every reported symptom became a Con
 >
 > — the clinical lead
 
-Asked to choose, the room leaned towards Observation, subject to the product team. That was not the last word. The question was revisited [the following week](/blog/clinical-meet-when-symptoms-become-conditions), when the product team explained how CARE 3.1 will handle symptoms. The arguments here are the groundwork for that discussion.
+Asked to choose, the room leaned towards Observation, subject to the product team. That was not the last word. The question was revisited [the following week](/blog/clinical-meet-when-symptoms-become-conditions), when the product team described an approach being considered for symptoms in CARE 3.1. The arguments here are the groundwork for that discussion.
 
 ## The trouble with "no"
 

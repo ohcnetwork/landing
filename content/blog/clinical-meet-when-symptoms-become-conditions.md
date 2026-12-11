@@ -12,7 +12,7 @@ categories:
   - title: CARE
     slug: care
 highlights:
-  - In CARE 3.1, symptoms and diagnoses both stay FHIR Conditions but draw on separate SNOMED CT value sets, so they can be told apart.
+  - FHIR's own guidance allows a symptom to be an Observation or a Condition depending on context, so CARE's definitions document must cite it and explain its choice.
   - A cough left active after an outpatient visit raised the hard question of who marks a symptom resolved when patients rarely return.
   - Clinicians want symptoms kept as their own data to follow progression, spot outbreak clusters and build clinical protocols.
 decisions:
@@ -52,15 +52,14 @@ The team keeps returning to one distinction. An observation records a point in t
 
 Another clinician pointed out that, read closely, FHIR says both things. Symptoms fall within the Observation resource's scope. FHIR R5's guidance points to an Observation when a symptom resolves without long-term management or helps establish a diagnosis, and to a Condition when it needs long-term management or tracking, or stands in for a diagnosis not yet made. The document has to cite those passages and state what CARE gains and loses by its choice.
 
-### Defining: symptom, observation and condition
+### Defining: observation and condition
 
-| Concept     | Plain meaning                                        | FHIR R5                                                   | In CARE                                           |
-| ----------- | ---------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------- |
-| Observation | A finding or measurement at one point in time        | `Observation`: `code`, `value[x]`, `effective[x]`         | Vitals and point-in-time findings                 |
-| Condition   | A problem that lasts over a period                   | `Condition`: `clinicalStatus`, `onset[x]`, `abatement[x]` | Diagnoses                                         |
-| Symptom     | What the patient reports, often with its own history | Either, depending on context                              | From CARE 3.1, a Condition with its own value set |
+| Concept     | Plain meaning                                 | FHIR R5                                                   | In CARE                           |
+| ----------- | --------------------------------------------- | --------------------------------------------------------- | --------------------------------- |
+| Observation | A finding or measurement at one point in time | `Observation`: `code`, `value[x]`, `effective[x]`         | Vitals and point-in-time findings |
+| Condition   | A problem that lasts over a period            | `Condition`: `clinicalStatus`, `onset[x]`, `abatement[x]` | Diagnoses                         |
 
-Until now CARE has saved symptoms and diagnoses as Conditions from the same SNOMED CT value set, so the two could not be told apart, [as field teams had reported](/blog/clinical-meet-symptoms-versus-conditions). In 3.1, the product team explained, disorders feed the diagnosis list, and the remaining clinical findings, signs included, feed the symptom list. That is broader than the symptoms-only list proposed on 9 November. Both are still Conditions. FHIR's example binding for `Condition.code` draws on the same clinical finding hierarchy, so this narrows the choice within FHIR rather than leaving it. Long-standing symptoms, such as chronic pain or constipation in advanced illness, would be recorded as diagnoses.
+Until now CARE has saved symptoms and diagnoses as Conditions from the same SNOMED CT value set, so the two could not be told apart, [as field teams had reported](/blog/clinical-meet-symptoms-versus-conditions). The product team described one approach being considered for 3.1, not yet confirmed: disorders would feed the diagnosis list and the remaining clinical findings, signs included, the symptom list, with both still saved as Conditions. That would be broader than the symptoms-only list proposed on 9 November. FHIR's example binding for `Condition.code` draws on the same clinical finding hierarchy, so it would narrow the choice within FHIR rather than leave it. Under that approach, long-standing symptoms, such as chronic pain or constipation in advanced illness, would be recorded as diagnoses.
 
 ## Who closes a symptom that stays active?
 
