@@ -13,7 +13,6 @@ import {
 } from '@/lib/app-store'
 import { cn } from '@/lib/utils'
 import { AppIcon } from './app-icon'
-import { NewBadge } from './new-badge'
 import { useStoreApps } from './use-store-apps'
 
 /**
@@ -110,7 +109,6 @@ export function AppStoreStrip({
                   {appTag?.name ?? app.organisation.name}
                 </p>
               </div>
-              <NewBadge app={app} />
             </li>
           )
         })}

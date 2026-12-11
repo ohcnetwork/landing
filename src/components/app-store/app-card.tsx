@@ -17,12 +17,12 @@ import {
 import { cn } from '@/lib/utils'
 import { AppIcon } from './app-icon'
 import { clipPoster } from './clips'
-import { NewBadge } from './new-badge'
 
 /**
- * An app in a grid: artwork (a README screenshot, the site's demo poster, or
- * the icon), then its icon, tag, name, description and publisher. The whole
- * card links to the app's page.
+ * An app in a grid, as CARE's own App Store shows it: a tile washed in the
+ * colours of its icon, with artwork (a README screenshot, the site's demo
+ * poster, or the icon) fading in from the top, and its icon, name,
+ * description and publisher below. The whole card links to the app's page.
  */
 export function AppCard({
   app,
@@ -46,66 +46,49 @@ export function AppCard({
     <article
       ref={ref}
       className={cn(
-        'group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-xs transition hover:border-primary-300 hover:shadow-md has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-indigo-500 motion-reduce:transition-none',
-        featured && 'lg:flex-row-reverse',
+        'group relative isolate flex min-h-88 flex-col overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-xs transition hover:-translate-y-0.5 hover:shadow-lg has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-indigo-500 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-6',
+        featured && 'lg:min-h-112 lg:p-10',
         className,
       )}
     >
-      <Artwork
-        app={app}
-        screenshot={screenshot}
-        className={cn(
-          'aspect-[16/10] border-b border-border',
-          featured && 'lg:aspect-auto lg:w-3/5 lg:border-b-0 lg:border-l',
-        )}
-      />
-      <div
-        className={cn(
-          'flex flex-1 flex-col p-5 sm:p-6',
-          featured && 'lg:justify-center lg:p-10',
-        )}
-      >
-        <div className="flex items-start gap-3">
-          <AppIcon
-            src={app.icon}
-            name={app.name}
-            size={featured ? 'lg' : 'md'}
-          />
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              {tag && (
-                <span className="text-xs font-semibold tracking-wide text-primary uppercase">
-                  {tag.name}
-                </span>
-              )}
-              <NewBadge app={app} />
-            </div>
-            <h3
-              className={cn(
-                'mt-1 font-semibold tracking-tight text-foreground',
-                featured ? 'text-2xl/8 sm:text-3xl/9' : 'text-lg/7',
-              )}
-            >
-              <Link
-                href={appHref(app.id, staticIds)}
-                className="outline-none after:absolute after:inset-0"
-              >
-                {app.name}
-              </Link>
-            </h3>
-          </div>
-        </div>
+      <Backdrop src={app.icon} />
+      <Artwork app={app} screenshot={screenshot} featured={featured} />
+      {tag && (
+        <span className="w-fit rounded-full bg-card/80 px-2.5 py-1 text-[11px]/4 font-semibold tracking-wider text-primary-700 uppercase shadow-xs backdrop-blur-sm">
+          {tag.name}
+        </span>
+      )}
+      <div className={cn('mt-auto pt-6', featured && 'lg:max-w-sm')}>
+        <AppIcon
+          src={app.icon}
+          name={app.name}
+          size={featured ? 'xl' : 'lg'}
+          className="transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
+        />
+        <h3
+          className={cn(
+            'mt-4 font-semibold tracking-tight text-foreground',
+            featured ? 'text-2xl/8 sm:text-3xl/9' : 'text-xl/7',
+          )}
+        >
+          <Link
+            href={appHref(app.id, staticIds)}
+            className="outline-none after:absolute after:inset-0"
+          >
+            {app.name}
+          </Link>
+        </h3>
         {app.description && (
           <p
             className={cn(
-              'mt-3 text-pretty text-muted-foreground',
-              featured ? 'text-base/7 sm:text-lg/8' : 'line-clamp-3 text-sm/6',
+              'mt-2 text-pretty text-muted-foreground',
+              featured ? 'text-base/7 sm:text-lg/8' : 'line-clamp-2 text-sm/6',
             )}
           >
             {app.description}
           </p>
         )}
-        <div className="mt-auto flex items-center gap-3 pt-5 text-xs/5 text-soft-foreground">
+        <div className="mt-4 flex items-center gap-3 text-xs/5 text-soft-foreground">
           <span className="inline-flex min-w-0 flex-1 items-center gap-1">
             <span className="truncate">{app.organisation.name}</span>
             {app.organisation.verified && (
@@ -124,48 +107,105 @@ export function AppCard({
   )
 }
 
+/**
+ * The app's icon, enlarged and blurred into a wash of its colours, fading to
+ * the card's colour behind the text. Plain emerald if the icon doesn't load.
+ */
+function Backdrop({ src }: { src?: string }) {
+  const ref = useRef<HTMLImageElement>(null)
+  const [failed, setFailed] = useState(!src)
+
+  // An image that failed before hydration never fires React's onError.
+  useEffect(() => {
+    const image = ref.current
+    if (image?.complete && image.naturalWidth === 0) setFailed(true)
+  }, [])
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-primary-50/60"
+    >
+      {!failed && (
+        <img
+          ref={ref}
+          src={src}
+          alt=""
+          className="absolute -top-1/2 left-1/2 size-[140%] max-w-none -translate-x-1/2 object-cover opacity-50 blur-3xl saturate-200"
+          onError={() => setFailed(true)}
+        />
+      )}
+      <div className="absolute inset-0 bg-linear-to-b from-transparent via-card/40 to-card" />
+    </div>
+  )
+}
+
+/** Fades the artwork out towards the card's text. */
+const FADE = '[mask-image:linear-gradient(to_bottom,black_30%,transparent_88%)]'
+
+/**
+ * A screenshot (or demo poster) in a tilted window at the card's top right,
+ * or else the app's icon, large and tilted, in the corner.
+ */
 function Artwork({
   app,
   screenshot,
-  className,
+  featured,
 }: {
   app: CatalogueApp
   screenshot?: ReadmeImage
-  className?: string
+  featured: boolean
 }) {
   const poster = clipPoster(app.id)
   const [failed, setFailed] = useState(false)
   const image = !failed && (screenshot?.src ?? poster)
 
+  if (!image) {
+    return (
+      <div
+        aria-hidden="true"
+        className={cn(
+          'pointer-events-none absolute -top-8 -right-8 -z-5 rotate-12 transition-transform duration-500 group-hover:rotate-6 motion-reduce:transition-none',
+          featured && 'lg:top-8 lg:right-16',
+          FADE,
+        )}
+      >
+        <AppIcon
+          src={app.icon}
+          name={app.name}
+          className={cn(
+            'size-48 rounded-[2.75rem] p-7 text-7xl shadow-2xl',
+            featured && 'lg:size-72 lg:rounded-[4rem] lg:p-10 lg:text-9xl',
+          )}
+        />
+      </div>
+    )
+  }
   return (
     <div
       aria-hidden="true"
       className={cn(
-        'relative overflow-hidden bg-linear-to-br from-primary-50 via-soft-background to-primary-100/60',
-        className,
+        'pointer-events-none absolute inset-x-0 top-0 -z-5 h-3/4 overflow-hidden',
+        FADE,
+        featured &&
+          'lg:h-full lg:[mask-image:linear-gradient(to_bottom,black_55%,transparent)]',
       )}
     >
-      {image ? (
-        <div className="absolute top-6 -right-6 left-8 overflow-hidden rounded-lg bg-white shadow-lg ring-1 ring-primary-950/10 transition duration-500 group-hover:-translate-y-1 motion-reduce:transition-none sm:top-8 sm:left-10">
-          <img
-            src={image}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className="block w-full object-cover object-left-top"
-            onError={() => setFailed(true)}
-          />
-        </div>
-      ) : (
-        <div className="absolute inset-0 flex items-center justify-center">
-          <AppIcon
-            src={app.icon}
-            name={app.name}
-            size="xl"
-            className="rotate-6 shadow-lg transition-transform duration-500 group-hover:rotate-3 motion-reduce:transition-none"
-          />
-        </div>
-      )}
+      <div
+        className={cn(
+          'absolute top-10 -right-6 w-[82%] origin-top-left -rotate-3 overflow-hidden rounded-xl bg-white shadow-2xl ring-1 ring-primary-950/10 transition duration-500 group-hover:-translate-y-1 group-hover:-rotate-2 motion-reduce:transition-none',
+          featured && 'lg:top-12 lg:w-[55%]',
+        )}
+      >
+        <img
+          src={image}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="block w-full"
+          onError={() => setFailed(true)}
+        />
+      </div>
     </div>
   )
 }
