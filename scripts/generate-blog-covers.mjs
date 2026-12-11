@@ -3,6 +3,8 @@ import fs from 'fs'
 import matter from 'gray-matter'
 import path from 'path'
 
+import { createClinicalMeetCover } from './clinical-meet-cover.mjs'
+
 const root = process.cwd()
 const postsDirectory = path.join(root, 'content/blog')
 const coversDirectory = path.join(root, 'public/blog/covers')
@@ -334,9 +336,19 @@ fs.mkdirSync(coversDirectory, { recursive: true })
 fs.mkdirSync(ogDirectory, { recursive: true })
 const canRenderPng = hasCommand('rsvg-convert')
 
+// Optional slug prefixes limit the run, e.g.
+// `node scripts/generate-blog-covers.mjs clinical-meet-` regenerates only the
+// Clinical Meet covers and leaves every other post untouched.
+const slugPrefixes = process.argv.slice(2)
+
 const files = fs
   .readdirSync(postsDirectory)
   .filter((fileName) => fileName.endsWith('.md'))
+  .filter(
+    (fileName) =>
+      !slugPrefixes.length ||
+      slugPrefixes.some((prefix) => fileName.startsWith(prefix)),
+  )
   .sort()
 
 for (const fileName of files) {
@@ -344,13 +356,19 @@ for (const fileName of files) {
   const fullPath = path.join(postsDirectory, fileName)
   const raw = fs.readFileSync(fullPath, 'utf8')
   const { data } = matter(raw)
-  const svg = createCover({
+  const post = {
     slug,
     title: data.title || slug,
     excerpt: data.excerpt || '',
     publishedAt: data.publishedAt || data.date,
     categories: data.categories || [],
-  })
+  }
+  const isClinicalMeet = post.categories.some(
+    (category) => category.slug === 'clinical-meet',
+  )
+  const svg = isClinicalMeet
+    ? createClinicalMeetCover({ ...post, cover: data.cover })
+    : createCover(post)
 
   const cleanedSvg = svg.replace(/[ \t]+$/gm, '')
 
