@@ -142,10 +142,10 @@ export default function ImplementationPartners() {
             eyebrow="App Store"
             title="Switch plugins on per deployment."
             clip="app-store"
-            clipLabel="Installing and configuring a plugin from the CARE App Store"
+            clipLabel="Browsing the App Store in CARE, opening an app and installing it"
             points={[
-              'Browse, install and configure plugins from inside CARE',
-              'No rebuild and no redeploy',
+              'Install plugins from the App Store inside CARE, each with its own settings',
+              'No rebuild and no redeploy; updates arrive from the App Store',
               'Prebuilt CARE bundles, configured at runtime with environment variables',
             ]}
             link={{

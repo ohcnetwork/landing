@@ -94,7 +94,7 @@ const agenda = [
     n: '05',
     title: 'Plugins',
     text: 'The App Store, questionnaire plugins, dental, vision, pressure sore and fluid balance.',
-    slug: 'app-store',
+    slug: 'app-store-3-1',
     href: `${release}#plugins`,
   },
   {

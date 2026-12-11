@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "test:blog": "node --experimental-strip-types --test scripts/blog-filters.test.mjs",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "app-store:snapshot": "node scripts/app-store-snapshot.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

@@ -170,7 +170,7 @@ const openness = [
     title: 'Extend with plugins',
     text: 'Install apps at runtime from the App Store, or build your own questionnaire types, workspaces and integrations.',
     icon: Boxes,
-    href: '/build-on-care',
+    href: '/apps',
   },
 ]
 
