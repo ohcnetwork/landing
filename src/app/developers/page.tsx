@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 import type { Metadata } from 'next'
 
+import { AppStoreStrip } from '@/components/app-store/app-store-strip'
 import { ExtensionPoints } from '@/components/developers/extension-points'
 import { ResourceCard } from '@/components/developers/resource-card'
 import { links } from '@/components/developers/resources'
@@ -34,6 +35,7 @@ import {
   StatBand,
 } from '@/components/site'
 import { SubsectionTitle } from '@/components/ui/typography'
+import { getCatalogueApps } from '@/lib/app-store-data'
 
 export const metadata: Metadata = {
   title: 'Developers — Contribute to CARE Open Source EMR',
@@ -295,7 +297,8 @@ function TechStack() {
   )
 }
 
-function Extend() {
+async function Extend() {
+  const apps = await getCatalogueApps()
   return (
     <Section tone="muted" aria-labelledby="extend-title">
       <SectionHeader
@@ -309,16 +312,13 @@ function Extend() {
           eyebrow="App Store"
           title="Install a plugin from inside CARE."
           clip="app-store"
-          clipLabel="Browsing the CARE App Store, installing a plugin and configuring it"
+          clipLabel="Browsing the App Store in CARE, opening an app and installing it"
           points={[
-            'Browse, install and configure apps under Admin',
-            'No rebuild and no redeploy',
-            'Configuration is read at runtime, so one build serves many deployments',
+            'Find apps under Admin › Apps, by featured picks, tags or search',
+            'CARE checks the app’s server plugin and asks for its settings before installing',
+            'No rebuild and no redeploy; updates arrive from the App Store',
           ]}
-          link={{
-            href: '/product/apps-integrations',
-            label: 'Apps & integrations',
-          }}
+          link={{ href: '/apps', label: 'Browse the App Store' }}
         >
           Deployments switch plugins on from the App Store. Your plugin reaches
           a hospital without a new release of CARE.
@@ -355,6 +355,11 @@ function Extend() {
           camera; Care Widgets uses one for AI briefs and NEWS2.
         </DemoFeature>
       </div>
+      <AppStoreStrip
+        apps={apps}
+        eyebrow="Already in the App Store"
+        className="mt-20 sm:mt-28"
+      />
       <SubsectionTitle as="h3" className="mt-20 sm:mt-28">
         Where your plugin can attach
       </SubsectionTitle>

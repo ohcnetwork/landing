@@ -19,6 +19,7 @@ import {
 } from 'lucide-react'
 import type { Metadata } from 'next'
 
+import { AppStoreStrip } from '@/components/app-store/app-store-strip'
 import {
   ButtonLink,
   CtaBand,
@@ -32,6 +33,7 @@ import {
 } from '@/components/site'
 import { Badge } from '@/components/ui/badge'
 import { SubsectionTitle } from '@/components/ui/typography'
+import { getCatalogueApps } from '@/lib/app-store-data'
 import { CheckList, DemoTile, DemoTileGrid } from '../_components'
 
 export const metadata: Metadata = {
@@ -62,7 +64,7 @@ export const metadata: Metadata = {
 const howItWorks: { title: string; text: string; icon: LucideIcon }[] = [
   {
     title: 'App Store',
-    text: 'Browse, install and configure plugins from inside CARE under Admin › Apps. No rebuild, no redeploy.',
+    text: 'Install apps from inside CARE under Admin › Apps, and update them in one click. No rebuild, no redeploy.',
     icon: Store,
   },
   {
@@ -130,7 +132,8 @@ const categories: { name: string; description: string; icon: LucideIcon }[] = [
   },
 ]
 
-export default function AppsIntegrations() {
+export default async function AppsIntegrations() {
+  const apps = await getCatalogueApps()
   return (
     <main>
       <PageHero
@@ -139,18 +142,18 @@ export default function AppsIntegrations() {
         lead="Install plugins at runtime from the App Store. Add new question types, workspace widgets, video visits, analytics, AI and national integrations, while CARE Core stays stable."
         actions={
           <>
-            <ButtonLink href="/build-on-care" size="xl">
-              Build on CARE
+            <ButtonLink href="/apps" size="xl">
+              Browse the App Store
             </ButtonLink>
-            <ButtonLink href="#integrations" variant="outline" size="xl">
-              Explore integrations
+            <ButtonLink href="/build-on-care" variant="outline" size="xl">
+              Build on CARE
             </ButtonLink>
           </>
         }
         media={
           <DemoClip
             slug="app-store"
-            label="Browsing and installing a plugin from the CARE App Store"
+            label="Browsing the App Store in CARE, opening an app and installing it"
             priority
           />
         }
@@ -170,6 +173,7 @@ export default function AppsIntegrations() {
             </FeatureCard>
           ))}
         </FeatureGrid>
+        <AppStoreStrip apps={apps} className="mt-12" />
       </Section>
 
       <Section tone="muted" aria-labelledby="questionnaire-title">

@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import type { Metadata } from 'next'
 
+import { AppStoreStrip } from '@/components/app-store/app-store-strip'
 import {
   ButtonLink,
   CtaBand,
@@ -22,6 +23,7 @@ import {
   Section,
   SectionHeader,
 } from '@/components/site'
+import { getCatalogueApps } from '@/lib/app-store-data'
 import {
   FaqSection,
   JsonLd,
@@ -180,7 +182,8 @@ const faqs = [
   },
 ]
 
-export default function SpecialtyClinics() {
+export default async function SpecialtyClinics() {
+  const apps = await getCatalogueApps()
   return (
     <main>
       <JsonLd
@@ -302,11 +305,11 @@ export default function SpecialtyClinics() {
             eyebrow="App Store"
             title="Install a specialty in minutes"
             clip="app-store"
-            clipLabel="Browsing and installing a plugin from the CARE App Store"
+            clipLabel="Browsing the App Store in CARE, opening an app and installing it"
             points={[
-              'Browse, install and configure plugins inside CARE',
-              'No rebuild, no redeploy',
-              'One build serves every deployment',
+              'Find clinical apps in the Store by tag, and install them inside CARE',
+              'CARE checks each app’s server plugin and asks for its settings',
+              'No rebuild, no redeploy: one build serves every deployment',
             ]}
             link={{ href: '/build-on-care', label: 'Build your own plugin' }}
           >
@@ -314,6 +317,12 @@ export default function SpecialtyClinics() {
             new ones on the Build on CARE hub.
           </DemoFeature>
         </div>
+        <AppStoreStrip
+          apps={apps}
+          tag="clinical"
+          eyebrow="Clinical apps in the App Store"
+          className="mt-20 sm:mt-28"
+        />
       </Section>
 
       <Section tone="muted" aria-labelledby="workflow-title">

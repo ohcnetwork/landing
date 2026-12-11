@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 import type { Metadata } from 'next'
 
+import { AppStoreStrip } from '@/components/app-store/app-store-strip'
 import { ExtensionPoints } from '@/components/developers/extension-points'
 import { ResourceCard } from '@/components/developers/resource-card'
 import { bootstrapUrl, resources } from '@/components/developers/resources'
@@ -34,6 +35,7 @@ import {
   SectionHeader,
 } from '@/components/site'
 import { SubsectionTitle } from '@/components/ui/typography'
+import { getCatalogueApps } from '@/lib/app-store-data'
 
 const title = 'Build on CARE | Open Healthcare Network'
 const description =
@@ -296,7 +298,8 @@ function Architecture() {
   )
 }
 
-function WhatsNew() {
+async function WhatsNew() {
+  const apps = await getCatalogueApps()
   return (
     <Section aria-labelledby="new-title">
       <SectionHeader
@@ -310,11 +313,11 @@ function WhatsNew() {
           eyebrow="App Store"
           title="Ship to hospitals without a CARE release."
           clip="app-store"
-          clipLabel="Browsing, installing and configuring a plugin from the CARE App Store"
+          clipLabel="Browsing the App Store in CARE, opening an app and installing it"
           points={[
-            'Admins browse, install and configure plugins from inside CARE',
-            'No rebuild, no redeploy',
-            'Configuration is read at runtime, so one build serves many deployments',
+            'Admins find your plugin in the Store, by tag or search, and install it from inside CARE',
+            'CARE checks for your server plugin and asks for its settings first',
+            'No rebuild, no redeploy: updates reach every deployment from the App Store',
           ]}
           link={{
             href: '/releases/care-matcha',
@@ -355,6 +358,11 @@ function WhatsNew() {
           camera; Care Widgets uses one for AI briefs and NEWS2.
         </DemoFeature>
       </div>
+      <AppStoreStrip
+        apps={apps}
+        eyebrow="Already in the App Store"
+        className="mt-20 sm:mt-28"
+      />
       <SubsectionTitle as="h3" className="mt-20 sm:mt-28">
         Where your plugin can attach
       </SubsectionTitle>

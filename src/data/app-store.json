@@ -1,0 +1,304 @@
+{
+  "apps": [
+    {
+      "id": "care-ai-vision",
+      "name": "CARE AI Vision",
+      "organisation": {
+        "name": "Open Healthcare Network Foundation",
+        "description": "The open operating system for healthcare.\nOHC Foundation stewards CARE Core, apps, standards, and integrations so governments, hospitals, and implementers can run interoperable health systems without vendor lock-in.",
+        "verified": true,
+        "logo": "https://careui.ohc.network/brand-assets/uploads/OHCNF-Logo/SVG/OHCNF-logotype-on-light.svg"
+      },
+      "tags": [
+        {
+          "slug": "ai",
+          "name": "AI"
+        }
+      ],
+      "repository": "https://github.com/ohcnetwork/care_ai_vision_fe",
+      "branch": "care-3.1",
+      "care_version": "3.1",
+      "commit": "d45380a81fa0b7c3c52a6bfe48c6f94b78d4a10d",
+      "approved_at": "2026-10-03T14:57:56.018Z",
+      "updated_at": "2026-10-03T16:55:15.982Z",
+      "readme": "# Care AI Vision\n\nAI-powered [CARE](https://github.com/ohcnetwork/care_fe) App (plugin) to extract and auto-fill patient registration details from scanned or photographed forms.\n\n## Features\n\n- 📷 **Scan or upload** — pick an image from camera, gallery, or file picker\n- 🤖 **AI-powered extraction** — uses Care AI backend to extract structured patient data from form images\n- 🏛️ **Governance resolution** — automatically resolves State → District → Local Body → Ward hierarchy via Care's Organization API\n- ✅ **Auto-fills form fields** — name, phone, gender, DOB/age, blood group, address, pincode, and governance location\n- 🔁 **Retry on failure** — reprocesses the same image without re-upload\n\n\n## Getting Started\n\n### Prerequisites\n\n- A running [Care frontend](https://github.com/ohcnetwork/care_fe) instance to host this plugin\n- A running [Care backend](https://github.com/ohcnetwork/care) with the [care_filly plugin](https://github.com/ohcnetwork/care_filly) installed — it mints the session-scoped Medispeak tokens so the browser never holds the Medispeak account secret\n- A Medispeak account, with `MEDISPEAK_API_KEY` configured on care_filly\n\n### Installation\n\n```bash\ngit clone https://github.com/ohcnetwork/care_ai_vision.git\ncd care_ai_vision\nnpm install\n```\n\n### Configuration\n\nSet the Medispeak API root, either:\n\n- `MEDISPEAK_API_URL` in this plugin's config in CARE (Admin → plugins) — no rebuild needed, or\n- `REACT_MEDISPEAK_API_URL` in `.env` for local development (requires a rebuild)\n\nLab values below `LOW_CONFIDENCE_THRESHOLD` (plugin config) or `REACT_LOW_CONFIDENCE_THRESHOLD` (`.env`) are marked **Check this**. Default is `0.99`. Use `0.99` or `99`.\n\n> care_filly holds the `MEDISPEAK_API_KEY` account secret and mints short-lived, session-scoped tokens. This plugin only ever talks to Medispeak with those scoped tokens.\n\n### Development\n\n```bash\nnpm start\n```\n\nThis starts the dev server on port **10120** with hot reload.\n\n### Production Build\n\n```bash\nnpm run build\n```\n\n## How It Works\n\n1. User clicks \"Scan Registration Form\" on the patient registration page\n2. Browser shows native image picker (camera / gallery / files)\n3. care_filly creates a document-modality Medispeak session and mints a scoped token\n4. The image is uploaded straight to Medispeak using that token and committed for OCR + structured extraction (a typed \"form\" output, not a freeform prompt)\n5. The plugin polls the session until it reaches a terminal status, then reads back the structured fields\n6. Extracted fields are validated and auto-filled into the form\n7. Governance hierarchy (state/district/local body/ward) is resolved via Care's Organization API\n8. User reviews extracted data and confirms\n\n",
+      "icon": "https://care-3-1.care-ai-vision.pages.dev/assets/icon.svg",
+      "backend": {
+        "healthCheck": "/api/care_filly/healthz"
+      },
+      "license": "MIT",
+      "frontend": {
+        "url": "https://care-3-1.care-ai-vision.pages.dev/assets/remoteEntry.js",
+        "name": "care_ai_vision_fe",
+        "config": {
+          "MEDISPEAK_API_URL": "https://medispeak.ohc.network/api/v2"
+        }
+      },
+      "publisher": "ohcnetwork",
+      "categories": [
+        "ai",
+        "productivity",
+        "ocr"
+      ],
+      "description": "AI-powered patient registration for CARE. Scan or photograph a registration form and AI Vision extracts the patient's details and fills them into CARE, reducing manual data entry at the front desk."
+    },
+    {
+      "id": "care-ai-widgets",
+      "name": "CARE AI Widgets",
+      "organisation": {
+        "name": "Open Healthcare Network Foundation",
+        "description": "The open operating system for healthcare.\nOHC Foundation stewards CARE Core, apps, standards, and integrations so governments, hospitals, and implementers can run interoperable health systems without vendor lock-in.",
+        "verified": true,
+        "logo": "https://careui.ohc.network/brand-assets/uploads/OHCNF-Logo/SVG/OHCNF-logotype-on-light.svg"
+      },
+      "tags": [],
+      "repository": "https://github.com/ohcnetwork/care_ai_widgets_fe",
+      "branch": "care-3.1",
+      "care_version": "3.1",
+      "commit": "606f27f1df9112dd67084e3d2f5db4327d7f8474",
+      "approved_at": "2026-12-09T06:45:18.597Z",
+      "updated_at": "2026-12-09T06:45:02.765Z",
+      "readme": "# Care AI Widgets — Frontend Plugin\n\nA [Care](https://github.com/ohcnetwork/care_fe) frontend plugin that adds **AI-powered clinical widgets** to the encounter overview. Clinicians can configure prompt-driven widgets that call an AI backend and render structured outputs — summaries, scores, ranked lists, and rich markdown — directly inside the patient chart.\n\n---\n\n## ✨ Features\n\n| Widget Type | Description |\n|---|---|\n| **Cited Summary** | 3–5 sentence encounter brief with source citations |\n| **Ranked List** | Prioritised clinical risks with severity scores and reasoning |\n| **Score** | Clinical scoring (e.g. NEWS2) with component breakdown |\n| **Markdown** | Structured prose sections with callout support (warning / info) |\n\n- **Template gallery** — pre-built prompts for common clinical tasks (encounter brief, active risks, discharge education, open questions, NEWS2).\n- **Custom widgets** — create your own with a name, prompt, model selector, and output type.\n- **Per-user storage** — widget configurations are saved to `localStorage`, scoped by user.\n- **Copy to clipboard** — one-click plain-text export of any widget output.\n\n## 🏗️ Architecture\n\n```\nsrc/\n├── components/AIWidgets/\n│   ├── api.ts              # API endpoint definition\n│   ├── types.ts            # Shared TypeScript types\n│   ├── schemas.ts          # JSON response schemas per widget type\n│   ├── templates.ts        # Built-in widget templates\n│   ├── store.ts            # Jotai atoms (per-user localStorage)\n│   ├── summarize.ts        # Output → plain-text converters\n│   ├── WidgetRunner.tsx     # Executes a single widget & renders result\n│   ├── WidgetSlot.tsx       # Renders all enabled widgets for an encounter\n│   ├── SettingsPage.tsx     # Widget management UI\n│   ├── EditorDialog.tsx     # Create / edit widget dialog\n│   └── renderers/\n│       ├── CitedSummaryWidget.tsx\n│       ├── MarkdownWidget.tsx\n│       ├── RankedListWidget.tsx\n│       └── ScoreWidget.tsx\n├── pages/\n│   ├── WidgetList.tsx       # /users/:user/ai-widgets\n│   └── WidgetEditor.tsx     # /users/:user/ai-widgets/:id\n└── manifest.tsx             # Plugin manifest (routes, nav items)\n```\n\n## 🚀 Getting Started\n\n### Prerequisites\n\n- A running [Care frontend](https://github.com/ohcnetwork/care_fe) dev environment\n\n> [!IMPORTANT]\n> This plugin requires the [**Care AI backend**](https://github.com/ohcnetwork/care_ai_be) plugin to be installed and running on your Care server. It provides the `/api/care_ai/encounter/{encounterId}/ask/` endpoint that powers all AI widget functionality. Without it, widgets will not be able to generate any output.\n\n### Install & Run\n\n```bash\n# Clone the repo\ngit clone https://github.com/ohcnetwork/care_ai_widgets_fe.git\ncd care_ai_widgets_fe\n\n# Install dependencies\nnpm install\n\n# Start dev server (build in watch mode + preview)\nnpm start\n```\n\n### Available Scripts\n\n| Script | Description |\n|---|---|\n| `npm start` | Build in watch mode and serve preview |\n| `npm run build` | Production build via Vite |\n| `npm run lint` | Run ESLint |\n| `npm run lint-fix` | Auto-fix lint issues |\n| `npm run format` | Format with Prettier |\n| `npm run sort-locales` | Sort locale JSON keys |\n\n## 🔌 Plugin Integration\n\nThis plugin is registered via `manifest.tsx`:\n\n- **Routes** — `/facility/:facilityId/users/:user/ai-widgets` (list & editor)\n- **Components** — `EncounterOverviewTop` injects the `WidgetSlot` into the encounter overview\n- **User Nav** — adds an \"AI Widgets\" link (✨) to the user dropdown menu\n",
+      "icon": "https://care-3-1.care-ai-widgets-fe.pages.dev/assets/icon.svg",
+      "license": "MIT",
+      "frontend": {
+        "url": "https://care-3-1.care-ai-widgets-fe.pages.dev/assets/remoteEntry.js",
+        "name": "care_ai_widgets_fe",
+        "plug": "care_ai_widgets_fe"
+      },
+      "publisher": "ohcnetwork",
+      "categories": [
+        "ai",
+        "productivity",
+        "clinical-support"
+      ],
+      "description": "AI-powered widgets for the CARE encounter overview. Clinicians build prompt-driven widgets that summarise the chart with sources, rank differential diagnoses and drug interactions, raise clinical alerts and work out scores, then turn each one on for their own encounters."
+    },
+    {
+      "id": "care_dental_fe",
+      "name": "CARE Dental Chart",
+      "organisation": {
+        "name": "Open Healthcare Network Foundation",
+        "description": "The open operating system for healthcare.\nOHC Foundation stewards CARE Core, apps, standards, and integrations so governments, hospitals, and implementers can run interoperable health systems without vendor lock-in.",
+        "verified": true,
+        "logo": "https://careui.ohc.network/brand-assets/uploads/OHCNF-Logo/SVG/OHCNF-logotype-on-light.svg"
+      },
+      "tags": [
+        {
+          "slug": "clinical",
+          "name": "Clinical"
+        },
+        {
+          "slug": "featured",
+          "name": "Featured"
+        }
+      ],
+      "repository": "https://github.com/ohcnetwork/care_dental_fe",
+      "branch": "care-3.1",
+      "care_version": "3.1",
+      "commit": "d88076d235fb07a9c4dae85ad423eb4f163876c3",
+      "approved_at": "2026-12-09T06:44:28.115Z",
+      "updated_at": "2026-12-09T08:35:00.204Z",
+      "readme": "# CARE Dental Chart\n\nChart a patient's teeth during the visit, right inside a CARE form. CARE Dental Chart adds an interactive odontogram to CARE questionnaires. Dentists and clinicians tap teeth to record caries, fillings, crowns, root canal treatment and other findings. The chart is saved with the patient's record.\n\n![The dental chart in a CARE form, with caries, fillings, a crown, missing teeth and an extraction marked](https://raw.githubusercontent.com/ohcnetwork/care_dental_fe/care-3.1/docs/screenshots/charting.png)\n\n## What you can do\n\n- **Chart all 32 permanent teeth** in the standard dental layout: patient's right on your left, upper and lower arches, four quadrants.\n- **Chart children and mixed dentition.** Switch between _Permanent_, _Mixed_ and _Primary_ to show the 20 primary teeth.\n- **Use the numbering you know.** Switch between FDI (11–48) and Universal (1–32). CARE remembers your choice in that browser.\n- **Mark findings quickly.** Pick a finding, then tap teeth. Drag across teeth to mark several at once, or tap a quadrant name to mark the whole quadrant.\n- **Record more than one finding per tooth.** For example, a tooth can be filled, crowned and root canal treated.\n- **Check your entries as you go.** A summary under the chart lists every finding with its teeth. Remove any one with a single tap, or start over with **Clear all**.\n\nThe findings available are **Caries, Filled, Missing, Crown, Root canal treated, Fractured, Mobile** and **Extraction advised**. To mark a tooth without a finding, use **Select**.\n\n## In the patient's record\n\nAfter you save the form, the chart appears in the encounter's **Responses**, exactly as you drew it, together with the summary. It is read-only, so it cannot be changed by mistake. It also prints with the rest of the form.\n\n![The saved dental chart in the encounter's Responses tab](https://raw.githubusercontent.com/ohcnetwork/care_dental_fe/care-3.1/docs/screenshots/saved-record.png)\n\n## Good to know\n\n- Teeth are always saved with their FDI number. Switching to Universal numbering only changes what you see, never what is saved.\n- The chart works with the keyboard and screen readers. The arrow keys move between teeth, and Space or Enter marks a tooth. Each tooth is read out by name, for example \"Upper right first molar, 16, Caries\".\n\n## Getting started\n\nCARE Dental Chart needs CARE 3.1 or later.\n\n1. A CARE administrator installs **CARE Dental Chart** from the Apps page.\n2. Whoever builds your forms opens a questionnaire in the questionnaire editor and adds a question of type **Group → Dental chart**. It works in both encounter and patient questionnaires. They can also require at least one tooth to be charted.\n3. Clinicians fill the form from the patient's encounter as usual.\n\nThe chart is stored as ordinary CARE questionnaire answers, so no extra server setup is needed.\n\n---\n\nFor developers: [DEVELOPMENT.md](https://github.com/ohcnetwork/care_dental_fe/blob/care-3.1/DEVELOPMENT.md) covers setup, building and styling, and [SCHEMA.md](https://github.com/ohcnetwork/care_dental_fe/blob/care-3.1/SCHEMA.md) describes the saved data. Licensed under MIT.\n",
+      "icon": "https://care-3-1.care-dental-fe.pages.dev/icon.svg",
+      "license": "MIT",
+      "frontend": {
+        "url": "https://care-3-1.care-dental-fe.pages.dev/assets/remoteEntry.js",
+        "name": "care_dental_fe",
+        "plug": "care_dental_fe"
+      },
+      "publisher": "ohcnetwork",
+      "categories": [
+        "clinical",
+        "dental",
+        "questionnaire"
+      ],
+      "description": "Dental chart (odontogram) question group for CARE questionnaires. Clinicians mark teeth on an interactive chart while filling a form, and the answer is saved on the questionnaire response, so no plugin backend is needed."
+    },
+    {
+      "id": "care-excalidraw",
+      "name": "CARE Excalidraw",
+      "organisation": {
+        "name": "Open Healthcare Network Foundation",
+        "description": "The open operating system for healthcare.\nOHC Foundation stewards CARE Core, apps, standards, and integrations so governments, hospitals, and implementers can run interoperable health systems without vendor lock-in.",
+        "verified": true,
+        "logo": "https://careui.ohc.network/brand-assets/uploads/OHCNF-Logo/SVG/OHCNF-logotype-on-light.svg"
+      },
+      "tags": [
+        {
+          "slug": "productivity",
+          "name": "Productivity"
+        },
+        {
+          "slug": "utility",
+          "name": "Utility"
+        }
+      ],
+      "repository": "https://github.com/ohcnetwork/care_excalidraw_fe",
+      "branch": "care-3.1",
+      "care_version": "3.1",
+      "commit": "687c17d3effbea49da3ba6e909156a7b05573987",
+      "approved_at": "2026-10-03T15:21:05.662Z",
+      "updated_at": "2026-11-06T10:59:27.201Z",
+      "readme": "# CARE Excalidraw\n\nA CARE plugin that embeds an [Excalidraw](https://excalidraw.com/) whiteboard\ninto CARE, letting clinicians sketch and annotate diagrams directly within\npatient workflows.\n\n<img width=\"5088\" height=\"3796\" alt=\"image\" src=\"https://github.com/user-attachments/assets/bfb49294-fad6-48fe-a791-3f3996ef552b\" />\n\n> Built as a CARE micro-frontend using\n> [Module Federation](https://github.com/originjs/vite-plugin-federation). The\n> plugin exposes a `manifest` that CARE loads at runtime from a remote\n> `remoteEntry.js`.\n\n## Tech stack\n\n- React 19 + TypeScript\n- Vite 6 with `@originjs/vite-plugin-federation`\n- `@excalidraw/excalidraw`\n- Tailwind CSS v4\n- `raviger` (routing) and `react-i18next` (localization) — shared with the CARE host\n\n## Getting started\n\nClone the repository and install dependencies:\n\n```bash\ngit clone https://github.com/ohcnetwork/care_excalidraw_fe\ncd care_excalidraw_fe\nnpm install\n```\n\nStart the dev server (builds the federated bundle in watch mode and serves a\npreview):\n\n```bash\nnpm run dev\n```\n\nThe plugin is served at `http://localhost:4173`, with the federation entry at\n`http://localhost:4173/assets/remoteEntry.js`.\n\n## Connecting the plugin to CARE\n\nMake sure you have CARE running locally, then:\n\n1. Open the CARE Admin Dashboard (usually `http://localhost:4000/admin`).\n2. Go to the **Apps** section and click **Add New Config**.\n3. Add a slug and set the following as the Meta:\n\n   ```json\n   {\n     \"url\": \"http://localhost:4173/assets/remoteEntry.js\",\n     \"name\": \"care_excalidraw\"\n   }\n   ```\n\n4. Save the configuration and reload CARE.\n\n> The `name` **must** match the federation `name` in `vite.config.ts`\n> (`care_excalidraw`). Changing one without the other will prevent CARE from\n> resolving the remote module.\n\n### Via the CARE App Store\n\nThis plugin is published in the\n[CARE Apps Registry](https://github.com/ohcnetwork/care_apps_registry) as\n`care_excalidraw`. When installing through the App Store, CARE computes the\n`meta.url` from the configured **App base URL** as\n`${appBaseUrl}/assets/remoteEntry.js`, so you only need to provide the base URL\n(e.g. `http://localhost:4173` for local development or\n`https://care-excalidraw.pages.dev` for production).\n\n## License\n\nMIT\n",
+      "icon": "https://care-3-1.care-excalidraw.pages.dev/logo.png",
+      "license": "MIT",
+      "frontend": {
+        "url": "https://care-3-1.care-excalidraw.pages.dev/assets/remoteEntry.js",
+        "name": "care_excalidraw_fe",
+        "plug": "care_excalidraw_fe"
+      },
+      "publisher": "ohcnetwork",
+      "categories": [
+        "productivity"
+      ],
+      "description": "CARE plugin that brings an Excalidraw-powered whiteboard into CARE, letting clinicians sketch and annotate diagrams directly within patient workflows."
+    },
+    {
+      "id": "care-filly",
+      "name": "CARE Filly",
+      "organisation": {
+        "name": "Open Healthcare Network Foundation",
+        "description": "The open operating system for healthcare.\nOHC Foundation stewards CARE Core, apps, standards, and integrations so governments, hospitals, and implementers can run interoperable health systems without vendor lock-in.",
+        "verified": true,
+        "logo": "https://careui.ohc.network/brand-assets/uploads/OHCNF-Logo/SVG/OHCNF-logotype-on-light.svg"
+      },
+      "tags": [
+        {
+          "slug": "ai",
+          "name": "AI"
+        }
+      ],
+      "repository": "https://github.com/ohcnetwork/care_filly_fe",
+      "branch": "care-3.1",
+      "care_version": "3.1",
+      "commit": "0a7b8d52608a560ab0f42a375f6f3bf1b74e6d4d",
+      "approved_at": "2026-10-03T14:47:37.577Z",
+      "updated_at": "2026-10-03T15:45:32.399Z",
+      "readme": "# care_filly_fe\n\n> AI-powered clinical documentation (Filly) plugin for the [CARE](https://github.com/ohcnetwork/care_fe) EMR.\n\n`care_filly_fe` is a **Care Frontend plugin** that brings AI **Filly** capabilities to OHCN's EMR. A clinician records a consultation, the audio is transcribed and structured by the [Medispeak](https://medispeak.ohc.network) API, and the extracted values are automatically matched and filled into CARE questionnaire forms — saving manual data entry and letting clinicians focus on the patient.\n\nIt runs as a **Vite Module Federation remote** loaded by [`care_fe`](https://github.com/ohcnetwork/care_fe) and adds a floating microphone control that records, transcribes, and auto-fills forms.\n\n---\n\n## Configuring the Medispeak API URL\n\nThe browser uploads audio straight to Medispeak, so it needs the API root.\nWithout it, recording fails immediately — there is no fallback pipeline.\n\n**Preferred — plugin config in CARE.** No rebuild, and it can differ per\nenvironment. Add a `config` bag to the plugin's registration:\n\n```json\n{\n  \"url\": \"http://localhost:10122/assets/remoteEntry.js\",\n  \"name\": \"care_filly_fe\",\n  \"config\": {\n    \"MEDISPEAK_API_URL\": \"https://api.medispeak.example/api/v2\"\n  }\n}\n```\n\ncare_fe publishes this to plugins as `window.__CARE_PLUGIN_RUNTIME__`, and\nthe value is read at call time — so changing it takes effect on reload.\n\n**Fallback — build-time env var**, for local development:\n\n```bash\ncp .env.example .env\n# set REACT_MEDISPEAK_API_URL=http://localhost:3000/api/v2\nnpm run build\n```\n\n> Vite bakes `REACT_*` variables in at **build time** (`envPrefix: \"REACT_\"`) —\n> **rebuild after editing `.env`.** Editing it without rebuilding changes nothing.\n> This is exactly why the plugin config above is preferred for deployments.\n\nThe plugin config wins when both are set.\n\nThe [care_filly](https://github.com/ohcnetwork/care_filly) backend plugin needs\nits own `MEDISPEAK_BASE_URL` and `MEDISPEAK_API_KEY` (the account secret, which\nnever reaches the browser), or session creation returns 502.\n\n---\n\n## Configuring available languages\n\nBy default only **Auto-detect** is offered. A deployment opts into specific\nspoken languages — restricting the list to the ones your clinicians actually\nuse gives the ASR provider a real hint instead of guessing per audio chunk.\n\n**Preferred — plugin config in CARE**, comma-separated ISO codes:\n\n```json\n{\n  \"name\": \"care_filly_fe\",\n  \"config\": { \"FILLY_LANGUAGES\": \"ta,en\" }\n}\n```\n\n**Fallback — build-time env var**, for local development (`REACT_FILLY_LANGUAGES`\nin `.env`; rebuild after editing).\n\nSupported codes cover Indic set — `en`, `hi`, `ta`, `te`, `ml`, `kn`,\n`bn`, `mr`, `gu`, `pa`, `as`, `ur`, `ne`, `kok`, `ks`, `sd`, `sa`, `sat`, `mni`,\n`brx`, `mai`, `doi` — plus `auto`.\n\nClinicians pick a language from the same settings menu used to choose a\nmicrophone (the gear icon next to **Start**); the choice is persisted per-user.\n\n---\n\n## What it does\n\n- **Record consultations** — a floating mic button captures the doctor–patient conversation; an in-house **client-side VAD** (Silero via `@ricky0123/vad-web`) segments speech into utterances that are uploaded to Medispeak as they finish, while recording continues.\n- **Transcription** — each uploaded utterance is transcribed as it arrives; the plugin polls the session for the assembled transcript.\n- **Structured extraction** — the current form's fields are sent as a Medispeak `form` output spec, so the model returns structured JSON keyed to those fields.\n- **Auto-fill forms** — extracted values are fuzzy-matched to CARE questionnaire fields and written into the form, then highlighted and scrolled into view for clinician review.\n- **Review & jump to a field** — clicking any extracted value in the results panel scrolls to and highlights that question (green on success, red if it couldn't be matched and needs manual entry).\n- **Reprocess on failure** — if transcription/structuring fails, a **Reprocess** button retries against the audio already stored server-side, no need to re-record.\n- **Language selection** — clinicians pick a spoken-language hint from the mic settings menu (see \"Configuring available languages\"), persisted per-user.\n- **Per-user opt-in** — Filly is hidden until the user enables it on their own settings page.\n\n---\n\n## How it works (in brief)\n\n```text\ncare_fe (host) ──loads remoteEntry.js──▶ manifest.ts ──extends \"Scribe\"──▶ FillyController\n                                                                        │\n                                        useFilly + template-builder ◀───┘\n                                                    │\n              ┌─────────────────────────────────────┴──────────────────────────┐\n              ▼                                                                ▼\n  care_filly backend (CARE JWT)                                    Medispeak API (scoped token)\n  create session + mint token                                   audio chunks, commit, poll results\n```\n\nThe account secret never reaches the browser. `care_filly` creates the session\nserver-side and mints a short-lived, session-scoped token; everything after\nthat goes directly from the browser to Medispeak.\n\n1. `care_fe` loads this plugin as a federated remote and renders `FillyController` on questionnaire forms.\n2. On record, the plugin asks the `care_filly` backend for a session + scoped token.\n3. The **VAD recorder** segments speech and uploads each utterance straight to Medispeak.\n4. On stop, a final silence marker is uploaded, the session is committed, and the plugin polls until results are ready.\n5. Extracted values are **fuzzy-matched** to question labels and written into CARE form responses, then **highlighted and scrolled into view** for review.\n\n---\n\n## Usage flow\n\nFilly is gated two ways: the `can_use_filly` facility permission (granted by\nrole, enforced by the backend) and the user's own opt-in.\n\n1. **User: enable Filly from the user menu.** From their own user menu, the\n   user opens **Filly** (`/facility/:facilityId/users/:user/filly`), which\n   shows the **Enable Filly** toggle. It is off by default.\n\n   The flag is stored on CARE core's `User.preferences` under the `filly`\n   key — there is no plugin-side preference model.\n\n2. **Use it.** The floating **Filly** button appears on questionnaire forms\n   for that user.\n\n### Moving the Filly button\n\nThe floating button can be **dragged** anywhere on screen — useful when it's\nsitting on top of a page's own submit button. It snaps back to a reachable\nposition if dragged near a screen edge.\n\nTo reset it back to its default corner:\n\n- **Double-click / double-tap** the button,\n- **Press and hold** the button for about 2 seconds (a ring fills in\n  around it while held, as a touch-friendly alternative to double-tap), or\n- Use the **Reset Filly position** button on the same **Filly** settings\n  page used to enable it (user menu → Filly).\n\n---\n\n## Getting started\n\n### Prerequisites\n\n- **Node.js ≥ 22.9.0**\n- A running **[care_fe](https://github.com/ohcnetwork/care_fe)** instance configured to load this plugin\n- The **[care_filly](https://github.com/ohcnetwork/care_filly)** CARE backend plugin — auto-detected via `window.CARE_API_URL`, served under `/api/care_filly/v1`\n- A **Medispeak** API root and account key (the key goes on the backend, never here)\n\n### Setup\n\n```bash\n# 1. Configure environment (optional — see \"Configuring the Medispeak API URL\")\ncp .env.example .env\n\n# 2. Install dependencies\nnpm install\n\n# 3. Start the dev server (build:watch + preview on port 10122)\nnpm start\n```\n\n`npm start` runs two processes concurrently:\n\n| Script        | What it does                                            |\n| ------------- | ------------------------------------------------------- |\n| `build:watch` | Nodemon watches `src/` and runs `vite build` on changes |\n| `preview`     | Serves built assets on **port 10122** with CORS enabled |\n\n## care_fe registration\n\nRegister the plugin in care_fe via the admin panel:\n\n```json\n{\n  \"url\": \"http://localhost:10122/assets/remoteEntry.js\",\n  \"name\": \"care_filly_fe\",\n  \"config\": {\n    \"MEDISPEAK_API_URL\": \"https://api.medispeak.example/api/v2\"\n  }\n}\n```\n\ncare_fe resolves the package, loads `remoteEntry.js`, and mounts `FillyController` on forms that expose the `Scribe` extension point. Anything under `config` is published to the plugin at runtime via `window.__CARE_PLUGIN_RUNTIME__`.\n\n---\n\n## Project structure\n\n```text\nsrc/\n├── manifest.ts               # Plugin manifest (routes, extends, nav items)\n├── routes.tsx                # User filly settings page\n├── index.tsx                 # Module-federation entry + exports\n├── hooks/\n│   ├── useFilly.ts           # VAD recorder + Medispeak session lifecycle\n│   ├── useFillyLanguage.ts   # Spoken-language options + per-user selection\n│   └── useFillyPreference.ts # Per-user opt-in via CARE core User.preferences\n├── components/\n│   └── filly/\n│       ├── FillyController.tsx     # Floating widget + form auto-fill\n│       ├── FillyProfileSection.tsx # Profile opt-in section\n│       └── FillySettingsPage.tsx   # User settings page\n├── lib/\n│   ├── filly-be.ts           # care_filly backend URL (from window.CARE_API_URL)\n│   ├── plugin-config.ts      # Host-supplied runtime plugin config\n│   ├── medispeak-api.ts      # Session/token seam + direct Medispeak calls\n│   ├── filly-engine.ts       # VadRecorder (Silero VAD)\n│   ├── template-builder.ts   # Form fields → Medispeak FieldSpec[]\n│   ├── language-preference.ts # Per-user spoken-language persistence\n    ├── structured/           # Structured data matching & form fill\n    └── types/filly.ts\n```\n\n---\n\n## Scripts\n\n- `npm start` — Build in watch mode + preview server\n- `npm run build` — Production build (`vite build`)\n- `npm run preview` — Serve built assets on port 10122\n- `npm run lint` — Run ESLint over `src/`\n- `npm run lint-fix` — Run ESLint with `--fix`\n- `npm run format` — Format `src/` with Prettier\n- `npm run sort-locales` — Sort `public/locale/*.json` keys\n\nType-check with `npx tsc -p tsconfig.app.json --noEmit`. A bare\n`tsc --noEmit` is a vacuous pass — the root `tsconfig.json` is a solution\nfile with `files: []`.\n\n---\n\n## Tech stack\n\nReact 19 · TypeScript · Vite · Module Federation · TailwindCSS · Radix UI · `@ricky0123/vad-web`\n",
+      "icon": "https://care-3-1.care-filly-fe.pages.dev/assets/icon.svg",
+      "backend": {
+        "healthCheck": "/api/care_filly/healthz"
+      },
+      "license": "MIT",
+      "frontend": {
+        "url": "https://care-3-1.care-filly-fe.pages.dev/assets/remoteEntry.js",
+        "name": "care_filly_fe",
+        "plug": "care_filly_fe",
+        "config": {
+          "FILLY_LANGUAGES": "ta,en,ml",
+          "ENABLE_FILLY_MASCOT": "true",
+          "REACT_MEDISPEAK_API_URL": "https://medispeak.ohc.network/api/v2"
+        }
+      },
+      "publisher": "ohcnetwork",
+      "categories": [
+        "ai",
+        "productivity",
+        "asr"
+      ],
+      "description": "AI-powered clinical dictation and form filling for CARE. Filly enables clinicians to dictate clinical information and automatically structure it into CARE forms, reducing manual documentation and improving clinical workflows."
+    },
+    {
+      "id": "care_io_balance_fe",
+      "name": "CARE I/O Balance",
+      "organisation": {
+        "name": "Open Healthcare Network Foundation",
+        "description": "The open operating system for healthcare.\nOHC Foundation stewards CARE Core, apps, standards, and integrations so governments, hospitals, and implementers can run interoperable health systems without vendor lock-in.",
+        "verified": true,
+        "logo": "https://careui.ohc.network/brand-assets/uploads/OHCNF-Logo/SVG/OHCNF-logotype-on-light.svg"
+      },
+      "tags": [],
+      "repository": "https://github.com/ohcnetwork/care_io_balance_fe",
+      "branch": "care-3.1",
+      "care_version": "3.1",
+      "commit": "2ac738c7b0c94bd9ad737ba9aa75c88cf00d74ad",
+      "approved_at": "2026-12-09T06:44:56.488Z",
+      "updated_at": "2026-12-08T16:46:34.886Z",
+      "readme": "# CARE I/O Balance\n\nA frontend questionnaire plugin for multiple intake/output entries and recorded encounter totals. Uses the existing CARE backend; no backend patches or migrations.\n\n- **Intake / Output:** separate compact tables with one row per entry. Each section always has a trailing blank row and its own source choices; labels appear once in the column headers. Editing the blank row adds it to the form and reveals another blank row. Untouched placeholders are excluded from totals and submission. Source, details and volume stay visible. Expand columns for availability, measurement time, collection start and notes, following the MedicationRequest pattern. Narrow screens scroll horizontally.\n- Supports zero, measured/estimated intake, unavailable-volume reasons, labels and notes.\n- Each submitted entry creates a panel Observation. A known amount becomes one source-specific coded component with a UCUM mL unit.\n- Form totals update while editing. Saved encounter history appears only in the **I/O Balance** encounter tab.\n- Saved answers and print retain the collection details.\n- **I/O Balance encounter tab:** automatically loads saved Observation panels for the selected encounter, with daily intake/output/net cards, hourly bars, shift totals, source breakdowns and a filterable entry log. The chart date defaults to the latest recorded day and covers 08:00–08:00 in the viewer’s local time. All temporal summaries use recording times, not clinical collection times. Urine is shown in mL; no weight-based rate or clinical threshold is inferred. The encounter-wide balance stays visible separately. Retry appears only on failure.\n\nSee [SCHEMA.md](SCHEMA.md) for fields, serialized examples, exact emitted records and backend limits.\n\n## CARE compatibility\n\n| Branch     | CARE versions |\n| ---------- | ------------- |\n| `care-3.1` | 3.1 and later |\n\nThis plugin follows CARE's [compatibility-branch model](https://openhealthcarenetwork.atlassian.net/wiki/spaces/CareEngineering/pages/19038441/Care+Versioning#Care-Plugin-Versioning). A `care-X.Y` branch names the lowest CARE version it supports, and stays current until a CARE release changes the plugin interface and a new `care-X.Z` branch starts. Releases within a branch use semantic versioning and immutable tags. Deploy the newest branch that does not exceed your CARE version.\n\n## Install and author\n\nPlace this directory at `care_fe/apps/care_io_balance_fe` and run `npm install` here. Start the host with `CARE_LOCAL_PLUGIN=1 portless` (or `CARE_LOCAL_PLUGIN=1 npm run dev` if unavailable). In an encounter questionnaire, select **Group → Intake / output balance**. The builder enables panel mode (`is_component: true`). Save and reload the definition before use.\n\nThe form uses the existing group bindings and validation. Its controls are CARE's own UI components, copied into this plugin (see [Styling](#styling)). The encounter tab receives the existing `patient` and `encounter` props, reads `window.CARE_API_URL` and CARE’s `care_access_token` session key, and fetches every page of the existing Observation API with encounter scoping and cancellation. It requires no core callback or additional endpoint. The plugin supplies its encounter-tab label at runtime.\n\nThe manifest registers `encounterTabs.io_balance`; the host labels it **I/O Balance**. Enable the plugin to display the tab alongside the other encounter tabs. No questionnaire must be open to view saved totals.\n\nExisting forms built from the earlier draft need **Repair schema** in the editor and panel mode enabled. The renderer does not rewrite stored definitions or historical responses.\n\n## Styling\n\nThe plugin uses CARE's own UI components and design tokens, so it matches the surrounding page and follows CARE's theme (dark mode, colour-vision and high-contrast modes, and any deployment palette). Intake and output keep their distinct teal and blue from CARE's colour palette.\n\n- `src/components/ui/` holds copies of the CareUI components shipped in `care_fe/src/components/ui/`, made with care_fe's `npm run clone-component -- @/components/ui/<name> care_io_balance_fe`. Do not edit them, except where marked as a plugin adaptation: portalled popups mount in the plug root (`src/lib/plug-root.ts`) so the scoped stylesheet still reaches them. Re-clone with `--force` to pick up CARE updates.\n- `src/style/careui.css` maps Tailwind utilities to CARE's tokens as a reference only (`bg-primary` → `var(--primary)`); it declares no token of its own. Copy its blocks again from `care_fe/src/style/careui.css` when CARE's theme changes.\n- The production stylesheet is scoped to `.care-io-balance-fe` so its utilities cannot restyle CARE. `npm run guard` checks the build: every rule is scoped, no CareUI token is redeclared, and no chunk calls hooks on a bundled React.\n\n## Build and checks\n\n```sh\nnpm run typecheck\nnpm run lint\nnpm test\nnpm run build\nnpm run guard\nnpm run preview\n```\n\nShip all of `dist`, including `assets/remoteEntry.js`, chunks, CSS and `locale`. Enable using CARE's normal remote plugin configuration with slug `care_io_balance_fe`. The plugin shares React, ReactDOM and react-i18next with the host and scopes CSS to `.care-io-balance-fe`.\n\nHost checks (run from `care_fe`):\n\n```sh\nnpm run typecheck\nnpm run test:unit\n# Existing local backend, current auth fixtures and locally enabled plugin required:\nCARE_IO_URL=http://127.0.0.1:4011 npx playwright test -c apps/care_io_balance_fe/playwright.config.ts\n# Local/remote rendering checks, without a backend:\nCARE_IO_URL=http://127.0.0.1:4011 CARE_IO_REMOTE_URL=http://127.0.0.1:4181/assets/remoteEntry.js npx playwright test -c apps/care_io_balance_fe/playwright.config.ts -g 'plugin supports'\n```\n\n## Limits\n\nCollection time is saved in ordinary form answers and readable component notes. The Observation timestamp remains the server's recording time. Daily and shift summaries use recording times; encounter balance includes all loaded entries. Unavailable entries have no numeric component and are excluded from recorded volume totals.\n\nThe backend does not propagate a questionnaire response's entered-in-error status to its Observations, and its Observation read API omits the response link. The history view excludes Observations explicitly marked entered-in-error, but cannot automatically reconcile corrected forms. It displays this limitation beside recorded totals; review the entries when corrections are involved.\n",
+      "icon": "https://care-3-1.care-io-balance-fe.pages.dev/icon.svg",
+      "license": "MIT",
+      "frontend": {
+        "url": "https://care-3-1.care-io-balance-fe.pages.dev/assets/remoteEntry.js",
+        "name": "care_io_balance_fe",
+        "plug": "care_io_balance_fe"
+      },
+      "publisher": "ohcnetwork",
+      "categories": [
+        "clinical",
+        "nursing",
+        "questionnaire"
+      ],
+      "description": "Fluid intake and output charting for CARE. A questionnaire group records intake and output entries as Observations, and an encounter tab shows daily intake, output and net balance with hourly and shift totals."
+    },
+    {
+      "id": "care_pressure_sore_fe",
+      "name": "CARE Pressure Sore",
+      "organisation": {
+        "name": "Open Healthcare Network Foundation",
+        "description": "The open operating system for healthcare.\nOHC Foundation stewards CARE Core, apps, standards, and integrations so governments, hospitals, and implementers can run interoperable health systems without vendor lock-in.",
+        "verified": true,
+        "logo": "https://careui.ohc.network/brand-assets/uploads/OHCNF-Logo/SVG/OHCNF-logotype-on-light.svg"
+      },
+      "tags": [],
+      "repository": "https://github.com/ohcnetwork/care_pressure_sore_fe",
+      "branch": "care-3.1",
+      "care_version": "3.1",
+      "commit": "5620f5bd5fa0f72c8bf9f2a2ab0ef6493336f270",
+      "approved_at": "2026-12-09T06:45:08.434Z",
+      "updated_at": "2026-12-08T17:15:00.466Z",
+      "readme": "# CARE Pressure Sore\n\nDocument pressure sores on a body map in CARE. CARE Pressure Sore lets nurses and doctors mark where each sore is on front and back body diagrams and record its size and condition. Each assessment is saved with the patient's record, so wound progress can be followed visit by visit.\n\n![Marking pressure sores on the body map and recording their size and condition](https://raw.githubusercontent.com/ohcnetwork/care_pressure_sore_fe/care-3.1/docs/screenshots/charting.png)\n\n## What you can do\n\n- **Pick the location on a body map.** Tap a region on the front or back diagram, or choose it from the list, then select **Add sore**. The map has 40 regions, from head to feet.\n- **Record each sore:**\n  - **Size:** length and width in cm. The area in cm² is worked out for you.\n  - **Exudate amount:** None, Light, Moderate or Heavy.\n  - **Tissue type:** Closed, Epithelial, Granulation, Slough or Necrotic.\n  - **Notes**, such as the exact site or the care plan.\n- **Record several sores**, including more than one in the same region. Each is recorded and can be removed on its own.\n- **See the whole picture.** Regions with a recorded sore are highlighted on the map, so you can see at a glance where the patient has sores.\n\n## In the patient's record\n\nAfter you save the form, the assessment appears in the encounter's **Responses**. It shows the body maps with every recorded location highlighted, next to the details of each sore. It is read-only, so it cannot be changed by mistake. When printed, the form includes the diagrams and a written summary of each sore.\n\n![The saved pressure sore assessment in the encounter's Responses tab](https://raw.githubusercontent.com/ohcnetwork/care_pressure_sore_fe/care-3.1/docs/screenshots/saved-record.png)\n\n## Good to know\n\n- Fill in a new assessment at each review. Earlier assessments stay in the encounter's Responses, so you can compare a sore's size and tissue type over time.\n- The body diagrams are the same ones CARE used in its earlier pressure sore chart, so they will look familiar.\n- The body map also works with the keyboard. Move to a region and press Enter to select it.\n\n## Getting started\n\nCARE Pressure Sore needs CARE 3.1 or later.\n\n1. A CARE administrator installs **CARE Pressure Sore** from the Apps page.\n2. Whoever builds your forms opens a questionnaire in the questionnaire editor and adds a question of type **Group → Pressure sore chart**. It works in both encounter and patient questionnaires. They can also require at least one sore.\n3. Clinicians fill the form from the patient's encounter as usual.\n\nThe assessment is stored as ordinary CARE questionnaire answers, so no extra server setup is needed.\n\n---\n\nFor developers: [DEVELOPMENT.md](DEVELOPMENT.md) covers setup, building, styling and the body map artwork, and [SCHEMA.md](SCHEMA.md) describes the saved data. Licensed under MIT.\n",
+      "icon": "https://care-3-1.care-pressure-sore-fe.pages.dev/icon.svg",
+      "license": "MIT",
+      "frontend": {
+        "url": "https://care-3-1.care-pressure-sore-fe.pages.dev/assets/remoteEntry.js",
+        "name": "care_pressure_sore_fe",
+        "plug": "care_pressure_sore_fe"
+      },
+      "publisher": "ohcnetwork",
+      "categories": [
+        "clinical",
+        "nursing",
+        "questionnaire"
+      ],
+      "description": "Pressure sore documentation for CARE questionnaires. Mark sore locations on front and back body maps and record dimensions, exudate, tissue type and notes for each sore."
+    },
+    {
+      "id": "care_vision_prescription_fe",
+      "name": "CARE Vision Prescription",
+      "organisation": {
+        "name": "Open Healthcare Network Foundation",
+        "description": "The open operating system for healthcare.\nOHC Foundation stewards CARE Core, apps, standards, and integrations so governments, hospitals, and implementers can run interoperable health systems without vendor lock-in.",
+        "verified": true,
+        "logo": "https://careui.ohc.network/brand-assets/uploads/OHCNF-Logo/SVG/OHCNF-logotype-on-light.svg"
+      },
+      "tags": [
+        {
+          "slug": "clinical",
+          "name": "Clinical"
+        }
+      ],
+      "repository": "https://github.com/ohcnetwork/care_vision_prescription_fe",
+      "branch": "care-3.1",
+      "care_version": "3.1",
+      "commit": "19d4aeb73d451dbe1782e3f75e700b4848c6f41b",
+      "approved_at": "2026-12-09T06:44:50.815Z",
+      "updated_at": "2026-12-08T16:46:19.250Z",
+      "readme": "# Vision Prescription\n\nSee [SCHEMA.md](SCHEMA.md) for saved fields, validation rules, and submission examples.\n\nA CARE registered question group for collecting spectacle and contact lens information with custom optical tables and value dials.\n\nThe schema follows [FHIR R4 VisionPrescription](https://hl7.org/fhir/R4/visionprescription.html). Add these two groups under **Group** in the questionnaire studio:\n\n- **Vision prescription details** (`care_vision_prescription_fe.prescription_details`): non-repeating status choice and authorization `dateWritten` datetime.\n- **Vision lens specifications** (`care_vision_prescription_fe.vision_prescription`): repeating `lensSpecification` rows with required product (`lens` / `contact`) and eye (`right` / `left`) choices.\n\n## CARE compatibility\n\n| Branch     | CARE versions |\n| ---------- | ------------- |\n| `care-3.1` | 3.1 and later |\n\nThis plugin follows CARE's [compatibility-branch model](https://openhealthcarenetwork.atlassian.net/wiki/spaces/CareEngineering/pages/19038441/Care+Versioning#Care-Plugin-Versioning). A `care-X.Y` branch names the lowest CARE version it supports, and stays current until a CARE release changes the plugin interface and a new `care-X.Z` branch starts. Releases within a branch use semantic versioning and immutable tags. Deploy the newest branch that does not exceed your CARE version.\n\n## Recorded fields\n\nEach lens row uses the same 18 child questions: product, eye, sphere, cylinder, axis, add, power, backCurve, diameter, prism amount/base for each plane, wear duration/unit, color, brand, and note. This replaces the previous 47 product/eye-specific child questions. A table cell creates a row when first answered, updates the matching product/eye row, and removes it when its last value is cleared. Zero is an answered plano value.\n\nLens rows submit through CARE's ordinary repeating-group `sub_results`; no prescription JSON blob is stored. `product` maps to a CodeableConcept using the example vision product code system, `eye` and prism bases use FHIR codes, duration maps to a UCUM quantity, and each row's text note maps to a lens Annotation. Status and authorization date remain separate from the lens rows.\n\nThe editor supports one lens per product/eye, one prism per horizontal/vertical plane and one note per lens. CARE registered groups currently disallow nested repeating groups, so the prism array is represented by two amount/base pairs. A full FHIR resource would additionally require verified patient/prescriber references and creation metadata; this plugin collects questionnaire answers and does not manufacture those references or submit a FHIR resource. Partial numeric/prism input remains a draft value, not a validated FHIR resource.\n\nCARE owns ordinary-answer validation, drafts, submission, encounter association, response authorship, history and printing. Both groups register submission validators: lens rows reuse the optical checks for numeric steps, axis/cylinder pairs, prisms, contact fields and duplicate product/eye pairs; prescription details check status and valid, non-future calendar dates. These callbacks return errors for the saved child questions and row paths without requiring the legacy prescription envelope. Optical hints and transpose/copy controls remain available. Missing/protected child bindings make the visualization read-only; hidden values are excluded. Duplicate or unknown row identities display an invalid-answer message rather than choosing one silently.\n\n## Existing questionnaires\n\nUse the studio's explicit schema repair to switch an existing non-repeating registered group to lens rows, then add the prescription details group. Repair is for future collection; it does not migrate historical answers. Historical non-repeating responses use CARE's ordinary child-answer fallback so their saved values remain readable.\n\nOlder `type: \"structured\"` JSON prescriptions are not automatically migrated. Preserve those records and use new registered groups for future collection.\n\n## Development\n\nFrom this directory:\n\n```sh\nnpm ci\nnpm test\nnpm run typecheck\nnpm run lint\nnpm run build\nnpm run guard\n```\n\nPlace the repository as a real directory at `care_fe/apps/care_vision_prescription_fe`. Start the host with `portless`, or `npm run dev` when portless is unavailable. The host auto-discovers `src/manifest.tsx` and supplies HMR and locale assets.\n\n`npm run dev` in this directory opens the isolated preview at port 4178. It uses local group bindings and makes no clinical API calls. Outside CARE nothing declares the CareUI tokens, so `src/style/preview.css` declares a copy of CARE's for the preview only; the production build never includes it.\n\nFor a federated remote, run `npm run build` followed by `npm run preview`. The entry is `http://localhost:4178/assets/remoteEntry.js`. Enable it through the host's local configuration with slug `care_vision_prescription_fe`, or `REACT_ENABLED_APPS=ohcnetwork/care_vision_prescription_fe@localhost:4178/assets/remoteEntry.js`. In-tree discovery does not enable a production build.\n\nThe remote uses Vite 6 and shared React/i18n packages. Its production graph excludes the standalone preview. English translations live in `public/locale/en.json`.\n\n## Styling\n\nThe plugin uses CARE's own UI components and design tokens, so it matches the surrounding page and follows CARE's theme (dark mode, colour-vision and high-contrast modes, and any deployment palette).\n\n- `src/components/ui/` holds copies of the CareUI components shipped in `care_fe/src/components/ui/`, made with care_fe's `npm run clone-component -- @/components/ui/<name> care_vision_prescription_fe`. Do not edit them, except where marked as a plugin adaptation: portalled popups mount in the plug root (`src/lib/plug-root.ts`) so the scoped stylesheet still reaches them. Re-clone with `--force` to pick up CARE updates.\n- `src/style/careui.css` maps Tailwind utilities to CARE's tokens as a reference only (`bg-primary` → `var(--primary)`); it declares no token of its own. Copy its blocks again from `care_fe/src/style/careui.css` when CARE's theme changes.\n- The production stylesheet is scoped to `.care-vision-prescription-fe` so its utilities cannot restyle CARE. `npm run guard` checks the build: every rule is scoped, no CareUI token is redeclared, and no chunk calls hooks on a bundled React.\n\n## Integration checks\n\nThe backend flow in `tests/vision-prescription.spec.ts` creates a test group, fills ordinary child values, restores a draft, checks saved repeating rows, and opens readback/print. It requires a running local backend, a local host, and `CARE_URL`, `CARE_USERNAME`, `CARE_PASSWORD` (plus a suitable local test facility). Set `CARE_LOCAL_PLUGIN=1` for the in-tree dev host; otherwise provide a built plugin preview through `CARE_REMOTE_URL`. It does not run against deployed instances.\n\n`tests/group-preview.spec.ts` checks the isolated visualization and ordinary answer mapping without a backend; set `VISION_PREVIEW_URL` to its dev server URL. Unit tests cover nullable/locked fields, blank versus zero, both prism axes, distinct lens notes, row reconciliation, choice validation and datetime answers. Run backend Playwright tests with `NODE_OPTIONS=\"--import tsx\"` for schema JSON imports.\n\n## License\n\nMIT.\n",
+      "icon": "https://care-3-1.care-vision-prescription-fe.pages.dev/icon.svg",
+      "license": "MIT",
+      "frontend": {
+        "url": "https://care-3-1.care-vision-prescription-fe.pages.dev/assets/remoteEntry.js",
+        "name": "care_vision_prescription_fe",
+        "plug": "care_vision_prescription_fe"
+      },
+      "publisher": "ohcnetwork",
+      "categories": [
+        "clinical",
+        "ophthalmology",
+        "questionnaire"
+      ],
+      "description": "Vision prescription question groups for CARE questionnaires. Record spectacle and contact lens specifications for each eye with optical tables and value dials, following the FHIR R4 VisionPrescription structure."
+    }
+  ]
+}

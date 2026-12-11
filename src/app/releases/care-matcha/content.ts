@@ -213,7 +213,7 @@ export const chapters: Chapter[] = [
     lead: 'Install plugins at runtime from the App Store, and add new question types, workspace widgets and integrations.',
     demos: [
       {
-        slug: 'app-store',
+        slug: 'app-store-3-1',
         title: 'App Store',
         text: 'Browse, install and configure plugins from inside CARE. No rebuild, no redeploy.',
       },
