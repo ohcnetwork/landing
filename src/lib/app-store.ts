@@ -122,16 +122,6 @@ export function getAppTags(app: Pick<StoreApp, 'tags'>) {
   return app.tags.filter((tag) => tag.slug !== FEATURED_TAG)
 }
 
-// For how long after the store approves an app it shows as new. CARE's own
-// App Store uses the same window.
-const NEW_APP_MS = 30 * 24 * 60 * 60 * 1000
-
-/** Whether the store approved the app in the last 30 days. */
-export function isNewApp(app: Pick<StoreApp, 'approved_at'>, now: number) {
-  const approvedAt = app.approved_at ? Date.parse(app.approved_at) : NaN
-  return now - approvedAt < NEW_APP_MS
-}
-
 /** Whether the app also needs a plugin on the CARE server. */
 export function needsServerPlugin(app: Pick<StoreApp, 'backend'>) {
   return Boolean(app.backend?.healthCheck)

@@ -24,7 +24,6 @@ import {
 import { AppIcon } from './app-icon'
 import { AppStoreStrip } from './app-store-strip'
 import { appClips, clipPoster } from './clips'
-import { NewBadge } from './new-badge'
 
 /**
  * An app's page: what it is, a demo or screenshot, its facts, its README, how
@@ -122,7 +121,6 @@ export function AppDetail({
                     </Badge>
                   </Link>
                 ))}
-                <NewBadge app={app} />
               </div>
               <PageTitle className="mt-4">{app.name}</PageTitle>
               {app.description && (
