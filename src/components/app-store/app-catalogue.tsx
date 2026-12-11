@@ -79,7 +79,7 @@ export function AppCatalogue({ initialApps }: { initialApps: CatalogueApp[] }) {
         <Section aria-labelledby="featured-title">
           <SectionHeader
             eyebrow="Featured"
-            title="Picked by the App Store team."
+            title="In the spotlight."
             titleId="featured-title"
           />
           <div className="mt-10 grid gap-6 sm:mt-12">
