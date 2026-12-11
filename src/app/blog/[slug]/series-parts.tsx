@@ -59,8 +59,16 @@ export function SeriesContents({
                       >
                         {String(entry.number).padStart(2, '0')}
                       </span>
-                      <span className={cn(current && 'font-semibold')}>
-                        {entry.title}
+                      <span>
+                        <span className={cn(current && 'font-semibold')}>
+                          {entry.title}
+                        </span>
+                        <time
+                          dateTime={entry.publishedAt}
+                          className="mt-0.5 block font-mono text-xs/5 text-soft-foreground"
+                        >
+                          {dayjs(entry.publishedAt).format('ddd D MMM')}
+                        </time>
                       </span>
                     </Link>
                   </li>
