@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title-community-call-location-tags-delivery-limits desc-community-call-location-tags-delivery-limits">
+  <title id="title-community-call-location-tags-delivery-limits">Location tags, safer supply deliveries and a lighter dev server</title>
+  <desc id="desc-community-call-location-tags-delivery-limits">Community Call, 16 SEPT 2026. 10 demos. Wards, rooms and beds in CARE can now carry tags that staff see when they move a patient, and supply deliveries stop at the backend's item limit instead of failing on save. The call also covered a leaner frontend dev server, a vision prescription plugin, a new mascot for Filly and design proposals for forms and the questionnaire builder.</desc>
+  <defs>
+    <linearGradient id="bg-community-call-location-tags-delivery-limits" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#0a0a0a"/>
+      <stop offset="0.38" stop-color="#0a0a0a"/>
+      <stop offset="1" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <radialGradient id="glow-top-community-call-location-tags-delivery-limits" cx="800" cy="-60" r="760" gradientUnits="userSpaceOnUse" gradientTransform="translate(800 -60) scale(1 0.5) translate(-800 60)">
+      <stop offset="0" stop-color="#6366f1" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-corner-community-call-location-tags-delivery-limits" cx="1520" cy="980" r="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#818cf8" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#818cf8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid-community-call-location-tags-delivery-limits" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M56 0H0V56" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="grid-fade-community-call-location-tags-delivery-limits" cx="800" cy="0" r="900" gradientUnits="userSpaceOnUse" gradientTransform="translate(800 0) scale(1 0.62) translate(-800 0)">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#000000"/>
+    </radialGradient>
+    <mask id="grid-mask-community-call-location-tags-delivery-limits">
+      <rect width="1600" height="1000" fill="url(#grid-fade-community-call-location-tags-delivery-limits)"/>
+    </mask>
+    <linearGradient id="line-community-call-location-tags-delivery-limits" x1="112" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#818cf8" stop-opacity="0"/>
+      <stop offset="0.18" stop-color="#818cf8" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#a5b4fc"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg-community-call-location-tags-delivery-limits)"/>
+  <rect width="1600" height="1000" fill="url(#glow-top-community-call-location-tags-delivery-limits)"/>
+  <rect width="1600" height="1000" fill="url(#glow-corner-community-call-location-tags-delivery-limits)"/>
+  <rect width="1600" height="1000" fill="url(#grid-community-call-location-tags-delivery-limits)" mask="url(#grid-mask-community-call-location-tags-delivery-limits)"/>
+  <g transform="translate(1296 716) scale(0.56)" fill="#ffffff" opacity="0.025">
+    <path d="M614,460v-204h-204v204h-204v174.86c0,16.1,13.04,29.14,29.14,29.14h174.86v174.86c0,16.1,13.04,29.14,29.14,29.14h145.71c16.1,0,29.14-13.04,29.14-29.14v-174.86h174.86c16.1,0,29.14-13.04,29.14-29.14v-174.86s-204,0-204,0Z"/>
+    <path d="M818,81.14v174.86h-204V81.14c0-16.1,13.04-29.14,29.14-29.14h145.71c16.1,0,29.14,13.04,29.14,29.14ZM992.86,256h-174.86v204h174.86c16.1,0,29.14-13.04,29.14-29.14v-145.71c0-16.1-13.04-29.14-29.14-29.14ZM380.86,52h-145.71c-16.1,0-29.14,13.04-29.14,29.14v174.86h204V81.14c0-16.1-13.04-29.14-29.14-29.14ZM2,285.14v145.71c0,16.1,13.04,29.14,29.14,29.14h174.86v-204H31.14c-16.1,0-29.14,13.04-29.14,29.14Z"/>
+  </g>
+
+  <g>
+    <rect x="112" y="122" width="320" height="52" rx="26" fill="#818cf8" fill-opacity="0.12" stroke="#818cf8" stroke-opacity="0.38" stroke-width="2"/>
+    <circle cx="144" cy="148" r="12" fill="#818cf8" opacity="0.25"/>
+    <circle cx="144" cy="148" r="6" fill="#a5b4fc"/>
+    <text x="168" y="156" fill="#a5b4fc" font-family="Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="4">COMMUNITY CALL</text>
+    <text x="460" y="156" fill="#a3a3a3" font-family="Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="3">ALTERNATE TUESDAYS · 5 PM IST</text>
+  </g>
+
+  <g font-family="Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="72" font-weight="700" fill="#fafafa" letter-spacing="-1">
+    <text x="112" y="392">Location tags, safer</text>
+    <text x="112" y="476">supply deliveries and</text>
+    <text x="112" y="560">a lighter dev server</text>
+  </g>
+
+  <path d="M 112 760 H 997" stroke="#818cf8" stroke-opacity="0.18" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 112 760 H 997" stroke="url(#line-community-call-location-tags-delivery-limits)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 362 760 C 402 760, 382 696, 422 696 H 582 C 622 696, 602 760, 642 760" fill="none" stroke="#a5b4fc" stroke-opacity="0.75" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="152" cy="760" r="11" fill="#0a0a0a" stroke="#818cf8" stroke-width="4"/>
+  <circle cx="302" cy="760" r="11" fill="#0a0a0a" stroke="#818cf8" stroke-width="4"/>
+  <circle cx="752" cy="760" r="11" fill="#0a0a0a" stroke="#818cf8" stroke-width="4"/>
+  <circle cx="882" cy="760" r="11" fill="#0a0a0a" stroke="#818cf8" stroke-width="4"/>
+  <circle cx="442" cy="696" r="10" fill="#0a0a0a" stroke="#a5b4fc" stroke-width="4"/>
+  <circle cx="552" cy="696" r="10" fill="#0a0a0a" stroke="#a5b4fc" stroke-width="4"/>
+  <circle cx="642" cy="760" r="15" fill="#818cf8" opacity="0.3"/>
+  <circle cx="642" cy="760" r="8" fill="#a5b4fc"/>
+  <circle cx="997" cy="760" r="14" fill="#818cf8" opacity="0.25"/>
+  <circle cx="997" cy="760" r="7" fill="#a5b4fc"/>
+
+  <text x="112" y="872" font-family="'Geist Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="26" font-weight="600" fill="#a5b4fc" letter-spacing="2">16 SEPT 2026</text>
+  <text x="356" y="872" font-family="Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#a3a3a3" letter-spacing="3">OPEN HEALTHCARE NETWORK</text>
+
+  <g>
+    <rect x="1056" y="150" width="432" height="700" rx="32" fill="#ffffff" fill-opacity="0.045" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+    <text x="1096" y="222" font-family="Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#a3a3a3" letter-spacing="4">ON THE CALL</text>
+
+      <circle cx="1104" cy="279" r="7" fill="#a5b4fc"/>
+      <text x="1124" y="286" font-family="'Geist Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="600" fill="#a5b4fc" letter-spacing="2">CORE</text>
+      <text x="1096" y="324" font-family="Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="28" font-weight="600" fill="#fafafa">Tags for wards, rooms</text>
+      <text x="1096" y="357" font-family="Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="28" font-weight="600" fill="#fafafa">and beds</text>
+
+      <circle cx="1104" cy="411" r="7" fill="#a5b4fc"/>
+      <text x="1124" y="418" font-family="'Geist Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="600" fill="#a5b4fc" letter-spacing="2">CORE</text>
+      <text x="1096" y="456" font-family="Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="28" font-weight="600" fill="#fafafa">A limit on items per</text>
+      <text x="1096" y="489" font-family="Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="28" font-weight="600" fill="#fafafa">supply delivery</text>
+
+      <circle cx="1104" cy="543" r="7" fill="#a5b4fc"/>
+      <text x="1124" y="550" font-family="'Geist Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="600" fill="#a5b4fc" letter-spacing="2">TOOLING</text>
+      <text x="1096" y="588" font-family="Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="28" font-weight="600" fill="#fafafa">A dev server that needs</text>
+      <text x="1096" y="621" font-family="Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="28" font-weight="600" fill="#fafafa">far less memory</text>
+    <path d="M1096 772 H1448" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+    <text x="1096" y="814" font-family="'Geist Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="20" font-weight="600" fill="#d4d4d4" letter-spacing="2">10 DEMOS</text>
+  </g>
+</svg>

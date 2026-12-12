@@ -39,6 +39,21 @@ export const blogSeries: BlogSeries[] = [
       primary: { href: '/ecosystem/clinicians', label: 'Join clinical review' },
     },
   },
+  {
+    slug: 'community-call',
+    title: 'Community Call',
+    kind: 'Demo notes',
+    schedule: 'Alternate Tuesdays · 5 PM IST',
+    tagline: 'What the CARE team built this sprint, shown live.',
+    description:
+      'Notes from the fortnightly call where CARE engineers and designers demo what they built in the last sprint, so implementers and contributors can plan around what is coming. Demos link to the pull requests behind them.',
+    quote: 'If it was built this sprint, it gets demoed.',
+    cta: {
+      title: 'Build CARE in the open with us.',
+      lead: 'Every demo in these notes starts as a pull request that anyone can read, test and improve.',
+      primary: { href: '/developers', label: 'Start contributing' },
+    },
+  },
 ]
 
 export interface SeriesEntry extends BlogPost {

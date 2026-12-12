@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test:blog": "node --experimental-strip-types --test scripts/blog-filters.test.mjs",
+    "test:blog": "node --experimental-strip-types --test scripts/blog-filters.test.mjs scripts/blog-media.test.mjs",
     "format": "prettier --write ."
   },
   "dependencies": {

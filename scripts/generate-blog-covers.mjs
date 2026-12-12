@@ -4,6 +4,7 @@ import matter from 'gray-matter'
 import path from 'path'
 
 import { createClinicalMeetCover } from './clinical-meet-cover.mjs'
+import { createCommunityCallCover } from './community-call-cover.mjs'
 
 const root = process.cwd()
 const postsDirectory = path.join(root, 'content/blog')
@@ -296,23 +297,33 @@ function createOgSvg(svg) {
   )
 }
 
-function writeOgImage(slug, svg, canRenderPng) {
-  if (!canRenderPng) return
+// Social cards are rendered with rsvg-convert when it is installed, and with
+// sharp (a Next.js dependency) otherwise.
+async function loadSharp() {
+  try {
+    return (await import('sharp')).default
+  } catch {
+    return null
+  }
+}
 
-  execFileSync(
-    'rsvg-convert',
-    [
-      '-f',
-      'png',
-      '-w',
-      '1200',
-      '-h',
-      '630',
-      '-o',
-      path.join(ogDirectory, `${slug}.png`),
-    ],
-    { input: createOgSvg(svg) },
-  )
+async function writeOgImage(slug, svg, renderer) {
+  if (!renderer) return
+  const output = path.join(ogDirectory, `${slug}.png`)
+
+  if (renderer === 'rsvg-convert') {
+    execFileSync(
+      'rsvg-convert',
+      ['-f', 'png', '-w', '1200', '-h', '630', '-o', output],
+      { input: createOgSvg(svg) },
+    )
+    return
+  }
+
+  await renderer(Buffer.from(createOgSvg(svg)))
+    .resize(1200, 630)
+    .png()
+    .toFile(output)
 }
 
 function upsertMainImage(raw, slug, title) {
@@ -334,7 +345,10 @@ function upsertMainImage(raw, slug, title) {
 
 fs.mkdirSync(coversDirectory, { recursive: true })
 fs.mkdirSync(ogDirectory, { recursive: true })
-const canRenderPng = hasCommand('rsvg-convert')
+const ogRenderer = hasCommand('rsvg-convert')
+  ? 'rsvg-convert'
+  : await loadSharp()
+const canRenderPng = Boolean(ogRenderer)
 
 // Optional slug prefixes limit the run, e.g.
 // `node scripts/generate-blog-covers.mjs clinical-meet-` regenerates only the
@@ -363,17 +377,18 @@ for (const fileName of files) {
     publishedAt: data.publishedAt || data.date,
     categories: data.categories || [],
   }
-  const isClinicalMeet = post.categories.some(
-    (category) => category.slug === 'clinical-meet',
-  )
-  const svg = isClinicalMeet
+  const inSeries = (seriesSlug) =>
+    post.categories.some((category) => category.slug === seriesSlug)
+  const svg = inSeries('clinical-meet')
     ? createClinicalMeetCover({ ...post, cover: data.cover })
-    : createCover(post)
+    : inSeries('community-call')
+      ? createCommunityCallCover({ ...post, demos: data.demos })
+      : createCover(post)
 
   const cleanedSvg = svg.replace(/[ \t]+$/gm, '')
 
   fs.writeFileSync(path.join(coversDirectory, `${slug}.svg`), cleanedSvg)
-  writeOgImage(slug, cleanedSvg, canRenderPng)
+  await writeOgImage(slug, cleanedSvg, ogRenderer)
   fs.writeFileSync(fullPath, upsertMainImage(raw, slug, data.title || slug))
 }
 
@@ -385,5 +400,7 @@ if (canRenderPng) {
     `Generated ${files.length} social cards in ${path.relative(root, ogDirectory)}`,
   )
 } else {
-  console.log('Skipped social cards because rsvg-convert is not available')
+  console.log(
+    'Skipped social cards because neither rsvg-convert nor sharp is available',
+  )
 }
