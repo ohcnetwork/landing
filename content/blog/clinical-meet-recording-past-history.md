@@ -24,7 +24,6 @@ openQuestions:
   - What heading should clinicians see for history entries, given that "History of otitis media" under "Diagnosis" looks wrong?
   - How far does the "history of" list cover common diagnoses, and how should onset be recorded when the patient cannot say?
   - Medication statements still need testing in the field before they are recommended for past-history questionnaires.
-  - An anaesthesiologist who joined the call offered to help with infusion documentation.
 cover:
   term: Past history
   resource: Condition
@@ -77,9 +76,3 @@ A clinician on the call noted that these concepts sit in two branches, "History 
 | Unknown onset           | Patient cannot say when        | `onset[x]` is optional and may be an age, a range or text; `recordedDate` is separate                  | Onset defaults to the save date                                                            |
 
 A FHIR record can say "past" in two ways: through the code (a SNOMED CT situation) or through the Condition's own status. The team has not yet chosen between them.
-
-## Past medicines are statements, not prescriptions
-
-The ENT surgeon records a patient's existing medicines, such as thyroid replacement, in free text. Picking them from the medication list turns them into a new prescription. The surgeon also understood medication statements to send an indent to the pharmacy.
-
-The product team clarified that a medication statement stays in its own tab. It enters prescription and administration only if a clinician prescribes it. The proposal is for past-history questionnaires to use medication statements, though this has not been fully tested. An anaesthesiologist who joined the call also offered to help with [infusion documentation](/blog/clinical-meet-infusions-theatre-icu-titration), where drugs are often mixed and almost every one must be documented, as the law requires.

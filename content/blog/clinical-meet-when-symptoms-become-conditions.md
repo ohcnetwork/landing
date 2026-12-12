@@ -14,7 +14,6 @@ categories:
 highlights:
   - FHIR's own guidance allows a symptom to be an Observation or a Condition depending on context, so CARE's definitions document must cite it and explain its choice.
   - A cough left active after an outpatient visit raised the hard question of who marks a symptom resolved when patients rarely return.
-  - Clinicians want symptoms kept as their own data to follow progression, spot outbreak clusters and build clinical protocols.
 decisions:
   - The symptoms definitions document will be expanded to answer every question raised, with FHIR references and the reasoning for each choice.
   - A box diagram or flowchart will map observation, symptom, diagnosis, condition, encounter and episode of care for clinicians and engineers.
@@ -59,7 +58,7 @@ Another clinician pointed out that, read closely, FHIR says both things. Symptom
 | Observation | A finding or measurement at one point in time | `Observation`: `code`, `value[x]`, `effective[x]`         | Vitals and point-in-time findings |
 | Condition   | A problem that lasts over a period            | `Condition`: `clinicalStatus`, `onset[x]`, `abatement[x]` | Diagnoses                         |
 
-Until now CARE has saved symptoms and diagnoses as Conditions from the same SNOMED CT value set, so the two could not be told apart, [as field teams had reported](/blog/clinical-meet-symptoms-versus-conditions). The product team described one approach being considered for 3.1, not yet confirmed: disorders would feed the diagnosis list and the remaining clinical findings, signs included, the symptom list, with both still saved as Conditions. That would be broader than the symptoms-only list proposed on 9 November. FHIR's example binding for `Condition.code` draws on the same clinical finding hierarchy, so it would narrow the choice within FHIR rather than leave it. Under that approach, long-standing symptoms, such as chronic pain or constipation in advanced illness, would be recorded as diagnoses.
+Until now CARE has saved symptoms and diagnoses as Conditions from the same SNOMED CT value set, so the two could not be told apart, [as field teams had reported](/blog/clinical-meet-symptoms-versus-conditions).
 
 ## Who closes a symptom that stays active?
 
@@ -73,8 +72,6 @@ Four options came up. None was settled:
 - **Freeze it at encounter close.** OHC's clinical lead suggested that a symptom condition describe things only up to the day the encounter closes. A later encounter would pick it up if the complaint persists. He offered this as a direction to explore.
 
 A clinician asked whether a presenting complaint needs a status at all, since it is current by definition. The counter-example was a patient with no symptoms now, brought in by his parents because he had giddiness two weeks ago. An earlier bout of fever that settled would go in the history of presenting illness rather than the presenting complaint, but it can still change the differential. This continues the thread on [presenting complaints](/blog/clinical-meet-recording-presenting-complaints).
-
-The case for keeping symptoms as their own data is longitudinal tracking. Examples included following patients whose mild nasal congestion turns into respiratory distress, spotting clusters of undiagnosed symptoms in an outbreak, and building protocols for fever with breathlessness.
 
 Patient-level conditions, first asked for [in October](/blog/clinical-meet-infusions-theatre-icu-titration), would let several encounters attach to one disorder. The clinical lead said the product team is positive but has not confirmed them, and episode of care will come later. Patient preferences raised the same question. A wish tied to one visit is a point-in-time note. A standing instruction, such as who to consult about ICU care, or an advance directive like do-not-resuscitate, should carry forward to the next clinician. That matters most in palliative care.
 

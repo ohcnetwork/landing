@@ -16,11 +16,11 @@ highlights:
   - Clinicians backed making diagnosis severity mandatory and blank, so a default of "moderate" stops standing in for an assessment.
   - Holding diagnoses at patient level would stop each visit creating a duplicate and let encounters link to one lasting condition.
 decisions:
-  - Diagnosis severity should be mandatory and left blank, configurable per instance, and the request goes to the product team.
+  - Diagnosis severity should be mandatory and left blank, and the request goes to the product team.
   - Patient-level diagnoses will be raised formally with the product team as a clinical request, not yet as a product decision.
   - Inpatient event highlights will be tried with CARE 3.1 actions, with the clinical team defining the triggers.
   - The procedure module will be used as it stands, and procedure-linked observations have been requested from the product team.
-  - The clinical team will get a detailed CARE 3.1 demo and training the following Monday.
+  - The clinical team will get a detailed CARE 3.1 demo and training.
 openQuestions:
   - How should severity be graded for chronic conditions such as diabetes, perhaps by glycaemic control?
   - Should long-term diagnoses that have not changed get a "status quo" option?
@@ -69,12 +69,10 @@ Then came the bigger ask. Each encounter now creates a fresh diagnosis, so a pat
 
 ### Defining: encounter diagnosis and patient-level condition
 
-| Term                    | Plain meaning                          | FHIR R5                                                                                                                  | In CARE                                                           |
-| ----------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
-| Encounter diagnosis     | What this visit diagnosed or addressed | `Condition`, `category` `encounter-diagnosis`, linked via `encounter`                                                    | How diagnoses are recorded today                                  |
-| Patient-level condition | An illness that persists across visits | `Condition`, `category` `problem-list-item`; visits that address it can reference it from `Encounter.diagnosis`          | To be raised formally with the product team as a clinical request |
-| Severity                | How serious it is now                  | `Condition.severity`, optional, typically SNOMED CT mild, moderate or severe                                             | Mandatory and blank, requested                                    |
-| Verification            | How certain the diagnosis is           | `Condition.verificationStatus`: `unconfirmed`, `provisional`, `differential`, `confirmed`, `refuted`, `entered-in-error` | Pallium asks for it to be mandatory                               |
+| Term                    | Plain meaning                          | FHIR R5                                                                                                         | In CARE                                                           |
+| ----------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Encounter diagnosis     | What this visit diagnosed or addressed | `Condition`, `category` `encounter-diagnosis`, linked via `encounter`                                           | How diagnoses are recorded today                                  |
+| Patient-level condition | An illness that persists across visits | `Condition`, `category` `problem-list-item`; visits that address it can reference it from `Encounter.diagnosis` | To be raised formally with the product team as a clinical request |
 
 FHIR keeps cancer staging in `Condition.stage`, separate from severity, which may suit the staging need Pallium raised.
 
