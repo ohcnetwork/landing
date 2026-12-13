@@ -5,7 +5,7 @@ publishedAt: 2026-09-21
 author:
   name: Open Healthcare Network Foundation
 categories:
-  - title: Clinical Meet
+  - title: Clinical Call
     slug: clinical-meet
   - title: Standards
     slug: standards
@@ -37,7 +37,7 @@ mainImage:
   alt: "Choosing the core fields for CARE's procedure module cover illustration"
 ---
 
-Clinicians arrived at the Clinical Meet on 21 September 2026 with lists. After [the previous week's call](/blog/clinical-meet-what-counts-as-a-procedure), several had written down what a procedure record should hold, and one, from a clinician who also helps run a large hospital, was long. The question for the evening: how much of that belongs in CARE's core, and what should the first version ship with? Before turning to procedures, the group agreed to evaluate clinical decision support guidance for diabetes and hypertension from a large public teaching hospital.
+Clinicians arrived at the Clinical Call on 21 September 2026 with lists. After [the previous week's call](/blog/clinical-meet-what-counts-as-a-procedure), several had written down what a procedure record should hold, and one, from a clinician who also helps run a large hospital, was long. The question for the evening: how much of that belongs in CARE's core, and what should the first version ship with? Before turning to procedures, the group agreed to evaluate clinical decision support guidance for diabetes and hypertension from a large public teaching hospital.
 
 ## Full scope, minimum core
 

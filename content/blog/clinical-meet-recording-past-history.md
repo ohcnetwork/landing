@@ -5,7 +5,7 @@ publishedAt: 2026-11-30
 author:
   name: Open Healthcare Network Foundation
 categories:
-  - title: Clinical Meet
+  - title: Clinical Call
     slug: clinical-meet
   - title: Standards
     slug: standards
@@ -36,7 +36,7 @@ mainImage:
   alt: "Recording past history without making it today's diagnosis cover illustration"
 ---
 
-Most patients arrive with years of history behind them. On 30 November 2026 the Clinical Meet asked how CARE should hold it: past diagnoses, old symptoms, family history and the medicines a patient already takes. OHC's clinical lead opened with how clinicians record history today, as a first step towards a common approach. The call picked up a problem first raised [in September](/blog/clinical-meet-past-history-and-procedures) and followed [the previous week's work on symptoms and conditions](/blog/clinical-meet-when-symptoms-become-conditions).
+Most patients arrive with years of history behind them. On 30 November 2026 the Clinical Call asked how CARE should hold it: past diagnoses, old symptoms, family history and the medicines a patient already takes. OHC's clinical lead opened with how clinicians record history today, as a first step towards a common approach. The call picked up a problem first raised [in September](/blog/clinical-meet-past-history-and-procedures) and followed [the previous week's work on symptoms and conditions](/blog/clinical-meet-when-symptoms-become-conditions).
 
 ## How the field records history today
 

@@ -5,6 +5,8 @@ publishedAt: 2026-08-31
 author:
   name: Open Healthcare Network Foundation
 categories:
+  - title: From the Field
+    slug: from-the-field
   - title: Activities
     slug: activities
   - title: Deployment

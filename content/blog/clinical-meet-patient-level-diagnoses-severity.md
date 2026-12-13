@@ -5,7 +5,7 @@ publishedAt: 2026-12-07
 author:
   name: Open Healthcare Network Foundation
 categories:
-  - title: Clinical Meet
+  - title: Clinical Call
     slug: clinical-meet
   - title: CARE
     slug: care
@@ -39,7 +39,7 @@ mainImage:
   alt: 'Diagnoses that outlive the encounter, from the field to CARE 3.1 cover illustration'
 ---
 
-Chronic illness lasts for years, but CARE records diagnoses one visit at a time. On 7 December 2026, OHC's clinical lead joined the Clinical Meet from Ranchi after a day of field reviews in Jharkhand, and the call kept coming back to that gap.
+Chronic illness lasts for years, but CARE records diagnoses one visit at a time. On 7 December 2026, OHC's clinical lead joined the Clinical Call from Ranchi after a day of field reviews in Jharkhand, and the call kept coming back to that gap.
 
 ## What the Jharkhand visit showed
 

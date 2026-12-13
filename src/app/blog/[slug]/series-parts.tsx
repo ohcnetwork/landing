@@ -319,7 +319,7 @@ export function SeriesPager({
   )
   return (
     <nav
-      aria-label="Previous and next meetings"
+      aria-label="Previous and next in this series"
       className="mt-16 grid gap-4 border-t border-border pt-10 sm:grid-cols-2"
     >
       {previous && (

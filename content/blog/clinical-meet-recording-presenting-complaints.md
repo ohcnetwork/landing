@@ -5,7 +5,7 @@ publishedAt: 2026-11-02
 author:
   name: Open Healthcare Network Foundation
 categories:
-  - title: Clinical Meet
+  - title: Clinical Call
     slug: clinical-meet
   - title: Standards
     slug: standards

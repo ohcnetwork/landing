@@ -5,7 +5,7 @@ publishedAt: 2026-11-23
 author:
   name: Open Healthcare Network Foundation
 categories:
-  - title: Clinical Meet
+  - title: Clinical Call
     slug: clinical-meet
   - title: Standards
     slug: standards
@@ -35,7 +35,7 @@ mainImage:
   alt: 'When does a symptom become a condition? cover illustration'
 ---
 
-What is a symptom in CARE, and how does it differ from a diagnosis? The question has run through recent calls. On 23 November 2026 the Clinical Meet tested a draft answer: a clinician's definitions document on symptoms and presenting illness, building on [the previous week's case for symptoms as observations](/blog/clinical-meet-symptoms-observations-negative-findings). The group put it against the questions an outside informatician would ask first.
+What is a symptom in CARE, and how does it differ from a diagnosis? The question has run through recent calls. On 23 November 2026 the Clinical Call tested a draft answer: a clinician's definitions document on symptoms and presenting illness, building on [the previous week's case for symptoms as observations](/blog/clinical-meet-symptoms-observations-negative-findings). The group put it against the questions an outside informatician would ask first.
 
 ## Why not just follow FHIR?
 

@@ -5,7 +5,7 @@ publishedAt: 2026-09-28
 author:
   name: Open Healthcare Network Foundation
 categories:
-  - title: Clinical Meet
+  - title: Clinical Call
     slug: clinical-meet
   - title: CARE
     slug: care
@@ -36,7 +36,7 @@ mainImage:
   alt: "Building CARE's procedure module around observation outcomes cover illustration"
 ---
 
-A catheterisation, a dental procedure and a knee replacement each need very different details recorded. When the Clinical Meet returned to the procedure module on 28 September 2026, the question had moved on from which procedures to list to what the module itself should hold. How can one module serve them all without engineering building something that has to be redone?
+A catheterisation, a dental procedure and a knee replacement each need very different details recorded. When the Clinical Call returned to the procedure module on 28 September 2026, the question had moved on from which procedures to list to what the module itself should hold. How can one module serve them all without engineering building something that has to be redone?
 
 ## Say what to cut before engineering builds
 

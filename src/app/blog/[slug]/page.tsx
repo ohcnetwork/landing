@@ -7,6 +7,7 @@ import {
   getSeriesEntries,
   getSeriesForPost,
   issueLabel,
+  seriesWords,
 } from '@/lib/blog-series'
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/16/solid'
 import dayjs from 'dayjs'
@@ -315,7 +316,7 @@ export default async function BlogPost({
               <div className="mt-8">
                 <ButtonLink variant="outline" href={seriesHref}>
                   <ChevronLeftIcon className="size-4" aria-hidden="true" />
-                  {series ? `All ${series.title} notes` : 'Back to blog'}
+                  {series ? seriesWords(series).allLabel : 'Back to blog'}
                 </ButtonLink>
               </div>
             </div>
@@ -354,7 +355,7 @@ export default async function BlogPost({
           title={series.cta.title}
           lead={series.cta.lead}
           primary={series.cta.primary}
-          secondary={{ href: seriesHref, label: `All ${series.title} notes` }}
+          secondary={{ href: seriesHref, label: seriesWords(series).allLabel }}
         />
       ) : (
         <CtaBand
