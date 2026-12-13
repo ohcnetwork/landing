@@ -191,7 +191,7 @@ export default async function BlogPost({
 
         <div className="mt-12 grid grid-cols-1 gap-10 pb-8 sm:mt-14 lg:grid-cols-[13rem_minmax(0,1fr)] xl:grid-cols-[13rem_minmax(0,1fr)_15rem]">
           {series && entries.length > 0 ? (
-            <aside className="max-lg:order-last max-lg:border-t max-lg:border-border max-lg:pt-8 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto">
+            <aside className="[scrollbar-width:none] max-lg:order-last max-lg:border-t max-lg:border-border max-lg:pt-8 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto lg:overscroll-contain [&::-webkit-scrollbar]:hidden">
               <SeriesContents
                 series={series}
                 entries={entries}
@@ -327,7 +327,7 @@ export default async function BlogPost({
             <aside className="hidden xl:block">
               <nav
                 aria-label="In this article"
-                className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto overscroll-contain rounded-xl border border-border bg-card p-5 shadow-xs"
+                className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto overscroll-contain rounded-xl border border-border bg-card p-5 shadow-xs [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               >
                 <p className={metaLabel}>In this article</p>
                 <ArticleToc headings={post.headings} />
