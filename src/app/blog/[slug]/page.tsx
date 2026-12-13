@@ -12,8 +12,10 @@ import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/16/solid'
 import dayjs from 'dayjs'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { PostBody } from './post-body'
 import {
   AtAGlance,
+  DemoBoard,
   Outcomes,
   SeriesContents,
   SeriesPager,
@@ -241,14 +243,15 @@ export default async function BlogPost({
           <article className="min-w-0 text-foreground">
             <div className="max-w-3xl xl:mx-auto">
               {series && (
-                <div className="mb-12">
+                <div className="mb-12 space-y-4">
                   <AtAGlance highlights={post.highlights} cover={post.cover} />
+                  <DemoBoard demos={post.demos} />
                 </div>
               )}
               {post.content && (
-                <div
-                  className="space-y-7 text-lg/8 text-pretty text-foreground [&_a]:font-semibold [&_a]:text-primary [&_a]:underline [&_a]:decoration-primary-300 [&_a]:underline-offset-4 [&_a:hover]:decoration-primary [&_blockquote]:my-10 [&_blockquote]:border-l-4 [&_blockquote]:border-primary-400 [&_blockquote]:pl-6 [&_blockquote]:text-xl/8 [&_blockquote]:font-medium [&_blockquote]:text-foreground sm:[&_blockquote]:text-2xl/9 [&_blockquote_p+p]:mt-3 [&_blockquote_p+p]:text-sm/6 [&_blockquote_p+p]:font-normal [&_blockquote_p+p]:text-muted-foreground [&_code]:rounded [&_code]:bg-muted [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.875em] [&_h2]:scroll-mt-24 [&_h2]:pt-8 [&_h2]:text-2xl/8 [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2]:text-foreground sm:[&_h2]:text-3xl/9 [&_h3]:scroll-mt-24 [&_h3]:pt-4 [&_h3]:text-xl/7 [&_h3]:font-semibold [&_h3]:text-foreground [&_hr]:border-border [&_img]:rounded-xl [&_img]:ring-1 [&_img]:ring-border [&_li]:ml-6 [&_li]:list-disc [&_li::marker]:text-primary [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:bg-muted [&_pre]:p-4 [&_strong]:font-semibold [&_strong]:text-foreground [&_table]:block [&_table]:overflow-x-auto [&_table]:rounded-xl [&_table]:border [&_table]:border-border [&_table]:text-base/6 [&_td]:border-t [&_td]:border-border [&_td]:px-4 [&_td]:py-3 [&_td]:align-top [&_th]:bg-muted [&_th]:px-4 [&_th]:py-3 [&_th]:text-left [&_th]:text-sm/5 [&_th]:font-semibold [&_th]:whitespace-nowrap"
-                  dangerouslySetInnerHTML={{ __html: post.content }}
+                <PostBody
+                  className="space-y-7 text-lg/8 text-pretty text-foreground [&_.demo-meta]:mt-3! [&_.demo-meta_a]:font-normal [&_.demo-meta_a]:no-underline [&_a]:font-semibold [&_a]:text-primary [&_a]:underline [&_a]:decoration-primary-300 [&_a]:underline-offset-4 [&_a:hover]:decoration-primary [&_blockquote]:my-10 [&_blockquote]:border-l-4 [&_blockquote]:border-primary-400 [&_blockquote]:pl-6 [&_blockquote]:text-xl/8 [&_blockquote]:font-medium [&_blockquote]:text-foreground sm:[&_blockquote]:text-2xl/9 [&_blockquote_p+p]:mt-3 [&_blockquote_p+p]:text-sm/6 [&_blockquote_p+p]:font-normal [&_blockquote_p+p]:text-muted-foreground [&_code]:rounded [&_code]:bg-muted [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.875em] [&_figcaption]:mt-3 [&_figcaption]:text-sm/6 [&_figcaption]:text-muted-foreground [&_h2]:scroll-mt-24 [&_h2]:pt-8 [&_h2]:text-2xl/8 [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2]:text-foreground sm:[&_h2]:text-3xl/9 [&_h3]:scroll-mt-24 [&_h3]:pt-4 [&_h3]:text-xl/7 [&_h3]:font-semibold [&_h3]:text-foreground [&_h3:has(+.demo-meta)]:mb-0! [&_hr]:border-border [&_img]:rounded-xl [&_img]:ring-1 [&_img]:ring-border [&_li]:ml-6 [&_li]:list-disc [&_li::marker]:text-primary [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:bg-muted [&_pre]:p-4 [&_strong]:font-semibold [&_strong]:text-foreground [&_table]:block [&_table]:overflow-x-auto [&_table]:rounded-xl [&_table]:border [&_table]:border-border [&_table]:text-base/6 [&_td]:border-t [&_td]:border-border [&_td]:px-4 [&_td]:py-3 [&_td]:align-top [&_th]:bg-muted [&_th]:px-4 [&_th]:py-3 [&_th]:text-left [&_th]:text-sm/5 [&_th]:font-semibold [&_th]:whitespace-nowrap"
+                  html={post.content}
                 />
               )}
               {series && (
