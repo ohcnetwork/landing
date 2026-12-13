@@ -1,6 +1,6 @@
 ---
 title: Stress-testing how CARE records presenting complaints
-excerpt: Clinicians tested CARE's presenting complaint entry and found gaps in onset time, laterality, symptom lists that include diagnoses, and search that breaks on one wrong letter.
+excerpt: Clinicians stress-tested how presenting complaints are entered and asked for onset time, laterality, a symptom-only list and search that forgives a typo.
 publishedAt: 2026-11-02
 author:
   name: Open Healthcare Network Foundation
@@ -14,12 +14,12 @@ categories:
 highlights:
   - Acute cases need an onset time, not just a date, because thrombolysis eligibility and troponin interpretation depend on it.
   - Symptom lists built from a broad SNOMED CT hierarchy offer diabetes and IHD, which are never presenting complaints.
-  - One wrong letter returns no dropdown results, and the product team said it would ask whether fuzzy search can be added.
+  - Clinicians asked for search that tolerates misspellings, and the product team said it would ask whether fuzzy search can be added.
 decisions:
   - Onset time should be optional in symptom entry, but available for acute presentations such as suspected stroke and chest pain.
-  - Laterality is a gap in structured symptom entry and has been added to the list of issues.
+  - Laterality (left or right) has been added to the list of improvements for structured symptom entry.
 openQuestions:
-  - Can a structured symptom question carry an enable condition on one specific symptom, or was the failure a set-up error?
+  - Can a structured symptom question carry an enable condition on one specific symptom, or does it need a different set-up?
   - How should presenting complaint lists be curated so diagnoses drop out without falling behind SNOMED CT releases?
   - Should starred items be ordered by how often they are used rather than by when they were starred?
   - Can dropdown search tolerate misspellings, and what limit applies to the number of results shown?
@@ -42,9 +42,9 @@ A presenting complaint can go into a free-text note, or into a structured questi
 
 ## Onset date is there, onset time is not
 
-A doctor on the clinical team who has been mapping presenting complaints reported two gaps. First, she could not attach an enable condition to a specific symptom, so that a follow-up question appears only when, say, ischaemic heart disease is picked. Another physician said conditional logic works for him in group questions such as "Do you have diabetes?", so she will rebuild the question to rule out a set-up error.
+A doctor on the clinical team who has been mapping presenting complaints raised two points. First, she wanted to attach an enable condition to a specific symptom, so that a follow-up question appears only when, say, ischaemic heart disease is picked. Another physician said conditional logic works for him in group questions such as "Do you have diabetes?", so she will rebuild the question to check the set-up.
 
-Second, structured symptom entries capture onset date but not onset time. For most complaints doctors ask for duration, and chronic conditions rarely come with a date at all.
+Second, structured symptom entries record onset date, and clinicians asked for onset time as well. For most complaints doctors ask for duration, and chronic conditions rarely come with a date at all.
 
 > You cannot ask the timing. You cannot even find the date. Nobody remembers when hypertension happens.
 >

@@ -13,7 +13,7 @@ categories:
     slug: palliative-care
 highlights:
   - Structured entries such as a symptom or a known allergy reappear at every visit, while details typed as free text stay in old notes.
-  - Palliative forms repeat pain 1 to pain 5 and wound 1 to wound 5 because CARE questionnaires have no repeat group yet.
+  - Repeatable question groups would let palliative teams record several pain or wound sites in one form, in place of pain 1 to pain 5.
   - Dashboards counted ascitic tapping and abdominal paracentesis separately, so one procedure under two names split the totals.
 decisions:
   - Clinicians will list their field requirements in a shared sheet, and the product team will add how CARE handles each today for clinical review.
@@ -67,7 +67,7 @@ Structure pays off later too. The clinician described asking a paediatrician and
 
 The Pallium India physician explained that palliative assessment covers physical, psychological and other dimensions, and that pain is assessed in detail at every visit: onset, aggravating and relieving factors, the score and the full PQRST (provoking and palliating factors, quality, region and radiation, severity, timing). Bowel and bladder need specifics as well, such as a stoma or a normal pattern, and a catheter's type, size and last change. All of this sits in questionnaires today. The hard part is multiple sites. A patient with several pains means scrolling through and filling each one separately.
 
-Another participant named the cause. CARE questionnaires have no repeat group, so forms are built as pain 1 to pain 5 and wound 1 to wound 5, repeating every field. In FHIR, a `Questionnaire` item of type `group` with `repeats` set to true can be filled as many times as needed within one `QuestionnaireResponse`. CARE does not support that yet.
+Another participant suggested repeatable groups. Forms today are built as pain 1 to pain 5 and wound 1 to wound 5, repeating every field. In FHIR, a `Questionnaire` item of type `group` with `repeats` set to true can be filled as many times as needed within one `QuestionnaireResponse`, which is the direction the group asked for.
 
 ## Same procedure, two names, two counts
 

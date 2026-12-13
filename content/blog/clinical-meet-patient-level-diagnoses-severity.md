@@ -1,6 +1,6 @@
 ---
 title: Diagnoses that outlive the encounter, from the field to CARE 3.1
-excerpt: Field reviews from Jharkhand found chronic illness stuck in questionnaires, and clinicians asked for a mandatory, blank severity field and for diagnoses that persist across encounters.
+excerpt: Field reviews from Jharkhand led clinicians to ask for chronic illness to be recorded as diagnoses that persist across encounters, with a mandatory, blank severity field.
 publishedAt: 2026-12-07
 author:
   name: Open Healthcare Network Foundation
@@ -12,7 +12,7 @@ categories:
   - title: Standards
     slug: standards
 highlights:
-  - In Jharkhand, diabetes and hypertension sit in questionnaire dropdowns, so CARE cannot list every patient who has them.
+  - Field reviews in Jharkhand led clinicians to ask for diabetes and hypertension to be recorded as diagnoses, so every patient who has them can be listed.
   - Clinicians backed making diagnosis severity mandatory and blank, so a default of "moderate" stops standing in for an assessment.
   - Holding diagnoses at patient level would stop each visit creating a duplicate and let encounters link to one lasting condition.
 decisions:
@@ -39,11 +39,11 @@ mainImage:
   alt: 'Diagnoses that outlive the encounter, from the field to CARE 3.1 cover illustration'
 ---
 
-Chronic illness lasts for years, but CARE records diagnoses one visit at a time. On 7 December 2026, OHC's clinical lead joined the Clinical Meet from Ranchi after a day of field reviews in Jharkhand, and the call kept coming back to that gap.
+Chronic illness lasts for years, and clinicians want its record to last as long. On 7 December 2026, OHC's clinical lead joined the Clinical Meet from Ranchi after a day of field reviews in Jharkhand, and that idea ran through the call.
 
 ## What the Jharkhand visit showed
 
-CARE has been running in a district in Jharkhand. The visit covered the district hospital, an urban primary health centre and community health officers, and produced about 35 field reviews. Most should be addressed by the actions and workspace in CARE 3.1, which give doctors, nurses and each type of encounter their own view and cut manual steps. Today each action takes three or four steps under the standard operating procedure, which is where human error creeps in. The most common clinical gap was diagnoses missing from the structured record.
+CARE has been running in a district in Jharkhand. The visit covered the district hospital, an urban primary health centre and community health officers, and produced about 35 field reviews. Most should be addressed by the actions and workspace in CARE 3.1, which give doctors, nurses and each type of encounter their own view and cut manual steps. The most common clinical request was for diagnoses to be captured in the structured record.
 
 After 3.1, the clinical lead expects the clinical and product teams to solve most field issues by defining workflows. One example is an action that enrols a patient in a high-risk pregnancy register when a form records certain findings. The team wants these workflows kept in a shared repository so they can be reused across deployments.
 
@@ -51,13 +51,13 @@ After 3.1, the clinical lead expects the clinical and product teams to solve mos
 >
 > — OHC's clinical lead
 
-## Chronic illness stuck in a dropdown
+## Recording chronic illness as a diagnosis
 
-In the field, diabetes and hypertension are recorded as dropdown answers in questionnaires, not as conditions. Searching conditions for diabetes finds only patients treated for it, not everyone who has it.
+In the field, diabetes and hypertension are recorded as answers in questionnaires. Recording them as conditions would let a search for diabetes find everyone who has it, not only the patients treated for it.
 
-A clinician from the eGov team explained why. When the deployment began, doctors wanted comorbidities kept apart from the diagnosis: a patient who came in with cough and fever had not come for diabetes. CARE had no place for that. So the questionnaires carry a standard list of non-communicable diseases defined by the Government of India, which lets the team pull NCD lists when authorities ask.
+A clinician from the eGov team explained why. When the deployment began, doctors wanted comorbidities kept apart from the diagnosis: a patient who came in with cough and fever had not come for diabetes. The team kept them in the questionnaires, using a standard list of non-communicable diseases defined by the Government of India, so NCD lists can be pulled when authorities ask.
 
-The clinical lead traced this to a missing definition: CARE has never defined how to record history. History should sit inside each component, whether diagnosis, medication, investigation or procedure. This continues [the previous week's discussion on past history](/blog/clinical-meet-recording-past-history).
+The clinical lead's answer is a shared definition of how history is recorded. History should sit inside each component, whether diagnosis, medication, investigation or procedure. This continues [the previous week's discussion on past history](/blog/clinical-meet-recording-past-history).
 
 ## Severity, and diagnoses that persist
 
@@ -80,6 +80,6 @@ FHIR keeps cancer staging in `Condition.stage`, separate from severity, which ma
 
 A hospital in Manipur asked how to flag inpatient events at the top of the patient file for ward rounds, such as a blood transfusion, an anaphylactic reaction or a sudden drop in SpO2. The answer is the actions and workspace in 3.1. Clinicians define the abnormal values that matter in their specialty, and an action tags the record when one appears. eGov clinicians will try this with the product team.
 
-The procedure module arrives with 3.1, including a next procedure date, and is ready for first use. Until now procedures were recorded as loose observations. One gap remains: findings from a procedure, such as the state of a wound at dressing or the findings of an ENT procedure, should be recorded as part of that procedure. In FHIR terms, that is an `Observation` whose `partOf` points to the `Procedure`. This is the [observation-outcome design](/blog/clinical-meet-procedure-module-observation-outcomes) the group agreed in September.
+The procedure module arrives with 3.1, including a next procedure date, and is ready for first use. Until now procedures were recorded as observations. Next, findings from a procedure, such as the state of a wound at dressing or the findings of an ENT procedure, should be recorded as part of that procedure. In FHIR terms, that is an `Observation` whose `partOf` points to the `Procedure`. This is the [observation-outcome design](/blog/clinical-meet-procedure-module-observation-outcomes) the group agreed in September.
 
 Pallium India has now been on CARE for a year. Its team reported that most of the issues it raised have been resolved with OHC, and that it is preparing to upgrade to 3.1.
