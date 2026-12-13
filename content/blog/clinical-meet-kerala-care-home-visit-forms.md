@@ -12,7 +12,7 @@ categories:
   - title: Product
     slug: product
 highlights:
-  - 'Field gaps: no prescribing on doctor visits, medicines missing from the list, and no field for pain visits or pumps.'
+  - 'Field priorities: prescribing on doctor visits, a fuller medicine list, and fields for pain visits and pumps.'
   - The public kerala.care dashboard showed about 381,000 patients registered and 320,000 live, down to ward level.
   - A questionnaire builder in development keeps question IDs stable across versions, so forms can change without breaking dashboards.
 decisions:
@@ -63,11 +63,11 @@ Set against visits made, it shows the gap between need and capacity, which the p
 
 A facility dashboard counts visits, care given and incomplete forms. The public dashboard at kerala.care showed about 381,000 patients registered and 320,000 currently live. Panchayat members and volunteers drill down to their own ward to find missed patients: if the ward shows ten and they know of eleven, someone needs a visit.
 
-## What the field says needs to change
+## What the field asked for
 
-- **No prescribing on doctor visits.** OHC's clinical lead pointed out that the prescription module appears only through telemedicine. The grid began with community nurses, who do not prescribe.
-- **Medicine entry.** Some medicines are missing from the list, so nurses skip them or enter them poorly.
-- **Missing fields.** There is no way to record a visit made for pain management, or the use of a pump.
+- **Prescribing on doctor visits.** OHC's clinical lead pointed out that prescriptions are written through the telemedicine flow today, because the grid began with community nurses, who do not prescribe. Doctors on home visits want the same option.
+- **A fuller medicine list.** Nurses want every medicine they give to be on the list, so each entry is complete.
+- **New fields.** Clinicians asked for a way to record visits made for pain management and the use of a pump.
 - **Diagnoses fragment.** Nurses copy diagnoses from discharge summaries, so one condition appears as heart disease, coronary artery disease or triple vessel disease. A senior clinician has long asked for broad groups, such as kidney disease.
 - **Prescriptions for patients.** Today they go on paper, or through the nurse after a teleconsultation. The product team noted that a bare link is not safe and that a medicine list in a patient app is not a prescription a pharmacy will accept. Clinicians suggested a downloadable PDF, shared on WhatsApp and released only when the doctor chooses, since orders can change.
 

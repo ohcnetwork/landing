@@ -52,7 +52,7 @@ Diabetes is controlled by medicine or diet, so it belongs in the present picture
 
 Other history is context. The first surgeon gave the example of a child seen earlier for otitis media who now has acute sinusitis. Both belong on the record, because together they point towards adenoid hypertrophy, but the old otitis media should not become this visit's diagnosis. The same surgeon shared a screenshot of a healed condition from an earlier illness, recorded only as context, to show why the current display confuses.
 
-Three more gaps came up:
+Three more points came up:
 
 - **Onset.** CARE records onset as the day the entry is saved, and patients often cannot say when an illness began. The surgeon asks for duration when surgery or anaesthesia is planned, or when it changes treatment. In skull base osteomyelitis, for example, most patients are diabetic, and the length and control of their diabetes may prompt a switch to insulin or an endocrine referral.
 - **Family history.** Structured data attaches to the patient, so "coronary artery disease" entered under family history reads as the patient's own diagnosis. Clinicians use free text here for that reason.

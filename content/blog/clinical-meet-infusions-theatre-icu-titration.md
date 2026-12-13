@@ -12,9 +12,9 @@ categories:
   - title: Standards
     slug: standards
 highlights:
-  - A ventilated patient's fentanyl and midazolam share one 50 ml syringe, a mixture CARE cannot yet record as a single item.
+  - A ventilated patient's fentanyl and midazolam share one 50 ml syringe, and the new infusion module needs to record that mixture as one item.
   - In theatre, noradrenaline can move through about five rates in ten minutes, and each change needs to be recorded with its time.
-  - CARE stores symptoms and diagnoses as one Condition, per encounter only, so the group asked whether conditions could sit at patient level.
+  - The group asked whether conditions could sit at patient level, so a diagnosis such as diabetes carries across visits.
 decisions:
   - Procedure v1 stands as documented and will be extended from field feedback.
   - Continuous infusions and inhaled agents remain a separate module and a new build rather than changes to the medication request form.
@@ -47,7 +47,7 @@ In v1, a procedure begins as a request, much like CARE's existing service reques
 
 ## What theatre and ICU told us
 
-Today a clinician enters morphine and normal saline as two separate products. CARE cannot describe the mixture or tell the nurse how to run it, so instructions travel by word of mouth.
+Today a clinician enters morphine and normal saline as two separate products, and how to run the mixture is passed to the nurse in person. The infusion module is meant to bring both into the record.
 
 The anaesthesiologist described a real prescription. For a ventilated patient, fentanyl and midazolam go into one 50 ml syringe: typically 500 micrograms of fentanyl, with 20, 30 or 40 mg of midazolam depending on blood pressure, heart rate and the situation. Dexmedetomidine may go into 100, 250 or 500 ml of saline, depending on whether the patient also needs fluid. Doses are calculated in micrograms or milligrams per kg, per minute or per hour depending on the drug, then converted through the dilution into the ml per hour the pump runs at.
 
@@ -69,9 +69,9 @@ Measurements should use **UCUM**, the Unified Code for Units of Measure, which g
 
 The second half asked how each part of the basic case sheet lands in CARE today.
 
-- **Symptoms are stored as conditions.** Symptom and diagnosis both sit on FHIR Condition underneath, which is why their dropdowns look alike. CARE cannot yet say that a runny nose and fever belong together while knee pain from a fall does not.
+- **Symptoms are stored as conditions.** Symptom and diagnosis both sit on FHIR Condition underneath, which is why their dropdowns look alike. The group wants CARE to be able to show that a runny nose and fever belong together while knee pain from a fall does not.
 - **History, examination and plan** go mainly through questionnaires, whose answers become coded observations when the questions carry codes. Repeated readings, such as vitals every 30 minutes through dialysis, would sit in the procedure module's observations or a repeatable questionnaire.
-- **Diagnoses exist only per encounter.** A patient's diabetes is retyped at every visit. The group asked whether conditions could sit at patient level instead, which raises harder questions about which resolved problems stay visible and what belongs in a discharge summary rather than the full timeline.
+- **Diagnoses that carry across visits.** The group asked whether conditions such as diabetes could sit at patient level, so they are entered once and carry across visits. That raises harder questions about which resolved problems stay visible and what belongs in a discharge summary rather than the full timeline.
 
 For family history, the meeting looked ahead to a structured module that records relatives and the diagnoses they had, rather than free-text answers. It is not an immediate priority.
 

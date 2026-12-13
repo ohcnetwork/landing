@@ -58,7 +58,7 @@ Another clinician pointed out that, read closely, FHIR says both things. Symptom
 | Observation | A finding or measurement at one point in time | `Observation`: `code`, `value[x]`, `effective[x]`         | Vitals and point-in-time findings |
 | Condition   | A problem that lasts over a period            | `Condition`: `clinicalStatus`, `onset[x]`, `abatement[x]` | Diagnoses                         |
 
-Until now CARE has saved symptoms and diagnoses as Conditions from the same SNOMED CT value set, so the two could not be told apart, [as field teams had reported](/blog/clinical-meet-symptoms-versus-conditions).
+Symptoms and diagnoses are both saved as Conditions from the same SNOMED CT value set, and field teams [have asked](/blog/clinical-meet-symptoms-versus-conditions) for an easier way to tell them apart.
 
 ## Who closes a symptom that stays active?
 

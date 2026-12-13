@@ -23,7 +23,7 @@ openQuestions:
   - Whether full decision support would count as a medical device in India is still an open regulatory question.
   - A single-screen video view and changes for hub-and-spoke tele-ICU rounds are still to be worked out.
   - The terminology repository will go to clinicians for checking before it is published, and clinicians are asked for simulated handwritten case sheets to test the vision model.
-  - The clinical lead proposed taking one part of the clinical team's draft guide to each call, with negative history, examination findings and procedure reporting formats flagged as gaps.
+  - The clinical lead proposed taking one part of the clinical team's draft guide to each call, with negative history, examination findings and procedure reporting formats flagged as topics still to cover.
 cover:
   term: Video consultation
   resource: Encounter

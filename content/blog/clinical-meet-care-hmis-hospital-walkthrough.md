@@ -21,7 +21,6 @@ openQuestions:
   - Should discharge summaries get a save-as-draft and consultant sign-off step? Discussed, with no decision.
   - Each deployment was asked to post, by mid-week, how it wants its own instance to work, for review at the next Monday call.
   - Filly is being extended to more deployments, and the product team asked everyone to try it and send feedback.
-  - A lab result missing its reference range was noted for fixing.
   - Filtering form responses by role, and confidential notes for psychiatry, are still to be built.
 cover:
   term: Discharge summary
@@ -73,7 +72,7 @@ A palliative care physician said their team needs to save discharge summaries as
 
 ### Tags versus encounters
 
-Nurses tag heavily: medico-legal cases, fall risk, no bystander, room type, insurance, discount schemes. The product team said most uses of tags they see are the wrong tool. An admission must be an inpatient encounter, because fees attach to it: the OP encounter is closed, reception counsels the family, and an inpatient or observation encounter begins.
+Nurses tag heavily: medico-legal cases, fall risk, no bystander, room type, insurance, discount schemes. The product team suggested that many of these are better recorded another way. An admission must be an inpatient encounter, because fees attach to it: the OP encounter is closed, reception counsels the family, and an inpatient or observation encounter begins.
 
 ### Defining: encounter tags and patient tags
 

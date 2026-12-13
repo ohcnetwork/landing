@@ -75,6 +75,6 @@ A walk-through of SNOMED CT showed why negatives are awkward. _Clinical finding 
 | Removing unwanted codes            | `ValueSet.compose.exclude`; a code matched by both is left out                                 | Rules to be written                           |
 | An absence with no ready-made code | Post-coordinated expression with "known absent", or `Condition.verificationStatus` = `refuted` | Open; questions to SNOMED                     |
 
-## Medication catalogue gaps
+## Building the medication catalogue
 
 Where a product such as Milk of Magnesia 170 ml has no exact code, the team accepted a "magnesium hydroxide-containing product" concept for now, with care over combination products. Consumables such as IV cannulas are harder still, with gauge sizes missing and regional naming differing. CARE's product knowledge already offers coded dropdowns for fields such as intended route. The team also clarified that its storage guideline means how the pharmacy stores a product, such as insulin in cold storage, not instructions for the patient.
