@@ -326,7 +326,7 @@ export default async function BlogPost({
             <aside className="hidden xl:block">
               <nav
                 aria-label="In this article"
-                className="sticky top-24 rounded-xl border border-border bg-card p-5 shadow-xs"
+                className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto overscroll-contain rounded-xl border border-border bg-card p-5 shadow-xs"
               >
                 <p className={metaLabel}>In this article</p>
                 <ul role="list" className="mt-4 space-y-2">
