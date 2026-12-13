@@ -14,7 +14,7 @@ categories:
 highlights:
   - CARE's symptom and diagnosis dropdowns are near-identical because both draw on one condition list, and OPD doctors have noticed.
   - A proposal keeps the diagnosis-style structure for symptoms but swaps in a symptom-only list from SNOMED CT clinical findings.
-  - Medicine catalogues hit gaps where SNOMED CT has the drug but not the strength, such as a 1000 mg in 100 ml paracetamol infusion.
+  - Some medicines need extra catalogue work where SNOMED CT has the drug but not the strength, such as a 1000 mg in 100 ml paracetamol infusion.
 decisions:
   - Current medication is recorded as a MedicationStatement and a prescription as a MedicationRequest, so a continuing drug must be prescribed again.
   - Gloves are catalogued with count as the base unit.
@@ -80,5 +80,5 @@ A contributor has been filling product catalogues for palliative care deployment
 From the field:
 
 - "Copy all" on symptom history duplicates entries, so "old age" can appear three times in one form.
-- Government labour room forms have been split into 13 to 15 smaller forms as a workaround. CARE 3.1 is expected to bring form actions, which chain forms with conditions, and form versioning, which allows edits without losing saved data.
+- Government labour room forms are split into 13 to 15 smaller forms today. CARE 3.1 is expected to bring form actions, which chain forms with conditions, and form versioning, which allows edits without losing saved data.
 - Pallium India is reformatting its questionnaires to a template from the product team so that Filly can pull answers from ambient conversation.

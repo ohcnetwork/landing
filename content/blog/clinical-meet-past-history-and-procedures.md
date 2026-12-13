@@ -12,7 +12,7 @@ categories:
   - title: CARE
     slug: care
 highlights:
-  - Past surgeries and radiation history sit in a free-text box on the first-encounter form, out of sight of CARE's history view.
+  - Clinicians want past surgeries and radiation history recorded so they show in CARE's history view at every visit.
   - Clinicians suggested recording a reported past diagnosis as resolved with its year, or as unconfirmed when there are no documents.
   - FHIR R5 already has handles for reported history, such as Condition.verificationStatus and Procedure.reported[x].
 decisions:
@@ -56,9 +56,9 @@ An **observation** is anything the health system observes about a person: a bloo
 | Panels of separate tests, such as a CBC | `hasMember`                                                                                   |
 | Lifecycle of the definition             | `status`: draft, active, retired, unknown                                                     |
 
-## The past-history problem
+## Recording past history
 
-CARE has not defined how to record what happened before the current encounter, especially for a patient with no earlier electronic record. Today that history goes into a free-text box on the first-encounter form. Past surgeries and radiation history sit there as text and never reach the patient's history view; to find them, a clinician has to open that first encounter.
+The group set out to define how CARE records what happened before the current encounter, especially for a patient with no earlier electronic record. Today that history is written as text on the first-encounter form; recorded as structured data, past surgeries and radiation history would appear in the patient's history view at every visit.
 
 The group worked through the options:
 
