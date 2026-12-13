@@ -13,6 +13,7 @@ import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/16/solid'
 import dayjs from 'dayjs'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { ArticleToc } from './article-toc'
 import { PostBody } from './post-body'
 import {
   AtAGlance,
@@ -329,20 +330,7 @@ export default async function BlogPost({
                 className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto overscroll-contain rounded-xl border border-border bg-card p-5 shadow-xs"
               >
                 <p className={metaLabel}>In this article</p>
-                <ul role="list" className="mt-4 space-y-2">
-                  {post.headings.map((heading) => (
-                    <li key={heading.id}>
-                      <Link
-                        href={`#${heading.id}`}
-                        className={`block text-sm/5 text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-indigo-500 ${
-                          heading.level === 3 ? 'pl-4' : ''
-                        }`}
-                      >
-                        {heading.text}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+                <ArticleToc headings={post.headings} />
               </nav>
             </aside>
           )}
