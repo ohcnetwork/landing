@@ -27,6 +27,8 @@ export interface BlogSeries {
   indexTitle?: string
   /** Label of the link back to the series index from a post. */
   allLabel?: string
+  /** Heading of the series' contents beside a post. */
+  contentsLabel?: string
 }
 
 export const blogSeries: BlogSeries[] = [
@@ -44,6 +46,7 @@ export const blogSeries: BlogSeries[] = [
       lead: 'Clinicians review forms, workflows and terminology every week before they reach the bedside. Join them.',
       primary: { href: '/ecosystem/clinicians', label: 'Join clinical review' },
     },
+    contentsLabel: 'Clinical calls',
   },
   {
     slug: 'community-call',
@@ -60,6 +63,7 @@ export const blogSeries: BlogSeries[] = [
       primary: { href: '/developers', label: 'Start contributing' },
     },
     indexTitle: 'Earlier calls',
+    contentsLabel: 'Community calls',
   },
   {
     slug: 'care-monthly',
@@ -107,6 +111,7 @@ export function seriesWords(series: BlogSeries) {
     noun,
     indexTitle: series.indexTitle || 'Earlier meetings',
     allLabel: series.allLabel || `All ${series.title} ${noun.many}`,
+    contentsLabel: series.contentsLabel || `${series.title} contents`,
   }
 }
 
