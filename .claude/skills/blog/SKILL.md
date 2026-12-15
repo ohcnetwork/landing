@@ -1,5 +1,5 @@
 ---
-name: blog-writing
+name: blog
 description: Draft, revise or review posts for the Open Healthcare Network blog (content/blog) from call transcripts, notes and product updates. Use for CARE, HMIS, deployment and monthly update articles, and for posts in the Clinical Call and Community Call series.
 ---
 
