@@ -5,7 +5,7 @@ publishedAt: 2026-09-07
 author:
   name: Open Healthcare Network Foundation
 categories:
-  - title: Clinical Meet
+  - title: Clinical Call
     slug: clinical-meet
   - title: Standards
     slug: standards
@@ -35,7 +35,7 @@ mainImage:
   alt: 'Recording past history, and why CARE needs a procedure module cover illustration'
 ---
 
-Take a patient who is new to CARE and says she had breast cancer in 2018, was treated with a mastectomy, and has been well since. Where in CARE does that go, so that the next clinician can find it, trust it and compare it? That question, and what followed from it, filled most of the Clinical Meet on 7 September 2026, and led the group to its next piece of work: a structured procedure module.
+Take a patient who is new to CARE and says she had breast cancer in 2018, was treated with a mastectomy, and has been well since. Where in CARE does that go, so that the next clinician can find it, trust it and compare it? That question, and what followed from it, filled most of the Clinical Call on 7 September 2026, and led the group to its next piece of work: a structured procedure module.
 
 ## Starting with the basics: observation definitions
 

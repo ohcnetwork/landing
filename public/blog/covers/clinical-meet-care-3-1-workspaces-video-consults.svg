@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title-clinical-meet-care-3-1-workspaces-video-consults desc-clinical-meet-care-3-1-workspaces-video-consults">
   <title id="title-clinical-meet-care-3-1-workspaces-video-consults">Workspaces, video consults and why CARE will prompt, not prescribe</title>
-  <desc id="desc-clinical-meet-care-3-1-workspaces-video-consults">Clinical Meet, 26 OCT 2026. Video consultation maps to the FHIR Encounter resource. A preview of CARE 3.1 workspaces and video consultations raised questions on consent and tele-ICU, and the group backed a shared terminology repository and prompts before full decision support.</desc>
+  <desc id="desc-clinical-meet-care-3-1-workspaces-video-consults">Clinical Call, 26 OCT 2026. Video consultation maps to the FHIR Encounter resource. A preview of CARE 3.1 workspaces and video consultations raised questions on consent and tele-ICU, and the group backed a shared terminology repository and prompts before full decision support.</desc>
   <defs>
     <linearGradient id="bg-clinical-meet-care-3-1-workspaces-video-consults" x1="0" y1="0" x2="0.9" y2="1">
       <stop offset="0" stop-color="#0a0a0a"/>
@@ -46,8 +46,8 @@
     <rect x="112" y="122" width="288" height="52" rx="26" fill="#34d399" fill-opacity="0.12" stroke="#34d399" stroke-opacity="0.38" stroke-width="2"/>
     <circle cx="144" cy="148" r="12" fill="#34d399" opacity="0.25"/>
     <circle cx="144" cy="148" r="6" fill="#34d399"/>
-    <text x="168" y="156" fill="#6ee7b7" font-family="Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="4">CLINICAL MEET</text>
-    <text x="428" y="156" fill="#a3a3a3" font-family="Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="3">MONDAYS · 8 PM IST</text>
+    <text x="168" y="156" fill="#6ee7b7" font-family="Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="4">CLINICAL CALL</text>
+    <text x="428" y="156" fill="#a3a3a3" font-family="Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="3">EVERY MONDAY · 8 PM IST</text>
   </g>
 
   <g font-family="Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="72" font-weight="700" fill="#fafafa" letter-spacing="-1">

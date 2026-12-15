@@ -5,6 +5,8 @@ publishedAt: 2026-07-31
 author:
   name: Open Healthcare Network Foundation
 categories:
+  - title: CARE Monthly
+    slug: care-monthly
   - title: CARE
     slug: care
   - title: Product
@@ -12,7 +14,7 @@ categories:
 mainImage:
   src: "/blog/covers/prescription-billing-access-improvements-care.svg"
   alt: "Prescription, billing, and access improvements in CARE cover illustration"
-featured: true
+featured: false
 ---
 
 July's release spanned prescriptions, appointments and billing, clinical data alignment, and access security, along with a broadened administration workflow that now covers nutrition, and a steady round of platform work underneath.

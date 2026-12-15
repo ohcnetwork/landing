@@ -5,6 +5,8 @@ publishedAt: 2026-06-30
 author:
   name: Open Healthcare Network Foundation
 categories:
+  - title: CARE Monthly
+    slug: care-monthly
   - title: CARE
     slug: care
   - title: HMIS

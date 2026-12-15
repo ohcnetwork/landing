@@ -5,7 +5,7 @@ publishedAt: 2026-10-19
 author:
   name: Open Healthcare Network Foundation
 categories:
-  - title: Clinical Meet
+  - title: Clinical Call
     slug: clinical-meet
   - title: CARE
     slug: care
@@ -34,7 +34,7 @@ mainImage:
   alt: 'Why structure decides what CARE remembers between visits cover illustration'
 ---
 
-What do clinicians actually need to capture, and what happens to it once it is in CARE? A smaller Clinical Meet on 19 October 2026 put that question to the field. Two voices carried the call. One was a clinician who uses CARE every day at Sree Sudheendra Medical Mission Hospital in Kochi, where CARE HMIS runs round the clock. The other was a palliative care physician from Pallium India, joining for the first time.
+What do clinicians actually need to capture, and what happens to it once it is in CARE? A smaller Clinical Call on 19 October 2026 put that question to the field. Two voices carried the call. One was a clinician who uses CARE every day at Sree Sudheendra Medical Mission Hospital in Kochi, where CARE HMIS runs round the clock. The other was a palliative care physician from Pallium India, joining for the first time.
 
 Field feedback already shapes CARE at the hospital: dispensing in pharmacy went from about five clicks to two after field feedback, a refinement rather than a rebuild. The clinician's caution was that feedback has to come from many centres, or CARE ends up built around one hospital.
 

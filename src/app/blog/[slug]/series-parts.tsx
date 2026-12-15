@@ -3,6 +3,7 @@ import type { BlogPost } from '@/lib/blog'
 import {
   groupEntriesByMonth,
   issueLabel,
+  seriesWords,
   type BlogSeries,
   type SeriesEntry,
 } from '@/lib/blog-series'
@@ -41,9 +42,10 @@ export function SeriesContents({
   entries: SeriesEntry[]
   currentSlug: string
 }) {
+  const { contentsLabel } = seriesWords(series)
   return (
-    <nav aria-label={`${series.title} contents`}>
-      <p className={label}>{series.title} contents</p>
+    <nav aria-label={contentsLabel}>
+      <p className={label}>{contentsLabel}</p>
       <div className="mt-4 space-y-6">
         {groupEntriesByMonth(entries).map(({ month, entries: items }) => (
           <div key={month}>
@@ -319,7 +321,7 @@ export function SeriesPager({
   )
   return (
     <nav
-      aria-label="Previous and next meetings"
+      aria-label="Previous and next in this series"
       className="mt-16 grid gap-4 border-t border-border pt-10 sm:grid-cols-2"
     >
       {previous && (

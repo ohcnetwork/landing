@@ -7,6 +7,7 @@ import {
   getSeriesEntries,
   groupEntriesByMonth,
   issueLabel,
+  seriesWords,
 } from '@/lib/blog-series'
 import { demoTally } from '@/lib/demos'
 import dayjs from 'dayjs'
@@ -57,7 +58,9 @@ export default async function SeriesPage({
 
   const entries = getSeriesEntries(series.slug)
   const latest = entries.at(-1)
-  const months = groupEntriesByMonth(entries)
+  const { noun, indexTitle } = seriesWords(series)
+  // The latest post has its own card above, so the list starts with the one before it.
+  const months = groupEntriesByMonth(entries.slice(0, -1))
   const terms = [...entries]
     .reverse()
     .filter((entry) => entry.cover)
@@ -86,7 +89,7 @@ export default async function SeriesPage({
                 size="lg"
                 variant="outline"
               >
-                Read the latest notes
+                Read the latest {noun.one}
               </ButtonLink>
             )}
           </>
@@ -100,7 +103,9 @@ export default async function SeriesPage({
             </div>
           )}
           <div>
-            <dt className="text-soft-foreground uppercase">Notes so far</dt>
+            <dt className="text-soft-foreground uppercase">
+              {noun.many} so far
+            </dt>
             <dd className="text-foreground">{entries.length}</dd>
           </div>
           {series.quote && (
@@ -155,18 +160,6 @@ export default async function SeriesPage({
                 <p className="mt-4 text-lg/8 text-muted-foreground">
                   {latest.excerpt}
                 </p>
-                {latest.highlights?.length ? (
-                  <ul
-                    role="list"
-                    className="mt-5 space-y-2 border-l-2 border-primary-200 pl-4"
-                  >
-                    {latest.highlights.slice(0, 2).map((item) => (
-                      <li key={item} className="text-base/7 text-foreground">
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
                 <p className="mt-6 font-mono text-sm/6 text-muted-foreground">
                   {dayjs(latest.publishedAt).format('D MMMM YYYY')} ·{' '}
                   {latest.readingTime} min read
@@ -175,7 +168,7 @@ export default async function SeriesPage({
                   href={`/blog/${latest.slug}`}
                   className={`mt-6 inline-flex items-center gap-1.5 text-base/6 font-semibold text-primary hover:underline ${focusRing}`}
                 >
-                  Read the notes
+                  Read the {noun.one}
                   <ArrowRight className="size-4" aria-hidden="true" />
                 </Link>
               </div>
@@ -184,72 +177,74 @@ export default async function SeriesPage({
         </section>
       )}
 
-      <section
-        aria-labelledby="all-notes"
-        className="bg-background pt-20 sm:pt-28"
-      >
-        <Container>
-          <SectionTitle id="all-notes">Every meeting</SectionTitle>
-          <div className="mt-10 space-y-14">
-            {months.map(({ month, entries: items }) => (
-              <div key={month}>
-                <h3 className="border-b border-border pb-3 font-mono text-sm/6 tracking-wide text-soft-foreground uppercase">
-                  {dayjs(`${month}-01`).format('MMMM YYYY')}
-                </h3>
-                <ol role="list" className="divide-y divide-border">
-                  {items.map((entry) => (
-                    <li key={entry.slug}>
-                      <Link
-                        href={`/blog/${entry.slug}`}
-                        className={`group grid gap-5 py-7 sm:grid-cols-[minmax(0,1fr)_14rem] sm:gap-10 ${focusRing}`}
-                      >
-                        <div>
-                          <p className="font-mono text-xs/5 tracking-wide text-primary uppercase">
-                            {issueLabel(entry.number)} ·{' '}
-                            {dayjs(entry.publishedAt).format('D MMM YYYY')}
-                          </p>
-                          <h4 className="mt-2 text-xl/7 font-semibold text-balance text-foreground group-hover:text-primary sm:text-2xl/8">
-                            {entry.title}
-                          </h4>
-                          <p className="mt-3 line-clamp-3 text-base/7 text-muted-foreground">
-                            {entry.excerpt}
-                          </p>
-                          {entry.cover && (
-                            <p className="mt-4 inline-flex flex-wrap items-center gap-2 text-sm/6 text-muted-foreground">
-                              <span className="font-medium text-foreground">
-                                {entry.cover.term}
-                              </span>
-                              <ArrowRight
-                                className="size-3.5 text-primary"
-                                aria-hidden="true"
-                              />
-                              <code className="rounded-md bg-muted px-2 py-0.5 font-mono text-[0.8125rem] text-primary">
-                                {entry.cover.resource}
-                              </code>
+      {months.length > 0 && (
+        <section
+          aria-labelledby="all-notes"
+          className="bg-background pt-20 sm:pt-28"
+        >
+          <Container>
+            <SectionTitle id="all-notes">{indexTitle}</SectionTitle>
+            <div className="mt-10 space-y-14">
+              {months.map(({ month, entries: items }) => (
+                <div key={month}>
+                  <h3 className="border-b border-border pb-3 font-mono text-sm/6 tracking-wide text-soft-foreground uppercase">
+                    {dayjs(`${month}-01`).format('MMMM YYYY')}
+                  </h3>
+                  <ol role="list" className="divide-y divide-border">
+                    {items.map((entry) => (
+                      <li key={entry.slug}>
+                        <Link
+                          href={`/blog/${entry.slug}`}
+                          className={`group grid gap-5 py-7 sm:grid-cols-[minmax(0,1fr)_14rem] sm:gap-10 ${focusRing}`}
+                        >
+                          <div>
+                            <p className="font-mono text-xs/5 tracking-wide text-primary uppercase">
+                              {issueLabel(entry.number)} ·{' '}
+                              {dayjs(entry.publishedAt).format('D MMM YYYY')}
                             </p>
+                            <h4 className="mt-2 text-xl/7 font-semibold text-balance text-foreground group-hover:text-primary sm:text-2xl/8">
+                              {entry.title}
+                            </h4>
+                            <p className="mt-3 line-clamp-3 text-base/7 text-muted-foreground">
+                              {entry.excerpt}
+                            </p>
+                            {entry.cover && (
+                              <p className="mt-4 inline-flex flex-wrap items-center gap-2 text-sm/6 text-muted-foreground">
+                                <span className="font-medium text-foreground">
+                                  {entry.cover.term}
+                                </span>
+                                <ArrowRight
+                                  className="size-3.5 text-primary"
+                                  aria-hidden="true"
+                                />
+                                <code className="rounded-md bg-muted px-2 py-0.5 font-mono text-[0.8125rem] text-primary">
+                                  {entry.cover.resource}
+                                </code>
+                              </p>
+                            )}
+                            {entry.demos?.length ? (
+                              <p className="mt-4 font-mono text-xs/5 text-muted-foreground">
+                                {demoTally(entry.demos).join(' · ')}
+                              </p>
+                            ) : null}
+                          </div>
+                          {entry.mainImage && (
+                            <img
+                              alt=""
+                              src={entry.mainImage.src}
+                              className="aspect-16/10 w-full rounded-xl object-cover ring-1 ring-border max-sm:hidden"
+                            />
                           )}
-                          {entry.demos?.length ? (
-                            <p className="mt-4 font-mono text-xs/5 text-muted-foreground">
-                              {demoTally(entry.demos).join(' · ')}
-                            </p>
-                          ) : null}
-                        </div>
-                        {entry.mainImage && (
-                          <img
-                            alt=""
-                            src={entry.mainImage.src}
-                            className="aspect-16/10 w-full rounded-xl object-cover ring-1 ring-border max-sm:hidden"
-                          />
-                        )}
-                      </Link>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
+                        </Link>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
 
       {terms.length > 0 && (
         <section

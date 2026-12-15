@@ -5,7 +5,7 @@ publishedAt: 2026-08-17
 author:
   name: Open Healthcare Network Foundation
 categories:
-  - title: Clinical Meet
+  - title: Clinical Call
     slug: clinical-meet
   - title: HMIS
     slug: hmis
@@ -34,7 +34,7 @@ mainImage:
   alt: 'Inside CARE HMIS: a working hospital, from OP desk to discharge cover illustration'
 ---
 
-A week after [the Kerala Care walkthrough](/blog/clinical-meet-kerala-care-home-visit-forms), the Clinical Meet on 17 August 2026 moved from community to hospital. A surgeon at Sree Sudheendra Medical Mission Hospital, which runs CARE as its full HMIS, walked through a working day. Palliative care clinicians from partner deployments asked how a busy hospital handles what they struggle with: templates, discharge summaries and tags.
+A week after [the Kerala Care walkthrough](/blog/clinical-meet-kerala-care-home-visit-forms), the Clinical Call on 17 August 2026 moved from community to hospital. A surgeon at Sree Sudheendra Medical Mission Hospital, which runs CARE as its full HMIS, walked through a working day. Palliative care clinicians from partner deployments asked how a busy hospital handles what they struggle with: templates, discharge summaries and tags.
 
 ## An outpatient visit, start to finish
 

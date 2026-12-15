@@ -5,7 +5,7 @@ publishedAt: 2026-10-26
 author:
   name: Open Healthcare Network Foundation
 categories:
-  - title: Clinical Meet
+  - title: Clinical Call
     slug: clinical-meet
   - title: Product
     slug: product
@@ -36,7 +36,7 @@ mainImage:
   alt: 'Workspaces, video consults and why CARE will prompt, not prescribe cover illustration'
 ---
 
-Days before the CARE 3.1 beta, OHC's clinical lead used the Clinical Meet on 26 October 2026 to explain what the release changes for clinicians. The product team then demoed the two features clinicians will notice first: workspaces and video consultations.
+Days before the CARE 3.1 beta, OHC's clinical lead used the Clinical Call on 26 October 2026 to explain what the release changes for clinicians. The product team then demoed the two features clinicians will notice first: workspaces and video consultations.
 
 ## From standards to usability
 

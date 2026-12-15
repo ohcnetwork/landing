@@ -7,11 +7,14 @@ import {
   getSeriesEntries,
   getSeriesForPost,
   issueLabel,
+  seriesWords,
 } from '@/lib/blog-series'
+import { cn } from '@/lib/utils'
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/16/solid'
 import dayjs from 'dayjs'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { ArticleToc } from './article-toc'
 import { PostBody } from './post-body'
 import {
   AtAGlance,
@@ -98,6 +101,29 @@ export default async function BlogPost({
 
   const metaLabel =
     'text-xs/5 font-semibold tracking-wide text-muted-foreground uppercase'
+
+  // A series post puts "In this article" on the left and the series contents
+  // on the right; other posts keep their details left and "In this article"
+  // right. Below xl only the left column shows, so the series contents stays
+  // there until the third column appears.
+  const hasSeriesContents = Boolean(series) && entries.length > 0
+  const articleToc = Array.isArray(post.headings) &&
+    post.headings.length > 0 && (
+      <aside
+        className={cn(
+          'hidden xl:block',
+          hasSeriesContents && 'xl:col-start-1 xl:row-start-1',
+        )}
+      >
+        <nav
+          aria-label="In this article"
+          className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto overscroll-contain rounded-xl border border-border bg-card p-5 shadow-xs [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          <p className={metaLabel}>In this article</p>
+          <ArticleToc headings={post.headings} />
+        </nav>
+      </aside>
+    )
 
   return (
     <main>
@@ -187,15 +213,16 @@ export default async function BlogPost({
           </MediaFrame>
         )}
 
-        <div className="mt-12 grid grid-cols-1 gap-10 pb-8 sm:mt-14 lg:grid-cols-[13rem_minmax(0,1fr)] xl:grid-cols-[13rem_minmax(0,1fr)_15rem]">
-          {series && entries.length > 0 ? (
-            <aside className="max-lg:order-last max-lg:border-t max-lg:border-border max-lg:pt-8 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto">
-              <SeriesContents
-                series={series}
-                entries={entries}
-                currentSlug={post.slug}
-              />
-            </aside>
+        <div
+          className={cn(
+            'mt-12 grid grid-cols-1 gap-10 pb-8 sm:mt-14 lg:grid-cols-[13rem_minmax(0,1fr)]',
+            hasSeriesContents
+              ? 'xl:grid-cols-[15rem_minmax(0,1fr)_13rem]'
+              : 'xl:grid-cols-[13rem_minmax(0,1fr)_15rem]',
+          )}
+        >
+          {hasSeriesContents ? (
+            articleToc
           ) : (
             <aside className="flex flex-wrap items-start gap-8 max-lg:border-b max-lg:border-border max-lg:pb-8 lg:sticky lg:top-24 lg:flex-col lg:self-start">
               {post.author && (
@@ -240,7 +267,12 @@ export default async function BlogPost({
             </aside>
           )}
 
-          <article className="min-w-0 text-foreground">
+          <article
+            className={cn(
+              'min-w-0 text-foreground',
+              hasSeriesContents && 'lg:col-start-2 lg:row-start-1',
+            )}
+          >
             <div className="max-w-3xl xl:mx-auto">
               {series && (
                 <div className="mb-12 space-y-4">
@@ -315,35 +347,22 @@ export default async function BlogPost({
               <div className="mt-8">
                 <ButtonLink variant="outline" href={seriesHref}>
                   <ChevronLeftIcon className="size-4" aria-hidden="true" />
-                  {series ? `All ${series.title} notes` : 'Back to blog'}
+                  {series ? seriesWords(series).allLabel : 'Back to blog'}
                 </ButtonLink>
               </div>
             </div>
           </article>
 
-          {Array.isArray(post.headings) && post.headings.length > 0 && (
-            <aside className="hidden xl:block">
-              <nav
-                aria-label="In this article"
-                className="sticky top-24 rounded-xl border border-border bg-card p-5 shadow-xs"
-              >
-                <p className={metaLabel}>In this article</p>
-                <ul role="list" className="mt-4 space-y-2">
-                  {post.headings.map((heading) => (
-                    <li key={heading.id}>
-                      <Link
-                        href={`#${heading.id}`}
-                        className={`block text-sm/5 text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-indigo-500 ${
-                          heading.level === 3 ? 'pl-4' : ''
-                        }`}
-                      >
-                        {heading.text}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
+          {series && hasSeriesContents ? (
+            <aside className="[scrollbar-width:none] max-lg:border-t max-lg:border-border max-lg:pt-8 lg:sticky lg:top-24 lg:col-start-1 lg:row-start-1 lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto lg:overscroll-contain xl:col-start-3 [&::-webkit-scrollbar]:hidden">
+              <SeriesContents
+                series={series}
+                entries={entries}
+                currentSlug={post.slug}
+              />
             </aside>
+          ) : (
+            articleToc
           )}
         </div>
       </Container>
@@ -354,7 +373,7 @@ export default async function BlogPost({
           title={series.cta.title}
           lead={series.cta.lead}
           primary={series.cta.primary}
-          secondary={{ href: seriesHref, label: `All ${series.title} notes` }}
+          secondary={{ href: seriesHref, label: seriesWords(series).allLabel }}
         />
       ) : (
         <CtaBand

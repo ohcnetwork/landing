@@ -5,7 +5,7 @@ publishedAt: 2026-09-14
 author:
   name: Open Healthcare Network Foundation
 categories:
-  - title: Clinical Meet
+  - title: Clinical Call
     slug: clinical-meet
   - title: Standards
     slug: standards
@@ -34,7 +34,7 @@ mainImage:
   alt: 'What counts as a procedure, from blood pressure to wound care cover illustration'
 ---
 
-[A week earlier](/blog/clinical-meet-past-history-and-procedures), everyone had been asked to read the FHIR Procedure resource. The Clinical Meet on 14 September 2026 put that reading to work on a basic question: what is a procedure, and what should CARE do with the answer?
+[A week earlier](/blog/clinical-meet-past-history-and-procedures), everyone had been asked to read the FHIR Procedure resource. The Clinical Call on 14 September 2026 put that reading to work on a basic question: what is a procedure, and what should CARE do with the answer?
 
 ## From a FHIR page to a module in CARE
 
