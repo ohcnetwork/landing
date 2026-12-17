@@ -24,6 +24,7 @@ import {
 import { AppIcon } from './app-icon'
 import { AppStoreStrip } from './app-store-strip'
 import { appClips, clipPoster } from './clips'
+import { ReadmeBody } from './readme-body'
 
 /**
  * An app's page: what it is, a demo or screenshot, its facts, its README, how
@@ -195,9 +196,9 @@ export function AppDetail({
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="min-w-0 lg:col-span-8">
               <SectionTitle id="about-title">About {app.name}</SectionTitle>
-              <div
-                className="mt-8 space-y-5 text-base/7 text-pretty text-muted-foreground [&_a]:font-semibold [&_a]:break-words [&_a]:text-primary [&_a]:underline [&_a]:decoration-primary-300 [&_a]:underline-offset-4 [&_a:hover]:decoration-primary [&_blockquote]:border-l-2 [&_blockquote]:border-primary-300 [&_blockquote]:pl-5 [&_code]:rounded [&_code]:bg-muted [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.875em] [&_code]:text-foreground [&_h2]:pt-6 [&_h2]:text-2xl/8 [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2]:text-foreground [&_h3]:pt-4 [&_h3]:text-xl/7 [&_h3]:font-semibold [&_h3]:text-foreground [&_h4]:font-semibold [&_h4]:text-foreground [&_hr]:border-border [&_img]:inline-block [&_img]:rounded-xl [&_img]:ring-1 [&_img]:ring-border [&_li]:ml-6 [&_li]:list-disc [&_li::marker]:text-primary [&_ol>li]:list-decimal [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:bg-muted [&_pre]:p-4 [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_strong]:font-semibold [&_strong]:text-foreground [&_table]:block [&_table]:overflow-x-auto [&_td]:border [&_td]:border-border [&_td]:px-3 [&_td]:py-2 [&_th]:border [&_th]:border-border [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_th]:text-foreground"
-                dangerouslySetInnerHTML={{ __html: readmeHtml }}
+              <ReadmeBody
+                html={readmeHtml}
+                className="mt-8 space-y-5 text-base/7 text-pretty text-muted-foreground [&_a]:font-semibold [&_a]:break-words [&_a]:text-primary [&_a]:underline [&_a]:decoration-primary-300 [&_a]:underline-offset-4 [&_a:hover]:decoration-primary [&_blockquote]:border-l-2 [&_blockquote]:border-primary-300 [&_blockquote]:pl-5 [&_code]:rounded [&_code]:bg-muted [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.875em] [&_code]:text-foreground [&_h2]:pt-6 [&_h2]:text-2xl/8 [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2]:text-foreground [&_h3]:pt-4 [&_h3]:text-xl/7 [&_h3]:font-semibold [&_h3]:text-foreground [&_h4]:font-semibold [&_h4]:text-foreground [&_hr]:border-border [&_img]:inline-block [&_img]:rounded-xl [&_img]:ring-1 [&_img]:ring-border [&_li]:ml-6 [&_li]:list-disc [&_li::marker]:text-primary [&_ol>li]:list-decimal [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:bg-muted [&_pre]:p-4 [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_strong]:font-semibold [&_strong]:text-foreground [&_table]:block [&_table]:overflow-x-auto [&_td]:border [&_td]:border-border [&_td]:px-3 [&_td]:py-2 [&_th]:border [&_th]:border-border [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_th]:text-foreground [&_video]:block [&_video]:h-auto [&_video]:w-full [&_video]:rounded-xl [&_video]:bg-muted [&_video]:ring-1 [&_video]:ring-border"
               />
             </div>
             <aside className="space-y-6 lg:col-span-4">
