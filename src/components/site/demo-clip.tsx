@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from 'react'
 
 import { cn } from '@/lib/utils'
 
+import { watchClip } from './watch-clip'
+
 const defaultBase = '/releases/care-matcha'
 
 export interface DemoClipProps {
@@ -45,44 +47,10 @@ export function DemoClip({
   useEffect(() => {
     const video = ref.current
     if (!video) return
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    setReducedMotion(motion.matches)
-
-    const load = () => {
-      if (!video.getAttribute('src')) video.src = src
-    }
-    const unload = () => {
-      if (!video.getAttribute('src')) return
-      video.pause()
-      video.removeAttribute('src')
-      video.load()
-    }
-
-    // Near the viewport: load, and play unless reduced motion is on.
-    const near = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          load()
-          if (!motion.matches) void video.play().catch(() => {})
-        } else {
-          video.pause()
-        }
-      },
-      { rootMargin: '200px 0px' },
+    setReducedMotion(
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     )
-    // Well off screen: drop the clip so its decoded frames are released.
-    const far = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) unload()
-      },
-      { rootMargin: '150% 0px' },
-    )
-    near.observe(video)
-    far.observe(video)
-    return () => {
-      near.disconnect()
-      far.disconnect()
-    }
+    return watchClip(video, src)
   }, [src])
 
   function toggle() {
