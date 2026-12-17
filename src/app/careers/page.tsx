@@ -12,12 +12,14 @@ import {
 } from '@/components/site'
 import { Badge } from '@/components/ui/badge'
 import careersData from '@/data/careers.json'
+import { pageMetadata } from '@/lib/share-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Careers — Join Open Healthcare Network',
   description:
     'Join the Open Healthcare Network Foundation team building CARE, open healthcare infrastructure live for 193 million people. See open roles and internships.',
-}
+  path: '/careers',
+})
 
 const positions = careersData.positions
 

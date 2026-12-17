@@ -25,6 +25,11 @@ import {
 } from '@/components/site'
 import { getCatalogueApps } from '@/lib/app-store-data'
 import {
+  siteOpenGraph,
+  siteShareImage,
+  siteTwitter,
+} from '@/lib/share-metadata'
+import {
   FaqSection,
   JsonLd,
   ProblemGrid,
@@ -56,20 +61,15 @@ export const metadata: Metadata = {
     canonical: '/solutions/specialty-clinics',
   },
   openGraph: {
+    ...siteOpenGraph,
     title,
     description:
       'Dental charts, vision prescriptions and specialty workspaces, added to CARE as plugins without forking the core.',
     url: '/solutions/specialty-clinics',
-    images: [
-      {
-        url: '/og/ohc-landing-cover.png',
-        width: 1200,
-        height: 630,
-        alt: 'Open Healthcare Network Foundation',
-      },
-    ],
+    images: [siteShareImage],
   },
   twitter: {
+    ...siteTwitter,
     title,
     description:
       'Dental chart, vision prescription, specialty workspaces and a plugin App Store on open-source CARE.',

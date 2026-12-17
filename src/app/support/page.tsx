@@ -22,14 +22,16 @@ import {
   StatBand,
 } from '@/components/site'
 import { Lead } from '@/components/ui/typography'
+import { pageMetadata } from '@/lib/share-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Support - Fund the Open Healthcare Commons',
   description:
     'Fund OHC Foundation to sustain CARE Core, security, documentation, release discipline, implementation ecosystem enablement, and open healthcare DPG adoption.',
   keywords:
     'fund open healthcare, OHC Foundation support, healthcare commons, CARE Core funding, digital public infrastructure sponsor',
-}
+  path: '/support',
+})
 
 const fundingSupports = [
   {

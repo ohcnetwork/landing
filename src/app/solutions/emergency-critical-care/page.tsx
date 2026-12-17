@@ -23,6 +23,11 @@ import {
   SectionHeader,
 } from '@/components/site'
 import {
+  siteOpenGraph,
+  siteShareImage,
+  siteTwitter,
+} from '@/lib/share-metadata'
+import {
   FaqSection,
   JsonLd,
   ProblemGrid,
@@ -56,20 +61,15 @@ export const metadata: Metadata = {
     canonical: '/solutions/emergency-critical-care',
   },
   openGraph: {
+    ...siteOpenGraph,
     title,
     description:
       'Safety alerts first, then vitals, STAT orders and the working diagnosis, with a bed one click away. Emergency and critical care on CARE 3.1.',
     url: '/solutions/emergency-critical-care',
-    images: [
-      {
-        url: '/og/ohc-landing-cover.png',
-        width: 1200,
-        height: 630,
-        alt: 'Open Healthcare Network Foundation',
-      },
-    ],
+    images: [siteShareImage],
   },
   twitter: {
+    ...siteTwitter,
     title,
     description:
       'Emergency workspace, safety alerts, STAT orders, bed board and TeleICU on open-source CARE.',

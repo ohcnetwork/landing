@@ -46,6 +46,11 @@ import { Badge } from '@/components/ui/badge'
 import { Muted } from '@/components/ui/typography'
 import { YouTubeVideo } from '@/components/youtube-video'
 import { getFeaturedPosts } from '@/lib/blog'
+import {
+  siteOpenGraph,
+  siteShareImage,
+  siteTwitter,
+} from '@/lib/share-metadata'
 
 export const metadata: Metadata = {
   title: 'Open Healthcare Network Foundation - Open Health Infrastructure',
@@ -53,20 +58,17 @@ export const metadata: Metadata = {
     'Open Healthcare Network Foundation stewards CARE, an MIT-licensed Digital Public Good: a self-hostable, FHIR-aligned EMR and hospital platform live across 16 deployments covering 193 million people.',
   keywords:
     'Open Healthcare Network Foundation, CARE, CARE 3.1, Digital Public Goods, open source health infrastructure, healthcare DPI, EMR, HMIS, FHIR R5, MIT license, ABDM, TeleICU',
+  alternates: { canonical: '/' },
   openGraph: {
+    ...siteOpenGraph,
+    url: '/',
     title: 'Open Healthcare Network Foundation - Open Health Infrastructure',
     description:
       'The neutral foundation stewarding CARE, open digital public infrastructure for healthcare. CARE 3.1 Matcha is out now.',
-    images: [
-      {
-        url: '/og/ohc-landing-cover.png',
-        width: 1920,
-        height: 1080,
-        alt: 'Open Healthcare Network Foundation',
-      },
-    ],
+    images: [siteShareImage],
   },
   twitter: {
+    ...siteTwitter,
     title: 'Open Healthcare Network Foundation - Open Health Infrastructure',
     description:
       'CARE is the flagship open-source Digital Public Good stewarded by OHC Foundation. CARE 3.1 Matcha is out now.',

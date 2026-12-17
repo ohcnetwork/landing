@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { JsonLd } from '@/app/product/_components'
 import { AppCatalogue } from '@/components/app-store/app-catalogue'
 import { AppStoreCount } from '@/components/app-store/app-store-strip'
+import { appStoreShareImage } from '@/components/app-store/clips'
 import {
   ButtonLink,
   CtaBand,
@@ -13,16 +14,19 @@ import {
 } from '@/components/site'
 import { APP_STORE_HUB } from '@/lib/app-store'
 import { getCatalogueApps } from '@/lib/app-store-data'
+import { shareMetadata, SITE_URL as site } from '@/lib/share-metadata'
 
-const site = 'https://ohc.network'
+const title = 'CARE App Store: apps for the open-source EMR'
 
-export async function generateMetadata(): Promise<Metadata> {
-  const apps = await getCatalogueApps()
-  const names = apps.map((app) => app.name)
-  const title = 'CARE App Store: apps for the open-source EMR'
-  const description = `Browse the ${apps.length} apps in the CARE App Store${
+function describe(names: string[]) {
+  return `Browse the ${names.length} apps in the CARE App Store${
     names.length ? `, including ${listOf(names.slice(0, 4))}` : ''
   }. Install them into CARE at runtime, with no rebuild.`
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const names = (await getCatalogueApps()).map((app) => app.name)
+  const description = describe(names)
 
   return {
     title,
@@ -37,19 +41,12 @@ export async function generateMetadata(): Promise<Metadata> {
       ...names,
     ].join(', '),
     alternates: { canonical: '/apps' },
-    openGraph: {
+    ...shareMetadata({
       title,
       description,
-      url: '/apps',
-      images: [
-        {
-          url: '/releases/care-matcha/app-store.jpg',
-          width: 1280,
-          height: 720,
-          alt: 'The App Store inside CARE',
-        },
-      ],
-    },
+      path: '/apps',
+      image: appStoreShareImage,
+    }),
   }
 }
 
@@ -63,6 +60,7 @@ export default async function AppsPage() {
           '@context': 'https://schema.org',
           '@type': 'CollectionPage',
           name: 'CARE App Store',
+          description: describe(apps.map((app) => app.name)),
           url: `${site}/apps`,
           isPartOf: {
             '@type': 'WebSite',

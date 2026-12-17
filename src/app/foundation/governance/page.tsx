@@ -22,14 +22,16 @@ import {
   Section,
   SectionHeader,
 } from '@/components/site'
+import { pageMetadata } from '@/lib/share-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Governance - Open Healthcare Network Foundation',
   description:
     'How OHC Foundation separates fiduciary stewardship, technical direction, maintainership, contribution, security, and release governance.',
   keywords:
     'OHC governance, open source healthcare governance, technical steering committee, CARE maintainers, open healthcare foundation',
-}
+  path: '/foundation/governance',
+})
 
 const layers = [
   {

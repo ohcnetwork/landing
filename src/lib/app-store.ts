@@ -179,6 +179,17 @@ export function extractReadmeImages(readme?: string): ReadmeImage[] {
   return Array.from(images.values())
 }
 
+// What GitHub names a pasted image ("image", "Screenshot 2026-10-03 at
+// 3.15.00 PM"), which says nothing about it.
+const PLACEHOLDER_ALT =
+  /^(?:image|img|picture|screen ?shot|untitled)(?:[\s\d_.:-]|\b[ap]m\b|\bat\b)*(?:\.(?:png|jpe?g|gif|webp))?$/i
+
+/** A screenshot's alt text, or a plain one if the README's says nothing. */
+export function screenshotAlt(image: ReadmeImage, appName: string) {
+  const alt = image.alt.trim()
+  return alt && !PLACEHOLDER_ALT.test(alt) ? alt : `${appName} in CARE`
+}
+
 /** The repository's host and path, for a short "github.com/…" label. */
 export function shortUrl(url?: string) {
   if (!url) return undefined

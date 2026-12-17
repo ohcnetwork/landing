@@ -24,14 +24,16 @@ import {
   SectionHeader,
   StatBand,
 } from '@/components/site'
+import { pageMetadata } from '@/lib/share-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'The Network - OHC Ecosystem',
   description:
     'The OHC network brings together governments, hospitals, implementation partners, clinicians, 1,491 open-source contributors, funders and standards collaborators around CARE, running in 16 live deployments.',
   keywords:
     'OHC ecosystem, open healthcare network, CARE contributors, healthcare implementation partners, clinical community, digital public goods',
-}
+  path: '/network',
+})
 
 const ecosystem = [
   {

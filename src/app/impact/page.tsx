@@ -23,14 +23,16 @@ import {
 } from '@/components/site'
 import { Badge } from '@/components/ui/badge'
 import { Muted } from '@/components/ui/typography'
+import { pageMetadata } from '@/lib/share-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Impact - CARE in the Field',
   description:
     'CARE is live for 193 million people: 16 deployments, 3,456 facilities, 4.7 million patient-care records and 1.9 million patients across palliative care, hospital management and TeleICU.',
   keywords:
     'OHC impact, CARE deployments, TeleICU, Kerala Palliative Care Grid, CARE HMIS, open source healthcare impact, CARE metrics',
-}
+  path: '/impact',
+})
 
 const METRICS_URL = 'https://metrics.ohc.network'
 

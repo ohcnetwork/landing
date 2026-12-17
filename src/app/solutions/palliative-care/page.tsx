@@ -25,6 +25,11 @@ import {
   StatBand,
 } from '@/components/site'
 import {
+  siteOpenGraph,
+  siteShareImage,
+  siteTwitter,
+} from '@/lib/share-metadata'
+import {
   CheckList,
   ChipList,
   FaqSection,
@@ -59,24 +64,19 @@ export const metadata: Metadata = {
     canonical: '/solutions/palliative-care',
   },
   openGraph: {
+    ...siteOpenGraph,
     title: 'CARE Home Care Grid - Open Palliative Care Infrastructure',
     description:
       'A CARE-powered operating layer for home-based and community-based palliative care: visits, care teams, referrals and follow-ups.',
     url: '/solutions/palliative-care',
-    images: [
-      {
-        url: '/logos/care-palliative.svg',
-        width: 512,
-        height: 512,
-        alt: 'CARE Palliative logo',
-      },
-    ],
+    images: [siteShareImage],
   },
   twitter: {
+    ...siteTwitter,
     title: 'CARE Home Care Grid - Open Palliative Care Infrastructure',
     description:
       'Coordinate vulnerable patients, home visits, care teams, referrals, follow-ups and dashboards with CARE.',
-    images: ['/logos/care-palliative.svg'],
+    images: [siteShareImage.url],
   },
 }
 

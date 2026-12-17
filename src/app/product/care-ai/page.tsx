@@ -43,6 +43,7 @@ import {
 } from '@/components/site'
 import { Badge } from '@/components/ui/badge'
 import { Eyebrow, SubsectionTitle } from '@/components/ui/typography'
+import { siteOpenGraph, siteTwitter } from '@/lib/share-metadata'
 import { CheckList, ChipList, FaqAccordion, JsonLd } from '../_components'
 
 export const metadata: Metadata = {
@@ -76,6 +77,7 @@ export const metadata: Metadata = {
     canonical: '/product/care-ai',
   },
   openGraph: {
+    ...siteOpenGraph,
     title: 'CARE AI - Responsible AI on Trusted Healthcare Infrastructure',
     description:
       'Assistive healthcare AI built on CARE Core: voice workflows, clinical summaries, document intelligence, care planning, safety alerts, and human-reviewed AI.',
@@ -90,6 +92,7 @@ export const metadata: Metadata = {
     ],
   },
   twitter: {
+    ...siteTwitter,
     title: 'CARE AI - Responsible AI on Trusted Healthcare Infrastructure',
     description:
       'AI medical scribe, voice EMR, clinical summaries, document AI, safety alerts, and workflow intelligence on CARE Core.',

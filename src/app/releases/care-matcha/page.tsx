@@ -23,6 +23,7 @@ import {
 } from '@/components/site'
 import { Badge } from '@/components/ui/badge'
 import { Muted } from '@/components/ui/typography'
+import { siteOpenGraph, siteTwitter } from '@/lib/share-metadata'
 
 import {
   actionRules,
@@ -51,8 +52,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: release },
   openGraph: {
-    type: 'website',
-    siteName: 'Open Healthcare Network',
+    ...siteOpenGraph,
     url: release,
     title,
     description,
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     ],
   },
   twitter: {
-    card: 'summary_large_image',
+    ...siteTwitter,
     title,
     description,
     images: [shareImage],

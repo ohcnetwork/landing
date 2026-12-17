@@ -28,6 +28,7 @@ import {
   StatBand,
 } from '@/components/site'
 import { Muted } from '@/components/ui/typography'
+import { siteOpenGraph, siteTwitter } from '@/lib/share-metadata'
 import { ChipList, DemoTile, DemoTileGrid, JsonLd } from '../_components'
 
 const title = 'CARE Core - The Open Clinical and Operational Platform'
@@ -57,6 +58,7 @@ export const metadata: Metadata = {
     canonical: '/product/care-core',
   },
   openGraph: {
+    ...siteOpenGraph,
     title,
     description:
       'Encounters, admission and beds, forms that act, workspaces per department, diagnostics, pharmacy, scheduling, billing and printing on one open, standards-aligned core.',
@@ -71,6 +73,7 @@ export const metadata: Metadata = {
     ],
   },
   twitter: {
+    ...siteTwitter,
     title,
     description:
       'The open clinical and operational platform for hospitals, clinics and public health programs.',

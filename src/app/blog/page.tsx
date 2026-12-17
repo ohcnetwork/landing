@@ -3,13 +3,15 @@ import { Suspense } from 'react'
 
 import { ButtonLink, PageHero } from '@/components/site'
 import { getAllCategories, getAllPosts } from '@/lib/blog'
+import { pageMetadata } from '@/lib/share-metadata'
 import { BlogArchive, BlogArchiveView } from './blog-archive'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Blog',
   description:
     'Writing from Open Healthcare Network Foundation on CARE, open healthcare infrastructure, standards, deployments, and ecosystem work.',
-}
+  path: '/blog',
+})
 
 export default function Blog() {
   const allPosts = getAllPosts().map((post) => ({

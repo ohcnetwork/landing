@@ -18,6 +18,7 @@ import {
   getAppTags,
   humanize,
   needsServerPlugin,
+  screenshotAlt,
   shortUrl,
   type CatalogueApp,
 } from '@/lib/app-store'
@@ -313,7 +314,11 @@ function HeroMedia({
     return (
       <img
         src={image}
-        alt={app.screenshot?.alt || `${app.name} in CARE`}
+        alt={
+          app.screenshot
+            ? screenshotAlt(app.screenshot, app.name)
+            : `${app.name} in CARE`
+        }
         className="block aspect-video w-full rounded-xl object-cover object-left-top"
       />
     )

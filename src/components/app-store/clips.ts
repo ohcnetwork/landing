@@ -1,7 +1,14 @@
+import {
+  extractReadmeImages,
+  screenshotAlt,
+  type StoreApp,
+} from '@/lib/app-store'
+import type { ShareImage } from '@/lib/share-metadata'
+
 /**
  * The site's own demo clips of App Store apps (public/releases/care-matcha),
  * by app id. An app page plays its clip; a card without a README screenshot
- * uses the clip's poster as artwork.
+ * uses the clip's poster as artwork, and a link to the app's page shows it.
  */
 export const appClips: Record<string, { slug: string; label: string }> = {
   care_dental_fe: {
@@ -38,4 +45,37 @@ export const clipBase = '/releases/care-matcha'
 export function clipPoster(id: string) {
   const clip = appClips[id]
   return clip ? `${clipBase}/${clip.slug}.jpg` : undefined
+}
+
+// Every poster is a 1280×720 frame of its clip.
+const posterSize = { width: 1280, height: 720 }
+
+/** The App Store in CARE, for links to the store as a whole. */
+export const appStoreShareImage: ShareImage = {
+  url: `${clipBase}/app-store.jpg`,
+  alt: 'The App Store inside CARE',
+  ...posterSize,
+}
+
+/**
+ * The picture for a link to an app's page: its demo poster, as the page's
+ * hero shows (served from this site, with a known size), or else the first
+ * screenshot of its README, or else the App Store.
+ */
+export function appShareImage(
+  app: Pick<StoreApp, 'id' | 'name' | 'readme'>,
+): ShareImage {
+  const clip = appClips[app.id]
+  if (clip) {
+    return {
+      url: `${clipBase}/${clip.slug}.jpg`,
+      alt: clip.label,
+      ...posterSize,
+    }
+  }
+  const [screenshot] = extractReadmeImages(app.readme)
+  if (screenshot) {
+    return { url: screenshot.src, alt: screenshotAlt(screenshot, app.name) }
+  }
+  return appStoreShareImage
 }

@@ -11,16 +11,18 @@ import {
   Section,
   SectionHeader,
 } from '@/components/site'
+import { pageMetadata } from '@/lib/share-metadata'
 
 import leadershipData from '@/data/leadership.json'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Foundation Team - Open Healthcare Network Foundation',
   description:
     'The foundation team operating OHC Foundation, CARE Core, open healthcare infrastructure, AI, product, engineering, partnerships, and ecosystem enablement.',
   keywords:
     'OHC foundation team, Open Healthcare Network CEO, Open Healthcare Network CTO, CARE team',
-}
+  path: '/about/team/foundation',
+})
 
 const foundationTeam = leadershipData.foundationTeam as Person[]
 
