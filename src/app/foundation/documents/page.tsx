@@ -7,14 +7,16 @@ import {
   type FoundationDocument,
 } from '@/components/company'
 import { ButtonLink, PageHero, Section, SectionHeader } from '@/components/site'
+import { pageMetadata } from '@/lib/share-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Foundation Documents - Open Healthcare Network Foundation',
   description:
     'Legal registration, compliance, and certification documents for Open Healthcare Network Foundation, including COI, MOA, AOA, PAN, GST, 80G, 12A, and ISO certificates.',
   keywords:
     'OHC Foundation documents, certificate of incorporation, MOA, AOA, PAN, GST, 80G, 12A, Section 8, MSME, Darpan',
-}
+  path: '/foundation/documents',
+})
 
 const registrationDetails = [
   { label: 'Entity name', value: 'Open Healthcare Network Foundation' },

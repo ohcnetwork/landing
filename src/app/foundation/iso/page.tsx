@@ -10,14 +10,16 @@ import {
   SectionHeader,
 } from '@/components/site'
 import { Badge } from '@/components/ui/badge'
+import { pageMetadata } from '@/lib/share-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'ISO Certifications - Open Healthcare Network Foundation',
   description:
     'ISO 27001:2022, ISO 82304-1:2016, and ISO 82304-2:2021 certifications held by Open Healthcare Network Foundation.',
   keywords:
     'OHC ISO certification, ISO 27001, ISO 82304, health software safety, information security, open healthcare',
-}
+  path: '/foundation/iso',
+})
 
 const isoCertifications = [
   {

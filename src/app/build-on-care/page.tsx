@@ -36,6 +36,11 @@ import {
 } from '@/components/site'
 import { SubsectionTitle } from '@/components/ui/typography'
 import { getCatalogueApps } from '@/lib/app-store-data'
+import {
+  siteOpenGraph,
+  siteShareImage,
+  siteTwitter,
+} from '@/lib/share-metadata'
 
 const title = 'Build on CARE | Open Healthcare Network'
 const description =
@@ -46,22 +51,14 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: 'https://ohc.network/build-on-care' },
   openGraph: {
+    ...siteOpenGraph,
     title,
     description,
-    type: 'website',
     url: 'https://ohc.network/build-on-care',
-    siteName: 'Open Healthcare Network',
-    images: [
-      {
-        url: '/og/ohc-landing-cover.png',
-        width: 2548,
-        height: 1238,
-        alt: 'Open Healthcare Network — Digital Public Goods for Healthcare',
-      },
-    ],
+    images: [siteShareImage],
   },
   twitter: {
-    card: 'summary_large_image',
+    ...siteTwitter,
     title,
     description,
     images: ['/og/ohc-landing-cover.png'],

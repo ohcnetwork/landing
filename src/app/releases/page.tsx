@@ -11,6 +11,7 @@ import {
 } from '@/components/site'
 import { Badge } from '@/components/ui/badge'
 import { Eyebrow, SubsectionTitle } from '@/components/ui/typography'
+import { siteOpenGraph } from '@/lib/share-metadata'
 
 const title = 'CARE releases'
 const description =
@@ -21,8 +22,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: '/releases' },
   openGraph: {
-    type: 'website',
-    siteName: 'Open Healthcare Network',
+    ...siteOpenGraph,
     url: '/releases',
     title,
     description,

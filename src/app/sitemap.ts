@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 
+import type { StoreApp } from '@/lib/app-store'
 import { getStoreApps } from '@/lib/app-store-data'
 
 export const dynamic = 'force-static'
@@ -50,19 +51,36 @@ const routes = [
   ['/contact', 0.65],
 ] as const
 
+function appModified(app: StoreApp) {
+  return new Date(app.updated_at ?? app.approved_at ?? lastModified)
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const storeApps = await getStoreApps()
   const pages: MetadataRoute.Sitemap = routes.map(
-    ([route, priority, modified]) => ({
-      url: `${baseUrl}${route}`,
-      lastModified: modified ? new Date(modified) : lastModified,
-      changeFrequency: route === '' ? 'weekly' : 'monthly',
-      priority,
-    }),
+    ([route, priority, modified]) => {
+      let date = modified ? new Date(modified) : lastModified
+      // The App Store lists every app, so it changes when any of them does.
+      if (route === '/apps') {
+        date = new Date(
+          Math.max(
+            date.getTime(),
+            ...storeApps.map((app) => +appModified(app)),
+          ),
+        )
+      }
+      return {
+        url: `${baseUrl}${route}`,
+        lastModified: date,
+        changeFrequency: route === '' ? 'weekly' : 'monthly',
+        priority,
+      }
+    },
   )
   // A page per App Store app, as of this build.
-  const apps: MetadataRoute.Sitemap = (await getStoreApps()).map((app) => ({
+  const apps: MetadataRoute.Sitemap = storeApps.map((app) => ({
     url: `${baseUrl}/apps/${app.id}`,
-    lastModified: new Date(app.updated_at ?? app.approved_at ?? lastModified),
+    lastModified: appModified(app),
     changeFrequency: 'weekly',
     priority: 0.7,
   }))

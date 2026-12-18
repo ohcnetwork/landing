@@ -34,6 +34,7 @@ import {
 import { Badge } from '@/components/ui/badge'
 import { SubsectionTitle } from '@/components/ui/typography'
 import { getCatalogueApps } from '@/lib/app-store-data'
+import { siteOpenGraph } from '@/lib/share-metadata'
 import { CheckList, DemoTile, DemoTileGrid } from '../_components'
 
 export const metadata: Metadata = {
@@ -46,6 +47,7 @@ export const metadata: Metadata = {
     canonical: '/product/apps-integrations',
   },
   openGraph: {
+    ...siteOpenGraph,
     title: 'CARE Apps & Integrations — Extend CARE',
     description:
       'Plugins installed at runtime from the App Store add question types, widgets, video, analytics, AI and national integrations to CARE without forking it.',

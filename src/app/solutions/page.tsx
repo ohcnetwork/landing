@@ -18,6 +18,11 @@ import {
   SectionHeader,
   StatBand,
 } from '@/components/site'
+import {
+  siteOpenGraph,
+  siteShareImage,
+  siteTwitter,
+} from '@/lib/share-metadata'
 import { JsonLd } from './_components/blocks'
 import { solutionGroups, solutions } from './_components/catalog'
 import { SolutionCard } from './_components/solution-card'
@@ -48,20 +53,15 @@ export const metadata: Metadata = {
     canonical: '/solutions',
   },
   openGraph: {
+    ...siteOpenGraph,
     title: 'CARE Solutions - Open Healthcare Deployment Patterns',
     description:
       'Hospitals, critical care, home care, maternal and child health, clinics, specialty care, labs, pharmacy and animal health, built on CARE Core.',
     url: '/solutions',
-    images: [
-      {
-        url: '/og/ohc-landing-cover.png',
-        width: 1200,
-        height: 630,
-        alt: 'Open Healthcare Network Foundation',
-      },
-    ],
+    images: [siteShareImage],
   },
   twitter: {
+    ...siteTwitter,
     title: 'CARE Solutions - Open Healthcare Deployment Patterns',
     description:
       'Nine solutions, one open core: hospitals, critical care, community care, specialty care and animal health on CARE.',

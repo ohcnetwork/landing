@@ -22,14 +22,16 @@ import {
   SectionHeader,
 } from '@/components/site'
 import { Muted, SubsectionTitle } from '@/components/ui/typography'
+import { pageMetadata } from '@/lib/share-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'How to Fund OHC Foundation',
   description:
     'Send a direct grant, bank transfer, or donation to Open Healthcare Network Foundation. Account details, wire transfer instructions, and tax benefit information for Indian and international funders.',
   keywords:
     'fund OHC Foundation, donate open healthcare, bank transfer OHC, 80G tax deduction, healthcare foundation funding',
-}
+  path: '/support/how-to-fund',
+})
 
 const bankDetails = [
   { label: 'Account name', value: 'Open Healthcare Network Foundation' },

@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { JsonLd } from '@/app/product/_components'
 import { AppDetail } from '@/components/app-store/app-detail'
-import { clipPoster } from '@/components/app-store/clips'
+import { appShareImage, clipPoster } from '@/components/app-store/clips'
 import {
   extractReadmeImages,
   getAppTags,
@@ -16,8 +16,7 @@ import {
   getStoreApps,
 } from '@/lib/app-store-data'
 import { renderReadme } from '@/lib/app-store-readme'
-
-const site = 'https://ohc.network'
+import { shareMetadata, SITE_URL as site } from '@/lib/share-metadata'
 
 // One page per app the store listed when the site was built. Apps approved
 // since then open at /apps/view?id=… until the next deploy.
@@ -37,37 +36,45 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description =
     app.description ??
     `${app.name} by ${app.organisation.name}, an app for CARE, the open-source EMR.`
-  const [screenshot] = extractReadmeImages(app.readme)
-  const image = screenshot?.src ?? clipPoster(app.id)
+  const path = `/apps/${app.id}`
 
   return {
     title,
     description,
-    keywords: [
+    keywords: unique([
       app.name,
       'CARE App Store',
       'CARE plugin',
       app.organisation.name,
       ...getAppTags(app).map((tag) => tag.name),
       ...(app.categories ?? []).map(humanize),
-    ].join(', '),
-    alternates: { canonical: `/apps/${app.id}` },
-    openGraph: {
-      type: 'website',
-      title,
-      description,
-      url: `/apps/${app.id}`,
-      images: image ? [{ url: image, alt: `${app.name} in CARE` }] : undefined,
-    },
-    twitter: { card: image ? 'summary_large_image' : 'summary' },
+    ]).join(', '),
+    alternates: { canonical: path },
+    ...shareMetadata({ title, description, path, image: appShareImage(app) }),
   }
+}
+
+/** The words once each, ignoring case, in their first order. */
+function unique(words: string[]) {
+  const seen = new Set<string>()
+  return words.filter((word) => {
+    const key = word.toLowerCase()
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
 }
 
 export default async function AppPage({ params }: Props) {
   const app = await getStoreAppById((await params).id)
   if (!app) notFound()
   const allApps = await getCatalogueApps()
-  const screenshots = extractReadmeImages(app.readme)
+  // The hero's demo poster, then the README's screenshots.
+  const poster = clipPoster(app.id)
+  const screenshots = [
+    ...(poster ? [`${site}${poster}`] : []),
+    ...extractReadmeImages(app.readme).map((image) => image.src),
+  ]
   const url = `${site}/apps/${app.id}`
 
   return (
@@ -89,7 +96,7 @@ export default async function AppPage({ params }: Props) {
             isAccessibleForFree: true,
             offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
             image: app.icon,
-            screenshot: screenshots.map((image) => image.src),
+            screenshot: screenshots.length ? screenshots : undefined,
             softwareRequirements: app.care_version
               ? `CARE ${app.care_version} or later`
               : 'CARE',

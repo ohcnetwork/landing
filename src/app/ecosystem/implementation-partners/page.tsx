@@ -27,14 +27,16 @@ import {
   Section,
   SectionHeader,
 } from '@/components/site'
+import { pageMetadata } from '@/lib/share-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Implementation Partners - Deploy and Extend CARE',
   description:
     'Join the OHC implementation ecosystem to deploy, localize, and extend CARE while strengthening the shared open core. CARE 3.1 adds runtime plugins from the App Store and Workspace Studio for per-department screens.',
   keywords:
     'CARE implementation partners, healthcare system integrators, CARE plugins, CARE App Store, open source healthcare deployment, HMIS implementation',
-}
+  path: '/ecosystem/implementation-partners',
+})
 
 const capabilities = [
   { title: 'Hospital HMIS and EMR deployments', icon: Building2 },

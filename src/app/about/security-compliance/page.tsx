@@ -27,14 +27,16 @@ import {
   SectionHeader,
 } from '@/components/site'
 import { Badge } from '@/components/ui/badge'
+import { pageMetadata } from '@/lib/share-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Security & Compliance — CARE Platform',
   description:
     'CARE is built for standards-based interoperability, role-based access, auditability and sovereign hosting. CARE 3.1 adds admin two-factor login, token revocation, rate limits, Prometheus metrics and private error reports.',
   keywords:
     'healthcare security open source, FHIR compliance, RBAC healthcare, sovereign cloud, two-factor authentication, ISO 27001',
-}
+  path: '/about/security-compliance',
+})
 
 const standards = [
   { name: 'FHIR R5', detail: 'Fast Healthcare Interoperability Resources' },

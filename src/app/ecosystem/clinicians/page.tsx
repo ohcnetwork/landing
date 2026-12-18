@@ -20,14 +20,16 @@ import {
   Section,
   SectionHeader,
 } from '@/components/site'
+import { pageMetadata } from '@/lib/share-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Clinicians - Shape CARE Workflows',
   description:
     'Clinicians help OHC shape CARE workflows, forms, terminology, notes, rounds, prescriptions, safety, and assistive AI documentation, from Questionnaire Studio to the Filly AI scribe.',
   keywords:
     'CARE clinicians, clinical workflows, open source EMR clinicians, AI scribe healthcare, clinical forms FHIR, Questionnaire Studio',
-}
+  path: '/ecosystem/clinicians',
+})
 
 const workflowAreas = [
   {

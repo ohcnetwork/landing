@@ -12,6 +12,8 @@ import { Clip } from './clip'
 import { Countdown } from './countdown'
 import styles from './page.module.css'
 
+import { siteOpenGraph, siteTwitter } from '@/lib/share-metadata'
+
 // Fonts load in the browser: next/font's build-time download fails on
 // Cloudflare Pages for Inter Tight.
 const fonts =
@@ -39,8 +41,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: eventPath },
   openGraph: {
-    type: 'website',
-    siteName: 'Open Healthcare Network',
+    ...siteOpenGraph,
     url: eventPath,
     title,
     description,
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
     ],
   },
   twitter: {
-    card: 'summary_large_image',
+    ...siteTwitter,
     title,
     description,
     images: [shareImage],

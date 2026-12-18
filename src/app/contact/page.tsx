@@ -19,14 +19,16 @@ import {
   SectionHeader,
 } from '@/components/site'
 import { Muted } from '@/components/ui/typography'
+import { pageMetadata } from '@/lib/share-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Contact OHC - Build Open Health Systems',
   description:
     'Contact Open Healthcare Network Foundation for deployments, partnerships, funding conversations, contribution pathways, and community participation.',
   keywords:
     'OHC contact, open healthcare foundation, CARE deployment, healthcare collaboration',
-}
+  path: '/contact',
+})
 
 const contactPaths = [
   {

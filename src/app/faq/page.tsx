@@ -2,14 +2,16 @@ import type { Metadata } from 'next'
 
 import { FaqAccordion, type Faq } from '@/components/company'
 import { CtaBand, PageHero, Section } from '@/components/site'
+import { pageMetadata } from '@/lib/share-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'FAQ — CARE & OHC',
   description:
     'Answers about implementation, licensing, customisation, integrations, CARE 3.1, plugins and the App Store, and CARE AI.',
   keywords:
     'HMIS FAQ, open source EMR questions, FHIR customization BYOT, ABDM plugin FAQ, CARE 3.1, CARE App Store, CARE AI',
-}
+  path: '/faq',
+})
 
 const groups: { id: string; title: string; faqs: Faq[] }[] = [
   {

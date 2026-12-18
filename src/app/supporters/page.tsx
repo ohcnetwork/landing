@@ -11,14 +11,16 @@ import {
   Section,
   SectionHeader,
 } from '@/components/site'
+import { pageMetadata } from '@/lib/share-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Supporters - Technology Partners Behind OHC',
   description:
     'The technology partners contributing software, tools, and infrastructure that volunteers use to build, upgrade, and maintain Open Healthcare Network products.',
   keywords:
     'OHC supporters, open healthcare technology partners, open source sponsors, CARE platform supporters',
-}
+  path: '/supporters',
+})
 
 const currentSupporters: Logo[] = [
   { name: 'GitHub', image: 'github.png', url: 'https://github.com' },

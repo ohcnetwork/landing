@@ -26,14 +26,16 @@ import {
   StatBand,
 } from '@/components/site'
 import { Lead, Muted } from '@/components/ui/typography'
+import { pageMetadata } from '@/lib/share-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Foundation - Mission and Stewardship',
   description:
     'Open Healthcare Network Foundation is the neutral steward of CARE and related open healthcare Digital Public Goods, now live for 193 million people across 16 deployments.',
   keywords:
     'Open Healthcare Network Foundation, open healthcare foundation, healthcare commons, CARE stewardship, digital public infrastructure',
-}
+  path: '/about',
+})
 
 const principles = [
   {

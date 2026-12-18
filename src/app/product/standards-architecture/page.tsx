@@ -27,6 +27,7 @@ import {
   StatBand,
 } from '@/components/site'
 import { Muted } from '@/components/ui/typography'
+import { siteOpenGraph, siteShareImage } from '@/lib/share-metadata'
 import { CheckList, ChipList } from '../_components'
 
 export const metadata: Metadata = {
@@ -39,10 +40,12 @@ export const metadata: Metadata = {
     canonical: '/product/standards-architecture',
   },
   openGraph: {
+    ...siteOpenGraph,
     title: 'Standards & Architecture - CARE Platform',
     description:
       'A FHIR-aligned, open source, self-hostable core: deploy once, configure anywhere, secure by default.',
     url: '/product/standards-architecture',
+    images: [siteShareImage],
   },
 }
 

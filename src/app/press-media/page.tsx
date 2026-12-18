@@ -21,14 +21,16 @@ import {
   StatBand,
 } from '@/components/site'
 import { Muted } from '@/components/ui/typography'
+import { pageMetadata } from '@/lib/share-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Press & Media - Open Healthcare Network Foundation',
   description:
     'Media boilerplate, public facts, current metrics, CARE 3.1 resources, logos and source-aware guidance for Open Healthcare Network Foundation and CARE.',
   keywords:
     'OHC press kit, Open Healthcare Network media, CARE DPG facts, healthcare commons press, CARE 3.1',
-}
+  path: '/press-media',
+})
 
 const publicFacts = [
   {

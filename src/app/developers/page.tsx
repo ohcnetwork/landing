@@ -36,14 +36,16 @@ import {
 } from '@/components/site'
 import { SubsectionTitle } from '@/components/ui/typography'
 import { getCatalogueApps } from '@/lib/app-store-data'
+import { pageMetadata } from '@/lib/share-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Developers — Contribute to CARE Open Source EMR',
   description:
     'Join the 1,491 contributors building CARE, the open-source, FHIR-aligned EMR. Contribute to the Django and React codebase, or extend CARE 3.1 with plugins from the App Store.',
   keywords:
     'CARE EMR, open source healthcare, Django DRF, React TypeScript, FHIR, healthcare developers, CARE plugins, CARE App Store, questionnaire plugins, EMR development, healthcare API, medical records system',
-}
+  path: '/developers',
+})
 
 const communityStats = [
   {
