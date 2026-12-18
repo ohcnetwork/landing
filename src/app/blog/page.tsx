@@ -3,7 +3,9 @@ import { Suspense } from 'react'
 
 import { ButtonLink, PageHero } from '@/components/site'
 import { getAllCategories, getAllPosts } from '@/lib/blog'
+import { blogSeries, getSeriesEntries } from '@/lib/blog-series'
 import { BlogArchive, BlogArchiveView } from './blog-archive'
+import { SeriesFeature } from './series-feature'
 
 export const metadata: Metadata = {
   title: 'Blog',
@@ -24,6 +26,9 @@ export default function Blog() {
     featured: post.featured,
   }))
   const categories = getAllCategories()
+  const series = blogSeries
+    .map((item) => ({ ...item, entries: getSeriesEntries(item.slug) }))
+    .filter((item) => item.entries.length > 0)
 
   return (
     <main>
@@ -45,6 +50,7 @@ export default function Blog() {
         }
         className="[&>div:last-child]:pb-8 sm:[&>div:last-child]:pb-12"
       />
+      <SeriesFeature series={series} />
       <Suspense
         fallback={
           <BlogArchiveView allPosts={allPosts} categories={categories} />

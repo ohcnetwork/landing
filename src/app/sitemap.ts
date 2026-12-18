@@ -40,6 +40,7 @@ const routes = [
   ['/support', 0.75],
   ['/supporters', 0.6],
   ['/blog', 0.75],
+  ['/blog/series/clinical-meet', 0.7, '2026-12-11'],
   ['/blog/why-open-healthcare-needs-a-foundation', 0.7],
   ['/blog/ai-ready-not-ai-hyped', 0.75],
   ['/blog/care-core-as-operating-layer', 0.7],

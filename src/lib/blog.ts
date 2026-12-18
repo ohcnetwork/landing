@@ -30,6 +30,18 @@ export interface BlogPost {
     alt: string
   }
   featured?: boolean
+  /** "At a glance" bullets, shown above the body of series posts. */
+  highlights?: string[]
+  /** What the meeting agreed. */
+  decisions?: string[]
+  /** Follow-ups and questions left open. */
+  openQuestions?: string[]
+  /** The clinical term and FHIR resource a series cover is built around. */
+  cover?: {
+    term: string
+    resource: string
+    fields?: string[]
+  }
 }
 
 const postsDirectory = path.join(process.cwd(), 'content/blog')
@@ -121,6 +133,12 @@ function getCoverImage(
   )
 }
 
+function stringList(value: unknown): string[] | undefined {
+  return Array.isArray(value)
+    ? value.filter((item): item is string => typeof item === 'string')
+    : undefined
+}
+
 function buildPost(
   slug: string,
   data: matter.GrayMatterFile<string>['data'],
@@ -140,6 +158,17 @@ function buildPost(
     categories: data.categories || [],
     mainImage: getCoverImage(slug, title, data),
     featured: data.featured || false,
+    highlights: stringList(data.highlights),
+    decisions: stringList(data.decisions),
+    openQuestions: stringList(data.openQuestions),
+    cover:
+      data.cover?.term && data.cover?.resource
+        ? {
+            term: String(data.cover.term),
+            resource: String(data.cover.resource),
+            fields: stringList(data.cover.fields),
+          }
+        : undefined,
   }
 }
 
