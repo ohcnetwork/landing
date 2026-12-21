@@ -79,7 +79,7 @@ type Place = {
 
 const places: Place[] = [
   {
-    kicker: 'District hospitals',
+    kicker: 'Hospitals',
     place: 'Sadar Hospital, Ramgarh, Jharkhand',
     title: 'One record from registration to discharge',
     text: 'Registration, outpatient clinics, diagnostics, admission, nursing and discharge run on the same patient record, so no one has to retell their history.',
@@ -93,10 +93,10 @@ const places: Place[] = [
     },
   },
   {
-    kicker: 'Palliative home care',
+    kicker: 'Home care',
     place: 'Arike, Kerala',
     title: 'A nurse at the patient’s home',
-    text: 'Palliative care nurses drive out to patients who cannot travel, and update the record from a phone at the bedside.',
+    text: 'Nurses drive out to patients who cannot travel, and update the record from a phone at the bedside.',
     href: '/solutions/palliative-care',
     media: {
       kind: 'clip',
@@ -120,8 +120,8 @@ const places: Place[] = [
     },
   },
   {
-    kicker: 'Primary care',
-    place: 'Health centres, Jharkhand',
+    kicker: 'Primary health centres',
+    place: 'Jharkhand',
     title: 'Check-ups close to home',
     text: 'Health centres record consultations, vitals and referrals in the same system as the district hospital they send patients to.',
     href: '/solutions/hospital-management',
@@ -134,7 +134,7 @@ const places: Place[] = [
     },
   },
   {
-    kicker: 'Teaching hospitals',
+    kicker: 'Medical colleges',
     place: 'JNIMS, Imphal, Manipur',
     title: 'Built with the doctors who use it',
     text: 'The team spends time on the wards and in outpatient clinics with doctors and nurses, and their requests shape the next release.',
@@ -156,30 +156,6 @@ const places: Place[] = [
       src: '/blog/activities/care-live-in-bhutan/demonstration.jpg',
       alt: 'Health workers in Bhutan gather around a laptop for a demonstration of CARE',
     },
-  },
-]
-
-const fieldVoices = [
-  {
-    quote:
-      'After reaching the registration counter, the registration was completed through the scanner in just 30 seconds.',
-    name: 'A patient',
-    role: 'Sadar Hospital, Ramgarh',
-    photo: `${today}/voice-patient.webp`,
-  },
-  {
-    quote:
-      'Before this, if a patient came to us after three or four months, retrieving their medical records from that period was very challenging.',
-    name: 'Shagufta Yasmin',
-    role: 'Community Health Officer, Ayushman Arogya Mandir, Banjee',
-    photo: `${today}/voice-shagufta.webp`,
-  },
-  {
-    quote:
-      'Since everything can be viewed on a single digital platform, we can avoid repeating the same tests. This saves time for the patient and reduces our workload as well.',
-    name: 'Dr. Kriti Sinha',
-    role: 'ENT Specialist, Sadar Hospital, Ramgarh',
-    photo: `${today}/voice-kriti.webp`,
   },
 ]
 
@@ -205,25 +181,25 @@ const people: {
   className?: string
 }[] = [
   {
-    src: `${today}/ward-nurse.webp`,
-    alt: 'A nurse with a tablet talks with a patient and his family on a hospital ward',
-    role: 'Ward nurse, Ramgarh',
+    src: `${today}/engineers.webp`,
+    alt: 'Engineers gather around a laptop, smiling at what is on the screen',
+    role: 'The engineers who build CARE',
     className: 'col-span-2 row-span-2',
   },
   {
-    src: `${today}/registration.webp`,
-    alt: 'Staff at the registration desk of a district hospital',
-    role: 'Registration desk',
+    src: `${today}/bedside-doctor.webp`,
+    alt: 'A doctor listens to a patient’s chest with a stethoscope',
+    role: 'At the bedside',
   },
   {
-    src: `${today}/medical-officer.webp`,
-    alt: 'A medical officer types at her computer during a consultation',
-    role: 'Medical officer, CHC Mandu',
+    src: `${today}/specialist-smile.webp`,
+    alt: 'A smiling doctor in glasses at a TeleICU hub',
+    role: 'Specialist, TeleICU',
   },
   {
-    src: `${today}/home-nurse.webp`,
-    alt: 'A palliative care nurse tends to a patient in bed at home',
-    role: 'Palliative nurse, on a home visit',
+    src: `${today}/arike-coordinator.webp`,
+    alt: 'A social worker takes a call at her desk and writes down the details',
+    role: 'Social worker, Arike',
     className: 'col-span-2',
   },
   {
@@ -233,9 +209,9 @@ const people: {
     className: 'col-span-2',
   },
   {
-    src: `${today}/doctor-pointing.webp`,
-    alt: 'A doctor points to patient vitals on the screens of a TeleICU hub',
-    role: 'Intensivist, TeleICU hub',
+    src: `${today}/family-home.webp`,
+    alt: 'An elderly woman and a young man smile, sitting together at home',
+    role: 'A family at home',
     className: 'col-span-2',
   },
 ]
@@ -506,8 +482,8 @@ export default function Home() {
           <SectionHeader
             eyebrow="Where CARE runs today"
             titleId="places-title"
-            title="In hospitals, health centres, ICUs and patients’ homes"
-            lead="CARE is one platform for every setting where care happens. Governments run it for whole districts, states and even a whole country. These are a few of the places, and the people, it serves right now."
+            title="From medical colleges to primary health centres"
+            lead="CARE is one platform for every level of care: medical colleges, hospitals, primary health centres, ICUs and patients’ homes. Governments run it for whole districts, states and even a whole country. These are a few of the places it serves right now."
           />
           <Link
             href="/impact"
@@ -560,46 +536,6 @@ export default function Home() {
             </li>
           ))}
         </ul>
-      </Section>
-
-      {/* 3b. In their own words */}
-      <Section tone="ink" aria-labelledby="field-voices-title">
-        <SectionHeader
-          eyebrow="In their own words"
-          titleId="field-voices-title"
-          title="What changed at Sadar Hospital, Ramgarh"
-          lead="A patient, a community health officer and a specialist on what CARE changed in their day."
-        />
-        <ul className="mt-12 grid gap-6 md:grid-cols-3 lg:gap-8">
-          {fieldVoices.map((v) => (
-            <li key={v.name} data-reveal="">
-              <figure className="flex h-full flex-col rounded-2xl bg-card/5 p-6 ring-1 ring-border sm:p-8">
-                <blockquote className="flex-1 text-lg/8 text-pretty text-foreground">
-                  <p>“{v.quote}”</p>
-                </blockquote>
-                <figcaption className="mt-8 flex items-center gap-4">
-                  <Img
-                    src={v.photo}
-                    alt=""
-                    className="size-14 shrink-0 rounded-full ring-2 ring-primary/40"
-                  />
-                  <span>
-                    <span className="block text-base/6 font-semibold text-foreground">
-                      {v.name}
-                    </span>
-                    <span className="block text-sm/5 text-muted-foreground">
-                      {v.role}
-                    </span>
-                  </span>
-                </figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-8 text-sm/6 text-muted-foreground">
-          From the film about CARE at Ramgarh, below. Quotes follow its English
-          subtitles.
-        </p>
       </Section>
 
       {/* 4. Films from the field */}
