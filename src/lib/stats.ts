@@ -114,12 +114,12 @@ export function fmtInt(n: number) {
 }
 
 /**
- * 4893254 -> "4.9M", 552926 -> "553K", 100391 -> "100.4K", 3457 -> "3,457".
- * One decimal below 10M, and below 1M only when it adds information.
+ * 4893254 -> "4.9M", 552926 -> "553K", 100391 -> "100K", 42412 -> "42.4K",
+ * 3457 -> "3,457". One style everywhere: at most three significant figures.
  */
 export function fmtCompact(n: number) {
   if (n >= 1e6) return `${trim(n / 1e6, n >= 1e7 ? 0 : 1)}M`
-  if (n >= 1e5) return `${trim(n / 1e3, n >= 2e5 ? 0 : 1)}K`
+  if (n >= 1e5) return `${trim(n / 1e3, 0)}K`
   if (n >= 1e4) return `${trim(n / 1e3, 1)}K`
   return fmtInt(n)
 }

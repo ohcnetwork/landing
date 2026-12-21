@@ -31,7 +31,8 @@ function loadLive() {
   return live
 }
 
-function useLiveStats() {
+/** Tonight's stats.json once it loads; the build-time copy until then. */
+export function useLiveStats() {
   const [stats, setStats] = useState<Stats>(saved)
   useEffect(() => {
     let alive = true
