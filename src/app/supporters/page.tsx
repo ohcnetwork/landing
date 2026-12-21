@@ -10,6 +10,7 @@ import {
   SectionHeader,
 } from '@/components/site'
 import { pageMetadata } from '@/lib/share-metadata'
+import { headline } from '@/lib/stats'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Supporters - Technology Partners Behind OHC',
@@ -162,7 +163,7 @@ export default function Supporters() {
       </Section>
 
       <CtaBand
-        title="Back the shared core 20,833 health workers use."
+        title={`Back the shared core ${headline.users} health workers use.`}
         primary={{ href: '/support/how-to-fund', label: 'How to fund us' }}
         secondary={{ href: '/contact', label: 'Talk to us' }}
       />

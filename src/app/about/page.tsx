@@ -3,7 +3,9 @@ import type { Metadata } from 'next'
 import { FoundationLinks } from '@/components/foundation/foundation-links'
 import {
   ButtonLink,
+  careStat,
   CtaBand,
+  LiveStatsDate,
   MediaHero,
   PhotoMosaic,
   Section,
@@ -12,38 +14,22 @@ import {
 } from '@/components/site'
 import { Muted } from '@/components/ui/typography'
 import { pageMetadata } from '@/lib/share-metadata'
+import { headline } from '@/lib/stats'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Foundation - Mission and Stewardship',
-  description:
-    'Open Healthcare Network Foundation is the neutral, non-profit home of CARE, open-source health software used by 20,833 health workers in states home to 193 million people.',
+  description: `Open Healthcare Network Foundation is the neutral, non-profit home of CARE, open-source health software used by ${headline.users} health workers in states home to ${headline.people} people.`,
   keywords:
     'Open Healthcare Network Foundation, open healthcare foundation, healthcare commons, CARE stewardship, digital public infrastructure',
   path: '/about',
 })
 
-// Same totals and date as the home page (metrics.ohc.network).
+// Live totals from metrics.ohc.network, as on the home page.
 const stats = [
-  {
-    value: '193M',
-    label: 'People covered',
-    detail: 'in the eight states that run CARE state-wide',
-  },
-  {
-    value: '20,833',
-    label: 'Users',
-    detail: 'nurses, doctors and staff with a CARE account',
-  },
-  {
-    value: '3,457',
-    label: 'Facilities',
-    detail: 'from medical colleges to primary health centres',
-  },
-  {
-    value: '4.9M',
-    label: 'Patient care recorded',
-    detail: 'visits, admissions and ICU stays logged in CARE',
-  },
+  careStat('people'),
+  careStat('users'),
+  careStat('facilities'),
+  careStat('encounters'),
 ]
 
 const serves = [
@@ -188,7 +174,7 @@ export default function About() {
           >
             metrics.ohc.network
           </a>
-          , 21 December 2026.
+          , <LiveStatsDate />.
         </Muted>
       </Section>
 

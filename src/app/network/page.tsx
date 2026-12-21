@@ -4,7 +4,9 @@ import { links } from '@/components/developers/resources'
 import { TextLink } from '@/components/developers/text-link'
 import {
   ButtonLink,
+  careStat,
   CtaBand,
+  LiveStatsDate,
   MediaHero,
   PhotoMosaic,
   Section,
@@ -171,21 +173,9 @@ export default function Network() {
         <StatBand
           className="mt-12"
           stats={[
-            {
-              value: '193M',
-              label: 'People covered',
-              detail: 'in the eight states that run CARE state-wide',
-            },
-            {
-              value: '20,833',
-              label: 'Users',
-              detail: 'nurses, doctors and staff with a CARE account',
-            },
-            {
-              value: '3,457',
-              label: 'Facilities',
-              detail: 'from medical colleges to primary health centres',
-            },
+            careStat('people'),
+            careStat('users'),
+            careStat('facilities'),
             {
               value: '1,491',
               label: 'Open-source contributors',
@@ -202,7 +192,7 @@ export default function Network() {
           <TextLink href={links.contributors} arrow={false}>
             contributors.ohc.network
           </TextLink>
-          , December 2026.
+          , <LiveStatsDate />.
         </p>
       </Section>
 

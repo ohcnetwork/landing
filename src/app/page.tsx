@@ -16,6 +16,8 @@ import {
   Container,
   CtaBand,
   DemoClip,
+  LiveStat,
+  LiveStatsDate,
   Section,
   SectionHeader,
 } from '@/components/site'
@@ -27,6 +29,7 @@ import {
   siteOpenGraph,
   siteTwitter,
 } from '@/lib/share-metadata'
+import { headline } from '@/lib/stats'
 import { cn } from '@/lib/utils'
 
 const homeShareImage: ShareImage = {
@@ -38,8 +41,7 @@ const homeShareImage: ShareImage = {
 
 export const metadata: Metadata = {
   title: 'Open Healthcare Network Foundation - Open Health Infrastructure',
-  description:
-    'Nurses, doctors and health officers run their day on CARE, open-source health software their governments own. CARE is an MIT-licensed Digital Public Good used by 20,833 health workers in states home to 193 million people.',
+  description: `Nurses, doctors and health officers run their day on CARE, open-source health software their governments own. CARE is an MIT-licensed Digital Public Good used by ${headline.users} health workers in states home to ${headline.people} people.`,
   keywords:
     'Open Healthcare Network Foundation, CARE, CARE 3.1, CARE AI, Digital Public Goods, open source health infrastructure, healthcare DPI, EMR, HMIS, FHIR R5, MIT license, ABDM, TeleICU',
   alternates: { canonical: '/' },
@@ -67,34 +69,36 @@ const today = '/home/today'
 
 /* ---------------------------------------------------------------- content */
 
-// Latest totals from metrics.ohc.network/data/index.json (all instances,
-// including the 2020 to 2022 CoronaSafe deployment). Population is the sum of
-// the eight states that run CARE state-wide, as on the metrics site.
-const statsDate = '21 December 2026'
+// Live from metrics.ohc.network/data/stats.json (all deployments, including
+// the 2020 to 2022 CoronaSafe one). Saved at build time, refreshed in the
+// browser by <LiveStat>. Population is the sum of the states that run CARE
+// state-wide, as on the metrics site.
 const stats = [
   {
-    value: '193',
-    unit: 'M',
+    path: 'coverage.population',
+    format: 'compact',
     label: 'People covered',
-    detail: 'in the eight states that run CARE state-wide',
+    detail: `in the ${headline.states === 8 ? 'eight' : headline.states} states that run CARE state-wide`,
   },
   {
-    value: '20,833',
+    path: 'totals.users',
+    format: 'int',
     label: 'Users',
     detail: 'nurses, doctors and staff with a CARE account',
   },
   {
-    value: '3,457',
+    path: 'totals.facilities',
+    format: 'int',
     label: 'Facilities',
     detail: 'from medical colleges to primary health centres',
   },
   {
-    value: '4.9',
-    unit: 'M',
+    path: 'totals.encounters',
+    format: 'compact',
     label: 'Patient care recorded',
     detail: 'visits, admissions and ICU stays logged in CARE',
   },
-]
+] as const
 
 type Place = {
   kicker: string
@@ -468,8 +472,9 @@ export default function Home() {
           <p className="mt-6 max-w-xl text-lg/8 text-pretty text-muted-foreground sm:text-xl/8">
             Registration clerks, ward nurses, palliative nurses on home visits,
             medical officers and intensivists run their day on CARE: open-source
-            health software that their governments own. Used today by 20,833
-            health workers in states home to 193 million people.
+            health software that their governments own. Used today by{' '}
+            <LiveStat path="totals.users" /> health workers in states home to{' '}
+            {headline.people} people.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href="/product/care-core" size="xl">
@@ -504,7 +509,7 @@ export default function Home() {
             >
               metrics.ohc.network
             </a>
-            , {statsDate}.{' '}
+            , <LiveStatsDate />.{' '}
             <Link
               href="/impact"
               className="font-medium text-foreground underline decoration-border underline-offset-4 hover:text-primary hover:decoration-primary"
@@ -523,10 +528,11 @@ export default function Home() {
                 {stat.label}
               </dt>
               <dd className="order-first mb-3 text-4xl/none font-bold tracking-[-0.04em] text-foreground tabular-nums sm:mb-4 sm:text-6xl/none">
-                {stat.value}
-                {stat.unit ? (
-                  <span className="text-primary">{stat.unit}</span>
-                ) : null}
+                <LiveStat
+                  path={stat.path}
+                  format={stat.format}
+                  unitClassName="text-primary"
+                />
               </dd>
               <dd className="mt-1 text-sm/6 text-pretty text-muted-foreground">
                 {stat.detail}

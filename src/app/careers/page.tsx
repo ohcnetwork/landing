@@ -13,11 +13,11 @@ import {
 import { Badge } from '@/components/ui/badge'
 import careersData from '@/data/careers.json'
 import { pageMetadata } from '@/lib/share-metadata'
+import { headline } from '@/lib/stats'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Careers — Join Open Healthcare Network',
-  description:
-    'Join the Open Healthcare Network Foundation team building CARE, open healthcare infrastructure live for 193 million people. See open roles and internships.',
+  description: `Join the Open Healthcare Network Foundation team building CARE, open healthcare infrastructure live for ${headline.people} people. See open roles and internships.`,
   path: '/careers',
 })
 
@@ -37,7 +37,7 @@ export default function Careers() {
         accent={hasPositions ? 'a country can own.' : 'right now.'}
         lead={
           hasPositions
-            ? 'Work in the open on CARE, used by 20,833 health workers in states home to 193 million people.'
+            ? `Work in the open on CARE, used by ${headline.users} health workers in states home to ${headline.people} people.`
             : 'Check back soon, or start contributing on GitHub today.'
         }
         actions={

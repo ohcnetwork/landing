@@ -29,6 +29,7 @@ import {
   DemoFeature,
   FeatureCard,
   FeatureGrid,
+  LiveStat,
   MediaFrame,
   MediaHero,
   PhotoMosaic,
@@ -39,6 +40,7 @@ import {
 import { SubsectionTitle } from '@/components/ui/typography'
 import { getCatalogueApps } from '@/lib/app-store-data'
 import { pageMetadata } from '@/lib/share-metadata'
+import { headline } from '@/lib/stats'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Developers — Contribute to CARE Open Source EMR',
@@ -62,7 +64,7 @@ const communityStats = [
     detail: 'From 35+ contributors',
   },
   {
-    value: '20,833',
+    value: <LiveStat path="totals.users" />,
     label: 'Health workers use it',
     detail: 'metrics.ohc.network',
   },
@@ -158,7 +160,7 @@ function Hero() {
       eyebrow="Developers"
       title="Write code"
       accent="that nurses use."
-      lead="CARE is an open-source, FHIR-aligned EMR in Django and React, used by 20,833 health workers and built by 1,491 contributors."
+      lead={`CARE is an open-source, FHIR-aligned EMR in Django and React, used by ${headline.users} health workers and built by 1,491 contributors.`}
       actions={
         <>
           <ButtonLink href={links.github} size="xl" external>
