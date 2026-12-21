@@ -212,6 +212,10 @@ export default function CareCore() {
             <ButtonLink href="/releases/care-matcha" size="xl">
               See what’s new in CARE 3.1
             </ButtonLink>
+            <ButtonLink href={experience} external variant="outline" size="xl">
+              Try CARE 3.1
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </ButtonLink>
             <ButtonLink href="/contact" variant="outline" size="xl">
               Talk to us
             </ButtonLink>
