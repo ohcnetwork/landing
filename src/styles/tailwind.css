@@ -164,6 +164,28 @@
   --stronger-border: --alpha(var(--color-white) / 24%);
 }
 
+/*
+ * The brand moment: a solid OHC green panel with white type. Use sparingly,
+ * once per page (the closing <CtaBand>), so the green reads as a signal on a
+ * site that is otherwise photos, white and near-black. Use with `dark`.
+ */
+.tone-brand {
+  --background: var(--color-primary-700);
+  --soft-background: --alpha(var(--color-white) / 6%);
+  --muted-background: --alpha(var(--color-white) / 10%);
+  --card: --alpha(var(--color-white) / 8%);
+  --muted: --alpha(var(--color-white) / 10%);
+  --foreground: var(--color-white);
+  --muted-foreground: var(--color-primary-50);
+  --soft-foreground: var(--color-primary-100);
+  --primary: var(--color-white);
+  --primary-foreground: var(--color-primary-900);
+  --border: --alpha(var(--color-white) / 22%);
+  --strong-border: --alpha(var(--color-white) / 35%);
+  --stronger-border: --alpha(var(--color-white) / 50%);
+  --input: --alpha(var(--color-white) / 25%);
+}
+
 @theme inline {
   --font-sans: var(--font-figtree);
   /* Legacy pages use font-display for headings; it is Figtree now too. */
