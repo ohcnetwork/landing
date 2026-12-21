@@ -44,7 +44,7 @@ export function PeopleHeroFilm() {
         playsInline
         preload="auto"
         poster="/home/today/today-reel.webp"
-        aria-label="From 2021 to today: the COVID-19 war room in Ernakulam, an ambulance and a patient moved by health workers in PPE, an oxygen tanker under police escort, oxygen cylinders, a doctor at a TeleICU hub, Sadar Hospital Ramgarh with its registration desk and a medical officer, a palliative nurse on a home visit, a ward nurse, children in Ramgarh and a family at home"
+        aria-label="From 2021 to today: the COVID-19 war room in Ernakulam, health workers in PPE moving a patient, an oxygen tanker under police escort, oxygen cylinders and a new oxygen ward, a jeep on a mountain road, women walking home by a river, doctors and nurses at a TeleICU hub, Sadar Hospital Ramgarh with its registration desk and a medical officer, a blood-pressure check, a palliative nurse on a home visit, a ward nurse, children in Ramgarh and a family at home"
         className="absolute inset-0 h-full w-full object-cover object-[75%_50%] sm:object-center"
         onPlay={() => setPaused(false)}
         onPause={() => setPaused(true)}
