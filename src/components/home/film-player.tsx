@@ -42,7 +42,7 @@ export function FilmPlayer({
   return (
     <div
       className={cn(
-        'group/film relative aspect-video overflow-hidden rounded-2xl bg-primary-950',
+        'group/film relative aspect-video overflow-hidden rounded-2xl bg-neutral-950',
         className,
       )}
     >

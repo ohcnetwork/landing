@@ -38,7 +38,7 @@ export function StoryFilm({ className }: { className?: string }) {
 
   return (
     <div className={cn('grid gap-6 lg:grid-cols-12 lg:gap-8', className)}>
-      <div className="relative aspect-video overflow-hidden rounded-2xl bg-primary-950 shadow-xl lg:col-span-8">
+      <div className="relative aspect-video overflow-hidden rounded-2xl bg-neutral-950 shadow-xl lg:col-span-8">
         {start === null ? (
           <button
             type="button"
@@ -105,7 +105,7 @@ export function StoryFilm({ className }: { className?: string }) {
                   decoding="async"
                   className="h-full w-full object-cover"
                 />
-                <span className="absolute inset-0 grid place-items-center bg-primary-950/25 text-white">
+                <span className="absolute inset-0 grid place-items-center bg-neutral-950/25 text-white">
                   <Play
                     className="size-4"
                     fill="currentColor"
