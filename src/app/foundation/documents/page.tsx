@@ -6,13 +6,13 @@ import {
   type FoundationDocument,
 } from '@/components/company'
 import { FoundationLinks } from '@/components/foundation/foundation-links'
-import { PhotoBand } from '@/components/foundation/photo-band'
 import {
   ButtonLink,
   MediaHero,
   Section,
   SectionHeader,
 } from '@/components/site'
+import { PhotoBand } from '@/components/site/photo-band'
 import { pageMetadata } from '@/lib/share-metadata'
 
 export const metadata: Metadata = pageMetadata({
