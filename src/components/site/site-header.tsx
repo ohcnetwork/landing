@@ -137,9 +137,9 @@ export function SiteHeader() {
 }
 
 /**
- * Deep green with the CARE mark set into it: the CARE icon as a faint repeating
- * pattern that fades in towards the right, a soft emerald glow and a thin brand-green rule along the
- * bottom edge.
+ * The keynote-deck look from <Backdrop>, sized for a thin bar: near-black
+ * fading into deep OHC green, a soft emerald glow, and one oversized, faint
+ * CARE mark bleeding off the right edge.
  */
 function NavBackdrop() {
   return (
@@ -147,10 +147,10 @@ function NavBackdrop() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
     >
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,var(--color-primary-950)_0%,var(--color-primary-950)_45%,color-mix(in_oklab,var(--color-primary-900)_80%,var(--color-primary-950))_100%)]" />
-      <div className="absolute -top-24 right-[8%] h-48 w-[36rem] bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-primary-500)_22%,transparent),transparent)]" />
-      <div className="absolute inset-y-0 right-0 w-2/3 bg-white [mask-image:url(/brand/care-icon-pattern.svg),linear-gradient(90deg,transparent,black_70%)] [mask-composite:intersect] [mask-size:64px_57.5px,100%_100%] [mask-position:0_3px,0_0] [mask-repeat:repeat,no-repeat] opacity-[0.08]" />
-      <div className="absolute inset-x-0 bottom-0 h-px bg-[linear-gradient(90deg,transparent,#58b460_30%,#4fa85f_70%,transparent)] opacity-60" />
+      <div className="absolute inset-0 bg-[linear-gradient(100deg,color-mix(in_oklab,var(--color-neutral-950)_70%,var(--color-primary-950))_0%,color-mix(in_oklab,var(--color-neutral-950)_55%,var(--color-primary-950))_30%,var(--color-primary-950)_70%,color-mix(in_oklab,var(--color-primary-900)_70%,var(--color-primary-950))_100%)]" />
+      <div className="absolute -top-40 right-[10%] h-72 w-[48rem] bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-primary-500)_22%,transparent),transparent)]" />
+      <div className="absolute -top-[5.5rem] right-[-3rem] size-[18rem] bg-white opacity-[0.05] [mask:url(/brand/Care-Icon-on-light.svg)_center/contain_no-repeat] sm:right-[4%]" />
+      <div className="absolute inset-x-0 bottom-0 h-px bg-white/10" />
     </div>
   )
 }
