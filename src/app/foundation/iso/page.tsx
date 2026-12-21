@@ -1,11 +1,12 @@
-import { BadgeCheck, FileText } from 'lucide-react'
+import { FileText } from 'lucide-react'
 import type { Metadata } from 'next'
 
-import { docUrl, RowList } from '@/components/company'
+import { docUrl } from '@/components/company'
+import { FoundationLinks } from '@/components/foundation/foundation-links'
 import {
   ButtonLink,
   CtaBand,
-  PageHero,
+  MediaHero,
   Section,
   SectionHeader,
 } from '@/components/site'
@@ -54,33 +55,38 @@ const isoCertifications = [
 const whyCertified = [
   {
     title: 'Healthcare deployments require trust',
-    text: 'Hospitals, governments and public health programmes need assurance that the software they adopt meets internationally recognised safety and security standards.',
+    text: 'Hospitals and governments need proof the software meets international safety and security standards.',
   },
   {
     title: 'Patient data demands rigour',
-    text: 'ISO 27001 confirms that information security is a managed, audited and continuously improved discipline within the foundation.',
+    text: 'ISO 27001 confirms information security is managed, audited and improved continuously.',
   },
   {
     title: 'Health software safety is non-negotiable',
-    text: 'ISO 82304 confirms that CARE is developed and maintained with documented processes for safety-critical health software, reducing clinical and operational risk for implementers.',
+    text: 'ISO 82304 confirms CARE is built and maintained with documented processes for safety-critical software.',
   },
 ]
 
 export default function IsoPage() {
   return (
     <main>
-      <PageHero
-        size="page"
-        align="left"
-        eyebrow="Open Healthcare Network Foundation"
-        title="ISO certifications."
-        lead="OHC Foundation holds ISO certifications in information security management and health software safety, independently verifying that CARE meets international standards for clinical and institutional deployment."
+      <MediaHero
+        poster="/home/today/staff-nurse.webp"
+        label="A nurse in scrubs smiles on a hospital ward, holding a folder"
+        position="object-[60%_30%]"
+        eyebrow="ISO certifications"
+        title="Independently checked,"
+        accent="for every patient."
+        lead="Certified for information security and health software safety."
         actions={
           <>
+            <ButtonLink href="#certificates" size="xl">
+              See the certificates
+            </ButtonLink>
             <ButtonLink
               href="/foundation/documents"
-              size="xl"
               variant="outline"
+              size="xl"
             >
               All foundation documents
             </ButtonLink>
@@ -88,7 +94,7 @@ export default function IsoPage() {
         }
       />
 
-      <Section spacing="compact" className="pt-0 sm:pt-0">
+      <Section id="certificates" className="scroll-mt-16">
         <ol role="list" className="space-y-6">
           {isoCertifications.map((cert) => (
             <li
@@ -138,21 +144,58 @@ export default function IsoPage() {
         </ol>
       </Section>
 
-      <Section tone="muted">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <SectionHeader
-            className="lg:col-span-5"
-            eyebrow="Why certification matters"
-            title="Independent verification for healthcare-grade software."
-          />
-          <RowList
-            className="lg:col-span-7"
-            rows={whyCertified.map((point) => ({
-              ...point,
-              icon: BadgeCheck,
-            }))}
-          />
+      <Section tone="muted" aria-labelledby="why-title">
+        <SectionHeader
+          eyebrow="Why certification matters"
+          titleId="why-title"
+          title="Healthcare-grade software, verified by someone else."
+        />
+        <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-6">
+            <img
+              src="/home/today/teleicu-ranchi.webp"
+              alt="A doctor at the TeleICU hub in Ranchi"
+              loading="lazy"
+              decoding="async"
+              className="col-span-2 aspect-[16/9] w-full rounded-2xl object-cover"
+            />
+            <img
+              src="/home/today/bedside-doctor.webp"
+              alt="A doctor listens to a patient’s chest with a stethoscope"
+              loading="lazy"
+              decoding="async"
+              className="aspect-square w-full rounded-2xl object-cover"
+            />
+            <img
+              src="/home/today/arike-home.webp"
+              alt="A palliative care nurse leaves for a home visit"
+              loading="lazy"
+              decoding="async"
+              className="aspect-square w-full rounded-2xl object-cover"
+            />
+          </div>
+          <dl className="space-y-8 self-center lg:col-span-6">
+            {whyCertified.map((w) => (
+              <div key={w.title} className="border-t border-border pt-4">
+                <dt className="text-lg/7 font-semibold text-foreground">
+                  {w.title}
+                </dt>
+                <dd className="mt-1 text-base/7 text-muted-foreground">
+                  {w.text}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
+      </Section>
+
+      <Section aria-labelledby="more-title">
+        <SectionHeader
+          eyebrow="Inside the foundation"
+          titleId="more-title"
+          title="More about the foundation"
+        />
+        <FoundationLinks current="/foundation/iso" className="mt-12" />
       </Section>
 
       <CtaBand

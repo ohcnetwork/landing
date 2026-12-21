@@ -1,28 +1,13 @@
-import {
-  Activity,
-  BadgeCheck,
-  Building2,
-  ClipboardList,
-  Cloud,
-  EyeOff,
-  Gauge,
-  KeyRound,
-  LogOut,
-  Network,
-  ScrollText,
-  ShieldCheck,
-  Sparkles,
-  Wallet,
-} from 'lucide-react'
+import { ClipboardList } from 'lucide-react'
 import type { Metadata } from 'next'
 
-import { RowList } from '@/components/company'
+import { FoundationLinks } from '@/components/foundation/foundation-links'
+import { PhotoBand } from '@/components/foundation/photo-band'
 import {
   ButtonLink,
   CtaBand,
-  FeatureCard,
-  FeatureGrid,
-  PageHero,
+  DemoFeature,
+  MediaHero,
   Section,
   SectionHeader,
 } from '@/components/site'
@@ -48,74 +33,18 @@ const standards = [
 ]
 
 const secureByDefault = [
-  {
-    title: 'Two-factor login for admins',
-    text: 'The Django admin now requires a time-based one-time password (TOTP) on top of the password.',
-    icon: KeyRound,
-  },
-  {
-    title: 'Token revocation on logout',
-    text: 'Signing out revokes the session’s tokens on the server, so a copied token stops working.',
-    icon: LogOut,
-  },
-  {
-    title: 'Rate-limited sign-in',
-    text: 'Login endpoints are rate limited to slow down password guessing and credential stuffing.',
-    icon: Gauge,
-  },
-  {
-    title: 'Prometheus metrics',
-    text: 'The backend exposes Prometheus-style metrics for the EMR, facility and user apps, so operators can watch health and load.',
-    icon: Activity,
-  },
-  {
-    title: 'Private error reports',
-    text: 'Error reports no longer carry request bodies or stack-frame local variables, keeping clinical data out of monitoring tools.',
-    icon: EyeOff,
-  },
+  'Two-factor login (TOTP) for admins',
+  'Tokens revoked on the server at sign-out',
+  'Rate-limited sign-in against password guessing',
+  'Prometheus metrics for health and load',
+  'Error reports that leave out clinical data',
 ]
 
 const accessControls = [
-  {
-    title: 'Hierarchical organisations',
-    text: 'National → state → district → facility hierarchy with role-based access control at every level.',
-    icon: Network,
-  },
-  {
-    title: 'Comprehensive audit trails',
-    text: 'Actions are logged with detailed audit trails for compliance and security review.',
-    icon: ScrollText,
-  },
-  {
-    title: 'Live monitoring',
-    text: 'Dashboards and metrics for system health, user activity and security events.',
-    icon: Activity,
-  },
-]
-
-const sovereignty = [
-  {
-    title: 'Your infrastructure',
-    text: 'Deploy in your VPC, government cloud or hybrid environment.',
-    icon: Cloud,
-  },
-  {
-    title: 'Zero licence fees',
-    text: 'The MIT licence means no ongoing licensing costs or vendor lock-in.',
-    icon: Wallet,
-  },
-  {
-    title: 'Data ownership',
-    text: 'You own all data and code, with full control and sovereignty.',
-    icon: Building2,
-  },
-]
-
-const aiPlugins = [
-  'Filly: an AI scribe that fills the consultation form while you talk',
-  'AI Vision: reads photographed forms and lab reports into fields',
-  'Care Ask and Care Widgets: a cited encounter brief, risks and scores',
-  'AI discharge summary, drafted from the stay and signed by the doctor',
+  'National, state, district and facility hierarchy',
+  'Role-based access at every level',
+  'Detailed audit trails for every action',
+  'Dashboards for system health and security events',
 ]
 
 const aiGuardrails = [
@@ -128,12 +57,14 @@ const aiGuardrails = [
 export default function SecurityCompliance() {
   return (
     <main>
-      <PageHero
-        size="page"
-        align="left"
-        eyebrow="Security & compliance"
-        title="Standards, privacy and control, by design."
-        lead="CARE is built for standards-based interoperability, strong access controls, auditability and sovereign hosting. CARE 3.1 hardens the defaults further."
+      <MediaHero
+        poster="/home/today/registration.webp"
+        label="A registration clerk enters a patient’s details at a hospital desk"
+        position="object-[60%_40%]"
+        eyebrow="Security and compliance"
+        title="Patient data,"
+        accent="kept safe."
+        lead="Standards, access control and audit trails by design, on servers the health system owns."
         actions={
           <>
             <ButtonLink href="/foundation/iso" size="xl">
@@ -141,8 +72,8 @@ export default function SecurityCompliance() {
             </ButtonLink>
             <ButtonLink
               href="/releases/care-matcha"
-              size="xl"
               variant="outline"
+              size="xl"
             >
               What&apos;s new in CARE 3.1
             </ButtonLink>
@@ -151,9 +82,8 @@ export default function SecurityCompliance() {
       />
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <SectionHeader
-            className="lg:col-span-5"
+        <div className="space-y-20 sm:space-y-28">
+          <DemoFeature
             eyebrow={
               <span className="inline-flex items-center gap-2">
                 New in CARE 3.1
@@ -163,9 +93,23 @@ export default function SecurityCompliance() {
               </span>
             }
             title="Hardened sign-in, sessions and monitoring."
-            lead="Five backend changes in CARE 3.1 that close common gaps in hospital deployments."
-          />
-          <RowList className="lg:col-span-7" rows={secureByDefault} />
+            clip="sign-in"
+            clipLabel="The new CARE sign-in and landing page"
+            points={secureByDefault}
+          >
+            Five backend changes that close common gaps in hospital deployments.
+          </DemoFeature>
+          <DemoFeature
+            reverse
+            eyebrow="Access and audit"
+            title="Every change stays on the record."
+            clip="amend"
+            clipLabel="Amending a submitted form response in CARE"
+            points={accessControls}
+          >
+            Role-based access at every level, from the state down to a single
+            ward.
+          </DemoFeature>
         </div>
       </Section>
 
@@ -173,7 +117,6 @@ export default function SecurityCompliance() {
         <SectionHeader
           eyebrow="Standards"
           title="Built on global healthcare standards."
-          lead="CARE 3.0 re-architected the data model around FHIR resources, with terminology from a terminology server you can bring yourself."
         />
         <dl className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-border ring-1 ring-border sm:grid-cols-3 lg:grid-cols-6">
           {standards.map((item) => (
@@ -190,80 +133,28 @@ export default function SecurityCompliance() {
         </dl>
       </Section>
 
+      <PhotoBand
+        src="/home/photos/phc-front-1600.webp"
+        position="object-[50%_60%]"
+        titleId="sovereign-title"
+        eyebrow="Sovereign infrastructure"
+        title="Your servers. Your data. No licence fees."
+        lead="Run CARE in your own data centre, government cloud or VPC. The MIT licence means you own the code and the data, with no lock-in."
+      />
+
       <Section>
-        <SectionHeader
-          eyebrow="Access & safety"
-          title="Organisation hierarchy, role-based access and audit logs."
-        />
-        <FeatureGrid columns={3} className="mt-12">
-          {accessControls.map((item) => (
-            <FeatureCard key={item.title} icon={item.icon} title={item.title}>
-              {item.text}
-            </FeatureCard>
-          ))}
-        </FeatureGrid>
+        <DemoFeature
+          eyebrow="AI with guardrails"
+          title="AI drafts. Clinicians review and sign."
+          clip="filly"
+          clipLabel="Filly, the CARE AI scribe, filling a consultation form for the doctor to review"
+          points={aiGuardrails}
+        >
+          CARE AI ships as plugins that never change the core.
+        </DemoFeature>
       </Section>
 
       <Section tone="muted">
-        <SectionHeader
-          eyebrow="Sovereign infrastructure"
-          title="Deploy in your VPC or government cloud, with complete control."
-          lead="Zero licence fees; you own the code and the data."
-        />
-        <FeatureGrid columns={3} className="mt-12">
-          {sovereignty.map((item) => (
-            <FeatureCard key={item.title} icon={item.icon} title={item.title}>
-              {item.text}
-            </FeatureCard>
-          ))}
-        </FeatureGrid>
-      </Section>
-
-      <Section tone="primary-dark">
-        <SectionHeader
-          eyebrow="AI with guardrails"
-          title="AI tools plug in without altering the core."
-          lead="CARE AI ships as plugins. They draft; clinicians review, correct and sign. Security, maintainability and human review stay intact."
-        />
-        <div className="mt-12 grid gap-4 sm:gap-6 lg:grid-cols-2">
-          {[
-            { title: 'AI plugins', icon: Sparkles, items: aiPlugins },
-            {
-              title: 'Security guardrails',
-              icon: ShieldCheck,
-              items: aiGuardrails,
-            },
-          ].map((card) => (
-            <div
-              key={card.title}
-              className="rounded-xl border border-border bg-card p-6 sm:p-8"
-            >
-              <div className="flex items-center gap-3">
-                <card.icon className="size-5 text-primary" aria-hidden="true" />
-                <h3 className="text-lg/7 font-semibold text-foreground">
-                  {card.title}
-                </h3>
-              </div>
-              <ul role="list" className="mt-6 space-y-3">
-                {card.items.map((item) => (
-                  <li
-                    key={item}
-                    className="flex gap-3 text-sm/6 text-muted-foreground sm:text-base/7"
-                  >
-                    <BadgeCheck
-                      className="mt-1 size-4 shrink-0 text-primary"
-                      aria-hidden="true"
-                    />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section>
         <div className="grid gap-6 rounded-2xl border border-border bg-soft-background p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-8">
             <div className="flex items-center gap-3">
@@ -290,6 +181,18 @@ export default function SecurityCompliance() {
             </ButtonLink>
           </div>
         </div>
+      </Section>
+
+      <Section aria-labelledby="more-title">
+        <SectionHeader
+          eyebrow="Inside the foundation"
+          titleId="more-title"
+          title="More about the foundation"
+        />
+        <FoundationLinks
+          current="/about/security-compliance"
+          className="mt-12"
+        />
       </Section>
 
       <CtaBand
