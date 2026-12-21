@@ -11,7 +11,7 @@ export interface CtaAction {
 }
 
 /**
- * The closing call to action: the page's one solid OHC green panel with a title, a lead and
+ * The closing call to action: a deep-emerald panel with a title, a lead and
  * one or two buttons. Renders its own section and page column.
  *
  *   <CtaBand
@@ -41,9 +41,9 @@ export function CtaBand({
       <Container>
         <div
           data-reveal=""
-          className="dark tone-brand relative isolate overflow-hidden rounded-3xl bg-background px-6 py-16 text-center text-foreground shadow-xl ring-1 shadow-primary-900/20 ring-white/15 sm:px-12 sm:py-24"
+          className="dark tone-ink relative isolate overflow-hidden rounded-3xl bg-background px-6 py-16 text-center text-foreground ring-1 ring-white/10 sm:px-12 sm:py-24"
         >
-          <Backdrop glow="center" surface="brand" />
+          <Backdrop glow="center" />
           {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
           <PageTitle
             as="h2"

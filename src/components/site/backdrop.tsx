@@ -13,11 +13,8 @@ export function Backdrop({
   watermark = true,
   grid = true,
   glow = 'top',
-  surface = 'ink',
   className,
 }: {
-  /** `ink` is near-black to emerald; `brand` is the solid OHC green panel. */
-  surface?: 'ink' | 'brand'
   watermark?: boolean
   grid?: boolean
   /** Where the main glow sits. */
@@ -32,14 +29,7 @@ export function Backdrop({
         className,
       )}
     >
-      <div
-        className={cn(
-          'absolute inset-0',
-          surface === 'brand'
-            ? 'bg-[linear-gradient(155deg,var(--color-primary-600)_0%,var(--color-primary-700)_45%,var(--color-primary-800)_100%)]'
-            : 'bg-[linear-gradient(155deg,var(--color-neutral-950)_0%,var(--color-neutral-950)_38%,var(--color-primary-950)_100%)]',
-        )}
-      />
+      <div className="absolute inset-0 bg-[linear-gradient(155deg,var(--color-neutral-950)_0%,var(--color-neutral-950)_38%,var(--color-primary-950)_100%)]" />
       <div
         className={cn(
           'absolute left-1/2 h-[44rem] w-[80rem] -translate-x-1/2 bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-primary-500)_30%,transparent),transparent)]',
@@ -51,12 +41,7 @@ export function Backdrop({
         <div className="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_oklab,white_5%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,white_5%,transparent)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_70%_55%_at_50%_0%,black,transparent)] bg-[size:56px_56px]" />
       )}
       {watermark && (
-        <div
-          className={cn(
-            'absolute -right-24 -bottom-28 size-[26rem] bg-white [mask:url(/brand/Care-Icon-on-light.svg)_center/contain_no-repeat] sm:size-[36rem]',
-            surface === 'brand' ? 'opacity-[0.06]' : 'opacity-[0.035]',
-          )}
-        />
+        <div className="absolute -right-24 -bottom-28 size-[26rem] bg-white opacity-[0.035] [mask:url(/brand/Care-Icon-on-light.svg)_center/contain_no-repeat] sm:size-[36rem]" />
       )}
     </div>
   )
