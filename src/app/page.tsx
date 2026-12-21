@@ -177,8 +177,8 @@ const places: Place[] = [
   {
     kicker: 'A whole country',
     place: 'Bhutan',
-    title: 'A national home care grid',
-    text: 'Since August 2026, CARE runs Bhutan’s national home care grid, helping nurses follow patients who are cared for at home.',
+    title: 'Piloting a national home care grid',
+    text: 'Since August 2026, Bhutan has been piloting CARE as its national home care grid, helping nurses follow patients who are cared for at home.',
     href: '/blog/care-goes-live-as-bhutans-national-home-care-grid',
     media: {
       kind: 'image',
