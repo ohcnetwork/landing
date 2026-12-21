@@ -12,10 +12,11 @@ import {
 import type { Metadata } from 'next'
 
 import {
+  ButtonLink,
   CtaBand,
   FeatureCard,
   FeatureGrid,
-  PageHero,
+  MediaHero,
   Section,
   SectionHeader,
   StatBand,
@@ -103,15 +104,30 @@ const assets = [
 export default function PressMedia() {
   return (
     <main>
-      <PageHero
-        size="page"
-        align="left"
+      <MediaHero
+        poster="/blog/activities/care-clinic-launch/launch.jpg"
+        label="The CARE Clinic launch on stage at IMA House, Kochi, with CARE on the big screen"
         eyebrow="Press and media"
-        title="Clear language for the foundation and CARE."
-        lead="Use source-aware language when covering OHC Foundation, CARE and open healthcare digital public infrastructure. Check impact numbers against the live metrics before publication."
+        title="Telling the story"
+        accent="of CARE."
+        lead="Boilerplate, numbers, photos and films for covering OHC Foundation and CARE. Check figures against the live metrics before you publish."
+        actions={
+          <>
+            <ButtonLink href="/showcases" size="xl">
+              Talks, films and press
+            </ButtonLink>
+            <ButtonLink
+              href="mailto:support@ohc.network"
+              variant="outline"
+              size="xl"
+            >
+              Press enquiries
+            </ButtonLink>
+          </>
+        }
       />
 
-      <Section spacing="compact" className="pt-0 sm:pt-0">
+      <Section>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <SectionHeader
             className="lg:col-span-4"
@@ -132,8 +148,8 @@ export default function PressMedia() {
               workflows across hospitals, public health programmes, critical
               care, palliative care and care coordination. It is designed around
               open standards, modular architecture and real-world frontline
-              adoption. CARE is live in 16 deployments covering 193 million
-              people.
+              adoption. CARE is used by more than 20,000 health workers in
+              states home to 193 million people.
             </p>
           </blockquote>
         </div>
@@ -149,7 +165,7 @@ export default function PressMedia() {
           className="mt-12 lg:grid-cols-3"
           stats={[
             { value: '193M', label: 'People covered by live deployments' },
-            { value: '16', label: 'Live deployments' },
+            { value: '20,375', label: 'Users' },
             { value: '3,456', label: 'Facilities' },
             { value: '4.7M', label: 'Patient-care records' },
             { value: '1.9M', label: 'Patients' },

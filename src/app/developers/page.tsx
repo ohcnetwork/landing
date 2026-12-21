@@ -29,7 +29,9 @@ import {
   DemoFeature,
   FeatureCard,
   FeatureGrid,
-  PageHero,
+  MediaFrame,
+  MediaHero,
+  PhotoMosaic,
   Section,
   SectionHeader,
   StatBand,
@@ -60,9 +62,9 @@ const communityStats = [
     detail: 'From 35+ contributors',
   },
   {
-    value: '16',
-    label: 'Live deployments',
-    detail: 'Covering 193M people, metrics.ohc.network',
+    value: '20,833',
+    label: 'Health workers use it',
+    detail: 'metrics.ohc.network',
   },
 ]
 
@@ -146,12 +148,17 @@ const learning = [
 
 function Hero() {
   return (
-    <PageHero
+    <MediaHero
+      sources={[
+        { src: '/developers/reel/reel-960.mp4', media: '(max-width: 1024px)' },
+        { src: '/developers/reel/reel.mp4' },
+      ]}
+      poster="/developers/reel/reel.webp"
+      label="Contributors at CARE Dev Days in Ernakulam and Calicut, the CARE engineering team, the CARE stall and the Maintainer of the Year award at IndiaFOSS, clinicians at JNIMS Imphal and a volunteer at a laptop"
       eyebrow="Developers"
-      title="Build open-source healthcare infrastructure."
-      lead="CARE is an open-source, FHIR-aligned EMR built with Django REST Framework and React TypeScript. It runs in 16 live deployments covering 193 million people, and 1,491 contributors have helped build it."
-      size="page"
-      layout="split"
+      title="Write code"
+      accent="that nurses use."
+      lead="CARE is an open-source, FHIR-aligned EMR in Django and React, used by 20,833 health workers and built by 1,491 contributors."
       actions={
         <>
           <ButtonLink href={links.github} size="xl" external>
@@ -164,15 +171,8 @@ function Hero() {
           </ButtonLink>
         </>
       }
-      media={
-        <DemoClip
-          slug="contributors"
-          label="The contributors dashboard at contributors.ohc.network: contributor totals, activity trend and recent pull requests"
-          priority
-        />
-      }
     >
-      <p className="text-sm/6 text-muted-foreground">
+      <p className="mt-6 text-sm/6 text-muted-foreground">
         New here? Read the{' '}
         <TextLink href={links.docs} arrow={false}>
           developer docs
@@ -183,7 +183,7 @@ function Hero() {
         </TextLink>
         .
       </p>
-    </PageHero>
+    </MediaHero>
   )
 }
 
@@ -223,11 +223,11 @@ function TwoPaths() {
 
 function Community() {
   return (
-    <Section tone="primary-dark" aria-labelledby="community-title">
+    <Section tone="ink" aria-labelledby="community-title">
       <SectionHeader
         eyebrow="Open source community"
         title="Built in the open, by 1,491 people."
-        lead="Every commit, pull request and review is public. Follow the community on the contributors dashboard, and see where CARE runs on the metrics site."
+        lead="Every commit, pull request and review is public."
         titleId="community-title"
         actions={
           <>
@@ -245,10 +245,48 @@ function Community() {
           </>
         }
       />
+      <PhotoMosaic
+        className="mt-12"
+        tiles={[
+          {
+            src: '/blog/activities/dev-days-ernakulam-calicut/cover.jpg',
+            alt: 'Contributors at a CARE Dev Day in Kerala',
+            caption: 'CARE Dev Days',
+            meta: 'Ernakulam and Calicut',
+          },
+          {
+            src: '/blog/activities/indiafoss-2026/maintainer-award.jpg',
+            alt: 'Vignesh Hari receives the Maintainer of the Year award',
+            caption: 'Maintainer of the Year',
+            meta: 'IndiaFOSS 2026',
+          },
+          {
+            src: '/blog/activities/indiafoss-2026/care-stall.jpg',
+            alt: 'The CARE team at their stall at IndiaFOSS 2026',
+            caption: 'The CARE stall',
+            meta: 'IndiaFOSS 2026',
+          },
+          {
+            src: '/blog/activities/dev-days-ernakulam-calicut/calicut.jpg',
+            alt: 'Contributors at a CARE Dev Day in Calicut',
+            caption: 'Contributors in Calicut',
+            meta: 'Dev Day',
+            wide: true,
+          },
+        ]}
+      />
       <StatBand className="mt-12" stats={communityStats} />
+      <div className="mt-12">
+        <MediaFrame>
+          <DemoClip
+            slug="contributors"
+            label="The contributors dashboard at contributors.ohc.network: contributor totals, activity trend and recent pull requests"
+          />
+        </MediaFrame>
+      </div>
       <p className="mt-4 text-sm/6 text-muted-foreground">
-        Figures from contributors.ohc.network and metrics.ohc.network, 3
-        December 2026.
+        Figures from contributors.ohc.network and metrics.ohc.network, December
+        2026.
       </p>
     </Section>
   )

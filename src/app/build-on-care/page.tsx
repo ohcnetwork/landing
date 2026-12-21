@@ -25,12 +25,11 @@ import { Walkthrough } from '@/components/developers/walkthrough'
 import {
   ButtonLink,
   CtaBand,
-  DemoClip,
   DemoFeature,
   FeatureCard,
   FeatureGrid,
   MediaFrame,
-  PageHero,
+  MediaHero,
   Section,
   SectionHeader,
 } from '@/components/site'
@@ -67,12 +66,13 @@ export const metadata: Metadata = {
 
 function Hero() {
   return (
-    <PageHero
+    <MediaHero
+      poster="/blog/activities/dev-days-ernakulam-calicut/calicut.jpg"
+      label="Contributors at a CARE Dev Day in Calicut"
       eyebrow="Build on CARE"
-      title="Build your next healthcare application on CARE."
-      lead="Create plugins, integrations and AI-assisted workflows on an open-source healthcare platform. Start with the walkthrough, use the developer tools, and bring your idea to life."
-      size="page"
-      layout="split"
+      title="Build the app"
+      accent="your hospital needs."
+      lead="Plugins, integrations and AI workflows on an open-source health platform, without forking it."
       actions={
         <>
           <ButtonLink href="#start-building" size="xl">
@@ -88,32 +88,28 @@ function Hero() {
           </ButtonLink>
         </>
       }
-      media={
-        <DemoClip
-          slug="build-on-care"
-          label="A tour of the Build on CARE developer hub: extension types, the first-plugin path, the toolkit and reference implementations"
-          priority
-        />
-      }
     >
-      <nav aria-label="On this page" className="flex flex-wrap gap-x-6 gap-y-2">
-        {[
-          ['#walkthrough', 'Watch'],
-          ['#architecture', 'Understand'],
-          ['#start-building', 'Build'],
-          ['#examples', 'Explore'],
-        ].map(([href, label]) => (
-          <a
-            key={href}
-            href={href}
-            className="inline-flex items-center gap-1 rounded-sm text-sm font-semibold text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
-          >
-            {label}
-            <ArrowDown className="size-3.5" aria-hidden="true" />
-          </a>
-        ))}
+      <nav aria-label="On this page" className="mt-10">
+        <ul className="flex flex-wrap gap-2">
+          {[
+            ['#walkthrough', 'Watch'],
+            ['#architecture', 'Understand'],
+            ['#start-building', 'Build'],
+            ['#examples', 'Explore'],
+          ].map(([href, label]) => (
+            <li key={href}>
+              <a
+                href={href}
+                className="inline-flex items-center gap-1 rounded-full bg-background/50 px-4 py-1.5 text-sm/6 font-medium text-foreground ring-1 ring-strong-border backdrop-blur transition-colors hover:bg-background/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+              >
+                {label}
+                <ArrowDown className="size-3.5" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
       </nav>
-    </PageHero>
+    </MediaHero>
   )
 }
 

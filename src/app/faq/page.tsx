@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 import { FaqAccordion, type Faq } from '@/components/company'
-import { CtaBand, PageHero, Section } from '@/components/site'
+import { CtaBand, MediaHero, Section } from '@/components/site'
 import { pageMetadata } from '@/lib/share-metadata'
 
 export const metadata: Metadata = pageMetadata({
@@ -113,20 +113,22 @@ const groups: { id: string; title: string; faqs: Faq[] }[] = [
 export default function FAQ() {
   return (
     <main>
-      <PageHero
-        size="page"
-        align="left"
+      <MediaHero
+        poster="/home/today/specialist-smile.webp"
+        label="A smiling doctor in glasses at a TeleICU hub"
+        className="min-h-[calc(65svh-4rem)]"
         eyebrow="FAQ"
-        title="Frequently asked questions."
-        lead="Common questions about CARE implementation, licensing, customisation, integrations, CARE 3.1 and CARE AI."
+        title="Questions,"
+        accent="answered."
+        lead="Implementation, licensing, customisation, integrations, CARE 3.1 and CARE AI."
       >
-        <nav aria-label="Question groups">
+        <nav aria-label="Question groups" className="mt-10">
           <ul role="list" className="flex flex-wrap gap-2">
             {groups.map((group) => (
               <li key={group.id}>
                 <a
                   href={`#${group.id}`}
-                  className="inline-flex rounded-full border border-border bg-card px-3 py-1 text-sm/6 font-medium text-muted-foreground transition-colors hover:border-primary-300 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+                  className="inline-flex rounded-full bg-background/50 px-4 py-1.5 text-sm/6 font-medium text-foreground ring-1 ring-strong-border backdrop-blur transition-colors hover:bg-background/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
                 >
                   {group.title}
                 </a>
@@ -134,9 +136,9 @@ export default function FAQ() {
             ))}
           </ul>
         </nav>
-      </PageHero>
+      </MediaHero>
 
-      <Section spacing="compact" className="pt-0 sm:pt-0">
+      <Section>
         <div className="space-y-16">
           {groups.map((group) => (
             <section
