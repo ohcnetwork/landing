@@ -160,7 +160,7 @@ export default function Governance() {
               />
             </div>
             <figcaption className="mt-3 text-sm/6 text-muted-foreground">
-              The CARE team at IndiaFOSS, Bengaluru, 2026.
+              A patient on a CARE camera feed, watched from a TeleICU hub.
             </figcaption>
           </figure>
         </div>

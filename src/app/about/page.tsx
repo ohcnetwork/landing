@@ -77,7 +77,7 @@ const serves = [
     src: '/field/gh-icu-beds.webp',
     alt: 'Patients in an intensive care unit, with a monitor at each bed',
     caption: 'Critical care',
-    meta: 'TeleICU hub, Ranchi',
+    meta: 'District ICU, Northeast India',
     wide: true,
   },
   {
@@ -217,7 +217,7 @@ export default function About() {
           <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-7">
             <img
               src="/field/gh-specialist-think.webp"
-              alt="A contributor listens in at a TeleICU hub review"
+              alt="A TeleICU specialist listens in during a review"
               loading="lazy"
               decoding="async"
               className="col-span-2 aspect-[16/9] w-full rounded-2xl object-cover"

@@ -43,7 +43,7 @@ const field = [
     src: '/field/hsc-health-worker.webp',
     alt: 'A health worker checks a woman’s blood pressure at a health sub-centre in Ramgarh',
     caption: 'With health workers',
-    meta: 'Bhutan',
+    meta: 'Ramgarh, Jharkhand',
   },
   {
     src: '/field/jnims-hub-session.webp',
@@ -56,14 +56,14 @@ const field = [
     src: '/field/civil-surgeon-meeting.webp',
     alt: 'The OHC team meets district health officials at the Civil Surgeon’s office in Ramgarh',
     caption: 'With district health officials',
-    meta: 'Tamil Nadu, July 2026',
+    meta: 'Ramgarh, Jharkhand',
     wide: true,
   },
   {
     src: '/field/review-less-clicking.webp',
     alt: 'An OHC engineer presents CARE to doctors at JNIMS, under a slide that reads “Less clicking. More caring.”',
     caption: 'Presenting CARE',
-    meta: 'Kochi',
+    meta: 'JNIMS, Imphal',
     wide: true,
   },
 ]
