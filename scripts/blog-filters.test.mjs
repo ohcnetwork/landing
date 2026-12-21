@@ -7,6 +7,7 @@ import {
   filterBlogPosts,
   parseBlogQuery,
 } from '../src/lib/blog-filters.ts'
+import { getAllPosts } from '../src/lib/blog.ts'
 
 const posts = [
   { publishedAt: '2026-05-01', categories: [{ slug: 'care' }] },
@@ -37,6 +38,20 @@ test('all posts, theme alone, month alone, and their intersection', () => {
     [],
   )
   assert.deepEqual(filterBlogPosts(posts, { category: 'unknown' }), [])
+})
+
+test('table-of-contents heading IDs match the rendered headings', () => {
+  for (const post of getAllPosts()) {
+    const renderedIds = [
+      ...post.content.matchAll(/<h[23]\s+id="([^"]+)"/g),
+    ].map(([, id]) => id)
+
+    assert.deepEqual(
+      post.headings?.map(({ id }) => id) ?? [],
+      renderedIds,
+      post.slug,
+    )
+  }
 })
 
 test('filtering the full set before pagination finds matches after page one', () => {

@@ -41,6 +41,10 @@ function createHeadingIdGenerator() {
     const base =
       value
         .toLowerCase()
+        .replace(/&#(?:x([0-9a-f]+)|(\d+));/gi, (_, hex, decimal) => {
+          const codePoint = Number.parseInt(hex || decimal, hex ? 16 : 10)
+          return codePoint <= 0x10ffff ? String.fromCodePoint(codePoint) : ''
+        })
         .replace(/&[a-z]+;/g, '')
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/^-+|-+$/g, '') || 'section'
