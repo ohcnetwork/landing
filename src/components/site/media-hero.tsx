@@ -14,7 +14,8 @@ export interface HeroSource {
 
 /**
  * The home page's full-bleed hero, for any page: a silent looping reel
- * behind the title, with a pause button. The reel plays only while on
+ * behind the title, with a pause button. Without `sources` it shows the
+ * poster as a still photo. The reel plays only while on
  * screen; with reduced motion it shows the poster and waits for play.
  *
  *   <MediaHero
@@ -29,8 +30,9 @@ export interface HeroSource {
  *   />
  */
 export function MediaHero({
-  sources,
+  sources = [],
   poster,
+  position,
   label,
   eyebrow,
   title,
@@ -41,8 +43,11 @@ export function MediaHero({
   titleId = 'hero-title',
   className,
 }: {
-  sources: HeroSource[]
+  /** The reel. Leave out for a still photo hero. */
+  sources?: HeroSource[]
   poster: string
+  /** Tailwind object-position for the photo or reel, such as `object-[50%_30%]`. */
+  position?: string
   label: string
   eyebrow?: React.ReactNode
   title: React.ReactNode
@@ -85,22 +90,38 @@ export function MediaHero({
         className,
       )}
     >
-      <video
-        ref={ref}
-        muted
-        loop
-        playsInline
-        preload="auto"
-        poster={poster}
-        aria-label={label}
-        className="absolute inset-0 -z-10 h-full w-full object-cover"
-        onPlay={() => setPaused(false)}
-        onPause={() => setPaused(true)}
-      >
-        {sources.map((s) => (
-          <source key={s.src} src={s.src} type="video/mp4" media={s.media} />
-        ))}
-      </video>
+      {sources.length > 0 ? (
+        <video
+          ref={ref}
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster={poster}
+          aria-label={label}
+          className={cn(
+            'absolute inset-0 -z-10 h-full w-full object-cover',
+            position,
+          )}
+          onPlay={() => setPaused(false)}
+          onPause={() => setPaused(true)}
+        >
+          {sources.map((s) => (
+            <source key={s.src} src={s.src} type="video/mp4" media={s.media} />
+          ))}
+        </video>
+      ) : (
+        <img
+          src={poster}
+          alt={label}
+          fetchPriority="high"
+          decoding="async"
+          className={cn(
+            'absolute inset-0 -z-10 h-full w-full object-cover',
+            position,
+          )}
+        />
+      )}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-background/90 via-background/25 to-transparent"
@@ -130,18 +151,20 @@ export function MediaHero({
         ) : null}
         {children}
       </Container>
-      <button
-        type="button"
-        onClick={toggle}
-        className="absolute right-4 bottom-4 z-10 grid size-10 cursor-pointer place-items-center rounded-full bg-background/60 text-foreground ring-1 ring-strong-border backdrop-blur transition-colors hover:bg-background/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 sm:right-6 sm:bottom-6 lg:right-8 lg:bottom-8"
-        aria-label={paused ? 'Play the film' : 'Pause the film'}
-      >
-        {paused ? (
-          <Play size={16} fill="currentColor" aria-hidden="true" />
-        ) : (
-          <Pause size={16} fill="currentColor" aria-hidden="true" />
-        )}
-      </button>
+      {sources.length > 0 ? (
+        <button
+          type="button"
+          onClick={toggle}
+          className="absolute right-4 bottom-4 z-10 grid size-10 cursor-pointer place-items-center rounded-full bg-background/60 text-foreground ring-1 ring-strong-border backdrop-blur transition-colors hover:bg-background/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 sm:right-6 sm:bottom-6 lg:right-8 lg:bottom-8"
+          aria-label={paused ? 'Play the film' : 'Pause the film'}
+        >
+          {paused ? (
+            <Play size={16} fill="currentColor" aria-hidden="true" />
+          ) : (
+            <Pause size={16} fill="currentColor" aria-hidden="true" />
+          )}
+        </button>
+      ) : null}
     </section>
   )
 }
