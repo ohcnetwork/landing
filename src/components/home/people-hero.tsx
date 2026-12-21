@@ -45,7 +45,7 @@ export function PeopleHeroFilm() {
         preload="auto"
         poster="/home/today/today-reel.webp"
         aria-label="People working with CARE today: a jeep on a mountain road, nurses on a hospital ward, a doctor at a TeleICU hub, a blood-pressure check and a lab technician in Ramgarh, Jharkhand, a team reviewing CARE on a laptop, and a family at home"
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full object-cover object-[75%_50%] sm:object-center"
         onPlay={() => setPaused(false)}
         onPause={() => setPaused(true)}
       >

@@ -79,10 +79,38 @@ type Place = {
 
 const places: Place[] = [
   {
-    kicker: 'TeleICU',
-    place: 'Ranchi, Jharkhand',
-    title: 'A specialist at every district ICU bed',
-    text: 'From the hub in Ranchi, intensivists round on patients in district hospitals with live cameras, monitors and the full record in front of them.',
+    kicker: 'District hospitals',
+    place: 'Sadar Hospital, Ramgarh, Jharkhand',
+    title: 'One record from registration to discharge',
+    text: 'Registration, outpatient clinics, diagnostics, admission, nursing and discharge run on the same patient record, so no one has to retell their history.',
+    href: '/solutions/hospital-management',
+    media: {
+      kind: 'clip',
+      src: `${today}/ramgarh-hospital.mp4`,
+      poster: `${today}/ramgarh-hospital.webp`,
+      label:
+        'Sadar Hospital Ramgarh, its registration desk and a medical officer at work',
+    },
+  },
+  {
+    kicker: 'Palliative home care',
+    place: 'Arike, Kerala',
+    title: 'A nurse at the patient’s home',
+    text: 'Palliative care nurses drive out to patients who cannot travel, and update the record from a phone at the bedside.',
+    href: '/solutions/palliative-care',
+    media: {
+      kind: 'clip',
+      src: `${today}/arike-home.mp4`,
+      poster: `${today}/arike-home.webp`,
+      label:
+        'A palliative care nurse leaves for a home visit and cares for a patient in bed',
+    },
+  },
+  {
+    kicker: 'Critical care',
+    place: 'TeleICU hub, Ranchi, Jharkhand',
+    title: 'A specialist for every district ICU',
+    text: 'From the hub, intensivists round on patients in district hospitals with live cameras, monitors and the full record in front of them.',
     href: '/solutions/teleicu',
     media: {
       kind: 'clip',
@@ -92,20 +120,33 @@ const places: Place[] = [
     },
   },
   {
-    kicker: 'Hospitals',
-    place: 'Sadar Hospital, Ramgarh, Jharkhand',
-    title: 'One record from the front desk to the lab',
-    text: 'Registration, consultations, the lab, pharmacy and billing run on the same patient record, on whatever computer the hospital already has.',
+    kicker: 'Primary care',
+    place: 'Health centres, Jharkhand',
+    title: 'Check-ups close to home',
+    text: 'Health centres record consultations, vitals and referrals in the same system as the district hospital they send patients to.',
     href: '/solutions/hospital-management',
     media: {
       kind: 'clip',
-      src: `${today}/ramgarh-lab.mp4`,
-      poster: `${today}/ramgarh-lab.webp`,
-      label: 'A technician collecting a printout from a laboratory analyser',
+      src: `${today}/ramgarh-phc.mp4`,
+      poster: `${today}/ramgarh-phc.webp`,
+      label:
+        'A health worker checks a patient’s blood pressure at a health centre',
     },
   },
   {
-    kicker: 'Home care',
+    kicker: 'Teaching hospitals',
+    place: 'JNIMS, Imphal, Manipur',
+    title: 'Built with the doctors who use it',
+    text: 'The team spends time on the wards and in outpatient clinics with doctors and nurses, and their requests shape the next release.',
+    href: '/ecosystem/clinicians',
+    media: {
+      kind: 'image',
+      src: `${today}/imphal-outpatients.webp`,
+      alt: 'The OHC team and hospital staff talking in an outpatient department',
+    },
+  },
+  {
+    kicker: 'A whole country',
     place: 'Bhutan',
     title: 'A national home care grid',
     text: 'Since August 2026, CARE runs Bhutan’s national home care grid, helping nurses follow patients who are cared for at home.',
@@ -116,17 +157,20 @@ const places: Place[] = [
       alt: 'Health workers in Bhutan gather around a laptop for a demonstration of CARE',
     },
   },
+]
+
+const films = [
   {
-    kicker: 'Teaching hospitals',
-    place: 'JNIMS, Imphal, Manipur',
-    title: 'Built with the doctors who use it',
-    text: 'The team spends time on the wards and in outpatient clinics with the doctors and nurses, and their requests shape the next release.',
-    href: '/solutions/hospital-management',
-    media: {
-      kind: 'image',
-      src: `${today}/imphal-outpatients.webp`,
-      alt: 'The OHC team and hospital staff talking in an outpatient department',
-    },
+    src: `${today}/ramgarh-film.mp4`,
+    poster: `${today}/ramgarh-film.webp`,
+    title: 'A district hospital on CARE: Ramgarh, Jharkhand',
+    duration: '2:00',
+  },
+  {
+    src: `${today}/arike-film.mp4`,
+    poster: `${today}/arike-film.webp`,
+    title: 'A palliative care nurse’s day with CARE, Kerala',
+    duration: '1:30',
   },
 ]
 
@@ -137,37 +181,37 @@ const people: {
   className?: string
 }[] = [
   {
-    src: `${today}/doctor-pointing.webp`,
-    alt: 'A doctor points to patient vitals on the screens of a TeleICU hub',
-    role: 'Intensivist, TeleICU hub',
+    src: `${today}/ward-nurse.webp`,
+    alt: 'A nurse with a tablet talks with a patient and his family on a hospital ward',
+    role: 'Ward nurse, Ramgarh',
     className: 'col-span-2 row-span-2',
   },
   {
+    src: `${today}/registration.webp`,
+    alt: 'Staff at the registration desk of a district hospital',
+    role: 'Registration desk',
+  },
+  {
+    src: `${today}/medical-officer.webp`,
+    alt: 'A medical officer types at her computer during a consultation',
+    role: 'Medical officer, CHC Mandu',
+  },
+  {
+    src: `${today}/home-nurse.webp`,
+    alt: 'A palliative care nurse tends to a patient in bed at home',
+    role: 'Palliative nurse, on a home visit',
+    className: 'col-span-2',
+  },
+  {
     src: `${today}/nurse-bp.webp`,
-    alt: 'A health worker checks a patient’s blood pressure at his bedside',
+    alt: 'A health worker checks a patient’s blood pressure',
     role: 'Bedside care',
-  },
-  {
-    src: `${today}/woman-smiling.webp`,
-    alt: 'A health worker smiles as she talks about her hospital',
-    role: 'Hospital staff',
-  },
-  {
-    src: `${today}/ramgarh-visit.webp`,
-    alt: 'Doctors and the CARE team review a workflow together on a laptop',
-    role: 'Workflow review, Ramgarh',
     className: 'col-span-2',
   },
   {
-    src: `${today}/imphal-team.webp`,
-    alt: 'Three members of the team look at a phone together and smile',
-    role: 'The OHC team, Imphal',
-    className: 'col-span-2',
-  },
-  {
-    src: `${today}/ramgarh-phc.webp`,
-    alt: 'A health worker using a stethoscope and cuff to check blood pressure',
-    role: 'Primary health centre',
+    src: `${today}/doctor-pointing.webp`,
+    alt: 'A doctor points to patient vitals on the screens of a TeleICU hub',
+    role: 'Intensivist, TeleICU hub',
     className: 'col-span-2',
   },
 ]
@@ -205,28 +249,50 @@ const solutions = [
   },
 ]
 
-const next = [
+const next: {
+  media:
+    | { kind: 'clip'; src: string; poster: string; label: string }
+    | { kind: 'demo'; slug: string; label: string }
+  kicker: string
+  title: string
+  text: string
+  href: string
+  linkLabel: string
+}[] = [
   {
-    slug: 'filly',
-    label: 'Filly, the AI scribe, drafting a clinical note from a consultation',
-    kicker: 'CARE AI',
-    title: 'Filly listens, so the doctor can look at the patient',
-    text: 'An AI scribe drafts the note from the consultation. The clinician reviews and signs it, and CARE records it.',
+    media: {
+      kind: 'clip',
+      src: `${today}/ramgarh-ai-scribe.mp4`,
+      poster: `${today}/ramgarh-ai-scribe.webp`,
+      label:
+        'A nurse uses CARE AI Scribe on a tablet, which fills in the clinical fields',
+    },
+    kicker: 'AI Scribe · Ramgarh',
+    title: 'The consultation becomes the note',
+    text: 'At Sadar Hospital, AI Scribe turns what the doctor and patient say into clinical notes. The clinician reviews and accepts each field.',
     href: '/product/care-ai',
     linkLabel: 'Meet CARE AI',
   },
   {
-    slug: 'ai-vision',
-    label: 'CARE AI reading a photographed paper form into structured fields',
-    kicker: 'CARE AI',
-    title: 'Paper forms become structured data',
-    text: 'Photograph a form or a report and CARE AI fills the fields, ready for a human to check.',
+    media: {
+      kind: 'clip',
+      src: `${today}/arike-voice.mp4`,
+      poster: `${today}/arike-voice.webp`,
+      label:
+        'A nurse records a voice note on her phone and CARE fills in the vitals',
+    },
+    kicker: 'Voice notes · Arike, Kerala',
+    title: 'Speak in your own language',
+    text: 'Palliative nurses describe the visit in their own language. CARE AI translates it and fills the record, ready for the nurse to check.',
     href: '/product/care-ai',
     linkLabel: 'How AI works in CARE',
   },
   {
-    slug: 'app-store',
-    label: 'Browsing and installing apps from the CARE App Store',
+    media: {
+      kind: 'demo',
+      slug: 'app-store',
+      label: 'Browsing and installing apps from the CARE App Store',
+    },
     kicker: 'App Store',
     title: 'Every health system can add what it needs',
     text: 'Install apps at runtime, or build your own workspaces, forms and integrations on open APIs.',
@@ -360,20 +426,22 @@ export default function Home() {
             </span>
           </h1>
           <p className="mt-6 max-w-xl text-lg/8 text-pretty text-muted-foreground sm:text-xl/8">
-            Intensivists, nurses, lab technicians and health officers run their
-            day on CARE: open-source health software that their governments own.
-            Live today across 16 deployments covering 193 million people.
+            Registration clerks, ward nurses, palliative nurses on home visits,
+            medical officers and intensivists run their day on CARE: open-source
+            health software that their governments own. Live today across 16
+            deployments covering 193 million people.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href="/product/care-core" size="xl">
               Explore CARE
             </ButtonLink>
-            <ButtonLink href="#story" variant="outline" size="xl">
-              Watch the story
+            <ButtonLink href="#films" variant="outline" size="xl">
+              Watch the films
             </ButtonLink>
           </div>
           <p className="mt-12 text-xs/5 font-medium tracking-wide text-soft-foreground uppercase">
-            Filmed at hospitals running CARE in Northeast India and Jharkhand
+            Filmed where CARE is used: Ramgarh, Jharkhand · home visits in
+            Kerala · Northeast India
           </p>
         </Container>
       </section>
@@ -414,8 +482,8 @@ export default function Home() {
           <SectionHeader
             eyebrow="Where CARE runs today"
             titleId="places-title"
-            title="In ICUs, district hospitals and patients’ homes"
-            lead="Governments run CARE for whole regions, and even whole countries. These are a few of the places, and the people, it serves right now."
+            title="In hospitals, health centres, ICUs and patients’ homes"
+            lead="CARE is one platform for every setting where care happens. Governments run it for whole districts, states and even a whole country. These are a few of the places, and the people, it serves right now."
           />
           <Link
             href="/impact"
@@ -425,7 +493,7 @@ export default function Home() {
             <Arrow />
           </Link>
         </div>
-        <ul className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2">
+        <ul className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
           {places.map((p) => (
             <li key={p.title} data-reveal="">
               <Link
@@ -454,7 +522,7 @@ export default function Home() {
                     · {p.place}
                   </span>
                 </p>
-                <h3 className="mt-1 text-2xl/tight font-semibold tracking-tight text-balance text-foreground group-hover:text-primary">
+                <h3 className="mt-1 text-xl/7 font-semibold tracking-tight text-balance text-foreground group-hover:text-primary">
                   {p.title}
                 </h3>
                 <p className="mt-2 text-base/7 text-pretty text-muted-foreground">
@@ -466,20 +534,25 @@ export default function Home() {
         </ul>
       </Section>
 
-      {/* 4. The story, told by GitHub */}
+      {/* 4. Films from the field */}
       <Section
         tone="muted"
-        id="story"
-        aria-labelledby="story-title"
+        id="films"
+        aria-labelledby="films-title"
         className="scroll-mt-16"
       >
         <SectionHeader
-          eyebrow="The story of Open Healthcare Network"
-          titleId="story-title"
-          title="What a local ICU means to a family"
-          lead="A mountain road can put the nearest specialist hours away. With CARE, a doctor in another city joins rounds and reviews a patient’s vitals with the nurse at the bedside. GitHub went to see it."
+          eyebrow="Films from the field"
+          titleId="films-title"
+          title="See CARE at work"
+          lead="GitHub went to Northeast India to meet the doctors, nurses and families behind CARE. Below it, a district hospital in Jharkhand and a palliative home care team in Kerala show their day on CARE."
         />
         <StoryFilm className="mt-12" />
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:gap-8">
+          {films.map((f) => (
+            <FilmPlayer key={f.src} {...f} />
+          ))}
+        </div>
       </Section>
 
       {/* 5. The people who shape it */}
@@ -585,7 +658,7 @@ export default function Home() {
             eyebrow="What comes next"
             titleId="next-title"
             title="AI drafts. Clinicians decide. CARE records."
-            lead="The next chapter puts AI inside the clinical workflow, on structured and auditable data that governments own, so it gives time back to the people at the bedside instead of replacing their judgement."
+            lead="The next chapter has already started, on hospital wards and on home visits: AI inside the clinical workflow, on structured, auditable data that governments own. It gives time back to the people at the bedside instead of replacing their judgement."
             actions={
               <ButtonLink href="/product/care-ai" size="lg">
                 Explore CARE AI
@@ -606,12 +679,22 @@ export default function Home() {
         </div>
         <ul className="mt-16 grid gap-10 md:grid-cols-3 md:gap-8">
           {next.map((n) => (
-            <li key={n.slug} data-reveal="">
-              <DemoClip
-                slug={n.slug}
-                label={n.label}
-                className="ring-1 ring-border"
-              />
+            <li key={n.title} data-reveal="">
+              {n.media.kind === 'demo' ? (
+                <DemoClip
+                  slug={n.media.slug}
+                  label={n.media.label}
+                  className="ring-1 ring-border"
+                />
+              ) : (
+                <div className="aspect-video overflow-hidden rounded-xl bg-muted ring-1 ring-border">
+                  <AmbientClip
+                    src={n.media.src}
+                    poster={n.media.poster}
+                    label={n.media.label}
+                  />
+                </div>
+              )}
               <p className="mt-5 text-sm/6 font-semibold text-primary">
                 {n.kicker}
               </p>
