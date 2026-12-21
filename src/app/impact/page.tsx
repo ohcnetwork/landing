@@ -170,7 +170,7 @@ function MetricsSource({ className }: { className?: string }) {
       >
         metrics.ohc.network
       </a>
-      , each deployment&apos;s public metrics, <LiveStatsDate />.
+      , each deployment&apos;s public metrics, {headline.date}.
     </Muted>
   )
 }

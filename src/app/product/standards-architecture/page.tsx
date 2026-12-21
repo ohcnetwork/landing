@@ -18,9 +18,11 @@ import type { Metadata } from 'next'
 
 import {
   ButtonLink,
+  careStat,
   CtaBand,
   FeatureCard,
   FeatureGrid,
+  LiveStatsDate,
   PageHero,
   Section,
   SectionHeader,
@@ -425,13 +427,14 @@ export default function StandardsArchitecture() {
           stats={[
             { value: 'MIT', label: 'Open source licence' },
             { value: '1,491', label: 'Contributors over six years' },
-            { value: '16', label: 'Live deployments' },
-            { value: '193M', label: 'People covered' },
+            careStat('deployments', { detail: undefined }),
+            careStat('people', { detail: undefined }),
           ]}
         />
         <Muted className="mt-6">
-          Sources: contributors.ohc.network and metrics.ohc.network, 3 December
-          2026.
+          Sources: contributors.ohc.network (3 December 2026) and
+          metrics.ohc.network (<LiveStatsDate />
+          ).
         </Muted>
       </Section>
 

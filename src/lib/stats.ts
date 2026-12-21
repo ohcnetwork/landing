@@ -29,6 +29,22 @@ export type SettingKey =
   | 'pandemic'
   | 'other'
 
+export type Deployment = {
+  id: string
+  name: string
+  setting: SettingKey
+  tags: string[]
+  went_live: string | null
+  retired: boolean
+  status: string | null
+  last_date: string | null
+  patients: number | null
+  encounters: number | null
+  users: number | null
+  facilities: number | null
+  encounters_by_type: Record<string, number> | null
+}
+
 export type Stats = {
   schema: number
   source: string
@@ -41,6 +57,7 @@ export type Stats = {
   }
   totals: Counts
   by_setting: Partial<Record<SettingKey, Counts & { label: string }>>
+  deployments: Deployment[]
 }
 
 export const stats = snapshot as unknown as Stats
@@ -58,6 +75,21 @@ const empty: Counts = {
 /** Counts for one care setting (zeros if the setting is missing). */
 export function setting(key: SettingKey, from: Stats = stats): Counts {
   return from.by_setting[key] ?? empty
+}
+
+/** One deployment's latest numbers by id (e.g. "kerala"), or undefined. */
+export function deployment(id: string, from: Stats = stats) {
+  return from.deployments?.find((d) => d.id === id)
+}
+
+/** Kerala's palliative care grid, the reference home-care deployment. */
+const kerala = deployment('kerala')
+export const keralaGrid = {
+  patients: fmtPlus(kerala?.patients ?? 0),
+  homeVisits: fmtPlus(
+    kerala?.encounters_by_type?.hh ?? kerala?.encounters ?? 0,
+  ),
+  users: fmtPlus(kerala?.users ?? 0),
 }
 
 /** True when a fetched payload looks like a stats.json we understand. */
