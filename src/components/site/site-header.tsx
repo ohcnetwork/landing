@@ -63,7 +63,8 @@ export function SiteHeader() {
       >
         Skip to content
       </a>
-      <header className="dark tone-ink sticky top-0 z-50 border-b border-border bg-background text-foreground">
+      <header className="dark tone-nav sticky top-0 isolate z-50 overflow-hidden bg-background text-foreground">
+        <NavBackdrop />
         <Container className="flex h-16 items-center gap-6">
           <Link
             href="/"
@@ -132,6 +133,25 @@ export function SiteHeader() {
         pathname={pathname}
       />
     </>
+  )
+}
+
+/**
+ * Deep green with the CARE mark set into it: the CARE icon as a faint repeating
+ * pattern that fades in towards the right, a soft emerald glow and a thin brand-green rule along the
+ * bottom edge.
+ */
+function NavBackdrop() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+    >
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,var(--color-primary-950)_0%,var(--color-primary-950)_45%,color-mix(in_oklab,var(--color-primary-900)_80%,var(--color-primary-950))_100%)]" />
+      <div className="absolute -top-24 right-[8%] h-48 w-[36rem] bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-primary-500)_22%,transparent),transparent)]" />
+      <div className="absolute inset-y-0 right-0 w-2/3 bg-white [mask-image:url(/brand/care-icon-pattern.svg),linear-gradient(90deg,transparent,black_70%)] [mask-composite:intersect] [mask-size:64px_57.5px,100%_100%] [mask-position:0_3px,0_0] [mask-repeat:repeat,no-repeat] opacity-[0.08]" />
+      <div className="absolute inset-x-0 bottom-0 h-px bg-[linear-gradient(90deg,transparent,#58b460_30%,#4fa85f_70%,transparent)] opacity-60" />
+    </div>
   )
 }
 
