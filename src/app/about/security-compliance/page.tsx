@@ -58,8 +58,8 @@ export default function SecurityCompliance() {
   return (
     <main>
       <MediaHero
-        poster="/home/today/registration.webp"
-        label="A registration clerk enters a patient’s details at a hospital desk"
+        poster="/field/ramgarh-registration-queue.webp"
+        label="Patients queue at the registration counter of Sadar Hospital, Ramgarh"
         position="object-[60%_40%]"
         eyebrow="Security and compliance"
         title="Patient data,"

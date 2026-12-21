@@ -27,8 +27,6 @@ export const metadata: Metadata = pageMetadata({
 
 const METRICS_URL = 'https://metrics.ohc.network'
 
-const today = '/home/today'
-
 interface Programme {
   name: string
   media: StoryMedia
@@ -44,10 +42,10 @@ const programmes: Programme[] = [
     name: 'Palliative care',
     media: {
       kind: 'clip',
-      src: `${today}/arike-home.mp4`,
-      poster: `${today}/arike-home.webp`,
+      src: '/impact/clips/home-care.mp4',
+      poster: '/impact/clips/home-care.webp',
       label:
-        'A palliative care nurse leaves for a home visit and cares for a patient in bed',
+        'An Arike palliative care nurse leaves the office and her car arrives at a patient’s home',
     },
     title: 'A statewide grid for care at home.',
     text: 'The Kerala Palliative Care Grid runs on CARE: health centres, NGOs and field nurses following patients beyond the hospital.',
@@ -62,10 +60,10 @@ const programmes: Programme[] = [
     name: 'Hospital management (HMIS)',
     media: {
       kind: 'clip',
-      src: `${today}/ramgarh-hospital.mp4`,
-      poster: `${today}/ramgarh-hospital.webp`,
+      src: '/impact/clips/district-hospital.mp4',
+      poster: '/impact/clips/district-hospital.webp',
       label:
-        'Sadar Hospital Ramgarh, its registration desk and a medical officer at work',
+        'A registration clerk at Sadar Hospital, Ramgarh, enters a patient’s details in CARE while he waits at the window',
     },
     title: 'From registration to discharge, across states.',
     text: 'Live in Kerala, Karnataka, Jharkhand, Assam and Manipur.',
@@ -80,8 +78,8 @@ const programmes: Programme[] = [
     name: 'TeleICU',
     media: {
       kind: 'clip',
-      src: `${today}/teleicu-ranchi.mp4`,
-      poster: `${today}/teleicu-ranchi.webp`,
+      src: '/impact/clips/teleicu.mp4',
+      poster: '/impact/clips/teleicu.webp',
       label: 'A doctor explains how remote rounds work at the TeleICU hub',
     },
     title: 'A specialist for every district ICU.',
@@ -97,8 +95,8 @@ const programmes: Programme[] = [
     name: 'Pandemic response',
     media: {
       kind: 'image',
-      src: '/home/photos/war-room-1600.webp',
-      alt: 'Staff at desks in the district war room in 2020, under a video wall of live CARE dashboards',
+      src: '/home/photos/field-hospital-build-1600.webp',
+      alt: 'Workers set up beds in a large field hospital in Ernakulam, 2020',
     },
     status: 'Retired',
     title: 'Where CARE began, in March 2020.',
@@ -144,7 +142,7 @@ export default function Impact() {
           { src: '/impact/reel/reel.mp4' },
         ]}
         poster="/impact/reel/reel.webp"
-        label="Sadar Hospital Ramgarh, a palliative care nurse on a home visit, the outpatient department at JNIMS Imphal, the TeleICU hub in Ranchi, health workers in Bhutan, a blood pressure check at a health centre, a TeleICU specialist and a family at home"
+        label="District hospitals in Northeast India, the outpatient entrance and haematology lab at Sadar Hospital Ramgarh, an urban primary health centre, the ICU in Ranchi, the outpatient counters at JNIMS Imphal and a nurse at a patient’s bedside"
         eyebrow="Impact"
         title="Live for"
         accent="193 million people."
@@ -275,8 +273,8 @@ export default function Impact() {
             />
             <div className="mt-10 aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
               <img
-                src={`${today}/family-home.webp`}
-                alt="An elderly woman and a young man smile, sitting together at home"
+                src={'/field/gh-consultation.webp'}
+                alt="A doctor and a nurse consult by a sunlit window"
                 loading="lazy"
                 decoding="async"
                 className="block h-full w-full object-cover"

@@ -22,8 +22,6 @@ export const metadata: Metadata = pageMetadata({
   path: '/network',
 })
 
-const today = '/home/today'
-
 const ecosystem = [
   {
     src: '/blog/photos/tamil-nadu-health-minister-nhm-team.jpg',
@@ -33,38 +31,38 @@ const ecosystem = [
     href: '/solutions',
   },
   {
-    src: `${today}/ramgarh-hospital.webp`,
-    alt: 'Sadar Hospital, Ramgarh',
+    src: '/field/ramgarh-emergency.webp',
+    alt: 'The 24x7 emergency entrance at Sadar Hospital, Ramgarh',
     caption: 'Hospitals',
     meta: 'Run their day on it, with no licence fees',
     href: '/solutions/hospital-management',
   },
   {
-    src: '/blog/activities/care-live-in-bhutan/demonstration.jpg',
-    alt: 'Health workers in Bhutan gather around a laptop for a demonstration of CARE',
+    src: '/field/jnims-glass-table.webp',
+    alt: 'Partners and clinicians at a working session in the JNIMS hub room',
     caption: 'Implementation partners',
     meta: 'Localise, train and support',
     href: '/ecosystem/implementation-partners',
   },
   {
-    src: `${today}/bedside-doctor.webp`,
-    alt: 'A doctor listens to a patient’s chest with a stethoscope',
+    src: '/field/gh-doctor-mask.webp',
+    alt: 'A doctor in a mask and glasses at a hospital in Northeast India',
     caption: 'Clinicians',
     meta: 'Shape workflows, forms and AI',
     href: '/ecosystem/clinicians',
     wide: true,
   },
   {
-    src: '/blog/activities/dev-days-ernakulam-calicut/calicut.jpg',
-    alt: 'Contributors at a CARE Dev Day in Calicut',
+    src: '/field/gh-dev-talk.webp',
+    alt: 'Developers talk through a change at the OHC office',
     caption: 'Developers',
     meta: 'Maintain the core and build plugins',
     href: '/developers',
     wide: true,
   },
   {
-    src: '/blog/activities/care-clinic-launch/launch.jpg',
-    alt: 'The CARE Clinic launch on stage at IMA House, Kochi',
+    src: '/field/gh-hills-road.webp',
+    alt: 'A car on a muddy forest road in Northeast India',
     caption: 'Funders',
     meta: 'Sustain the commons',
     href: '/support/how-to-fund',
@@ -75,36 +73,36 @@ const ecosystem = [
 const milestones = [
   {
     period: '2020',
-    image: '/home/photos/war-room-800.webp',
-    alt: 'Staff in the district war room in 2020, under a wall of live CARE dashboards',
+    image: '/home/photos/oxygen-beds-800.webp',
+    alt: 'Rows of beds with oxygen points in a COVID care centre in Ernakulam, 2021',
     title: 'Pandemic response roots',
     text: 'CARE began as open-source infrastructure for health system coordination during the COVID-19 response.',
   },
   {
     period: 'Recognition',
-    image: '/blog/activities/indiafoss-2026/care-stall.jpg',
-    alt: 'The CARE team at their stall at IndiaFOSS 2026',
+    image: '/field/teleicu-care-screen.webp',
+    alt: 'CARE’s inpatient view on a hub screen, beside a live camera feed',
     title: 'Digital Public Good verification',
     text: 'CARE is listed in the Digital Public Goods registry as Care | Open Healthcare Network with MIT license.',
   },
   {
     period: 'Critical care',
-    image: `${today}/teleicu-ranchi.webp`,
-    alt: 'A doctor at the TeleICU hub in Ranchi',
+    image: '/field/teleicu-hub-wide.webp',
+    alt: 'Doctors at the TeleICU hub in Ranchi',
     title: 'Critical care and TeleICU',
     text: 'CARE evolved to support hub-and-spoke critical care workflows and TeleICU integrations.',
   },
   {
     period: 'Beyond the hospital',
-    image: `${today}/arike-home.webp`,
-    alt: 'A palliative care nurse leaves for a home visit',
+    image: '/field/arike-nurse.webp',
+    alt: 'An Arike palliative care nurse listens to a patient’s chest at home',
     title: 'HMIS and palliative care',
     text: 'The platform now supports broader hospital, community, and home-based care workflows.',
   },
   {
     period: 'Today',
-    image: `${today}/engineers.webp`,
-    alt: 'The CARE engineering team standing together outside their office',
+    image: '/field/office-night.webp',
+    alt: 'An engineer at the whiteboard in the CARE office',
     title: 'Foundation stewardship',
     text: 'OHC Foundation is the neutral home for governance, quality, security and documentation.',
   },
@@ -133,8 +131,8 @@ export default function Network() {
   return (
     <main>
       <MediaHero
-        poster="/blog/activities/dev-days-ernakulam-calicut/cover.jpg"
-        label="Contributors and the CARE team at a Dev Day in Kerala"
+        poster="/field/review-audience.webp"
+        label="Doctors and the OHC team at the CARE Review at JNIMS, Imphal"
         eyebrow="The OHC Network"
         title="Built together,"
         accent="in the open."
@@ -244,8 +242,8 @@ export default function Network() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted lg:col-span-6">
             <img
-              src={`${today}/imphal-outpatients.webp`}
-              alt="The OHC team and hospital staff talking in an outpatient department in Imphal"
+              src={'/field/jnims-corridor.webp'}
+              alt="Patients and staff in a corridor at JNIMS, Imphal"
               loading="lazy"
               decoding="async"
               className="block h-full w-full object-cover"

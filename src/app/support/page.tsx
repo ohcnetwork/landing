@@ -22,37 +22,35 @@ export const metadata: Metadata = pageMetadata({
   path: '/support',
 })
 
-const today = '/home/today'
-
 const fundingSupports = [
   {
-    src: `${today}/engineers.webp`,
-    alt: 'The CARE engineering team standing together outside their office',
+    src: '/field/office-care-matcha.webp',
+    alt: 'An engineer at his desk, with CARE Matcha on the screen behind him',
     title: 'CARE Core',
     text: 'The shared platform every deployment runs on.',
     position: 'object-[50%_20%]',
   },
   {
-    src: `${today}/registration.webp`,
-    alt: 'A registration clerk enters a patient’s details at a hospital desk',
+    src: '/field/ramgarh-registration-desk.webp',
+    alt: 'A registration clerk enters a patient’s details while the patient waits at the window',
     title: 'Security and long-term support',
     text: 'Releases, audits and vulnerability response.',
   },
   {
-    src: '/blog/activities/care-live-in-bhutan/demonstration.jpg',
-    alt: 'Health workers in Bhutan gather around a laptop for a demonstration of CARE',
+    src: '/field/review-immunizations.webp',
+    alt: 'An OHC engineer walks doctors through immunisations in CARE at JNIMS',
     title: 'Guides and training',
     text: 'Playbooks that make the next deployment cheaper.',
   },
   {
-    src: `${today}/ramgarh-ai-scribe.webp`,
-    alt: 'A health worker uses a tablet beside a patient',
+    src: '/field/arike-voice-notes.webp',
+    alt: 'A palliative care nurse records a visit by voice with Medispeak in CARE',
     title: 'Assistive AI',
     text: 'AI that drafts and leaves the clinician in charge.',
   },
   {
-    src: '/blog/activities/care-live-in-bhutan/cover.jpg',
-    alt: 'Health workers in Bhutan stand together on a hillside',
+    src: '/blog/activities/care-live-in-bhutan/meeting.jpg',
+    alt: 'Officials and the OHC team meet about CARE around a long table in Bhutan',
     title: 'Reuse beyond India',
     text: 'Patterns other countries can adopt, as Bhutan is piloting now.',
   },
@@ -81,8 +79,8 @@ export default function Support() {
   return (
     <main>
       <MediaHero
-        poster={`${today}/family.webp`}
-        label="Three generations of a family sitting together outside their home"
+        poster={'/field/gh-phek-hospital.webp'}
+        label="District Hospital Phek, in the hills of Nagaland"
         eyebrow="Support the foundation"
         title="Fund the software"
         accent="behind their care."
@@ -162,8 +160,8 @@ export default function Support() {
           </div>
           <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted lg:col-span-6">
             <img
-              src="/blog/activities/care-clinic-launch/launch.jpg"
-              alt="The CARE Clinic launch on stage at IMA House, Kochi"
+              src="/field/gh-district-hospital.webp"
+              alt="District Hospital Chandel, in Manipur"
               loading="lazy"
               decoding="async"
               className="block h-full w-full object-cover"
@@ -173,7 +171,7 @@ export default function Support() {
       </Section>
 
       <PhotoBand
-        src={`${today}/staff-nurse.webp`}
+        src={'/field/gh-nurse-desk.webp'}
         position="object-[70%_30%]"
         titleId="talk-title"
         eyebrow="Start the conversation"

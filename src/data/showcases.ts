@@ -135,8 +135,8 @@ export const talks: Talk[] = [
     external: true,
     media: {
       kind: 'image',
-      src: '/home/today/engineers.webp',
-      alt: 'The CARE engineering team, about twenty people, standing together outside their office',
+      src: '/field/gh-devs-women.webp',
+      alt: 'Three CARE engineers lean in over a laptop, in a still from the GitHub film',
       position: 'object-[50%_20%]',
     },
   },
@@ -154,8 +154,8 @@ export const talks: Talk[] = [
     external: true,
     media: {
       kind: 'image',
-      src: '/home/today/teleicu-ranchi.webp',
-      alt: 'A doctor at the TeleICU hub in Ranchi',
+      src: '/field/gh-monitor-close.webp',
+      alt: 'A bedside monitor showing a patient’s vitals in an ICU',
     },
   },
   {
@@ -170,8 +170,8 @@ export const talks: Talk[] = [
     linkLabel: 'Read the story',
     media: {
       kind: 'image',
-      src: '/home/today/arike-home.webp',
-      alt: 'A palliative care nurse leaves for a home visit',
+      src: '/field/arike-departure.webp',
+      alt: 'An Arike nurse leaves the office for a home visit',
     },
   },
   {
@@ -187,8 +187,8 @@ export const talks: Talk[] = [
     linkLabel: 'Read the story',
     media: {
       kind: 'image',
-      src: '/home/today/jnims-imphal.webp',
-      alt: 'Clinicians at a session on AI in clinical workflows, with CARE on the screen',
+      src: '/field/review-audience-wide.webp',
+      alt: 'Doctors at JNIMS watch a CARE demo of the consultation view',
     },
   },
   {
@@ -218,8 +218,8 @@ export const talks: Talk[] = [
     external: true,
     media: {
       kind: 'image',
-      src: '/home/photos/volunteer-laptop-800.webp',
-      alt: 'A CoronaSafe volunteer at a laptop, 2020',
+      src: '/home/photos/oxygen-road-800.webp',
+      alt: 'An oxygen tanker on the road in Kerala, 2021',
     },
   },
 ]
@@ -250,8 +250,8 @@ export const demos: Video[] = [
     summary: 'The new admission flow, encounter workspaces and forms in 3.1.',
     media: {
       kind: 'image',
-      src: '/home/hero-reel.jpg',
-      alt: 'The CARE 3.1 interface',
+      src: '/field/care-walkthrough.webp',
+      alt: 'An encounter in CARE 3.1 with allergy and drug interaction alerts',
     },
     href: '/releases/care-matcha',
   },
@@ -492,8 +492,8 @@ export const press: PressItem[] = [
       'Why states that own their data on CARE can choose and swap the AI models they use.',
     href: 'https://analyticsindiamag.com/ai-features/forget-propreitary-llms-open-networks-can-unlock-health-ais-upi-moment',
     image: {
-      src: '/home/today/ramgarh-ai-scribe.webp',
-      alt: 'A nurse uses CARE AI Scribe on a tablet',
+      src: '/field/ai-scribe-alt.webp',
+      alt: 'Notes written by CARE’s AI scribe, each tagged with a SNOMED code',
     },
   },
   {
@@ -504,8 +504,8 @@ export const press: PressItem[] = [
       'On OHC’s GitHub Universe keynote and open-source hospital software for millions in India.',
     href: 'https://www.xataka.com.br/informatica/quando-codigo-aberto-salva-vidas-open-source-e-ia-aceleram-gestao-hospitalar-para-milhoes-na-india',
     image: {
-      src: '/home/today/engineers.webp',
-      alt: 'The CARE engineering team',
+      src: '/field/gh-code.webp',
+      alt: 'Code for CARE on a developer’s screen, in a still from the GitHub film',
     },
   },
   {
@@ -515,8 +515,8 @@ export const press: PressItem[] = [
       'How 10BedICU builds CARE Scribe and discharge summaries for 200+ hospitals running CARE.',
     href: 'https://openai.com/index/10bedicu/',
     image: {
-      src: '/home/today/teleicu-ranchi.webp',
-      alt: 'A doctor at a TeleICU hub',
+      src: '/field/icu-ward-2.webp',
+      alt: 'An ICU ward in Ranchi, with nurses at the beds',
     },
   },
   {
@@ -527,8 +527,8 @@ export const press: PressItem[] = [
       'Twelve district hospital ICUs and a hub in Kohima, on the open-source CARE platform.',
     href: 'https://ipr.nagaland.gov.in/rio-launches-10-bed-icu-project-and-tele-icu-hub',
     image: {
-      src: '/home/today/chapter-icu.webp',
-      alt: 'A specialist joins a district ICU team in Northeast India',
+      src: '/field/gh-icu-ward-wide.webp',
+      alt: 'Setting up cameras in a new district hospital ICU',
     },
   },
   {
@@ -540,8 +540,8 @@ export const press: PressItem[] = [
       'Rural ICU teams linked to specialists through CARE, an open-source patient management tool.',
     href: 'https://www.thinkglobalhealth.org/article/10-bed-icu-brings-intensive-care-units-indias-rural-towns-and-villages',
     image: {
-      src: '/home/today/specialist-smile.webp',
-      alt: 'A doctor at a TeleICU hub',
+      src: '/field/gh-specialist-screen.webp',
+      alt: 'A specialist at a TeleICU hub, with an ICU feed behind him',
     },
   },
   {
@@ -579,8 +579,8 @@ export const press: PressItem[] = [
       'CoronaSafe Network, built by about 300 volunteers and student fellows, is named a Digital Public Good.',
     href: 'https://news.careers360.com/aicte-trained-engineering-students-covid-management-software-gets-un-recognition',
     image: {
-      src: '/home/photos/help-desk-800.webp',
-      alt: 'A CoronaSafe help desk, 2020',
+      src: '/home/photos/isolation-ward-800.webp',
+      alt: 'A sign for a corona isolation ward, Ernakulam, 2020',
     },
   },
   {
@@ -603,8 +603,8 @@ export const press: PressItem[] = [
     summary: 'The state looks to take the Ernakulam model statewide.',
     href: 'https://www.onmanorama.com/news/kerala/2020/06/11/ernakulam-model-covid-19-coronasafe-other-districts.html',
     image: {
-      src: '/home/photos/triage-team-800.webp',
-      alt: 'A triage team in PPE, Ernakulam',
+      src: '/home/photos/ward-corridor-800.webp',
+      alt: 'Health workers in PPE wheel a patient down a hospital corridor, Ernakulam',
     },
   },
   {
@@ -721,8 +721,8 @@ export const recognition: {
     href: 'https://www.digitalpublicgoods.net/r/care',
     media: {
       kind: 'image',
-      src: '/home/today/imphal-outpatients.webp',
-      alt: 'The OHC team and hospital staff talking in an outpatient department in Imphal',
+      src: '/field/review-cover-slide.webp',
+      alt: 'An OHC engineer presents CARE AI to doctors at JNIMS, Imphal',
     },
   },
   {
@@ -732,8 +732,8 @@ export const recognition: {
     href: 'https://digitalpublicgoods.net/registry/coronasafe-care.html',
     media: {
       kind: 'image',
-      src: '/home/photos/war-room-800.webp',
-      alt: 'The COVID-19 war room in Ernakulam, 2020',
+      src: '/home/photos/oxygen-tankers-800.webp',
+      alt: 'Liquid oxygen tankers parked by the road in Ernakulam, 2021',
     },
   },
   {

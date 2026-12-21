@@ -138,8 +138,8 @@ export default function FoundationDocumentsPage() {
   return (
     <main>
       <MediaHero
-        poster="/home/today/arike-coordinator.webp"
-        label="A social worker takes a call at her desk and writes down the details"
+        poster="/field/jnims-admin-block.webp"
+        label="The administrative block at JNIMS, Imphal"
         position="object-[30%_40%]"
         eyebrow="Open Healthcare Network Foundation"
         title="Foundation"
@@ -214,7 +214,7 @@ export default function FoundationDocumentsPage() {
       </Section>
 
       <PhotoBand
-        src="/home/today/bedside-doctor.webp"
+        src="/field/ramgarh-sample-tubes.webp"
         position="object-[60%_30%]"
         id="iso"
         titleId="iso-title"

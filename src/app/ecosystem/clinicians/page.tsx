@@ -23,31 +23,29 @@ export const metadata: Metadata = pageMetadata({
   path: '/ecosystem/clinicians',
 })
 
-const today = '/home/today'
-
 const workflowAreas = [
   {
-    src: `${today}/staff-nurse.webp`,
-    alt: 'A nurse in scrubs smiles on a hospital ward, holding a folder',
+    src: '/field/icu-charts.webp',
+    alt: 'A doctor reads a patient’s charts in the ICU in Ranchi',
     title: 'Notes and rounds',
     text: 'Documentation that fits the bedside, OPD and ICU.',
     position: 'object-[50%_30%]',
   },
   {
-    src: `${today}/registration.webp`,
-    alt: 'A registration clerk enters a patient’s details at a hospital desk',
+    src: '/field/jnims-opd-counter.webp',
+    alt: 'A clerk registers outpatients at a counter in JNIMS, Imphal',
     title: 'Forms and terminology',
     text: 'Questionnaires and codes checked against practice.',
   },
   {
-    src: `${today}/arike-coordinator.webp`,
-    alt: 'A social worker takes a call at her desk and writes down the details',
+    src: '/field/teleicu-pointing.webp',
+    alt: 'A doctor points to a patient’s prescriptions in CARE on the hub screen',
     title: 'Care coordination',
     text: 'Referrals, home visits and follow-up.',
   },
   {
-    src: `${today}/ramgarh-ai-scribe.webp`,
-    alt: 'A health worker uses a tablet beside a patient',
+    src: '/field/phc-care-screen.webp',
+    alt: 'CARE open on a computer at a primary health centre desk',
     title: 'AI documentation',
     text: 'AI drafts, flagged for a clinician to review.',
   },
@@ -85,8 +83,8 @@ export default function Clinicians() {
   return (
     <main>
       <MediaHero
-        poster={`${today}/bedside-doctor.webp`}
-        label="A doctor listens to a patient’s chest with a stethoscope"
+        poster={'/field/gh-newborn-nicu.webp'}
+        label="A doctor watches over a newborn in a neonatal ICU"
         position="object-[60%_30%]"
         eyebrow="Clinical community"
         title="Built with the people"
@@ -161,8 +159,8 @@ export default function Clinicians() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted lg:col-span-6">
             <img
-              src={`${today}/jnims-imphal.webp`}
-              alt="Clinicians at a session on AI in clinical workflows, with CARE on the screen"
+              src={'/field/jnims-obgy-meeting.webp'}
+              alt="Obstetrics doctors at JNIMS talk through their workflow with the OHC team"
               loading="lazy"
               decoding="async"
               className="block h-full w-full object-cover"
@@ -218,7 +216,7 @@ export default function Clinicians() {
       </Section>
 
       <PhotoBand
-        src={`${today}/imphal-outpatients.webp`}
+        src={'/field/review-doctors.webp'}
         titleId="involved-title"
         eyebrow="Get involved"
         title="Turn what happens on your ward into the next release."

@@ -28,41 +28,41 @@ const foundationTeam = leadershipData.foundationTeam as Person[]
 
 const field = [
   {
-    src: '/home/today/imphal-outpatients.webp',
-    alt: 'The OHC team and hospital staff talking in an outpatient department',
+    src: '/field/jnims-opd-hall.webp',
+    alt: 'Patients queue at the outpatient registration windows at JNIMS, Imphal',
     caption: 'In the outpatient department',
     meta: 'JNIMS, Imphal',
   },
   {
-    src: '/home/today/ramgarh-visit.webp',
-    alt: 'The OHC team and hospital staff gathered around a laptop in Ramgarh',
+    src: '/field/ramgarh-records-room.webp',
+    alt: 'The OHC team and hospital staff gathered around a computer in Ramgarh',
     caption: 'With hospital staff',
     meta: 'Ramgarh, Jharkhand',
   },
   {
-    src: '/blog/activities/care-live-in-bhutan/demonstration.jpg',
-    alt: 'Health workers in Bhutan gather around a laptop for a demonstration of CARE',
-    caption: 'Training health workers',
+    src: '/field/hsc-health-worker.webp',
+    alt: 'A health worker checks a woman’s blood pressure at a health sub-centre in Ramgarh',
+    caption: 'With health workers',
     meta: 'Bhutan',
   },
   {
-    src: '/home/today/jnims-imphal.webp',
-    alt: 'Clinicians at a session on AI in clinical workflows, with CARE on the screen',
+    src: '/field/jnims-hub-session.webp',
+    alt: 'Clinicians and the OHC team at a working session in the JNIMS hub room, with CARE on the screens',
     caption: 'A workshop for clinicians',
     meta: 'Imphal',
     wide: true,
   },
   {
-    src: '/blog/photos/tamil-nadu-health-minister-nhm-team.jpg',
-    alt: 'The OHC team with Tamil Nadu Health Minister Dr. K G Arunraj and the NHM Tamil Nadu team',
-    caption: 'With Tamil Nadu’s health ministry',
+    src: '/field/civil-surgeon-meeting.webp',
+    alt: 'The OHC team meets district health officials at the Civil Surgeon’s office in Ramgarh',
+    caption: 'With district health officials',
     meta: 'Tamil Nadu, July 2026',
     wide: true,
   },
   {
-    src: '/blog/activities/care-clinic-launch/launch.jpg',
-    alt: 'The CARE Clinic launch on stage at IMA House, with CARE on the big screen',
-    caption: 'Launching CARE Clinic',
+    src: '/field/review-less-clicking.webp',
+    alt: 'An OHC engineer presents CARE to doctors at JNIMS, under a slide that reads “Less clicking. More caring.”',
+    caption: 'Presenting CARE',
     meta: 'Kochi',
     wide: true,
   },
@@ -91,8 +91,8 @@ export default function FoundationTeam() {
   return (
     <main>
       <MediaHero
-        poster="/home/today/engineers.webp"
-        label="The CARE engineering team, about twenty people, standing together and smiling outside their office"
+        poster="/field/office-smiles.webp"
+        label="Two CARE engineers smile at their desks in the office"
         position="object-[50%_25%]"
         eyebrow="Foundation team"
         title="The team"
@@ -148,7 +148,7 @@ export default function FoundationTeam() {
       </Section>
 
       <PhotoBand
-        src="/blog/activities/dev-days-ernakulam-calicut/cover.jpg"
+        src="/field/gh-two-devs.webp"
         titleId="community-title"
         eyebrow="Beyond the team"
         title="A small team, and 1,491 contributors."

@@ -30,8 +30,8 @@ export default function Blog() {
   return (
     <main>
       <MediaHero
-        poster="/home/today/ramgarh-visit.webp"
-        label="The OHC team and hospital staff gathered around a laptop in Ramgarh"
+        poster="/field/ramgarh-paediatric-opd.webp"
+        label="The OHC team outside the children’s OPD at Sadar Hospital, Ramgarh"
         className="min-h-[calc(65svh-4rem)]"
         eyebrow="Blog"
         title="Stories from"

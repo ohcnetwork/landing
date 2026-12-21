@@ -100,8 +100,8 @@ export default function HowToFund() {
   return (
     <main>
       <MediaHero
-        poster="/home/today/arike-coordinator.webp"
-        label="A social worker takes a call at her desk and writes down the details"
+        poster="/field/gh-phc-staff.webp"
+        label="Health workers at a primary health centre"
         position="object-[30%_40%]"
         eyebrow="Open Healthcare Network Foundation"
         title="How to"

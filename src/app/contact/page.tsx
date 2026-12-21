@@ -96,8 +96,8 @@ export default function Contact() {
   return (
     <main>
       <MediaHero
-        poster="/home/today/arike-coordinator.webp"
-        label="A social worker takes a call at her desk and writes down the details"
+        poster="/field/ramgarh-abha-counter.webp"
+        label="People at the ABHA card and token counter at Sadar Hospital, Ramgarh"
         position="object-[30%_40%]"
         eyebrow="Contact"
         title="Talk to"

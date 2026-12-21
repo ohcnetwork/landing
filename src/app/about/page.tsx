@@ -22,8 +22,6 @@ export const metadata: Metadata = pageMetadata({
   path: '/about',
 })
 
-const today = '/home/today'
-
 // Same totals and date as the home page (metrics.ohc.network).
 const stats = [
   {
@@ -50,34 +48,34 @@ const stats = [
 
 const serves = [
   {
-    src: `${today}/staff-nurse.webp`,
-    alt: 'A nurse in scrubs smiles on a hospital ward, holding a folder',
+    src: '/field/ramgarh-opd-entrance.webp',
+    alt: 'The outpatient entrance at Sadar Hospital, Ramgarh',
     caption: 'District hospitals',
     meta: 'Sadar Hospital, Ramgarh',
     position: 'object-[50%_30%]',
   },
   {
-    src: `${today}/arike-home.webp`,
-    alt: 'A palliative care nurse leaves for a home visit',
+    src: '/field/arike-van.webp',
+    alt: 'An Arike Palliative Home Care car parked outside a patient’s home',
     caption: 'Home care',
     meta: 'Arike, Kerala',
   },
   {
-    src: `${today}/ramgarh-phc.webp`,
-    alt: 'A health worker checks a patient’s blood pressure at a health centre',
+    src: '/field/phc-arogya-mandir.webp',
+    alt: 'The team arrives at an Ayushman Arogya Mandir health sub-centre in Ramgarh',
     caption: 'Primary health centres',
     meta: 'Jharkhand',
   },
   {
-    src: `${today}/imphal-outpatients.webp`,
-    alt: 'The OHC team and hospital staff talking in an outpatient department',
+    src: '/field/jnims-campus.webp',
+    alt: 'Patients arriving at JNIMS, a medical college hospital in Imphal',
     caption: 'Medical colleges',
     meta: 'JNIMS, Imphal',
     wide: true,
   },
   {
-    src: `${today}/teleicu-ranchi.webp`,
-    alt: 'A doctor at the TeleICU hub in Ranchi',
+    src: '/field/gh-icu-beds.webp',
+    alt: 'Patients in an intensive care unit, with a monitor at each bed',
     caption: 'Critical care',
     meta: 'TeleICU hub, Ranchi',
     wide: true,
@@ -122,7 +120,7 @@ export default function About() {
           { src: '/foundation/reel/reel.mp4' },
         ]}
         poster="/foundation/reel/reel.webp"
-        label="The CARE engineering team, a palliative care nurse at a patient’s bedside, clinicians at JNIMS Imphal, a blood pressure check at a health centre in Jharkhand, health workers in Bhutan, a doctor at the TeleICU hub in Ranchi, a CARE Dev Day in Kerala and a family at home"
+        label="Doctors at the CARE Review at JNIMS Imphal, the registration counter at Sadar Hospital Ramgarh, health workers at an urban primary health centre, the TeleICU hub in Ranchi, an Arike palliative care car on a home visit, the outpatient hall at JNIMS and a health worker recording a visit on a tablet"
         eyebrow="Open Healthcare Network Foundation"
         title="Health software,"
         accent="held in common."
@@ -145,8 +143,8 @@ export default function About() {
           <figure className="lg:col-span-7">
             <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
               <img
-                src={`${today}/family.webp`}
-                alt="Three generations of a family sitting together outside their home"
+                src={'/field/gh-home-visit.webp'}
+                alt="A patient and her son at home, in the GitHub film on OHC"
                 loading="lazy"
                 decoding="async"
                 className="block h-full w-full object-cover"
@@ -218,22 +216,22 @@ export default function About() {
           </div>
           <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-7">
             <img
-              src="/blog/activities/dev-days-ernakulam-calicut/cover.jpg"
-              alt="Contributors at a CARE Dev Day in Kerala"
+              src="/field/gh-specialist-think.webp"
+              alt="A contributor listens in at a TeleICU hub review"
               loading="lazy"
               decoding="async"
               className="col-span-2 aspect-[16/9] w-full rounded-2xl object-cover"
             />
             <img
-              src="/blog/activities/indiafoss-2026/care-stall.jpg"
-              alt="The CARE team at their stall at IndiaFOSS 2026"
+              src="/field/gh-dev-laptop2.webp"
+              alt="A CARE engineer at work on his laptop"
               loading="lazy"
               decoding="async"
               className="aspect-[4/3] w-full rounded-2xl object-cover"
             />
             <img
-              src="/blog/activities/care-live-in-bhutan/demonstration.jpg"
-              alt="Health workers in Bhutan gather around a laptop for a demonstration of CARE"
+              src="/field/review-group.webp"
+              alt="Doctors from JNIMS and the OHC team together after the CARE Review in Imphal"
               loading="lazy"
               decoding="async"
               className="aspect-[4/3] w-full rounded-2xl object-cover"

@@ -30,41 +30,41 @@ const maintainerRoles = leadershipData.maintainerRoles as string[]
 
 const community = [
   {
-    src: '/blog/activities/dev-days-ernakulam-calicut/cover.jpg',
-    alt: 'Contributors at a CARE Dev Day in Kerala',
-    caption: 'CARE Dev Days',
+    src: '/field/office-huddle.webp',
+    alt: 'Two engineers crowd around a colleague’s screen, laughing',
+    caption: 'Pairing on a fix',
     meta: 'Ernakulam and Calicut',
   },
   {
-    src: '/blog/activities/indiafoss-2026/maintainer-award.jpg',
-    alt: 'Vignesh Hari receives the Maintainer of the Year award',
-    caption: 'Maintainer of the Year',
+    src: '/field/office-whiteboard.webp',
+    alt: 'An engineer thinks through a problem beside a whiteboard full of notes',
+    caption: 'Thinking it through',
     meta: 'IndiaFOSS 2026',
   },
   {
-    src: '/blog/activities/indiafoss-2026/care-stall.jpg',
-    alt: 'The CARE team at their stall at IndiaFOSS 2026',
-    caption: 'The CARE stall',
+    src: '/field/gh-devs-laptop.webp',
+    alt: 'An engineer reviews code on a laptop',
+    caption: 'Code review',
     meta: 'IndiaFOSS 2026, Bengaluru',
   },
   {
-    src: '/blog/activities/dev-days-ernakulam-calicut/calicut.jpg',
-    alt: 'Contributors at a CARE Dev Day in Calicut',
-    caption: 'Contributors in Calicut',
+    src: '/field/gh-contributor-ride.webp',
+    alt: 'Contributors arrive at the office, one on foot and two on motorbikes',
+    caption: 'Contributors',
     meta: 'Dev Day',
     wide: true,
   },
   {
-    src: '/home/today/imphal-outpatients.webp',
-    alt: 'The OHC team and hospital staff talking in an outpatient department in Imphal',
+    src: '/field/jnims-opd-walk.webp',
+    alt: 'The OHC team walks through the outpatient department at JNIMS with hospital staff',
     caption: 'On the wards',
     meta: 'JNIMS, Imphal',
     wide: true,
   },
   {
-    src: '/blog/activities/care-live-in-bhutan/demonstration.jpg',
-    alt: 'Health workers in Bhutan gather around a laptop for a demonstration of CARE',
-    caption: 'Training in Bhutan',
+    src: '/field/jnims-hdu.webp',
+    alt: 'The High-Dependency Unit of the obstetrics department at JNIMS, Imphal',
+    caption: 'With the OBGY department',
     meta: '2026',
     wide: true,
   },
@@ -74,8 +74,8 @@ export default function Team() {
   return (
     <main>
       <MediaHero
-        poster="/blog/activities/care-clinic-launch/launch.jpg"
-        label="Guests on stage at the CARE Clinic launch at IMA House, Kochi, with CARE on the big screen"
+        poster="/field/jnims-team-outside.webp"
+        label="The OHC team with clinicians outside the JNIMS administrative block in Imphal"
         eyebrow="Board and advisors"
         title="The people accountable"
         accent="for the commons."
