@@ -1,5 +1,6 @@
 import { Eyebrow, Lead, PageTitle } from '@/components/ui/typography'
 import { cn } from '@/lib/utils'
+import type { ReactNode } from 'react'
 import { Backdrop } from './backdrop'
 import { ButtonLink } from './button-link'
 import { Container } from './container'
@@ -8,11 +9,12 @@ export interface CtaAction {
   href: string
   label: string
   external?: boolean
+  icon?: ReactNode
 }
 
 /**
  * The closing call to action: a deep-emerald panel with a title, a lead and
- * one or two buttons. Renders its own section and page column.
+ * up to three buttons. Renders its own section and page column.
  *
  *   <CtaBand
  *     title="Bring CARE to your health system"
@@ -27,6 +29,7 @@ export function CtaBand({
   lead,
   primary,
   secondary,
+  tertiary,
   className,
 }: {
   eyebrow?: React.ReactNode
@@ -34,6 +37,7 @@ export function CtaBand({
   lead?: React.ReactNode
   primary: CtaAction
   secondary?: CtaAction
+  tertiary?: CtaAction
   className?: string
 }) {
   return (
@@ -62,6 +66,7 @@ export function CtaBand({
               size="xl"
             >
               {primary.label}
+              {primary.icon}
             </ButtonLink>
             {secondary && (
               <ButtonLink
@@ -71,6 +76,18 @@ export function CtaBand({
                 size="xl"
               >
                 {secondary.label}
+                {secondary.icon}
+              </ButtonLink>
+            )}
+            {tertiary && (
+              <ButtonLink
+                href={tertiary.href}
+                external={tertiary.external}
+                variant="outline"
+                size="xl"
+              >
+                {tertiary.label}
+                {tertiary.icon}
               </ButtonLink>
             )}
           </div>
