@@ -159,6 +159,30 @@ const places: Place[] = [
   },
 ]
 
+const fieldVoices = [
+  {
+    quote:
+      'After reaching the registration counter, the registration was completed through the scanner in just 30 seconds.',
+    name: 'A patient',
+    role: 'Sadar Hospital, Ramgarh',
+    photo: `${today}/voice-patient.webp`,
+  },
+  {
+    quote:
+      'Before this, if a patient came to us after three or four months, retrieving their medical records from that period was very challenging.',
+    name: 'Shagufta Yasmin',
+    role: 'Community Health Officer, Ayushman Arogya Mandir, Banjee',
+    photo: `${today}/voice-shagufta.webp`,
+  },
+  {
+    quote:
+      'Since everything can be viewed on a single digital platform, we can avoid repeating the same tests. This saves time for the patient and reduces our workload as well.',
+    name: 'Dr. Kriti Sinha',
+    role: 'ENT Specialist, Sadar Hospital, Ramgarh',
+    photo: `${today}/voice-kriti.webp`,
+  },
+]
+
 const films = [
   {
     src: `${today}/ramgarh-film.mp4`,
@@ -203,9 +227,9 @@ const people: {
     className: 'col-span-2',
   },
   {
-    src: `${today}/nurse-bp.webp`,
-    alt: 'A health worker checks a patient’s blood pressure',
-    role: 'Bedside care',
+    src: `${today}/staff-nurse.webp`,
+    alt: 'A nurse in scrubs smiles on a hospital ward, holding a folder',
+    role: 'Nurse, Ramgarh',
     className: 'col-span-2',
   },
   {
@@ -440,8 +464,8 @@ export default function Home() {
             </ButtonLink>
           </div>
           <p className="mt-12 text-xs/5 font-medium tracking-wide text-soft-foreground uppercase">
-            Filmed where CARE is used: Ramgarh, Jharkhand · home visits in
-            Kerala · Northeast India
+            From Kerala’s COVID-19 war room in 2021 to hospitals, homes and ICUs
+            today
           </p>
         </Container>
       </section>
@@ -493,9 +517,13 @@ export default function Home() {
             <Arrow />
           </Link>
         </div>
-        <ul className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="-mx-4 mt-12 flex snap-x snap-mandatory scroll-px-4 gap-5 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:grid md:grid-cols-2 md:gap-x-8 md:gap-y-14 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
           {places.map((p) => (
-            <li key={p.title} data-reveal="">
+            <li
+              key={p.title}
+              data-reveal=""
+              className="w-[82%] shrink-0 snap-start md:w-auto"
+            >
               <Link
                 href={p.href}
                 className="group block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-500"
@@ -532,6 +560,46 @@ export default function Home() {
             </li>
           ))}
         </ul>
+      </Section>
+
+      {/* 3b. In their own words */}
+      <Section tone="ink" aria-labelledby="field-voices-title">
+        <SectionHeader
+          eyebrow="In their own words"
+          titleId="field-voices-title"
+          title="What changed at Sadar Hospital, Ramgarh"
+          lead="A patient, a community health officer and a specialist on what CARE changed in their day."
+        />
+        <ul className="mt-12 grid gap-6 md:grid-cols-3 lg:gap-8">
+          {fieldVoices.map((v) => (
+            <li key={v.name} data-reveal="">
+              <figure className="flex h-full flex-col rounded-2xl bg-card/5 p-6 ring-1 ring-border sm:p-8">
+                <blockquote className="flex-1 text-lg/8 text-pretty text-foreground">
+                  <p>“{v.quote}”</p>
+                </blockquote>
+                <figcaption className="mt-8 flex items-center gap-4">
+                  <Img
+                    src={v.photo}
+                    alt=""
+                    className="size-14 shrink-0 rounded-full ring-2 ring-primary/40"
+                  />
+                  <span>
+                    <span className="block text-base/6 font-semibold text-foreground">
+                      {v.name}
+                    </span>
+                    <span className="block text-sm/5 text-muted-foreground">
+                      {v.role}
+                    </span>
+                  </span>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-8 text-sm/6 text-muted-foreground">
+          From the film about CARE at Ramgarh, below. Quotes follow its English
+          subtitles.
+        </p>
       </Section>
 
       {/* 4. Films from the field */}
