@@ -38,6 +38,11 @@ function invalid(s) {
   if (!s.by_setting || typeof s.by_setting !== 'object') return 'no by_setting'
   for (const [key, c] of Object.entries(s.by_setting))
     if (!isCounts(c)) return `by_setting.${key} incomplete`
+  if (!Array.isArray(s.deployments)) return 'no deployments list'
+  // The palliative care pages quote Kerala's own row.
+  const kerala = s.deployments.find((d) => d?.id === 'kerala')
+  if (!kerala || !(kerala.patients > 0) || !(kerala.users > 0))
+    return 'no usable kerala deployment'
   return null
 }
 
