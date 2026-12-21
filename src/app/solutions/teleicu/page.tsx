@@ -19,15 +19,15 @@ import type { Metadata } from 'next'
 import {
   ButtonLink,
   CtaBand,
-  DemoClip,
   DemoFeature,
   FeatureCard,
   FeatureGrid,
-  PageHero,
+  FieldHero,
   Section,
   SectionHeader,
   StatBand,
 } from '@/components/site'
+import { field } from '@/lib/field-media'
 import { siteOpenGraph, siteTwitter } from '@/lib/share-metadata'
 import {
   ChipList,
@@ -255,33 +255,29 @@ export default function TeleICU() {
         })}
       />
 
-      <PageHero
-        eyebrow="CARE TeleICU"
-        title="Critical care, anywhere"
-        lead="CARE TeleICU is the open critical-care layer behind 10BedICU: 10-bed ICU units in government hospitals, specialist hubs reviewing every bed through a live bedside camera, and one record for rounds, orders and escalation."
-        actions={
-          <>
-            <ButtonLink href="/contact" size="xl">
-              Plan a TeleICU deployment
-            </ButtonLink>
-            <ButtonLink
-              href="https://10bedicu.org/"
-              variant="outline"
-              size="xl"
-              external
-            >
-              Visit 10BedICU
-            </ButtonLink>
-          </>
-        }
-        media={
-          <DemoClip
-            slug="ws-teleicu"
-            label="The CARE TeleICU workspace: a live bedside camera with the monitor one click away, vitals and alerts down both sides"
-            priority
-          />
-        }
-      />
+      <FieldHero scenes={[field.teleicu, field.imphal]}>
+        <SectionHeader
+          size="page"
+          eyebrow="CARE TeleICU"
+          title="Specialist support for local ICUs"
+          lead="With CARE, specialists can join rounds in a district hospital from a TeleICU hub. The 10BedICU teams review bedside video, vital signs and the patient’s record together."
+          actions={
+            <>
+              <ButtonLink href="/contact" size="xl">
+                Plan a TeleICU deployment
+              </ButtonLink>
+              <ButtonLink
+                href="https://10bedicu.org/"
+                variant="outline"
+                size="xl"
+                external
+              >
+                Visit 10BedICU
+              </ButtonLink>
+            </>
+          }
+        />
+      </FieldHero>
 
       <Section spacing="compact" aria-label="10BedICU programme figures">
         <StatBand

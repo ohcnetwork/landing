@@ -2,50 +2,43 @@ import dayjs from 'dayjs'
 import {
   ArrowRight,
   Baby,
-  BadgeCheck,
-  Blocks,
   Boxes,
-  BrainCircuit,
   Building2,
-  ClipboardList,
   Code2,
-  FileText,
   FlaskConical,
   HeartPulse,
   Hospital,
   Landmark,
-  Layers3,
   Monitor,
   Network,
   PawPrint,
+  Play,
   Scale,
   Server,
   Siren,
   Stethoscope,
   Wallet,
-  Workflow,
 } from 'lucide-react'
 import type { Metadata } from 'next'
 
+import { FieldVisit } from '@/components/home/field-visit'
+import { FilmButton } from '@/components/home/film-button'
+import { FoundationStory } from '@/components/home/foundation-story'
 import { HeroReel } from '@/components/home/hero-reel'
+import { Introduction } from '@/components/home/introduction'
 import { SupporterLogos } from '@/components/home/supporter-logos'
 import { Testimonials } from '@/components/home/testimonials'
 import { Link } from '@/components/link'
 import {
   ButtonLink,
-  CtaBand,
   FeatureCard,
   FeatureGrid,
-  MediaFrame,
-  PageHero,
   Section,
   SectionHeader,
-  StatBand,
 } from '@/components/site'
-import { Badge } from '@/components/ui/badge'
-import { Muted } from '@/components/ui/typography'
-import { YouTubeVideo } from '@/components/youtube-video'
+import { FieldGallery } from '@/components/site/field-gallery'
 import { getFeaturedPosts } from '@/lib/blog'
+import { field } from '@/lib/field-media'
 import {
   siteOpenGraph,
   siteShareImage,
@@ -55,7 +48,7 @@ import {
 export const metadata: Metadata = {
   title: 'Open Healthcare Network Foundation - Open Health Infrastructure',
   description:
-    'Open Healthcare Network Foundation stewards CARE, an MIT-licensed Digital Public Good: a self-hostable, FHIR-aligned EMR and hospital platform live across 16 deployments covering 193 million people.',
+    'Clinicians, developers and public health teams build CARE together. See how Open Healthcare Network Foundation supports open-source software for hospitals, clinics and home care.',
   keywords:
     'Open Healthcare Network Foundation, CARE, CARE 3.1, Digital Public Goods, open source health infrastructure, healthcare DPI, EMR, HMIS, FHIR R5, MIT license, ABDM, TeleICU',
   alternates: { canonical: '/' },
@@ -64,113 +57,115 @@ export const metadata: Metadata = {
     url: '/',
     title: 'Open Healthcare Network Foundation - Open Health Infrastructure',
     description:
-      'The neutral foundation stewarding CARE, open digital public infrastructure for healthcare. CARE 3.1 Matcha is out now.',
+      'Meet the clinicians and developers behind CARE, the open-source platform that connects hospitals, clinics and home care teams.',
     images: [siteShareImage],
   },
   twitter: {
     ...siteTwitter,
     title: 'Open Healthcare Network Foundation - Open Health Infrastructure',
     description:
-      'CARE is the flagship open-source Digital Public Good stewarded by OHC Foundation. CARE 3.1 Matcha is out now.',
+      'Watch the story of Open Healthcare Network and meet the people building CARE for public health systems.',
     images: ['/og/ohc-landing-cover.png'],
   },
 }
 
-const release = '/releases/care-matcha'
-
-const trust = [
-  'Verified Digital Public Good',
-  'MIT licensed',
-  'FHIR-aligned',
-  'Self-hostable',
-]
-
-const stats = [
-  { value: '193M', label: 'People covered by live deployments' },
-  { value: '16', label: 'Live deployments' },
-  { value: '3,456', label: 'Facilities running CARE' },
-  { value: '4.7M', label: 'Patient-care records' },
-]
-
-const solutions = [
+const solutionGroups = [
   {
-    href: '/solutions/hospital-management',
-    title: 'Hospital Management',
-    text: 'Registration to discharge in one record: admissions, beds, orders, pharmacy and billing.',
-    icon: Hospital,
+    title: 'Hospitals & critical care',
+    scene: field.teleicu,
+    solutions: [
+      {
+        href: '/solutions/hospital-management',
+        title: 'Hospital Management',
+        text: 'Admissions, beds, orders, pharmacy and billing.',
+        icon: Hospital,
+      },
+      {
+        href: '/solutions/emergency-critical-care',
+        title: 'Emergency & Critical Care',
+        text: 'Bedside tools for triage and resuscitation.',
+        icon: Siren,
+      },
+      {
+        href: '/solutions/teleicu',
+        title: 'TeleICU',
+        text: 'Remote rounds with live bedside cameras.',
+        icon: Monitor,
+      },
+    ],
   },
   {
-    href: '/solutions/emergency-critical-care',
-    title: 'Emergency & Critical Care',
-    text: 'Triage, resuscitation and ICU workflows on workspaces built for the bedside.',
-    icon: Siren,
+    title: 'Community care',
+    scene: field.clinic,
+    solutions: [
+      {
+        href: '/solutions/mother-child-health',
+        title: 'Mother & Child Health',
+        text: 'Antenatal visits, growth charts and vaccinations.',
+        icon: Baby,
+      },
+      {
+        href: '/solutions/palliative-care',
+        title: 'Palliative Care',
+        text: 'Home visits, care plans and follow-up.',
+        icon: HeartPulse,
+      },
+      {
+        href: '/solutions/care-clinics',
+        title: 'CARE Clinics',
+        text: 'Free clinic software for Mac and Windows.',
+        icon: Building2,
+      },
+    ],
   },
   {
-    href: '/solutions/teleicu',
-    title: 'TeleICU',
-    text: 'Hub-and-spoke critical care with remote rounds, live bedside cameras and monitors.',
-    icon: Monitor,
-  },
-  {
-    href: '/solutions/mother-child-health',
-    title: 'Mother & Child Health',
-    text: 'Antenatal care, growth charts, milestones and immunization schedules from policy.',
-    icon: Baby,
-  },
-  {
-    href: '/solutions/palliative-care',
-    title: 'Palliative Care',
-    text: 'Home-based care across the community, with longitudinal records and follow-up.',
-    icon: HeartPulse,
-  },
-  {
-    href: '/solutions/specialty-clinics',
-    title: 'Specialty Clinics',
-    text: 'Dental, vision and specialty workspaces, with charts that plug into any form.',
-    icon: Stethoscope,
-  },
-  {
-    href: '/solutions/care-clinics',
-    title: 'CARE Clinics',
-    text: 'Free, open-source clinic software that runs on your own computer, on Mac and Windows.',
-    icon: Building2,
-  },
-  {
-    href: '/solutions/diagnostics-pharmacy',
-    title: 'Diagnostics & Pharmacy',
-    text: 'Batch specimen collection, multiple reports per order and FEFO dispensing.',
-    icon: FlaskConical,
-  },
-  {
-    href: '/solutions/care-janwar',
-    title: 'Care Janwar',
-    text: 'Veterinary and animal health on the same open core, for facilities and field programs.',
-    icon: PawPrint,
+    title: 'Specialist services',
+    scene: field.lab,
+    solutions: [
+      {
+        href: '/solutions/specialty-clinics',
+        title: 'Specialty Clinics',
+        text: 'Clinical charts for dental and eye care.',
+        icon: Stethoscope,
+      },
+      {
+        href: '/solutions/diagnostics-pharmacy',
+        title: 'Diagnostics & Pharmacy',
+        text: 'Specimen tracking, reports and dispensing.',
+        icon: FlaskConical,
+      },
+      {
+        href: '/solutions/care-janwar',
+        title: 'Care Janwar',
+        text: 'Veterinary care in clinics and in the field.',
+        icon: PawPrint,
+      },
+    ],
   },
 ]
 
 const openness = [
   {
     title: 'FHIR-aligned by design',
-    text: 'Re-architected on FHIR in CARE 3.0, with SNOMED CT, LOINC, UCUM and ICD-10 bindings and ABDM support.',
+    text: 'Connect clinical records across systems using shared data formats and terminologies.',
     icon: Network,
     href: '/product/standards-architecture',
   },
   {
     title: 'Self-host anywhere',
-    text: 'Run CARE on your own servers, in your own country, under your own policies. Your data stays yours.',
+    text: 'Keep patient data on your own servers and decide who can access it.',
     icon: Server,
     href: '/developers',
   },
   {
-    title: 'MIT licensed, verified DPG',
-    text: 'Free to use, adapt and redistribute. Listed in the Digital Public Goods registry. No licence fees, no lock-in.',
+    title: 'Verified Digital Public Good',
+    text: 'The MIT licence lets you use, adapt and share CARE without licence fees.',
     icon: Scale,
     href: '/foundation/governance',
   },
   {
     title: 'Extend with plugins',
-    text: 'Install apps at runtime from the App Store, or build your own questionnaire types, workspaces and integrations.',
+    text: 'Install apps from the App Store or build your own forms, workspaces and integrations.',
     icon: Boxes,
     href: '/apps',
   },
@@ -178,101 +173,37 @@ const openness = [
 
 const standards = ['FHIR R5', 'SNOMED CT', 'LOINC', 'UCUM', 'ICD-10', 'ABDM']
 
-const foundationLayer = [
-  {
-    title: 'Core platform',
-    text: 'Stable primitives, APIs, forms, access control, audit trails, reports and extensibility.',
+const postPhotos: Record<string, { src: string; alt: string }> = {
+  'why-open-healthcare-needs-a-foundation': {
+    src: '/blog/activities/care-live-in-bhutan/meeting.jpg',
+    alt: 'The team meeting in Bhutan to discuss the national home care grid',
   },
-  {
-    title: 'Standards',
-    text: 'FHIR-aligned modelling, terminology bindings, ABDM patterns and implementation guides.',
+  'ai-ready-not-ai-hyped': {
+    src: field.imphal.image,
+    alt: field.imphal.alt,
   },
-  {
-    title: 'Quality and security',
-    text: 'Release discipline, vulnerability handling, testing expectations and documentation quality.',
+  'prescription-billing-access-improvements-care': {
+    src: '/field/pharmacy.webp',
+    alt: 'Staff unpacking medical supplies in Ernakulam in 2021',
   },
-  {
-    title: 'Ecosystem',
-    text: 'Developer community, clinical review, implementation partners and public-good funding paths.',
-  },
-  {
-    title: 'AI readiness',
-    text: 'Assistive, human-reviewed documentation and summarisation on structured clinical data.',
-  },
-]
-
-const coreModules = [
-  {
-    title: 'Longitudinal patient records',
-    text: 'One record per patient across facilities, encounters and years of care.',
-    icon: FileText,
-  },
-  {
-    title: 'Every kind of encounter',
-    text: 'Outpatient, inpatient, emergency, observation and home visits.',
-    icon: Stethoscope,
-  },
-  {
-    title: 'Forms, notes and orders',
-    text: 'Configurable clinical forms, notes, orders and prescriptions.',
-    icon: ClipboardList,
-  },
-  {
-    title: 'Labs, pharmacy and billing',
-    text: 'Diagnostics, pharmacy, inventory, radiology and billing on the same record.',
-    icon: FlaskConical,
-  },
-  {
-    title: 'Care coordination',
-    text: 'Tasks, referrals, care plans, bed management and dashboards.',
-    icon: Workflow,
-  },
-  {
-    title: 'Open APIs and apps',
-    text: 'ABDM, TeleICU, AI documentation and plugins, all on open APIs.',
-    icon: Blocks,
-  },
-]
-
-const compounding = [
-  {
-    title: 'Software leverage',
-    text: 'Each reusable module, form and integration reduces the cost of the next public health deployment.',
-    icon: Layers3,
-  },
-  {
-    title: 'Open distribution',
-    text: 'Governments, hospitals, implementers, clinicians and developers can adopt without vendor permission.',
-    icon: Network,
-  },
-  {
-    title: 'Data foundation for AI',
-    text: 'Assistive AI becomes safer when it sits on structured, interoperable, auditable health data.',
-    icon: BrainCircuit,
-  },
-  {
-    title: 'Governance moat',
-    text: 'The foundation turns open source into infrastructure institutions can trust for long-term operations.',
-    icon: Landmark,
-  },
-]
+}
 
 const audiences = [
   {
     title: 'Governments',
-    text: 'Own, adapt and scale health infrastructure locally.',
+    text: 'Run CARE across a public health system.',
     href: '/contact',
     icon: Landmark,
   },
   {
     title: 'Funders',
-    text: 'Back the shared core, not one-off software delivery.',
+    text: 'Fund work that benefits every deployment.',
     href: '/support',
     icon: Wallet,
   },
   {
     title: 'Hospitals',
-    text: 'Deploy practical HMIS and EMR workflows without licence lock-in.',
+    text: 'Manage clinical and administrative work in one place.',
     href: '/solutions/hospital-management',
     icon: Hospital,
   },
@@ -284,216 +215,197 @@ const audiences = [
   },
   {
     title: 'Developers',
-    text: 'Build open-source healthcare infrastructure used in the field.',
+    text: 'Contribute code or build an integration.',
     href: '/developers',
     icon: Code2,
   },
   {
     title: 'Clinicians',
-    text: 'Shape workflows, forms, safety and AI documentation behaviour.',
+    text: 'Review forms, workflows and AI-assisted notes.',
     href: '/ecosystem/clinicians',
     icon: Stethoscope,
   },
 ]
 
-function ReleaseChip() {
-  return (
-    <Link
-      href={release}
-      className="group inline-flex max-w-full items-center gap-2 rounded-full border border-primary-200 bg-card py-1 pr-3 pl-1 text-sm/6 font-medium text-foreground shadow-xs transition-colors hover:border-primary-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
-    >
-      <Badge solid size="sm">
-        New
-      </Badge>
-      <span className="truncate">CARE 3.1 Matcha is here</span>
-      <ArrowRight
-        className="size-4 shrink-0 text-primary transition-transform group-hover:translate-x-0.5"
-        aria-hidden="true"
-      />
-    </Link>
-  )
-}
+const linkClass =
+  'group inline-flex items-center gap-2 rounded-sm font-semibold text-primary hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500'
 
 export default function Home() {
   const posts = getFeaturedPosts(3)
   return (
-    <main>
-      {/* 1. Hero */}
-      <PageHero
-        eyebrow={<ReleaseChip />}
-        title="Open digital public infrastructure for healthcare"
-        lead="Open Healthcare Network Foundation stewards CARE, the open-source EMR and hospital platform that governments, hospitals and clinics run themselves, from the front desk to the ICU."
-        actions={
-          <>
-            <ButtonLink href="/product/care-core" size="xl">
-              Explore CARE
-            </ButtonLink>
-            <ButtonLink href="/contact" variant="outline" size="xl">
-              Partner with us
-            </ButtonLink>
-          </>
-        }
-        media={<HeroReel />}
-      >
-        <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm/6 font-medium text-muted-foreground">
-          {trust.map((item) => (
-            <li key={item} className="inline-flex items-center gap-1.5">
-              <BadgeCheck
-                className="size-4 text-primary"
-                strokeWidth={2}
-                aria-hidden="true"
-              />
-              {item}
-            </li>
-          ))}
-        </ul>
-      </PageHero>
+    <main className="[&_h2]:scroll-mt-36">
+      <Introduction />
+      <FoundationStory />
 
-      {/* 2. Proof */}
-      <Section tone="muted" aria-labelledby="proof-title">
-        <SectionHeader
-          eyebrow="In the field"
-          titleId="proof-title"
-          title="Health systems already run on CARE"
-          lead="Live deployments run CARE every day, and the numbers behind them are published openly."
-        />
-        <StatBand className="mt-12" stats={stats} />
-        <Muted className="mt-4 text-sm/6 sm:text-sm/6">
-          Source:{' '}
-          <a
-            href="https://metrics.ohc.network"
-            className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
-          >
-            metrics.ohc.network
-          </a>
-          , 3 December 2026.{' '}
-          <Link
-            href="/impact"
-            className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
-          >
-            See our impact
+      <Section tone="muted" aria-labelledby="origins-title">
+        <div className="flex flex-wrap items-end justify-between gap-5">
+          <SectionHeader
+            titleId="origins-title"
+            eyebrow="From the archives"
+            title="When Kerala needed to find beds and oxygen"
+            lead="CARE first went live on 8 March 2020. During the COVID-19 response, teams used it to find available beds and coordinate oxygen supplies. Across 465 facilities, they cared for about 334,000 patients."
+          />
+          <Link href="/impact#programmes-title" className={linkClass}>
+            Explore our impact{' '}
+            <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
-        </Muted>
-        <div className="mt-16 border-t border-border pt-10">
-          <p className="text-center text-sm/6 font-semibold text-muted-foreground">
-            Supported by institutions that back open infrastructure
-          </p>
-          <SupporterLogos className="mt-8" />
+        </div>
+        <div className="mt-10 grid gap-3 sm:gap-5 md:grid-cols-[2fr_1fr]">
+          <FieldGallery
+            label="Kerala response archive"
+            scenes={[field.oxygen, field.ward, field.oxygenLines, field.office]}
+            className="aspect-video rounded-xl sm:rounded-2xl md:aspect-auto md:h-full"
+          />
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 md:grid-cols-1">
+            {[field.transport, field.response].map((scene) => (
+              <figure
+                key={scene.image}
+                className="relative overflow-hidden rounded-xl sm:rounded-2xl"
+              >
+                <img
+                  src={scene.image}
+                  alt={scene.alt}
+                  loading="lazy"
+                  className="aspect-video w-full object-cover"
+                />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-primary-950/95 to-transparent px-3 pt-10 pb-3 text-sm font-medium text-primary-50 sm:px-5 sm:pb-4">
+                  {scene.location}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </Section>
 
-      {/* 3. Foundation layer */}
-      <Section aria-labelledby="foundation-title">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <FieldVisit />
+
+      <Section tone="muted" aria-labelledby="voices-title">
+        <div className="flex flex-wrap items-end justify-between gap-5">
           <SectionHeader
-            className="lg:col-span-5"
-            eyebrow="Foundation layer"
-            titleId="foundation-title"
-            title="The institution around the healthcare OS"
-            lead="Health systems do not adopt source code alone. They need governance, releases, documentation, security and an ecosystem that keeps the shared core dependable over years."
+            eyebrow="What people say"
+            titleId="voices-title"
+            title="On building CARE in public"
+          />
+          <Link href="/network" className={linkClass}>
+            Meet the network{' '}
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
+        <Testimonials className="mt-10" />
+      </Section>
+
+      <Section aria-labelledby="tour-title" className="pb-0 sm:pb-0 lg:pb-0">
+        <div className="grid items-center gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
+          <SectionHeader
+            eyebrow={
+              <span className="flex flex-wrap items-center gap-4">
+                <img
+                  src="/brand/Care-logotype-on-light.svg"
+                  alt="CARE"
+                  width={2000}
+                  height={520}
+                  className="h-8 w-auto"
+                />
+                <Link href="/releases/care-matcha" className={linkClass}>
+                  CARE 3.1 Matcha{' '}
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              </span>
+            }
+            titleId="tour-title"
+            title="See CARE in action"
+            lead="Follow a patient’s care from registration to discharge. Teams can share clinical notes, order tests, track beds and manage prescriptions and billing in one record."
             actions={
-              <ButtonLink
-                href="/foundation/governance"
-                variant="outline"
-                size="lg"
-              >
-                Governance
-              </ButtonLink>
+              <>
+                <ButtonLink
+                  href="/product/care-core"
+                  size="lg"
+                  className="border-transparent tracking-normal shadow-xs"
+                >
+                  Explore CARE Core
+                </ButtonLink>
+                <Link href="/product/apps-integrations" className={linkClass}>
+                  Apps & integrations
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              </>
             }
           />
-          <ol className="divide-y divide-border border-y border-border lg:col-span-7">
-            {foundationLayer.map((item, index) => (
-              <li
-                key={item.title}
-                className="grid gap-2 py-5 sm:grid-cols-[14rem_minmax(0,1fr)] sm:gap-8"
-              >
-                <h3 className="flex items-center gap-3 text-base/7 font-semibold text-foreground">
-                  <span className="font-mono text-xs text-muted-foreground tabular-nums">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  {item.title}
-                </h3>
-                <p className="text-base/7 text-pretty text-muted-foreground">
-                  {item.text}
-                </p>
-              </li>
-            ))}
-          </ol>
+          <HeroReel />
         </div>
       </Section>
 
-      {/* 4. CARE Core */}
-      <Section tone="ink" aria-labelledby="core-title">
-        <SectionHeader
-          align="center"
-          eyebrow="CARE Core"
-          titleId="core-title"
-          title="One open core. Many real workflows."
-          lead="CARE Core provides the common primitives every health system needs. Apps extend it for national rails, HMIS, TeleICU, palliative care, AI documentation, pharmacy, billing and analytics."
-        />
-        <FeatureGrid columns={3} className="mt-12">
-          {coreModules.map((m) => (
-            <FeatureCard key={m.title} icon={m.icon} title={m.title}>
-              {m.text}
-            </FeatureCard>
-          ))}
-        </FeatureGrid>
-        <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-          <ButtonLink href="/product/care-core" size="lg">
-            Explore CARE Core
-          </ButtonLink>
-          <ButtonLink
-            href="/product/apps-integrations"
-            variant="outline"
-            size="lg"
-          >
-            Apps & integrations
-          </ButtonLink>
-        </div>
-      </Section>
-
-      {/* 5. Solutions */}
-      <Section aria-labelledby="solutions-title">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <Section
+        aria-labelledby="solutions-title"
+        className="pt-12 sm:pt-16 lg:pt-20"
+      >
+        <div className="flex flex-wrap items-end justify-between gap-5">
           <SectionHeader
             eyebrow="Solutions"
             titleId="solutions-title"
-            title="Built for every kind of care"
-            lead="One core, packaged into workflows for hospitals, critical care, clinics, community programs and more."
+            title="Where teams use CARE"
           />
-          <ButtonLink
-            href="/solutions"
-            variant="outline"
-            size="lg"
-            className="shrink-0 self-start lg:self-auto"
-          >
-            All solutions
-          </ButtonLink>
-        </div>
-        <FeatureGrid columns={3} className="mt-12">
-          {solutions.map((s) => (
-            <FeatureCard
-              key={s.href}
-              icon={s.icon}
-              title={s.title}
-              href={s.href}
-              linkLabel="Explore"
+          <div className="flex flex-wrap items-center gap-5 sm:gap-8">
+            <FilmButton
+              film="field"
+              label="Watch From Kerala to Jharkhand, 24 seconds"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-strong-border px-4 py-2.5 text-sm font-semibold text-primary-950 hover:bg-primary-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
             >
-              {s.text}
-            </FeatureCard>
+              <Play className="size-3.5 fill-current" aria-hidden="true" />{' '}
+              Kerala to Jharkhand · 0:24
+            </FilmButton>
+            <Link href="/solutions" className={linkClass}>
+              All solutions <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+        <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-6 xl:gap-8">
+          {solutionGroups.map((group) => (
+            <div key={group.title}>
+              <FieldGallery compact scenes={[group.scene]} />
+              <h3 className="mt-6 text-xl font-semibold tracking-tight text-primary-950 lg:text-2xl">
+                {group.title}
+              </h3>
+              <ul className="mt-2 divide-y divide-border">
+                {group.solutions.map(({ href, icon: Icon, title, text }) => (
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      className="group flex items-start gap-3 rounded-sm py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+                    >
+                      <Icon
+                        className="mt-0.5 size-5 shrink-0 text-primary"
+                        aria-hidden="true"
+                      />
+                      <span className="flex-1">
+                        <span className="block font-semibold group-hover:text-primary">
+                          {title}
+                        </span>
+                        <span className="mt-1 block text-sm/5 text-pretty text-soft-foreground">
+                          {text}
+                        </span>
+                      </span>
+                      <ArrowRight
+                        className="mt-1 size-4 shrink-0 text-primary transition-transform group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </FeatureGrid>
+        </div>
       </Section>
 
-      {/* 6. Open & interoperable */}
       <Section tone="primary-dark" aria-labelledby="open-title">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <SectionHeader
               eyebrow="Open by design"
               titleId="open-title"
-              title="Infrastructure you own, not software you rent"
-              lead="CARE is stewarded by a neutral foundation with open governance, so health systems can adopt it, adapt it and keep running it for decades."
+              title="Run CARE on your terms"
+              lead="Health systems can choose their own infrastructure, adapt CARE to local needs and connect it to the tools their teams already use."
               actions={
                 <ButtonLink href="/build-on-care" size="lg">
                   Build on CARE
@@ -529,133 +441,213 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* 7. Why this can scale */}
-      <Section aria-labelledby="scale-title">
-        <SectionHeader
-          eyebrow="Why this can scale"
-          titleId="scale-title"
-          title="A nonprofit with product leverage"
-          lead="Each implementation makes the infrastructure better, each partner expands distribution, and each funded release makes the next adoption cheaper."
-        />
-        <FeatureGrid columns={4} className="mt-12">
-          {compounding.map((c) => (
-            <FeatureCard key={c.title} icon={c.icon} title={c.title}>
-              {c.text}
-            </FeatureCard>
-          ))}
-        </FeatureGrid>
-      </Section>
-
-      {/* 8. GitHub story */}
-      <Section tone="muted" aria-labelledby="github-title">
-        <SectionHeader
-          align="center"
-          eyebrow="Built in the open"
-          titleId="github-title"
-          title="Open-source collaboration, shown through the work"
-          lead="Clinicians, engineers and institutions building healthcare infrastructure together, in public, on GitHub."
-        />
-        <div className="mx-auto mt-12 max-w-5xl">
-          <MediaFrame elevated>
-            <YouTubeVideo
-              videoId="-wxIzaqvkQA"
-              title="Open Healthcare Network: the GitHub story"
-              className="rounded-xl"
-            />
-          </MediaFrame>
-        </div>
-      </Section>
-
-      {/* 9. Recognition */}
-      <Section aria-labelledby="voices-title">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <Section aria-labelledby="foundation-title">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <SectionHeader
-            eyebrow="Recognition"
-            titleId="voices-title"
-            title="Recognised by people who build infrastructure"
+            eyebrow="The foundation"
+            titleId="foundation-title"
+            title="Who keeps CARE running?"
+            lead="The foundation looks after the software that hospitals share. We coordinate security reviews, test releases and publish documentation. Clinicians report problems from the ward, and contributors work on fixes in public on GitHub."
+            actions={
+              <>
+                <Link href="/about" className={linkClass}>
+                  Our mission{' '}
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+                <Link href="/foundation/governance" className={linkClass}>
+                  Governance{' '}
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+                <Link href="/support" className={linkClass}>
+                  Support the foundation{' '}
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              </>
+            }
           />
-          <Link
-            href="/network"
-            className="group inline-flex shrink-0 items-center gap-1 rounded-sm text-sm font-semibold text-primary hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 sm:text-base"
-          >
-            Meet the network
-            <ArrowRight
-              className="size-4 transition-transform group-hover:translate-x-0.5"
-              aria-hidden="true"
+          <figure>
+            <img
+              src="/home/ward.webp"
+              alt="A nurse checking a patient's blood pressure on the ward"
+              loading="lazy"
+              className="aspect-[1.7] w-full rounded-2xl object-cover"
             />
-          </Link>
+            <figcaption className="mt-3 text-sm text-muted-foreground">
+              On the ward · From GitHub’s film about OHC, 2024
+            </figcaption>
+          </figure>
         </div>
-        <Testimonials className="mt-12" />
+        <div className="mt-12 grid gap-6 sm:grid-cols-3">
+          {[
+            {
+              scene: field.homeCare,
+              slug: 'care-goes-live-as-bhutans-national-home-care-grid',
+            },
+            { scene: field.devDay, slug: 'dev-days-ernakulam-calicut' },
+            { scene: field.indiaFoss, slug: 'care-at-indiafoss-2026' },
+          ].map(({ scene, slug }) => (
+            <Link
+              key={slug}
+              href={`/blog/${slug}`}
+              className="group rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-500"
+            >
+              <img
+                loading="lazy"
+                className="aspect-3/2 w-full rounded-xl object-cover"
+                src={scene.image}
+                alt={scene.alt}
+              />
+              <span className="mt-3 flex items-center justify-between gap-3 text-base font-semibold text-primary-950 group-hover:text-primary">
+                {scene.location}
+                <ArrowRight
+                  aria-hidden="true"
+                  className="size-4 shrink-0 transition-transform group-hover:translate-x-1"
+                />
+              </span>
+            </Link>
+          ))}
+        </div>
+        <div className="mt-16 border-t border-border pt-10">
+          <p className="text-center text-sm font-semibold text-muted-foreground">
+            Supported by
+          </p>
+          <SupporterLogos className="mt-8" />
+        </div>
       </Section>
 
-      {/* 10. Blog */}
       {posts.length > 0 && (
-        <Section tone="muted" aria-labelledby="blog-title">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <Section aria-labelledby="blog-title" className="pt-0 sm:pt-0 lg:pt-0">
+          <div className="flex flex-wrap items-end justify-between gap-5">
             <SectionHeader
               eyebrow="Blog"
               titleId="blog-title"
-              title="Notes for builders of public-good health infrastructure"
+              title="From the team"
             />
-            <ButtonLink
-              href="/blog"
-              variant="outline"
-              size="lg"
-              className="shrink-0 self-start lg:self-auto"
-            >
-              Read the blog
-            </ButtonLink>
+            <Link href="/blog" className={linkClass}>
+              Read the blog <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
           </div>
-          <FeatureGrid columns={3} className="mt-12">
-            {posts.map((post) => (
-              <FeatureCard
-                key={post.slug}
-                title={post.title}
-                href={`/blog/${post.slug}`}
-                linkLabel="Read"
-              >
-                <time
-                  dateTime={post.publishedAt}
-                  className="block text-sm/6 font-medium text-foreground"
-                >
-                  {dayjs(post.publishedAt).format('D MMM YYYY')}
-                </time>
-                {post.excerpt}
-              </FeatureCard>
-            ))}
-          </FeatureGrid>
+          <ul className="mt-10 grid gap-10 md:grid-cols-3 md:gap-6 xl:gap-8">
+            {posts.map((post) => {
+              const photo = postPhotos[post.slug] ?? post.mainImage
+              return (
+                <li key={post.slug}>
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-500"
+                  >
+                    {photo && (
+                      <div className="mb-5 aspect-[16/10] overflow-hidden rounded-xl bg-muted">
+                        <img
+                          src={photo.src}
+                          alt={photo.alt}
+                          loading="lazy"
+                          className="size-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
+                        />
+                      </div>
+                    )}
+                    <time
+                      dateTime={post.publishedAt}
+                      className="text-sm font-medium text-soft-foreground"
+                    >
+                      {dayjs(post.publishedAt).format('D MMM YYYY')}
+                    </time>
+                    <span className="mt-2 flex items-start justify-between gap-4 text-xl font-semibold tracking-tight text-pretty text-primary-950 group-hover:text-primary lg:text-2xl">
+                      {post.title}
+                      <ArrowRight
+                        className="mt-1 size-5 shrink-0 text-primary transition-transform group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
         </Section>
       )}
 
-      {/* 11. Who works with OHC */}
-      <Section aria-labelledby="paths-title">
-        <SectionHeader
-          eyebrow="Work with OHC"
-          titleId="paths-title"
-          title="One foundation, many ways in"
-          lead="Governments deploy, funders support, implementation partners localise, developers contribute and clinicians shape the workflows."
-        />
-        <FeatureGrid columns={3} className="mt-12">
-          {audiences.map((a) => (
-            <FeatureCard
-              key={a.title}
-              icon={a.icon}
-              title={a.title}
-              href={a.href}
-            >
-              {a.text}
-            </FeatureCard>
-          ))}
-        </FeatureGrid>
+      <Section tone="muted" aria-labelledby="paths-title">
+        <div className="grid items-center gap-10 lg:grid-cols-[2fr_3fr] xl:gap-16">
+          <div className="lg:order-last">
+            <SectionHeader
+              eyebrow="Get involved"
+              titleId="paths-title"
+              title="Work with the foundation"
+            />
+            <div className="mt-8 grid gap-x-8 sm:grid-cols-2">
+              {audiences.map(({ title, text, href, icon: Icon }) => (
+                <Link
+                  key={title}
+                  href={href}
+                  className="group flex items-start gap-3 border-t border-border py-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+                >
+                  <Icon
+                    className="mt-1 size-5 shrink-0 text-primary"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    <span className="inline-flex items-center gap-2 text-base font-semibold group-hover:text-primary lg:text-lg">
+                      {title}
+                      <ArrowRight
+                        className="size-4 shrink-0 text-primary transition-transform group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </span>
+                    <span className="mt-1 block text-pretty text-muted-foreground">
+                      {text}
+                    </span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+          <FieldGallery
+            scenes={[field.subcentre]}
+            className="aspect-square sm:aspect-video lg:aspect-4/5"
+          />
+        </div>
       </Section>
 
-      {/* 12. CTA */}
-      <CtaBand
-        title="Build the open healthcare commons"
-        lead="Help the foundation maintain the shared core, governance, security, documentation and ecosystem that let health systems run modern software without vendor lock-in."
-        primary={{ href: '/support', label: 'Fund the commons' }}
-        secondary={{ href: '/contact', label: 'Start a conversation' }}
-      />
+      <Section aria-labelledby="support-title" spacing="compact">
+        <div className="grid overflow-hidden rounded-3xl bg-primary-950 text-primary-50 lg:grid-cols-[1.1fr_1fr]">
+          <div className="self-center px-6 py-10 sm:p-12 xl:p-16">
+            <h2
+              id="support-title"
+              className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl"
+            >
+              Help keep CARE open
+            </h2>
+            <p className="mt-5 max-w-lg text-lg/7 text-pretty text-primary-50/85">
+              Your support funds the software, documentation and security work
+              that hospitals and clinics share.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <ButtonLink
+                href="/support"
+                size="lg"
+                className="border-transparent bg-primary-200 tracking-normal text-primary-950 shadow-none text-shadow-none hover:bg-primary-100"
+              >
+                Support the foundation
+              </ButtonLink>
+              <ButtonLink
+                href="/contact"
+                size="lg"
+                variant="outline"
+                className="border-primary-50/60 bg-transparent tracking-normal text-primary-50 shadow-none hover:bg-primary-50/15"
+              >
+                Start a conversation
+              </ButtonLink>
+            </div>
+          </div>
+          <img
+            src="/field/imphal-team.webp"
+            alt="Three teammates sharing a moment outside the administration building at JNIMS in Imphal"
+            loading="lazy"
+            className="aspect-4/3 size-full object-cover sm:aspect-video lg:aspect-4/3"
+          />
+        </div>
+      </Section>
     </main>
   )
 }

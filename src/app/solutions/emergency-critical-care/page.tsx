@@ -14,14 +14,14 @@ import type { Metadata } from 'next'
 import {
   ButtonLink,
   CtaBand,
-  DemoClip,
   DemoFeature,
   FeatureCard,
   FeatureGrid,
-  PageHero,
+  FieldHero,
   Section,
   SectionHeader,
 } from '@/components/site'
+import { field } from '@/lib/field-media'
 import {
   siteOpenGraph,
   siteShareImage,
@@ -226,28 +226,26 @@ export default function EmergencyCriticalCare() {
         })}
       />
 
-      <PageHero
-        eyebrow="Emergency & Critical Care"
-        title="The first minutes, on one screen"
-        lead="CARE puts allergies and safety alerts first, then vitals, STAT orders and the working diagnosis, with a bed and a specialist review one click away."
-        actions={
-          <>
-            <ButtonLink href="/contact" size="xl">
-              Plan an emergency rollout
-            </ButtonLink>
-            <ButtonLink href="/solutions/teleicu" variant="outline" size="xl">
-              See TeleICU
-            </ButtonLink>
-          </>
-        }
-        media={
-          <DemoClip
-            slug="ws-emergency"
-            label="The CARE emergency workspace: allergies and safety alerts first, then vitals, STAT orders and the working diagnosis"
-            priority
-          />
-        }
-      />
+      <FieldHero
+        scenes={[field.response, field.ward, field.oxygen, field.teleicu]}
+      >
+        <SectionHeader
+          size="page"
+          eyebrow="Emergency & Critical Care"
+          title="The first minutes, on one screen"
+          lead="Emergency teams check allergies, record vital signs and order urgent tests as a patient arrives. They can request a bed or bring a specialist into the review."
+          actions={
+            <>
+              <ButtonLink href="/contact" size="xl">
+                Plan an emergency rollout
+              </ButtonLink>
+              <ButtonLink href="/solutions/teleicu" variant="outline" size="xl">
+                See TeleICU
+              </ButtonLink>
+            </>
+          }
+        />
+      </FieldHero>
 
       <Section tone="muted" aria-labelledby="problem-title">
         <SectionHeader

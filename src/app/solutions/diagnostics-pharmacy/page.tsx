@@ -14,14 +14,14 @@ import type { Metadata } from 'next'
 import {
   ButtonLink,
   CtaBand,
-  DemoClip,
   DemoFeature,
   FeatureCard,
   FeatureGrid,
-  PageHero,
+  FieldHero,
   Section,
   SectionHeader,
 } from '@/components/site'
+import { field } from '@/lib/field-media'
 import {
   siteOpenGraph,
   siteShareImage,
@@ -213,32 +213,28 @@ export default function DiagnosticsPharmacy() {
         })}
       />
 
-      <PageHero
-        eyebrow="Diagnostics & Pharmacy"
-        title="Faster labs. Leaner pharmacies. One record."
-        lead="CARE collects specimens in batches, holds several reports per order, dispenses the earliest-expiring stock first and bills in one step, with results and medicines flowing back to the patient’s encounter."
-        actions={
-          <>
-            <ButtonLink href="/contact" size="xl">
-              Talk to us
-            </ButtonLink>
-            <ButtonLink
-              href="/solutions/hospital-management"
-              variant="outline"
-              size="xl"
-            >
-              Hospital management
-            </ButtonLink>
-          </>
-        }
-        media={
-          <DemoClip
-            slug="diagnostics"
-            label="Batch specimen collection in CARE: scan, label and collect specimens for many tests at once"
-            priority
-          />
-        }
-      />
+      <FieldHero scenes={[field.lab]}>
+        <SectionHeader
+          size="page"
+          eyebrow="Diagnostics & Pharmacy"
+          title="Lab results and prescriptions in one record"
+          lead="Lab teams can collect samples in batches and share reports with the ward. Pharmacists can check stock, dispense medicines and bill against the same visit."
+          actions={
+            <>
+              <ButtonLink href="/contact" size="xl">
+                Talk to us
+              </ButtonLink>
+              <ButtonLink
+                href="/solutions/hospital-management"
+                variant="outline"
+                size="xl"
+              >
+                Hospital management
+              </ButtonLink>
+            </>
+          }
+        />
+      </FieldHero>
 
       <Section tone="muted" aria-labelledby="problem-title">
         <SectionHeader

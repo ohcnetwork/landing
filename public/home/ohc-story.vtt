@@ -1,0 +1,327 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.860
+[Traffic and horns]
+
+00:00:04.860 --> 00:00:08.100
+Narrator: In India, if you leave the urban
+region,
+
+00:00:08.100 --> 00:00:11.110
+a lot of these areas are extremely remote,
+
+00:00:11.110 --> 00:00:14.900
+over broken roads and very hilly areas.
+
+00:00:14.900 --> 00:00:19.060
+It's very difficult for anybody to get
+quality healthcare.
+
+00:00:19.060 --> 00:00:20.720
+[Music]
+
+00:00:20.720 --> 00:00:23.500
+OHC stands for Open Healthcare Network.
+
+00:00:23.500 --> 00:00:28.360
+We're a team of enthusiastic developers
+and contributors
+
+00:00:28.360 --> 00:00:31.000
+committed to building open technologies,
+
+00:00:31.000 --> 00:00:33.350
+especially in the healthcare domain.
+
+00:00:33.350 --> 00:00:36.980
+When we started out, Open Healthcare
+Network was a small effort
+
+00:00:36.980 --> 00:00:39.500
+catering to one district within a state.
+
+00:00:39.500 --> 00:00:42.920
+And today we're covering 23% of the
+districts in the country.
+
+00:00:42.920 --> 00:00:45.040
+Narrator: The ratio of number of doctors
+and nurses
+
+00:00:45.040 --> 00:00:48.770
+is not compatible to the actual number of
+people who's required.
+
+00:00:48.770 --> 00:00:50.200
+The more time we are able to save,
+
+00:00:50.200 --> 00:00:53.980
+that's the time they can spend with the
+patient so that they can deliver care.
+
+00:00:53.980 --> 00:00:56.270
+Narrator: We solve for the dearth of
+specialists
+
+00:00:56.270 --> 00:00:58.550
+by providing TeleICU service,
+
+00:00:58.550 --> 00:01:02.140
+along with a digitised mechanism to refer
+the patient,
+
+00:01:02.140 --> 00:01:05.190
+if needed, to urban centres.
+
+00:01:05.190 --> 00:01:07.240
+Today they're able to access services
+
+00:01:07.240 --> 00:01:10.320
+that were never available to them before.
+
+00:01:10.320 --> 00:01:14.620
+OHC built CARE, which is our open-source
+flagship product.
+
+00:01:14.620 --> 00:01:17.760
+It provides a very easy-to-use,
+easy-to-deploy
+
+00:01:17.760 --> 00:01:21.100
+capacity and patient management module.
+
+00:01:21.100 --> 00:01:24.130
+And on top of that we have layered more
+advanced functionalities,
+
+00:01:24.130 --> 00:01:26.560
+like telemedicine, TeleICU.
+
+00:01:26.560 --> 00:01:31.200
+So that allows for improving access across
+geographies.
+
+00:01:31.200 --> 00:01:35.720
+Dr. Athul: This is the only solution that
+is out there right now
+
+00:01:35.720 --> 00:01:37.820
+to cater to these remote places,
+
+00:01:37.820 --> 00:01:40.420
+that brings healthcare to their doorstep.
+
+00:01:40.420 --> 00:01:41.730
+[Music]
+
+00:01:41.730 --> 00:01:46.200
+Narrator: We identify hospitals and connect
+them to the closest care centre.
+
+00:01:46.200 --> 00:01:49.250
+Once a patient is admitted, their digital
+patient records
+
+00:01:49.250 --> 00:01:52.170
+will be maintained by the hospital in the
+CARE software.
+
+00:01:52.170 --> 00:01:54.460
+We also have camera integration, which
+means
+
+00:01:54.460 --> 00:01:56.650
+there are high-resolution cameras in the
+ICUs
+
+00:01:56.650 --> 00:01:58.730
+linked to the software.
+
+00:01:58.730 --> 00:02:02.380
+We've also worked on medical device
+integration.
+
+00:02:02.380 --> 00:02:05.370
+And we also have a module that allows
+doctors and nurses
+
+00:02:05.370 --> 00:02:07.020
+to communicate and collaborate.
+
+00:02:07.020 --> 00:02:09.720
+The doctors or the specialists get a
+complete picture
+
+00:02:09.720 --> 00:02:12.100
+of how the patient is doing.
+
+00:02:12.100 --> 00:02:16.440
+And if the doctors feel they need to be
+moved to the hub,
+
+00:02:16.440 --> 00:02:19.330
+then they have a referral system through
+the software
+
+00:02:19.330 --> 00:02:21.940
+that tracks the journey of the patient.
+
+00:02:21.940 --> 00:02:23.480
+[Music]
+
+00:02:23.480 --> 00:02:26.650
+Early on we were very fortunate to have
+active participation
+
+00:02:26.650 --> 00:02:28.180
+from healthcare professionals.
+
+00:02:28.180 --> 00:02:31.100
+They're the ones telling us what to build,
+how to build,
+
+00:02:31.100 --> 00:02:33.840
+and that is built into the foundation of
+CARE.
+
+00:02:33.840 --> 00:02:37.460
+Dr. Athul: Now you see that code being
+translated into touching a patient,
+
+00:02:37.460 --> 00:02:40.850
+touching a patient's life, touching a
+family's life.
+
+00:02:40.850 --> 00:02:44.130
+Dr. Rakesh: Technology assisting
+physicians, not replacing,
+
+00:02:44.130 --> 00:02:49.000
+lessens the overburdened physicians in a
+vast country like India.
+
+00:02:49.000 --> 00:02:52.200
+We work together and we excel together.
+
+00:02:52.200 --> 00:02:55.550
+Dr. Athul: The engineer showed me how I
+can contribute on GitHub.
+
+00:02:55.550 --> 00:02:57.240
+I am writing the special issue of,
+
+00:02:57.240 --> 00:03:00.020
+“I need this button there so that I can
+have better accessibility
+
+00:03:00.020 --> 00:03:01.860
+of shifting a patient.”
+
+00:03:01.860 --> 00:03:03.980
+I see another engineer taking it up.
+
+00:03:03.980 --> 00:03:07.000
+Within one week I see a link to the
+finished product.
+
+00:03:07.000 --> 00:03:09.520
+That is when I really saw the magic.
+
+00:03:09.520 --> 00:03:10.820
+[Music]
+
+00:03:10.820 --> 00:03:13.960
+Narrator: We have more than 400 people
+contribute from around the world,
+
+00:03:13.960 --> 00:03:16.400
+and they actually understand the value of
+open source.
+
+00:03:16.400 --> 00:03:18.160
+[Music]
+
+00:03:18.160 --> 00:03:20.140
+The developers were really interested.
+
+00:03:20.140 --> 00:03:22.280
+They were like, “Okay, there's a request
+from a doctor.
+
+00:03:22.280 --> 00:03:23.920
+We have to go solve it for him.”
+
+00:03:23.920 --> 00:03:27.180
+Then they go pick up the issue, they
+actually go and build it.
+
+00:03:27.180 --> 00:03:28.780
+[Music]
+
+00:03:28.780 --> 00:03:33.000
+Narrator: We have seen the quality of code
+improve immensely with Copilot.
+
+00:03:33.000 --> 00:03:36.700
+So it's almost like everybody's gotten
+their own personal assistant.
+
+00:03:36.700 --> 00:03:39.000
+Narrator: I just have to say what I want in
+a few comments,
+
+00:03:39.000 --> 00:03:42.060
+and it's able to write out the entire
+thing for me.
+
+00:03:42.060 --> 00:03:44.380
+It's like another human helping me out.
+
+00:03:44.380 --> 00:03:47.780
+Having everything in open source from day
+one actually improved the trust.
+
+00:03:47.780 --> 00:03:51.170
+Dr. Athul: When OHC came in, suddenly I
+realised
+
+00:03:51.170 --> 00:03:56.040
+that the small decision I make, the small
+issue that I file,
+
+00:03:56.040 --> 00:03:59.350
+now it's impacting millions.
+
+00:03:59.350 --> 00:04:01.520
+Every time I think about it,
+
+00:04:01.520 --> 00:04:05.300
+I get goosebumps, like my hair stands up.
+
+00:04:05.300 --> 00:04:07.200
+Family member: Had the ICU not been here,
+
+00:04:07.200 --> 00:04:09.740
+I do not know what people like us would
+do.
+
+00:04:09.740 --> 00:04:11.120
+Dr. Rakesh: I'm not doing miracles.
+
+00:04:11.120 --> 00:04:15.020
+I am just giving some tips of
+life-sustaining techniques.
+
+00:04:15.020 --> 00:04:18.050
+That's driving me and our team more and
+more.
+
+00:04:18.050 --> 00:04:23.630
+This healthcare transformation created a
+very significant positive impact
+
+00:04:23.630 --> 00:04:26.670
+to every citizen of India.
+
+00:04:26.670 --> 00:04:31.320
+[Music fades]

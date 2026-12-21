@@ -15,15 +15,15 @@ import type { Metadata } from 'next'
 import {
   ButtonLink,
   CtaBand,
-  DemoClip,
   DemoFeature,
   FeatureCard,
   FeatureGrid,
-  PageHero,
+  FieldHero,
   Section,
   SectionHeader,
   StatBand,
 } from '@/components/site'
+import { field } from '@/lib/field-media'
 import {
   siteOpenGraph,
   siteShareImage,
@@ -290,28 +290,24 @@ export default function PalliativeCare() {
         })}
       />
 
-      <PageHero
-        eyebrow="CARE Home Care Grid"
-        title="Care is local. Coordination is statewide."
-        lead="CARE powers palliative and home-based care grids that help health systems know every vulnerable patient, coordinate local care teams, document home visits, track follow-ups and see coverage across communities."
-        actions={
-          <>
-            <ButtonLink href="/contact" size="xl">
-              Build a Home Care Grid
-            </ButtonLink>
-            <ButtonLink href="/product/care-core" variant="outline" size="xl">
-              Explore CARE Core
-            </ButtonLink>
-          </>
-        }
-        media={
-          <DemoClip
-            slug="referrals"
-            label="Creating a referral between care teams in CARE, with the conversation attached"
-            priority
-          />
-        }
-      />
+      <FieldHero scenes={[field.homeCare, field.bhutan, field.centre]}>
+        <SectionHeader
+          size="page"
+          eyebrow="CARE Home Care Grid"
+          title="Care that continues at home"
+          lead="Home care teams use CARE to plan visits, record symptoms and arrange follow-ups. When another team takes over, the referral travels with the patient’s history."
+          actions={
+            <>
+              <ButtonLink href="/contact" size="xl">
+                Build a Home Care Grid
+              </ButtonLink>
+              <ButtonLink href="/product/care-core" variant="outline" size="xl">
+                Explore CARE Core
+              </ButtonLink>
+            </>
+          }
+        />
+      </FieldHero>
 
       <Section spacing="compact" aria-labelledby="proof-title">
         <SectionHeader

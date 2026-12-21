@@ -20,12 +20,13 @@ import {
   CtaBand,
   FeatureCard,
   FeatureGrid,
-  PageHero,
+  FieldHero,
   Section,
   SectionHeader,
   StatBand,
 } from '@/components/site'
 import { Lead, Muted } from '@/components/ui/typography'
+import { field } from '@/lib/field-media'
 import { pageMetadata } from '@/lib/share-metadata'
 
 export const metadata: Metadata = pageMetadata({
@@ -108,23 +109,32 @@ const institution = [
 export default function About() {
   return (
     <main>
-      <PageHero
-        size="page"
-        align="left"
-        eyebrow="Open Healthcare Network Foundation"
-        title="A neutral home for open healthcare infrastructure."
-        lead="OHC Foundation makes sure open healthcare digital public infrastructure has durable governance, accountable stewardship, release discipline, documentation, security and a community that can outlast any single deployment."
-        actions={
-          <>
-            <ButtonLink href="/foundation/governance" size="xl">
-              Governance model
-            </ButtonLink>
-            <ButtonLink href="/support" size="xl" variant="outline">
-              Support the foundation
-            </ButtonLink>
-          </>
-        }
-      />
+      <FieldHero
+        scenes={[
+          field.imphal,
+          field.bhutan,
+          field.office,
+          field.response,
+          field.oxygen,
+        ]}
+      >
+        <SectionHeader
+          size="page"
+          eyebrow="Open Healthcare Network Foundation"
+          title="A shared home for open healthcare software"
+          lead="Clinicians, engineers and public health teams build CARE together. The Open Healthcare Network Foundation keeps the code open and coordinates releases, documentation and security reviews."
+          actions={
+            <>
+              <ButtonLink href="/foundation/governance" size="xl">
+                Governance model
+              </ButtonLink>
+              <ButtonLink href="/support" size="xl" variant="outline">
+                Support the foundation
+              </ButtonLink>
+            </>
+          }
+        />
+      </FieldHero>
 
       <Section>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">

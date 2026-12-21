@@ -34,7 +34,7 @@ const focusRing =
   'outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500'
 
 const triggerClass = cn(
-  'group inline-flex h-9 items-center gap-1 rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground data-open:bg-muted data-open:text-foreground',
+  'group inline-flex h-9 items-center gap-1 rounded-md px-2 text-[0.9375rem] font-semibold text-primary-950 transition-colors hover:bg-muted hover:text-foreground data-open:bg-muted data-open:text-foreground xl:px-3',
   focusRing,
 )
 
@@ -63,20 +63,20 @@ export function SiteHeader() {
       >
         Skip to content
       </a>
-      <header className="dark tone-ink sticky top-0 z-50 border-b border-border bg-background text-foreground">
-        <Container className="flex h-16 items-center gap-6">
+      <header className="sticky top-0 z-50 border-b border-border bg-background text-foreground">
+        <Container className="flex h-16 items-center gap-6 sm:h-20 lg:gap-4">
           <Link
             href="/"
             aria-label="Open Healthcare Network Foundation home"
             className={cn('-m-1 shrink-0 rounded-md p-1', focusRing)}
           >
-            <Logo className="h-10 w-auto" />
+            <Logo className="h-10 w-auto text-primary-950 sm:h-12" />
           </Link>
 
           <PopoverGroup
             as="nav"
             aria-label="Main"
-            className="hidden flex-1 items-center justify-center gap-0.5 lg:flex"
+            className="hidden flex-1 items-center justify-center gap-0.5 lg:flex xl:gap-2"
           >
             {siteNav.map((group) =>
               group.items ? (
@@ -107,9 +107,10 @@ export function SiteHeader() {
             <ButtonLink
               href="/contact"
               size="sm"
-              className="hidden sm:inline-flex"
+              className="hidden gap-2 border-transparent px-4 tracking-normal shadow-none sm:inline-flex md:h-10"
             >
               Talk to us
+              <ArrowUpRight className="size-4" aria-hidden="true" />
             </ButtonLink>
             <button
               type="button"

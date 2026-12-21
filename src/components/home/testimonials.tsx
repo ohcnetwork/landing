@@ -1,20 +1,13 @@
-import { Quote } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
+import { FilmCover } from './film-cover'
 
 interface Testimonial {
   img: string
   name: string
   title: string
   quote: string
-}
-
-const featured: Testimonial = {
-  img: '/testimonials/satya_nadella.jpg',
-  name: 'Satya Nadella',
-  title: 'Chairman and CEO, Microsoft',
-  quote:
-    'I had a chance to meet with the Open Healthcare Network, its fantastic to see what they are doing.',
 }
 
 const testimonials: Testimonial[] = [
@@ -86,48 +79,51 @@ function Person({ t }: { t: Testimonial }) {
 export function Testimonials({ className }: { className?: string }) {
   return (
     <div className={cn('space-y-6 lg:space-y-8', className)}>
-      <figure className="relative overflow-hidden rounded-3xl bg-primary-950 px-6 py-10 text-white shadow-xl sm:px-12 sm:py-14 lg:px-16 lg:py-20">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-32 -right-24 size-[28rem] rounded-full bg-primary-500/25 blur-3xl"
-        />
-        <div className="relative grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-          <img
-            src={featured.img}
-            alt={featured.name}
-            className="size-28 rounded-2xl object-cover object-top ring-1 ring-white/15 sm:size-36 lg:col-span-3 lg:aspect-square lg:size-auto lg:w-full"
-          />
-          <div className="lg:col-span-9">
-            <Quote
-              className="size-10 text-primary-300"
-              strokeWidth={1.5}
-              aria-hidden="true"
-            />
-            <blockquote className="mt-6 text-3xl/tight font-semibold tracking-tight text-balance sm:text-4xl/tight lg:text-5xl/tight">
-              <p>{featured.quote}</p>
-            </blockquote>
-            <figcaption className="mt-8">
-              <p className="text-lg/7 font-semibold">{featured.name}</p>
-              <p className="text-base/7 text-primary-200">{featured.title}</p>
-            </figcaption>
+      <figure className="grid items-center gap-7 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+        <FilmCover film="satya" />
+        <div>
+          <blockquote className="font-serif text-3xl/[1.16] tracking-tight text-pretty text-primary-950 sm:text-4xl/[1.15] xl:text-[2.65rem]/[1.15]">
+            <p>
+              “I had a chance to meet with the Open Healthcare Network folks.
+              That’s a community that was born on GitHub. It’s fantastic to see
+              what they’re doing.”
+            </p>
+          </blockquote>
+          <div className="mt-6">
+            <p className="text-lg font-semibold text-primary-950">
+              Satya Nadella
+            </p>
+            <p className="text-muted-foreground">Chairman and CEO, Microsoft</p>
           </div>
         </div>
       </figure>
-      <div className="columns-1 gap-6 sm:columns-2 lg:columns-3 lg:gap-8">
-        {testimonials.map((t) => (
-          <figure
-            key={t.name}
-            className="mb-6 break-inside-avoid rounded-xl border border-border bg-card p-6 shadow-xs lg:mb-8"
-          >
-            <blockquote className="text-base/7 text-pretty text-foreground">
-              <p>“{t.quote}”</p>
-            </blockquote>
-            <div className="mt-5">
-              <Person t={t} />
-            </div>
-          </figure>
-        ))}
-      </div>
+      <details className="group">
+        <summary className="mx-auto flex w-fit cursor-pointer list-none items-center gap-2 rounded-md px-4 py-3 font-semibold text-primary hover:bg-primary-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 [&::-webkit-details-marker]:hidden">
+          <span className="group-open:hidden">Read more testimonials</span>
+          <span className="hidden group-open:inline">
+            Show fewer testimonials
+          </span>
+          <ChevronDown
+            className="size-4 transition-transform group-open:rotate-180"
+            aria-hidden="true"
+          />
+        </summary>
+        <div className="mt-8 columns-1 gap-6 sm:columns-2 lg:columns-3 lg:gap-8">
+          {testimonials.map((t) => (
+            <figure
+              key={t.name}
+              className="mb-6 break-inside-avoid rounded-xl border border-border bg-card p-6 shadow-xs lg:mb-8"
+            >
+              <blockquote className="text-base/7 text-pretty text-foreground">
+                <p>“{t.quote}”</p>
+              </blockquote>
+              <div className="mt-5">
+                <Person t={t} />
+              </div>
+            </figure>
+          ))}
+        </div>
+      </details>
     </div>
   )
 }

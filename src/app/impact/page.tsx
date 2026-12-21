@@ -15,14 +15,15 @@ import {
   ButtonLink,
   CtaBand,
   DemoClip,
+  FieldHero,
   MediaFrame,
-  PageHero,
   Section,
   SectionHeader,
   StatBand,
 } from '@/components/site'
 import { Badge } from '@/components/ui/badge'
 import { Muted } from '@/components/ui/typography'
+import { field, type FieldScene } from '@/lib/field-media'
 import { pageMetadata } from '@/lib/share-metadata'
 
 export const metadata: Metadata = pageMetadata({
@@ -37,6 +38,7 @@ export const metadata: Metadata = pageMetadata({
 const METRICS_URL = 'https://metrics.ohc.network'
 
 interface Programme {
+  scene: FieldScene
   name: string
   icon: LucideIcon
   title: string
@@ -49,6 +51,7 @@ interface Programme {
 const programmes: Programme[] = [
   {
     name: 'Palliative care',
+    scene: field.centre,
     icon: HeartPulse,
     title: 'A statewide grid for home-based care.',
     text: 'CARE runs daily operations for the Kerala Palliative Care Grid and other palliative programmes: primary care centres, NGOs, clinicians and field teams serving patients who need continuity beyond the hospital.',
@@ -61,8 +64,9 @@ const programmes: Programme[] = [
   },
   {
     name: 'Hospital management (HMIS)',
+    scene: field.hospital,
     icon: Hospital,
-    title: 'A modern HMIS layer, live across states.',
+    title: 'One patient record across departments.',
     text: 'CARE HMIS supports registration, encounters, notes, orders, labs, pharmacy, billing, reporting and analytics, with live deployments in Kerala, Karnataka, Jharkhand, Assam and Manipur.',
     stats: [
       { value: '5', label: 'deployments' },
@@ -73,8 +77,9 @@ const programmes: Programme[] = [
   },
   {
     name: 'TeleICU',
+    scene: field.imphal,
     icon: MonitorDot,
-    title: 'Specialist critical care, extended through open infrastructure.',
+    title: 'ICU rounds with a remote specialist.',
     text: 'CARE supports hub-and-spoke ICU workflows: live bedside cameras and monitors let specialists review patients in hospitals across states.',
     stats: [
       { value: '7', label: 'deployments' },
@@ -85,6 +90,7 @@ const programmes: Programme[] = [
   },
   {
     name: 'Pandemic response',
+    scene: field.oxygen,
     icon: Siren,
     status: 'Retired',
     title: 'Where CARE began, in March 2020.',
@@ -143,39 +149,53 @@ function MetricsSource({ className }: { className?: string }) {
 export default function Impact() {
   return (
     <main>
-      <PageHero
-        eyebrow="Impact"
-        title="Open healthcare infrastructure, live for 193 million people."
-        lead="Governments run CARE across entire regions for palliative care, hospital management and TeleICU. Every number on this page comes from the deployments' own public metrics."
-        actions={
-          <>
-            <ButtonLink href={METRICS_URL} external size="xl">
-              Explore live metrics
-            </ButtonLink>
-            <ButtonLink
-              href="/releases/care-matcha"
-              size="xl"
-              variant="outline"
-            >
-              What&apos;s new in CARE 3.1
-            </ButtonLink>
-          </>
-        }
-        media={
-          <DemoClip
-            slug="metrics"
-            label="The CARE metrics site: a live counter of patient-care records, coverage of 193 million people, and breakdowns by care type and deployment"
-            priority
-          />
-        }
-      />
+      <FieldHero
+        scenes={[
+          field.oxygen,
+          field.ward,
+          field.response,
+          field.teleicu,
+          field.hospital,
+          field.bhutan,
+        ]}
+      >
+        <SectionHeader
+          size="page"
+          eyebrow="Impact"
+          title="3,456 facilities use CARE"
+          lead="From home visits in Kerala to remote ICU rounds in Jharkhand, CARE supports teams across health systems that cover 193 million people."
+          actions={
+            <>
+              <ButtonLink href={METRICS_URL} external size="xl">
+                Explore live metrics
+              </ButtonLink>
+              <ButtonLink
+                href="/releases/care-matcha"
+                size="xl"
+                variant="outline"
+              >
+                What&apos;s new in CARE 3.1
+              </ButtonLink>
+            </>
+          }
+        />
+      </FieldHero>
 
       <Section aria-labelledby="snapshot-title">
-        <SectionHeader
-          titleId="snapshot-title"
-          eyebrow="Snapshot"
-          title="CARE today, by the numbers."
-        />
+        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+          <SectionHeader
+            titleId="snapshot-title"
+            eyebrow="Snapshot"
+            title="CARE by the numbers"
+            lead="Coverage counts everyone in the regions these programmes serve. The patient count shows how many people teams have registered in CARE."
+          />
+          <MediaFrame>
+            <DemoClip
+              slug="metrics"
+              label="CARE metrics dashboard showing records by care type and deployment"
+            />
+          </MediaFrame>
+        </div>
         <StatBand
           className="mt-12 lg:grid-cols-3"
           stats={[
@@ -194,64 +214,77 @@ export default function Impact() {
         <SectionHeader
           titleId="programmes-title"
           eyebrow="Where CARE runs"
-          title="One core. Many care delivery systems."
-          lead="These are not separate products. They are deployment patterns built on the same open healthcare operating layer."
+          title="CARE in the field"
+          lead="See how teams use CARE in homes, hospitals and specialist hubs, and where it began during the pandemic."
         />
         <ul role="list" className="mt-12 grid gap-4 sm:gap-6 lg:grid-cols-2">
           {programmes.map((programme) => (
             <li
               key={programme.name}
-              className="flex flex-col rounded-xl border border-border bg-card p-6 shadow-xs sm:p-8"
+              className="flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-xs"
             >
-              <div className="flex items-center gap-3">
-                <div className="flex size-10 items-center justify-center rounded-lg bg-primary-50 text-primary-800 ring-1 ring-primary-100 ring-inset">
-                  <programme.icon
-                    className="size-5"
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                  />
+              <figure>
+                <img
+                  src={programme.scene.image}
+                  alt={programme.scene.alt}
+                  loading="lazy"
+                  className="aspect-video w-full object-cover object-[center_25%]"
+                />
+                <figcaption className="px-6 pt-3 text-sm text-muted-foreground sm:px-8">
+                  {programme.scene.location}
+                </figcaption>
+              </figure>
+              <div className="flex grow flex-col p-6 sm:p-8">
+                <div className="flex items-center gap-3">
+                  <div className="flex size-10 items-center justify-center rounded-lg bg-primary-50 text-primary-800 ring-1 ring-primary-100 ring-inset">
+                    <programme.icon
+                      className="size-5"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <p className="text-sm/6 font-semibold text-primary">
+                    {programme.name}
+                  </p>
+                  {programme.status && (
+                    <Badge variant="neutral" size="sm">
+                      {programme.status}
+                    </Badge>
+                  )}
                 </div>
-                <p className="text-sm/6 font-semibold text-primary">
-                  {programme.name}
+                <h3 className="mt-5 text-xl/7 font-semibold tracking-tight text-balance text-foreground sm:text-2xl/8">
+                  {programme.title}
+                </h3>
+                <p className="mt-3 grow text-base/7 text-pretty text-muted-foreground">
+                  {programme.text}
                 </p>
-                {programme.status && (
-                  <Badge variant="neutral" size="sm">
-                    {programme.status}
-                  </Badge>
+                <dl className="mt-6 grid grid-cols-3 gap-px overflow-hidden rounded-lg bg-border ring-1 ring-border">
+                  {programme.stats.map((stat) => (
+                    <div
+                      key={stat.label}
+                      className="flex flex-col-reverse gap-1 bg-soft-background p-3 sm:p-4"
+                    >
+                      <dt className="text-xs/5 text-muted-foreground sm:text-sm/5">
+                        {stat.label}
+                      </dt>
+                      <dd className="text-lg font-bold tracking-tight text-foreground tabular-nums sm:text-2xl">
+                        {stat.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                {programme.facts && (
+                  <ul role="list" className="mt-4 flex flex-wrap gap-2">
+                    {programme.facts.map((fact) => (
+                      <li key={fact}>
+                        <Badge variant="primary" size="md">
+                          {fact}
+                        </Badge>
+                      </li>
+                    ))}
+                  </ul>
                 )}
               </div>
-              <h3 className="mt-5 text-xl/7 font-semibold tracking-tight text-balance text-foreground sm:text-2xl/8">
-                {programme.title}
-              </h3>
-              <p className="mt-3 grow text-base/7 text-pretty text-muted-foreground">
-                {programme.text}
-              </p>
-              <dl className="mt-6 grid grid-cols-3 gap-px overflow-hidden rounded-lg bg-border ring-1 ring-border">
-                {programme.stats.map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="flex flex-col-reverse gap-1 bg-soft-background p-3 sm:p-4"
-                  >
-                    <dt className="text-xs/5 text-muted-foreground sm:text-sm/5">
-                      {stat.label}
-                    </dt>
-                    <dd className="text-lg font-bold tracking-tight text-foreground tabular-nums sm:text-2xl">
-                      {stat.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              {programme.facts && (
-                <ul role="list" className="mt-4 flex flex-wrap gap-2">
-                  {programme.facts.map((fact) => (
-                    <li key={fact}>
-                      <Badge variant="primary" size="md">
-                        {fact}
-                      </Badge>
-                    </li>
-                  ))}
-                </ul>
-              )}
             </li>
           ))}
         </ul>

@@ -10,14 +10,16 @@ import type { Metadata } from 'next'
 
 import {
   ButtonLink,
+  Container,
   CtaBand,
   FeatureCard,
   FeatureGrid,
-  PageHero,
+  FieldHero,
   Section,
   SectionHeader,
   StatBand,
 } from '@/components/site'
+import { field } from '@/lib/field-media'
 import {
   siteOpenGraph,
   siteShareImage,
@@ -125,28 +127,35 @@ export default function Solutions() {
         }}
       />
 
-      <PageHero
-        eyebrow="Solutions"
-        title="One open core. Every setting where care happens."
-        lead="CARE runs ICUs and district hospitals, home-care grids and small clinics, labs, pharmacies and veterinary programmes. Pick the setting you serve and see how CARE 3.1 works there."
-        actions={
-          <>
-            <ButtonLink href="#hospitals" size="xl">
-              Browse solutions
-            </ButtonLink>
-            <ButtonLink href="/contact" variant="outline" size="xl">
-              Discuss a deployment
-            </ButtonLink>
-          </>
-        }
+      <FieldHero
+        scenes={[field.clinic, field.hospital, field.teleicu, field.lab]}
       >
+        <SectionHeader
+          size="page"
+          eyebrow="Solutions"
+          title="CARE across hospitals, clinics and homes"
+          lead="Explore the tools teams use for hospital admissions, remote ICU rounds, home visits, lab tests and prescriptions."
+          actions={
+            <>
+              <ButtonLink href="#hospitals" size="xl">
+                Browse solutions
+              </ButtonLink>
+              <ButtonLink href="/contact" variant="outline" size="xl">
+                Discuss a deployment
+              </ButtonLink>
+            </>
+          }
+        />
+      </FieldHero>
+
+      <Container className="py-6">
         <nav aria-label="Solution groups">
-          <ul className="flex flex-wrap justify-center gap-2">
+          <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 sm:gap-x-10">
             {solutionGroups.map((group) => (
               <li key={group.id}>
                 <a
                   href={`#${group.id}`}
-                  className="inline-flex rounded-full border border-border bg-card px-4 py-2 text-sm/5 font-medium text-foreground shadow-xs transition-colors hover:border-primary-300 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+                  className="inline-flex rounded-sm py-2 text-sm/6 font-semibold text-primary hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 sm:text-base"
                 >
                   {group.title}
                 </a>
@@ -154,12 +163,13 @@ export default function Solutions() {
             ))}
           </ul>
         </nav>
-      </PageHero>
+      </Container>
 
       {solutionGroups.map((group, index) => (
         <Section
           key={group.id}
           id={group.id}
+          className="scroll-mt-20"
           tone={index % 2 === 0 ? 'muted' : 'default'}
           aria-labelledby={`${group.id}-title`}
         >

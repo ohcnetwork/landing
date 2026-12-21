@@ -19,11 +19,12 @@ import {
   CtaBand,
   FeatureCard,
   FeatureGrid,
-  PageHero,
+  FieldHero,
   Section,
   SectionHeader,
   StatBand,
 } from '@/components/site'
+import { field } from '@/lib/field-media'
 import { pageMetadata } from '@/lib/share-metadata'
 
 export const metadata: Metadata = pageMetadata({
@@ -140,22 +141,26 @@ const commons = [
 export default function Network() {
   return (
     <main>
-      <PageHero
-        eyebrow="The OHC Network"
-        title="Open infrastructure only works when built together."
-        lead="OHC is a network of governments, hospitals, implementers, clinicians, developers, standards collaborators, and funders co-building around CARE and related open healthcare Digital Public Goods."
-        size="page"
-        actions={
-          <>
-            <ButtonLink href="/ecosystem/implementation-partners" size="xl">
-              Implementation partners
-            </ButtonLink>
-            <ButtonLink href="/developers" size="xl" variant="outline">
-              Developer community
-            </ButtonLink>
-          </>
-        }
-      />
+      <FieldHero
+        scenes={[field.devDay, field.indiaFoss, field.imphal, field.homeCare]}
+      >
+        <SectionHeader
+          size="page"
+          eyebrow="The OHC Network"
+          title="The people behind CARE"
+          lead="Clinicians, developers and public health teams work together on CARE. A change that starts in a ward can become a tool that hospitals everywhere share."
+          actions={
+            <>
+              <ButtonLink href="/ecosystem/implementation-partners" size="xl">
+                Implementation partners
+              </ButtonLink>
+              <ButtonLink href="/developers" size="xl" variant="outline">
+                Developer community
+              </ButtonLink>
+            </>
+          }
+        />
+      </FieldHero>
 
       <Section aria-labelledby="ecosystem-title">
         <SectionHeader

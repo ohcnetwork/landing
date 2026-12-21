@@ -18,15 +18,15 @@ import type { Metadata } from 'next'
 import {
   ButtonLink,
   CtaBand,
-  DemoClip,
   DemoFeature,
   FeatureCard,
   FeatureGrid,
-  PageHero,
+  FieldHero,
   Section,
   SectionHeader,
   StatBand,
 } from '@/components/site'
+import { field } from '@/lib/field-media'
 import { siteOpenGraph, siteTwitter } from '@/lib/share-metadata'
 import {
   ChipList,
@@ -281,28 +281,24 @@ export default function HospitalManagement() {
         })}
       />
 
-      <PageHero
-        eyebrow="CARE HMIS"
-        title="The open hospital OS for connected care"
-        lead="CARE HMIS connects patient flow, information flow and revenue flow across outpatient, emergency, inpatient, labs, pharmacy, billing and reporting, on one open-source record."
-        actions={
-          <>
-            <ButtonLink href="/contact" size="xl">
-              Plan an HMIS deployment
-            </ButtonLink>
-            <ButtonLink href="/product/care-core" variant="outline" size="xl">
-              Explore CARE Core
-            </ButtonLink>
-          </>
-        }
-        media={
-          <DemoClip
-            slug="admission"
-            label="Admitting a patient in CARE: encounter, bed, care team and billing account on one screen"
-            priority
-          />
-        }
-      />
+      <FieldHero scenes={[field.hospital, field.lab]}>
+        <SectionHeader
+          size="page"
+          eyebrow="CARE HMIS"
+          title="One record across the hospital"
+          lead="From registration to discharge, teams use CARE to find a bed, order tests, prescribe medicines and prepare the final bill."
+          actions={
+            <>
+              <ButtonLink href="/contact" size="xl">
+                Plan an HMIS deployment
+              </ButtonLink>
+              <ButtonLink href="/product/care-core" variant="outline" size="xl">
+                Explore CARE Core
+              </ButtonLink>
+            </>
+          }
+        />
+      </FieldHero>
 
       <Section spacing="compact" aria-label="CARE HMIS at a glance">
         <StatBand

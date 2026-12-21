@@ -16,10 +16,12 @@ import {
   DemoFeature,
   FeatureCard,
   FeatureGrid,
-  PageHero,
+  FieldHero,
+  MediaFrame,
   Section,
   SectionHeader,
 } from '@/components/site'
+import { field } from '@/lib/field-media'
 import { pageMetadata } from '@/lib/share-metadata'
 
 export const metadata: Metadata = pageMetadata({
@@ -93,30 +95,24 @@ const involvement = [
 export default function Clinicians() {
   return (
     <main>
-      <PageHero
-        eyebrow="Clinical community"
-        title="CARE should feel like clinical infrastructure, not only IT."
-        lead="OHC needs clinicians and frontline workers to shape workflows, forms, terminology, safety practices, and assistive AI tools so CARE reflects how care is actually delivered."
-        size="page"
-        layout="split"
-        actions={
-          <>
-            <ButtonLink href="/contact" size="xl">
-              Join clinical review
-            </ButtonLink>
-            <ButtonLink href="/product/care-core" size="xl" variant="outline">
-              Review CARE modules
-            </ButtonLink>
-          </>
-        }
-        media={
-          <DemoClip
-            slug="ws-wardround"
-            label="A ward-round workspace in CARE, laid out for the clinical team"
-            priority
-          />
-        }
-      />
+      <FieldHero scenes={[field.imphal, field.hospital, field.homeCare]}>
+        <SectionHeader
+          size="page"
+          eyebrow="Clinical community"
+          title="Help shape the tools you use on rounds"
+          lead="Work with the CARE team to test forms, check safety alerts and review how the software fits into a consultation or a ward round."
+          actions={
+            <>
+              <ButtonLink href="/contact" size="xl">
+                Join clinical review
+              </ButtonLink>
+              <ButtonLink href="/product/care-core" size="xl" variant="outline">
+                Review CARE modules
+              </ButtonLink>
+            </>
+          }
+        />
+      </FieldHero>
 
       <Section aria-labelledby="workflow-title">
         <SectionHeader
@@ -181,6 +177,12 @@ export default function Clinicians() {
               lead="CARE's clinical design should reduce documentation burden, preserve accountability, and support continuity of care across facilities, home visits, referrals, and program workflows."
               titleId="safety-title"
             />
+            <MediaFrame className="mt-6">
+              <DemoClip
+                slug="ws-wardround"
+                label="A ward-round workspace in CARE, laid out for the clinical team"
+              />
+            </MediaFrame>
           </div>
           <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
             {principles.map((principle) => (
