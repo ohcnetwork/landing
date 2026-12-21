@@ -57,6 +57,8 @@ export interface PressItem {
   date?: string
   summary: string
   href: string
+  /** A photo of what the piece is about, from our own field photography. */
+  image: { src: string; alt: string }
 }
 
 const yt = (id: string) => `/showcases/yt/${id}.jpg`
@@ -132,9 +134,10 @@ export const talks: Talk[] = [
     linkLabel: 'Read the coverage',
     external: true,
     media: {
-      kind: 'cover',
-      label: 'GitHub Universe 2025',
-      sub: 'San Francisco',
+      kind: 'image',
+      src: '/home/today/engineers.webp',
+      alt: 'The CARE engineering team, about twenty people, standing together outside their office',
+      position: 'object-[50%_20%]',
     },
   },
   {
@@ -149,7 +152,11 @@ export const talks: Talk[] = [
     href: 'https://pretalx.coscup.org/coscup-2025/talk/PTURTS/',
     linkLabel: 'See the talk',
     external: true,
-    media: { kind: 'cover', label: 'COSCUP 2025', sub: 'Taipei' },
+    media: {
+      kind: 'image',
+      src: '/home/today/teleicu-ranchi.webp',
+      alt: 'A doctor at the TeleICU hub in Ranchi',
+    },
   },
   {
     title: 'Launching the Kerala Palliative Care Grid',
@@ -163,9 +170,8 @@ export const talks: Talk[] = [
     linkLabel: 'Read the story',
     media: {
       kind: 'image',
-      src: '/showcases/decks/care-palliative.jpg',
-      alt: 'The CARE Palliative deck: coordinated care delivery',
-      position: 'object-left',
+      src: '/home/today/arike-home.webp',
+      alt: 'A palliative care nurse leaves for a home visit',
     },
   },
   {
@@ -181,9 +187,8 @@ export const talks: Talk[] = [
     linkLabel: 'Read the story',
     media: {
       kind: 'image',
-      src: '/showcases/decks/care-3-0.jpg',
-      alt: 'The CARE 3.0 deck: an AI-ready health information system',
-      position: 'object-left',
+      src: '/home/today/jnims-imphal.webp',
+      alt: 'Clinicians at a session on AI in clinical workflows, with CARE on the screen',
     },
   },
   {
@@ -213,9 +218,8 @@ export const talks: Talk[] = [
     external: true,
     media: {
       kind: 'image',
-      src: '/showcases/decks/care-1-0.jpg',
-      alt: 'The CARE 1.0 deck: the CoronaSafe story',
-      position: 'object-left',
+      src: '/home/photos/volunteer-laptop-800.webp',
+      alt: 'A CoronaSafe volunteer at a laptop, 2020',
     },
   },
 ]
@@ -246,8 +250,8 @@ export const demos: Video[] = [
     summary: 'The new admission flow, encounter workspaces and forms in 3.1.',
     media: {
       kind: 'image',
-      src: '/showcases/decks/care-3-1.jpg',
-      alt: 'CARE 3.1: what’s new',
+      src: '/home/hero-reel.jpg',
+      alt: 'The CARE 3.1 interface',
     },
     href: '/releases/care-matcha',
   },
@@ -487,6 +491,10 @@ export const press: PressItem[] = [
     summary:
       'Why states that own their data on CARE can choose and swap the AI models they use.',
     href: 'https://analyticsindiamag.com/ai-features/forget-propreitary-llms-open-networks-can-unlock-health-ais-upi-moment',
+    image: {
+      src: '/home/today/ramgarh-ai-scribe.webp',
+      alt: 'A nurse uses CARE AI Scribe on a tablet',
+    },
   },
   {
     title: 'Quando código aberto salva vidas',
@@ -495,6 +503,10 @@ export const press: PressItem[] = [
     summary:
       'On OHC’s GitHub Universe keynote and open-source hospital software for millions in India.',
     href: 'https://www.xataka.com.br/informatica/quando-codigo-aberto-salva-vidas-open-source-e-ia-aceleram-gestao-hospitalar-para-milhoes-na-india',
+    image: {
+      src: '/home/today/engineers.webp',
+      alt: 'The CARE engineering team',
+    },
   },
   {
     title: '10BedICU',
@@ -502,14 +514,10 @@ export const press: PressItem[] = [
     summary:
       'How 10BedICU builds CARE Scribe and discharge summaries for 200+ hospitals running CARE.',
     href: 'https://openai.com/index/10bedicu/',
-  },
-  {
-    title:
-      'Building Digital Public Goods: journey with the Open Healthcare Network',
-    publisher: 'DEV Community, by Bodhish Thomas',
-    date: 'Sep 2023',
-    summary: 'How CoronaSafe became the Open Healthcare Network.',
-    href: 'https://dev.to/bodhish/building-digital-public-goods-2490',
+    image: {
+      src: '/home/today/teleicu-ranchi.webp',
+      alt: 'A doctor at a TeleICU hub',
+    },
   },
   {
     title: 'Rio launches 10-bed ICU project and Tele ICU hub',
@@ -518,6 +526,10 @@ export const press: PressItem[] = [
     summary:
       'Twelve district hospital ICUs and a hub in Kohima, on the open-source CARE platform.',
     href: 'https://ipr.nagaland.gov.in/rio-launches-10-bed-icu-project-and-tele-icu-hub',
+    image: {
+      src: '/home/today/chapter-icu.webp',
+      alt: 'A specialist joins a district ICU team in Northeast India',
+    },
   },
   {
     title:
@@ -527,6 +539,10 @@ export const press: PressItem[] = [
     summary:
       'Rural ICU teams linked to specialists through CARE, an open-source patient management tool.',
     href: 'https://www.thinkglobalhealth.org/article/10-bed-icu-brings-intensive-care-units-indias-rural-towns-and-villages',
+    image: {
+      src: '/home/today/specialist-smile.webp',
+      alt: 'A doctor at a TeleICU hub',
+    },
   },
   {
     title:
@@ -536,6 +552,10 @@ export const press: PressItem[] = [
     summary:
       'A peer-reviewed account of the volunteer-built CoronaSafe Network in Kerala’s response.',
     href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8300548',
+    image: {
+      src: '/home/photos/control-room-800.webp',
+      alt: 'The district control room in Ernakulam, 2020',
+    },
   },
   {
     title:
@@ -545,6 +565,10 @@ export const press: PressItem[] = [
     summary:
       'Inside Ernakulam’s war room, coordinated on the open-source CoronaSafe software.',
     href: 'https://www.onmanorama.com/news/kerala/2021/06/18/india-first-covid-war-room0still-teeming-with-activity-in-kerala.html',
+    image: {
+      src: '/home/photos/war-room-wide-800.webp',
+      alt: 'The COVID-19 war room in Ernakulam',
+    },
   },
   {
     title:
@@ -554,6 +578,10 @@ export const press: PressItem[] = [
     summary:
       'CoronaSafe Network, built by about 300 volunteers and student fellows, is named a Digital Public Good.',
     href: 'https://news.careers360.com/aicte-trained-engineering-students-covid-management-software-gets-un-recognition',
+    image: {
+      src: '/home/photos/help-desk-800.webp',
+      alt: 'A CoronaSafe help desk, 2020',
+    },
   },
   {
     title: 'Strength in numbers: handling disasters with data',
@@ -562,6 +590,10 @@ export const press: PressItem[] = [
     summary:
       'How CoronaSafe tracked beds, ICUs, oxygen and ambulances for a district.',
     href: 'https://indiaai.gov.in/article/strength-in-numbers-handling-disasters-with-data',
+    image: {
+      src: '/home/photos/oxygen-dashboard-800.webp',
+      alt: 'An oxygen dashboard in the war room, 2021',
+    },
   },
   {
     title:
@@ -570,6 +602,10 @@ export const press: PressItem[] = [
     date: 'Jun 2020',
     summary: 'The state looks to take the Ernakulam model statewide.',
     href: 'https://www.onmanorama.com/news/kerala/2020/06/11/ernakulam-model-covid-19-coronasafe-other-districts.html',
+    image: {
+      src: '/home/photos/triage-team-800.webp',
+      alt: 'A triage team in PPE, Ernakulam',
+    },
   },
   {
     title: 'After Sprinklr debacle, Kerala comes up with Coronasafe',
@@ -578,6 +614,10 @@ export const press: PressItem[] = [
     summary:
       'Kerala turns to the open-source CoronaSafe Network for live bed and ventilator data.',
     href: 'https://www.onmanorama.com/news/kerala/2020/06/10/sprinklr-covid-19-coronasafe-health-department.html',
+    image: {
+      src: '/home/photos/control-room-desks-800.webp',
+      alt: 'Desks in the Ernakulam control room',
+    },
   },
   {
     title: 'Kerala uses open source public utility to fight COVID-19',
@@ -586,6 +626,82 @@ export const press: PressItem[] = [
     summary:
       'An early look at the CoronaSafe portal and its Care module for hospitals and care centres.',
     href: 'https://www.geospatialworld.net/blogs/kerala-uses-open-source-public-utility-to-fight-covid-19/',
+    image: {
+      src: '/home/photos/rapid-response-team-800.webp',
+      alt: 'A rapid response team in Ernakulam, 2020',
+    },
+  },
+]
+
+/* ----------------------------------------------------------- on the ground */
+
+/** Launches, demos and meetings where the team showed CARE in person. */
+export const onTheGround: {
+  title: string
+  place: string
+  date: string
+  href: string
+  image: { src: string; alt: string; position?: string }
+}[] = [
+  {
+    title: 'CARE Clinic launch',
+    place: 'IMA House, Kochi',
+    date: 'Oct 2026',
+    href: '/blog/launching-care-clinic-for-small-clinics',
+    image: {
+      src: '/blog/activities/care-clinic-launch/launch.jpg',
+      alt: 'The CARE Clinic launch on stage at IMA House, with CARE on the big screen',
+    },
+  },
+  {
+    title: 'Demos for palliative care teams',
+    place: 'Bhutan',
+    date: 'Aug 2026',
+    href: '/blog/care-goes-live-as-bhutans-national-home-care-grid',
+    image: {
+      src: '/blog/activities/care-live-in-bhutan/demonstration.jpg',
+      alt: 'Health workers in Bhutan gather around a laptop for a demonstration of CARE',
+    },
+  },
+  {
+    title: 'CARE stall',
+    place: 'IndiaFOSS, Bengaluru',
+    date: 'Sep 2026',
+    href: '/blog/care-at-indiafoss-2026',
+    image: {
+      src: '/blog/activities/indiafoss-2026/care-stall.jpg',
+      alt: 'The OHC team at the CARE stall at IndiaFOSS 2026',
+    },
+  },
+  {
+    title: 'Dev Days with GitHub',
+    place: 'Ernakulam and Calicut',
+    date: 'Sep 2026',
+    href: '/blog/dev-days-ernakulam-calicut',
+    image: {
+      src: '/blog/activities/dev-days-ernakulam-calicut/cover.jpg',
+      alt: 'About fifty developers pose together at the Dev Day',
+    },
+  },
+  {
+    title: 'CARE for Tamil Nadu’s public health system',
+    place: 'Tamil Nadu',
+    date: 'Jul 2026',
+    href: '/blog/exploring-care-tamil-nadu-public-health-system',
+    image: {
+      src: '/blog/photos/tamil-nadu-nhm-care-mtm-discussion.jpg',
+      alt: 'The team discusses CARE with Tamil Nadu’s National Health Mission',
+    },
+  },
+  {
+    title: 'With the home care team',
+    place: 'Bhutan',
+    date: 'Aug 2026',
+    href: '/blog/care-goes-live-as-bhutans-national-home-care-grid',
+    image: {
+      src: '/blog/activities/care-live-in-bhutan/cover.jpg',
+      alt: 'Health workers in Bhutan and the OHC team stand together in a mountain valley',
+    },
   },
 ]
 
@@ -603,7 +719,11 @@ export const recognition: {
     by: 'Digital Public Goods Alliance',
     date: 'CARE, since March 2023',
     href: 'https://www.digitalpublicgoods.net/r/care',
-    media: { kind: 'cover', label: 'Digital Public Good', sub: 'CARE' },
+    media: {
+      kind: 'image',
+      src: '/home/today/imphal-outpatients.webp',
+      alt: 'The OHC team and hospital staff talking in an outpatient department in Imphal',
+    },
   },
   {
     title: 'CoronaSafe Care listed as a Digital Public Good',
@@ -611,9 +731,9 @@ export const recognition: {
     date: '2021',
     href: 'https://digitalpublicgoods.net/registry/coronasafe-care.html',
     media: {
-      kind: 'cover',
-      label: 'Digital Public Good',
-      sub: 'CoronaSafe Care',
+      kind: 'image',
+      src: '/home/photos/war-room-800.webp',
+      alt: 'The COVID-19 war room in Ernakulam, 2020',
     },
   },
   {
@@ -625,17 +745,6 @@ export const recognition: {
       kind: 'image',
       src: '/blog/activities/indiafoss-2026/maintainer-award.jpg',
       alt: 'Vignesh Hari receives the Maintainer of the Year award',
-    },
-  },
-  {
-    title: 'GitHub Open Source Grant, one of the first 15 in India',
-    by: 'GitHub',
-    date: 'September 2021',
-    href: 'https://github.blog/open-source/social-impact/recipients-open-source-grants-github-sponsors-india/',
-    media: {
-      kind: 'cover',
-      label: 'GitHub Open Source Grant',
-      sub: 'India, 2021',
     },
   },
 ]

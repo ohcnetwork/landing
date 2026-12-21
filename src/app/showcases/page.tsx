@@ -7,8 +7,10 @@ import { Link } from '@/components/link'
 import { YouTubePlayer } from '@/components/showcases/youtube-player'
 import {
   Backdrop,
+  ButtonLink,
   CtaBand,
-  PageHero,
+  MediaHero,
+  PhotoMosaic,
   Section,
   SectionHeader,
 } from '@/components/site'
@@ -18,6 +20,7 @@ import {
   demos,
   films,
   highlight,
+  onTheGround,
   press,
   recognition,
   type ShowcaseMedia,
@@ -37,6 +40,7 @@ export const metadata: Metadata = pageMetadata({
 })
 
 const jump = [
+  { href: '#highlight', label: 'Highlight' },
   { href: '#talks', label: 'Talks' },
   { href: '#demos', label: 'Demos' },
   { href: '#films', label: 'Films' },
@@ -226,9 +230,6 @@ function VideoCard({ v }: { v: Video }) {
         <h3 className="mt-1 text-lg/7 font-semibold text-balance text-foreground">
           {v.title}
         </h3>
-        <p className="mt-1 text-base/7 text-pretty text-muted-foreground">
-          {v.summary}
-        </p>
       </div>
     </li>
   )
@@ -240,12 +241,27 @@ const linkClass =
 export default function Showcases() {
   return (
     <main>
-      <PageHero
-        size="page"
-        align="left"
+      <MediaHero
+        sources={[
+          { src: '/showcases/reel/reel-960.mp4', media: '(max-width: 1024px)' },
+          { src: '/showcases/reel/reel.mp4' },
+        ]}
+        poster="/showcases/reel/reel.webp"
+        label="The CARE Clinic launch in Kochi, the CARE stall at IndiaFOSS, Satya Nadella on stage in front of the Open Healthcare Network logo, a panel at the Centre for AI in Keralam, the Maintainer of the Year award, a CARE demonstration in Bhutan, a Dev Day in Kerala and the home care team in Bhutan"
         eyebrow="Showcases"
-        title="CARE, on stage and on screen"
-        lead="Talks, keynotes, product demos, films and press about CARE and the people who run it. Open Healthcare Network was called CoronaSafe Network in 2020 and 2021, so the story starts with the first CoronaSafe demo in April 2020 and runs to the CARE 3.1 launch."
+        title="CARE, on stage"
+        accent="and on screen."
+        lead="Keynotes, talks, demos, films and press about CARE, since its CoronaSafe days in 2020."
+        actions={
+          <>
+            <ButtonLink href="#highlight" size="xl">
+              Watch the highlight
+            </ButtonLink>
+            <ButtonLink href="#talks" variant="outline" size="xl">
+              Browse the talks
+            </ButtonLink>
+          </>
+        }
       >
         <nav aria-label="On this page" className="mt-10">
           <ul className="flex flex-wrap gap-2">
@@ -261,11 +277,25 @@ export default function Showcases() {
             ))}
           </ul>
         </nav>
-      </PageHero>
+      </MediaHero>
 
       {/* Highlight: Satya Nadella */}
-      <Section aria-labelledby="highlight-title">
+      <Section
+        tone="ink"
+        id="highlight"
+        aria-labelledby="highlight-title"
+        className="scroll-mt-16"
+      >
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+          <FilmPlayer
+            src={highlight.film.src}
+            poster={highlight.film.poster}
+            captions={highlight.film.captions}
+            title={highlight.title}
+            duration={highlight.film.duration}
+            large
+            className="shadow-xl lg:order-last lg:col-span-7"
+          />
           <div className="lg:col-span-5">
             <p className="text-sm/6 font-semibold text-primary">
               Highlight · Keynote
@@ -281,11 +311,9 @@ export default function Showcases() {
             >
               “{highlight.quote}”
             </h2>
-            <p className="mt-4 text-base/7 font-semibold text-foreground">
-              Satya Nadella, Chairman and CEO of Microsoft
-            </p>
-            <p className="mt-4 text-lg/8 text-pretty text-muted-foreground">
-              {highlight.text}
+            <p className="mt-4 text-base/7 text-muted-foreground">
+              Satya Nadella, Chairman and CEO of Microsoft, on Open Healthcare
+              Network
             </p>
             <a
               href={highlight.href}
@@ -293,20 +321,32 @@ export default function Showcases() {
               rel="noopener noreferrer"
               className={cn(linkClass, 'mt-6 text-base')}
             >
-              Watch the longer clip on YouTube
+              Watch the longer clip
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </a>
           </div>
-          <FilmPlayer
-            src={highlight.film.src}
-            poster={highlight.film.poster}
-            captions={highlight.film.captions}
-            title={highlight.title}
-            duration={highlight.film.duration}
-            large
-            className="shadow-xl lg:col-span-7"
-          />
         </div>
+      </Section>
+
+      {/* On the ground */}
+      <Section aria-labelledby="ground-title">
+        <SectionHeader
+          eyebrow="In person"
+          titleId="ground-title"
+          title="Launches, demos and meetups"
+        />
+        <PhotoMosaic
+          className="mt-12"
+          tiles={onTheGround.map((g, i) => ({
+            src: g.image.src,
+            alt: g.image.alt,
+            position: g.image.position,
+            caption: g.title,
+            meta: `${g.place} · ${g.date}`,
+            href: g.href,
+            wide: i >= 3,
+          }))}
+        />
       </Section>
 
       {/* The film */}
@@ -315,7 +355,6 @@ export default function Showcases() {
           eyebrow="A film by GitHub"
           titleId="film-title"
           title="The story of Open Healthcare Network"
-          lead="GitHub went to Northeast India to meet the doctors, nurses and families behind CARE, and the engineers who turn a request from the ward into a release."
         />
         <StoryFilm className="mt-12" />
       </Section>
@@ -330,7 +369,6 @@ export default function Showcases() {
           eyebrow="Talks and keynotes"
           titleId="talks-title"
           title="Where the team has told the story"
-          lead="From open-source conferences in Bengaluru and Taipei to the GitHub Universe main stage and state launches in Kerala."
         />
         <ul className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
           {talks.map((t) => (
@@ -353,12 +391,11 @@ export default function Showcases() {
                     {t.title}
                   </ExternalOrInternal>
                 </h3>
-                <p className="mt-2 text-base/7 text-pretty text-muted-foreground">
-                  {t.summary}
-                </p>
-                <p className="mt-3 text-sm/6 text-muted-foreground">
-                  {[t.speakers, t.place].filter(Boolean).join(' · ')}
-                </p>
+                {t.speakers ? (
+                  <p className="mt-1 text-sm/6 text-muted-foreground">
+                    {t.speakers}
+                  </p>
+                ) : null}
               </div>
             </li>
           ))}
@@ -376,7 +413,6 @@ export default function Showcases() {
           eyebrow="Product demos"
           titleId="demos-title"
           title="See CARE in use, screen by screen"
-          lead="Walkthroughs of the product as it is today, and the demos that came before it."
         />
         <ul className="mt-12 grid gap-10 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
           {demos.map((v) => (
@@ -395,7 +431,6 @@ export default function Showcases() {
           eyebrow="Films and field stories"
           titleId="films-title"
           title="The places CARE runs, in their own words"
-          lead="District hospitals, TeleICU hubs, palliative home care and the COVID-19 war room where CARE began."
         />
         <ul className="mt-12 grid gap-10 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
           {films.map((v) => (
@@ -415,7 +450,6 @@ export default function Showcases() {
           eyebrow="Decks"
           titleId="decks-title"
           title="The slides behind the talks"
-          lead="Keynotes, release overviews and talks, open for anyone to read or reuse."
         />
         <ul className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {decks.map((d) => (
@@ -462,7 +496,6 @@ export default function Showcases() {
             eyebrow="In the press"
             titleId="press-title"
             title="What others have written"
-            lead="Features, case studies and research about CARE, the 10BedICU TeleICUs and the CoronaSafe response."
           />
           <Link
             href="/press-media"
@@ -472,7 +505,7 @@ export default function Showcases() {
             <ArrowUpRight className="size-4" aria-hidden="true" />
           </Link>
         </div>
-        <ul className="mt-12 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {press.map((p) => (
             <li key={p.href}>
               <a
@@ -481,19 +514,21 @@ export default function Showcases() {
                 rel="noopener noreferrer"
                 className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-500"
               >
-                <div className="aspect-[2/1] overflow-hidden rounded-xl ring-1 ring-border">
-                  <Cover
-                    label={p.publisher}
-                    sub={p.date ?? 'Feature'}
-                    className="transition-transform duration-700 group-hover:scale-[1.03]"
+                <div className="aspect-[4/3] overflow-hidden rounded-xl bg-muted ring-1 ring-border">
+                  <img
+                    src={p.image.src}
+                    alt={p.image.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   />
                 </div>
-                <h3 className="mt-4 text-lg/7 font-semibold text-balance text-foreground group-hover:text-primary">
+                <div className="mt-4">
+                  <Meta items={[p.publisher, p.date]} />
+                </div>
+                <h3 className="mt-1 text-base/6 font-semibold text-balance text-foreground group-hover:text-primary">
                   {p.title}
                 </h3>
-                <p className="mt-1 text-base/7 text-pretty text-muted-foreground">
-                  {p.summary}
-                </p>
               </a>
             </li>
           ))}
@@ -507,7 +542,7 @@ export default function Showcases() {
           titleId="recognition-title"
           title="Recognised as public infrastructure"
         />
-        <ul className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12 grid gap-x-6 gap-y-10 md:grid-cols-3">
           {recognition.map((r) => (
             <li key={r.title}>
               <Media
@@ -517,7 +552,7 @@ export default function Showcases() {
                 linkLabel="Read more"
                 aspect="aspect-[4/3]"
               />
-              <h3 className="mt-4 text-base/6 font-semibold text-balance text-foreground">
+              <h3 className="mt-4 text-lg/7 font-semibold text-balance text-foreground">
                 {r.title}
               </h3>
               <p className="mt-1 text-sm/6 text-muted-foreground">
@@ -531,7 +566,6 @@ export default function Showcases() {
       <CtaBand
         eyebrow="Showcases"
         title="Seen CARE somewhere we missed, or want us to speak?"
-        lead="Send us the link to a talk, film or article, or invite the team to your event."
         primary={{ href: '/contact', label: 'Get in touch' }}
         secondary={{ href: '/press-media', label: 'Press kit' }}
       />
