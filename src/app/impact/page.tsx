@@ -110,12 +110,36 @@ const programmes: Programme[] = [
 ]
 
 const careTypes = [
-  { label: 'Home health', share: 64, count: '2.7M' },
-  { label: 'Ambulatory (outpatient)', share: 29, count: '1.2M' },
-  { label: 'Inpatient', share: 4.5, count: '190.3K' },
-  { label: 'Emergency', share: 1.0, count: '40.8K' },
-  { label: 'Virtual, including TeleICU', share: 0.8, count: '32.3K' },
-  { label: 'Observation', share: 0.4, count: '17.9K' },
+  {
+    value: '2.7M',
+    label: 'home health records',
+    detail: 'Nurses and palliative teams caring for people at home',
+  },
+  {
+    value: '1.2M',
+    label: 'outpatient records',
+    detail: 'Primary health centres, clinics and hospital OPDs',
+  },
+  {
+    value: '190K+',
+    label: 'inpatient records',
+    detail: 'Ward stays in district hospitals and medical colleges',
+  },
+  {
+    value: '40K+',
+    label: 'emergency records',
+    detail: 'Casualty and emergency departments',
+  },
+  {
+    value: '32K+',
+    label: 'virtual care records',
+    detail: 'Including TeleICU, specialists reaching critical patients',
+  },
+  {
+    value: '17.9K',
+    label: 'observation records',
+    detail: 'Short stays under close watch',
+  },
 ]
 
 function MetricsSource({ className }: { className?: string }) {
@@ -269,7 +293,7 @@ export default function Impact() {
             <SectionHeader
               titleId="care-types-title"
               eyebrow="From hospital wards to patients’ homes"
-              title="Most care recorded on CARE happens at home."
+              title="CARE goes wherever care happens, from homes to hospital wards."
             />
             <div className="mt-10 aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
               <img
@@ -283,31 +307,9 @@ export default function Impact() {
           </div>
           <div className="lg:col-span-7">
             <p className="text-sm/6 text-muted-foreground">
-              Share of 4.2 million patient-care records by type of care.
+              4.2 million patient-care records, wherever care happens.
             </p>
-            <ul role="list" className="mt-6 space-y-5">
-              {careTypes.map((type) => (
-                <li key={type.label}>
-                  <div className="flex items-baseline justify-between gap-4 text-sm/6 sm:text-base/7">
-                    <span className="font-medium text-foreground">
-                      {type.label}
-                    </span>
-                    <span className="text-muted-foreground tabular-nums">
-                      {type.count} · {type.share}%
-                    </span>
-                  </div>
-                  <div
-                    aria-hidden="true"
-                    className="mt-2 h-2.5 overflow-hidden rounded-full bg-background"
-                  >
-                    <div
-                      className="h-full rounded-full bg-primary"
-                      style={{ width: `${Math.max(type.share, 1)}%` }}
-                    />
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <StatBand stats={careTypes} className="mt-6 lg:grid-cols-2" />
           </div>
         </div>
       </Section>
