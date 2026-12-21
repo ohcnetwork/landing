@@ -10,8 +10,8 @@ categories:
   - title: Product
     slug: product
 mainImage:
-  src: "/blog/covers/prescription-billing-access-improvements-care.svg"
-  alt: "Prescription, billing, and access improvements in CARE cover illustration"
+  src: "/blog/photos/prescription-billing-access-improvements-care.webp"
+  alt: "A registration clerk at Sadar Hospital, Ramgarh, enters a patient’s details at the front desk"
 featured: true
 ---
 
