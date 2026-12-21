@@ -31,7 +31,7 @@ import { cn } from '@/lib/utils'
 export const metadata: Metadata = {
   title: 'Open Healthcare Network Foundation - Open Health Infrastructure',
   description:
-    'Nurses, doctors and health officers run their day on CARE, open-source health software their governments own. CARE is an MIT-licensed Digital Public Good live across 16 deployments covering 193 million people.',
+    'Nurses, doctors and health officers run their day on CARE, open-source health software their governments own. CARE is an MIT-licensed Digital Public Good used by 20,833 health workers in states home to 193 million people.',
   keywords:
     'Open Healthcare Network Foundation, CARE, CARE 3.1, CARE AI, Digital Public Goods, open source health infrastructure, healthcare DPI, EMR, HMIS, FHIR R5, MIT license, ABDM, TeleICU',
   alternates: { canonical: '/' },
@@ -59,11 +59,33 @@ const today = '/home/today'
 
 /* ---------------------------------------------------------------- content */
 
+// Latest totals from metrics.ohc.network/data/index.json (all instances,
+// including the 2020 to 2022 CoronaSafe deployment). Population is the sum of
+// the eight states that run CARE state-wide, as on the metrics site.
+const statsDate = '21 December 2026'
 const stats = [
-  { value: '193M', label: 'people covered by live deployments' },
-  { value: '16', label: 'live deployments' },
-  { value: '3,456', label: 'facilities running CARE' },
-  { value: '4.7M', label: 'patient-care records' },
+  {
+    value: '193',
+    unit: 'M',
+    label: 'People covered',
+    detail: 'in the eight states that run CARE state-wide',
+  },
+  {
+    value: '20,833',
+    label: 'Users',
+    detail: 'nurses, doctors and staff with a CARE account',
+  },
+  {
+    value: '3,457',
+    label: 'Facilities',
+    detail: 'from medical colleges to primary health centres',
+  },
+  {
+    value: '4.9',
+    unit: 'M',
+    label: 'Patient care recorded',
+    detail: 'visits, admissions and ICU stays logged in CARE',
+  },
 ]
 
 type Place = {
@@ -428,8 +450,8 @@ export default function Home() {
           <p className="mt-6 max-w-xl text-lg/8 text-pretty text-muted-foreground sm:text-xl/8">
             Registration clerks, ward nurses, palliative nurses on home visits,
             medical officers and intensivists run their day on CARE: open-source
-            health software that their governments own. Live today across 16
-            deployments covering 193 million people.
+            health software that their governments own. Used today by 20,833
+            health workers in states home to 193 million people.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href="/product/care-core" size="xl">
@@ -440,7 +462,7 @@ export default function Home() {
             </ButtonLink>
           </div>
           <p className="mt-12 text-xs/5 font-medium tracking-wide text-soft-foreground uppercase">
-            From Kerala’s COVID-19 war room in 2021 to hospitals, homes and ICUs
+            From Kerala’s COVID-19 war room in 2020 to hospitals, homes and ICUs
             today
           </p>
         </Container>
@@ -448,32 +470,52 @@ export default function Home() {
 
       {/* 2. Today, in numbers */}
       <Section tone="muted" spacing="compact" aria-label="CARE today">
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="flex items-center gap-2.5 text-xs/5 font-semibold tracking-wide text-foreground uppercase">
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60 motion-reduce:hidden" />
+              <span className="relative inline-flex size-2 rounded-full bg-primary" />
+            </span>
+            CARE today
+          </p>
+          <p className="text-sm/6 text-muted-foreground">
+            Updated nightly from{' '}
+            <a
+              href="https://metrics.ohc.network"
+              className="font-medium text-foreground underline decoration-border underline-offset-4 hover:text-primary hover:decoration-primary"
+            >
+              metrics.ohc.network
+            </a>
+            , {statsDate}.{' '}
+            <Link
+              href="/impact"
+              className="font-medium text-foreground underline decoration-border underline-offset-4 hover:text-primary hover:decoration-primary"
+            >
+              See every deployment
+            </Link>
+          </p>
+        </div>
+        <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
           {stats.map((stat) => (
-            <div key={stat.label} className="flex flex-col">
-              <dt className="text-sm/6 text-muted-foreground">{stat.label}</dt>
-              <dd className="order-first text-4xl font-bold tracking-tight text-foreground tabular-nums sm:text-5xl">
+            <div
+              key={stat.label}
+              className="flex flex-col bg-background p-5 sm:p-8"
+            >
+              <dt className="text-sm/6 font-semibold text-foreground">
+                {stat.label}
+              </dt>
+              <dd className="order-first mb-3 text-4xl/none font-bold tracking-[-0.04em] text-foreground tabular-nums sm:mb-4 sm:text-6xl/none">
                 {stat.value}
+                {stat.unit ? (
+                  <span className="text-primary">{stat.unit}</span>
+                ) : null}
+              </dd>
+              <dd className="mt-1 text-sm/6 text-pretty text-muted-foreground">
+                {stat.detail}
               </dd>
             </div>
           ))}
         </dl>
-        <p className="mt-6 text-sm/6 text-muted-foreground">
-          Live from{' '}
-          <a
-            href="https://metrics.ohc.network"
-            className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
-          >
-            metrics.ohc.network
-          </a>
-          , 3 December 2026.{' '}
-          <Link
-            href="/impact"
-            className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
-          >
-            See every deployment
-          </Link>
-        </p>
       </Section>
 
       {/* 3. Where CARE runs today */}
@@ -788,8 +830,8 @@ export default function Home() {
           ))}
         </div>
         <p className="mt-4 text-sm/6 text-muted-foreground">
-          Photographs and films from Ernakulam, Kerala, 2021, by CoronaSafe
-          Network and the Ernakulam District Administration.
+          Photographs and films from Ernakulam, Kerala, 2020 and 2021, by
+          CoronaSafe Network and the Ernakulam District Administration.
         </p>
       </Section>
 
