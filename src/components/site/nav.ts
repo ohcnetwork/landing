@@ -22,6 +22,7 @@ import {
   Network,
   Newspaper,
   PawPrint,
+  Presentation,
   Rocket,
   ShieldCheck,
   Siren,
@@ -99,6 +100,7 @@ export const siteNav: NavGroup[] = [
       label: 'Newsroom',
       items: [
         { href: '/blog', label: 'Blog', icon: Newspaper },
+        { href: '/showcases', label: 'Showcases', icon: Presentation },
         { href: '/press-media', label: 'Press & Media', icon: FileText },
         { href: '/careers', label: 'Careers', icon: Rocket },
       ],
@@ -381,6 +383,7 @@ export const footerNav: { label: string; items: NavLink[] }[] = [
       { href: '/blog', label: 'Blog' },
       { href: '/faq', label: 'FAQ' },
       { href: '/system-requirements', label: 'Browser requirements' },
+      { href: '/showcases', label: 'Showcases' },
       { href: '/press-media', label: 'Press & Media' },
       { href: '/contact', label: 'Contact' },
     ],

@@ -19,6 +19,7 @@ import {
   Section,
   SectionHeader,
 } from '@/components/site'
+import { talks as showcaseTalks } from '@/data/showcases'
 import { getFeaturedPosts } from '@/lib/blog'
 import type { FieldPhotoName } from '@/lib/field-photos'
 import {
@@ -383,6 +384,14 @@ const waysIn = [
     href: '/support',
   },
 ]
+
+const showcaseHighlights = showcaseTalks
+  .filter((t) => t.media?.kind === 'image')
+  .slice(0, 3)
+const showcaseMore = showcaseTalks
+  .filter((t) => !showcaseHighlights.includes(t))
+  .map((t) => t.event)
+  .filter((e, i, all) => all.indexOf(e) === i)
 
 /* ------------------------------------------------------------- helpers */
 
@@ -803,6 +812,62 @@ export default function Home() {
           </p>
           <SupporterLogos className="mt-8" />
         </div>
+      </Section>
+
+      {/* 8b. Showcases: talks, demos and press */}
+      <Section tone="ink" aria-labelledby="showcases-title">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeader
+            eyebrow="Showcases"
+            titleId="showcases-title"
+            title="On stage and on screen"
+            lead="The team takes CARE to open-source conferences, state launches and keynote stages. Every talk, demo, film and press feature is in one place."
+          />
+          <ButtonLink
+            href="/showcases"
+            size="lg"
+            className="shrink-0 self-start lg:self-auto"
+          >
+            See all showcases
+          </ButtonLink>
+        </div>
+        <ul className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+          {showcaseHighlights.map((t) => (
+            <li key={t.title} data-reveal="">
+              <Link
+                href="/showcases#talks"
+                className="group block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-500"
+              >
+                <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted ring-1 ring-border">
+                  {t.media?.kind === 'image' ? (
+                    <Img
+                      src={t.media.src}
+                      alt={t.media.alt}
+                      className={cn(
+                        'transition-transform duration-700 group-hover:scale-[1.03]',
+                        t.media.position,
+                      )}
+                    />
+                  ) : null}
+                </div>
+                <p className="mt-5 text-sm/6 font-semibold text-primary">
+                  {t.kind}
+                  <span className="font-normal text-muted-foreground">
+                    {' '}
+                    · {t.event}, {t.date}
+                  </span>
+                </p>
+                <h3 className="mt-1 text-xl/7 font-semibold tracking-tight text-balance text-foreground group-hover:text-primary">
+                  {t.title}
+                </h3>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-12 border-t border-border pt-8 text-sm/6 text-muted-foreground">
+          <span className="font-semibold text-foreground">Also: </span>
+          {showcaseMore.join(' · ')}
+        </p>
       </Section>
 
       {/* 9. Where it began */}

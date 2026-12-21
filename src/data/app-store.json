@@ -35,11 +35,7 @@
         }
       },
       "publisher": "ohcnetwork",
-      "categories": [
-        "ai",
-        "productivity",
-        "ocr"
-      ],
+      "categories": ["ai", "productivity", "ocr"],
       "description": "AI-powered patient registration for CARE. Scan or photograph a registration form and AI Vision extracts the patient's details and fills them into CARE, reducing manual data entry at the front desk."
     },
     {
@@ -67,11 +63,7 @@
         "plug": "care_ai_widgets_fe"
       },
       "publisher": "ohcnetwork",
-      "categories": [
-        "ai",
-        "productivity",
-        "clinical-support"
-      ],
+      "categories": ["ai", "productivity", "clinical-support"],
       "description": "AI-powered widgets for the CARE encounter overview. Clinicians build prompt-driven widgets that summarise the chart with sources, rank differential diagnoses and drug interactions, raise clinical alerts and work out scores, then turn each one on for their own encounters."
     },
     {
@@ -108,11 +100,7 @@
         "plug": "care_dental_fe"
       },
       "publisher": "ohcnetwork",
-      "categories": [
-        "clinical",
-        "dental",
-        "questionnaire"
-      ],
+      "categories": ["clinical", "dental", "questionnaire"],
       "description": "Dental chart (odontogram) question group for CARE questionnaires. Clinicians mark teeth on an interactive chart while filling a form, and the answer is saved on the questionnaire response, so no plugin backend is needed."
     },
     {
@@ -149,9 +137,7 @@
         "plug": "care_excalidraw_fe"
       },
       "publisher": "ohcnetwork",
-      "categories": [
-        "productivity"
-      ],
+      "categories": ["productivity"],
       "description": "CARE plugin that brings an Excalidraw-powered whiteboard into CARE, letting clinicians sketch and annotate diagrams directly within patient workflows."
     },
     {
@@ -192,11 +178,7 @@
         }
       },
       "publisher": "ohcnetwork",
-      "categories": [
-        "ai",
-        "productivity",
-        "asr"
-      ],
+      "categories": ["ai", "productivity", "asr"],
       "description": "AI-powered clinical dictation and form filling for CARE. Filly enables clinicians to dictate clinical information and automatically structure it into CARE forms, reducing manual documentation and improving clinical workflows."
     },
     {
@@ -224,11 +206,7 @@
         "plug": "care_io_balance_fe"
       },
       "publisher": "ohcnetwork",
-      "categories": [
-        "clinical",
-        "nursing",
-        "questionnaire"
-      ],
+      "categories": ["clinical", "nursing", "questionnaire"],
       "description": "Fluid intake and output charting for CARE. A questionnaire group records intake and output entries as Observations, and an encounter tab shows daily intake, output and net balance with hourly and shift totals."
     },
     {
@@ -256,11 +234,7 @@
         "plug": "care_pressure_sore_fe"
       },
       "publisher": "ohcnetwork",
-      "categories": [
-        "clinical",
-        "nursing",
-        "questionnaire"
-      ],
+      "categories": ["clinical", "nursing", "questionnaire"],
       "description": "Pressure sore documentation for CARE questionnaires. Mark sore locations on front and back body maps and record dimensions, exudate, tissue type and notes for each sore."
     },
     {
@@ -293,11 +267,7 @@
         "plug": "care_vision_prescription_fe"
       },
       "publisher": "ohcnetwork",
-      "categories": [
-        "clinical",
-        "ophthalmology",
-        "questionnaire"
-      ],
+      "categories": ["clinical", "ophthalmology", "questionnaire"],
       "description": "Vision prescription question groups for CARE questionnaires. Record spectacle and contact lens specifications for each eye with optical tables and value dials, following the FHIR R4 VisionPrescription structure."
     }
   ]

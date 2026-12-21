@@ -45,6 +45,7 @@ const routes = [
   ['/blog/ai-ready-not-ai-hyped', 0.75],
   ['/blog/care-core-as-operating-layer', 0.7],
   ['/press-media', 0.65],
+  ['/showcases', 0.7],
   ['/faq', 0.65],
   ['/system-requirements', 0.65, '2026-10-12'],
   ['/careers', 0.45],
