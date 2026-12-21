@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 
 import {
   ButtonLink,
+  careStat,
   CtaBand,
   MediaHero,
   PhotoBand,
@@ -110,26 +111,10 @@ export default function Support() {
         <StatBand
           className="mt-12"
           stats={[
-            {
-              value: '193M',
-              label: 'People covered',
-              detail: 'in the eight states that run CARE state-wide',
-            },
-            {
-              value: '20,833',
-              label: 'Users',
-              detail: 'nurses, doctors and staff with a CARE account',
-            },
-            {
-              value: '3,457',
-              label: 'Facilities',
-              detail: 'from medical colleges to primary health centres',
-            },
-            {
-              value: '4.9M',
-              label: 'Patient care recorded',
-              detail: 'visits, admissions and ICU stays logged in CARE',
-            },
+            careStat('people'),
+            careStat('users'),
+            careStat('facilities'),
+            careStat('encounters'),
           ]}
         />
       </Section>

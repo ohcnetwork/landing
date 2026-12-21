@@ -10,6 +10,7 @@ import type { Metadata } from 'next'
 
 import {
   ButtonLink,
+  careStat,
   CtaBand,
   FeatureCard,
   FeatureGrid,
@@ -23,6 +24,7 @@ import {
   siteShareImage,
   siteTwitter,
 } from '@/lib/share-metadata'
+import { headline } from '@/lib/stats'
 import { JsonLd } from './_components/blocks'
 import { solutionGroups, solutions } from './_components/catalog'
 import { SolutionCard } from './_components/solution-card'
@@ -180,21 +182,20 @@ export default function Solutions() {
       <Section tone="primary-dark" aria-labelledby="proof-title">
         <SectionHeader
           eyebrow="In production"
-          title="Running for 193 million people"
+          title={`Running for ${headline.people} people`}
           lead="Governments run CARE across entire regions for palliative care, hospital management and TeleICU."
           titleId="proof-title"
         />
         <StatBand
           className="mt-12"
           stats={[
-            { value: '4.7M', label: 'Patient-care records' },
-            { value: '1.9M', label: 'Patients' },
-            { value: '3,456', label: 'Facilities' },
-            {
-              value: '16',
-              label: 'Live deployments',
-              detail: 'metrics.ohc.network, 3 Dec 2026',
-            },
+            careStat('encounters', {
+              label: 'Patient-care records',
+              detail: undefined,
+            }),
+            careStat('patients', { detail: undefined }),
+            careStat('facilities', { detail: undefined }),
+            careStat('deployments', { detail: 'metrics.ohc.network' }),
           ]}
         />
       </Section>

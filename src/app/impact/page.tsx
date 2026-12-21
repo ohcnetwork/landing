@@ -2,30 +2,52 @@ import type { Metadata } from 'next'
 
 import {
   ButtonLink,
+  careStat,
   CtaBand,
   DemoClip,
+  LiveStatsDate,
   MediaFrame,
   MediaHero,
   Section,
   SectionHeader,
   StatBand,
-  StoryRow,
   type StoryMedia,
+  StoryRow,
 } from '@/components/site'
 import { Badge } from '@/components/ui/badge'
 import { Muted } from '@/components/ui/typography'
 import { pageMetadata } from '@/lib/share-metadata'
+import {
+  fmtCompact,
+  fmtInt,
+  fmtMillionWords,
+  fmtPlus,
+  headline,
+  METRICS_SITE,
+  setting,
+  type SettingKey,
+  stats,
+} from '@/lib/stats'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Impact - CARE in the Field',
-  description:
-    'CARE is live for 193 million people: 16 deployments, 3,456 facilities, 4.7 million patient-care records and 1.9 million patients across palliative care, hospital management and TeleICU.',
+  description: `CARE is live for ${headline.people} people: ${headline.deployments} deployments, ${headline.facilities} facilities, ${fmtMillionWords(stats.totals.encounters)} patient-care records and ${fmtMillionWords(stats.totals.patients)} patients across palliative care, hospital management and TeleICU.`,
   keywords:
     'OHC impact, CARE deployments, TeleICU, Kerala Palliative Care Grid, CARE HMIS, open source healthcare impact, CARE metrics',
   path: '/impact',
 })
 
-const METRICS_URL = 'https://metrics.ohc.network'
+const METRICS_URL = METRICS_SITE
+
+/** Deployments, patient care recorded and patients for one care setting, live. */
+function settingStats(key: SettingKey) {
+  const c = setting(key)
+  return [
+    { value: String(c.deployments), label: 'deployments' },
+    { value: fmtCompact(c.encounters), label: 'patient-care records' },
+    { value: fmtCompact(c.patients), label: 'patients' },
+  ]
+}
 
 interface Programme {
   name: string
@@ -49,11 +71,7 @@ const programmes: Programme[] = [
     },
     title: 'A statewide grid for care at home.',
     text: 'The Kerala Palliative Care Grid runs on CARE: health centres, NGOs and field nurses following patients beyond the hospital.',
-    stats: [
-      { value: '4', label: 'deployments' },
-      { value: '2.8M', label: 'patient-care records' },
-      { value: '537K', label: 'patients' },
-    ],
+    stats: settingStats('palliative'),
     facts: ['1,300+ primary care centres', '1,300+ NGOs'],
   },
   {
@@ -67,11 +85,7 @@ const programmes: Programme[] = [
     },
     title: 'From registration to discharge, across states.',
     text: 'Live in Kerala, Karnataka, Jharkhand, Assam and Manipur.',
-    stats: [
-      { value: '5', label: 'deployments' },
-      { value: '1.3M', label: 'patient-care records' },
-      { value: '927.6K', label: 'patients' },
-    ],
+    stats: settingStats('hmis'),
     facts: ['100+ hospitals'],
   },
   {
@@ -84,11 +98,7 @@ const programmes: Programme[] = [
     },
     title: 'A specialist for every district ICU.',
     text: 'Live cameras and monitors let intensivists at a hub round on patients in hospitals across states.',
-    stats: [
-      { value: '7', label: 'deployments' },
-      { value: '100.5K', label: 'patient-care records' },
-      { value: '98.1K', label: 'patients' },
-    ],
+    stats: settingStats('teleicu'),
     facts: ['120+ hospitals', '7 states'],
   },
   {
@@ -104,41 +114,47 @@ const programmes: Programme[] = [
     title: 'Where CARE began, in March 2020.',
     text: 'CARE was first deployed for the COVID-19 response as CoronaSafe, live from 8 March 2020. That deployment has since been retired.',
     stats: [
-      { value: '535K', label: 'patient-care records' },
-      { value: '334K', label: 'patients' },
-      { value: '465', label: 'facilities' },
+      {
+        value: fmtCompact(setting('pandemic').encounters),
+        label: 'patient-care records',
+      },
+      { value: fmtCompact(setting('pandemic').patients), label: 'patients' },
+      { value: fmtInt(setting('pandemic').facilities), label: 'facilities' },
     ],
   },
 ]
 
+// Patient care recorded by kind of encounter, live deployments only.
+const byType = stats.totals.encounters_by_type
+const typedCare = Object.values(byType).reduce((a, n) => a + n, 0)
 const careTypes = [
   {
-    value: '2.7M',
+    value: fmtCompact(byType.hh ?? 0),
     label: 'home health records',
     detail: 'Nurses and palliative teams caring for people at home',
   },
   {
-    value: '1.2M',
+    value: fmtCompact(byType.amb ?? 0),
     label: 'outpatient records',
     detail: 'Primary health centres, clinics and hospital OPDs',
   },
   {
-    value: '190K+',
+    value: fmtPlus(byType.imp ?? 0),
     label: 'inpatient records',
     detail: 'Ward stays in district hospitals and medical colleges',
   },
   {
-    value: '40K+',
+    value: fmtPlus(byType.emer ?? 0),
     label: 'emergency records',
     detail: 'Casualty and emergency departments',
   },
   {
-    value: '32K+',
+    value: fmtPlus(byType.vr ?? 0),
     label: 'virtual care records',
     detail: 'Including TeleICU, specialists reaching critical patients',
   },
   {
-    value: '17.9K',
+    value: fmtCompact(byType.obsenc ?? 0),
     label: 'observation records',
     detail: 'Short stays under close watch',
   },
@@ -154,7 +170,7 @@ function MetricsSource({ className }: { className?: string }) {
       >
         metrics.ohc.network
       </a>
-      , each deployment&apos;s public metrics, 3 December 2026.
+      , each deployment&apos;s public metrics, <LiveStatsDate />.
     </Muted>
   )
 }
@@ -171,7 +187,7 @@ export default function Impact() {
         label="District hospitals in Northeast India, the outpatient entrance and haematology lab at Sadar Hospital Ramgarh, an urban primary health centre, the ICU in Ranchi, the outpatient counters at JNIMS Imphal and a nurse at a patient’s bedside"
         eyebrow="Impact"
         title="Live for"
-        accent="193 million people."
+        accent={`${headline.people} people.`}
         lead="Governments run CARE across whole states, from ICUs to patients’ homes."
         actions={
           <>
@@ -194,26 +210,10 @@ export default function Impact() {
         <StatBand
           className="mt-12"
           stats={[
-            {
-              value: '193M',
-              label: 'People covered',
-              detail: 'in the eight states that run CARE state-wide',
-            },
-            {
-              value: '20,833',
-              label: 'Users',
-              detail: 'nurses, doctors and staff with a CARE account',
-            },
-            {
-              value: '3,457',
-              label: 'Facilities',
-              detail: 'from medical colleges to primary health centres',
-            },
-            {
-              value: '4.9M',
-              label: 'Patient care recorded',
-              detail: 'visits, admissions and ICU stays logged in CARE',
-            },
+            careStat('people'),
+            careStat('users'),
+            careStat('facilities'),
+            careStat('encounters'),
           ]}
         />
         <Muted className="mt-4">
@@ -224,7 +224,7 @@ export default function Impact() {
           >
             metrics.ohc.network
           </a>
-          , 21 December 2026.
+          , <LiveStatsDate />.
         </Muted>
       </Section>
 
@@ -309,7 +309,8 @@ export default function Impact() {
           </div>
           <div className="lg:col-span-7">
             <p className="text-sm/6 text-muted-foreground">
-              4.2 million patient-care records, wherever care happens.
+              {fmtMillionWords(typedCare)} patient-care records, wherever care
+              happens.
             </p>
             <StatBand stats={careTypes} className="mt-6 lg:grid-cols-2" />
           </div>

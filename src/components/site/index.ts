@@ -1,11 +1,13 @@
 // Shared site kit. See ./README.md.
 export { Backdrop } from './backdrop'
 export { ButtonLink } from './button-link'
+export { CareStatBand, careStat } from './care-stats'
 export { Container } from './container'
 export { CtaBand, type CtaAction } from './cta-band'
 export { DemoClip, type DemoClipProps } from './demo-clip'
 export { DemoFeature } from './demo-feature'
 export { FeatureCard, FeatureGrid } from './feature-grid'
+export { LiveStat, LiveStatsDate } from './live-stat'
 export { MediaFrame } from './media-frame'
 export { MediaHero, type HeroSource } from './media-hero'
 export { PageHero } from './page-hero'
