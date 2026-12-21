@@ -132,19 +132,19 @@ export default function Careers() {
               src: '/field/teleicu-team.webp',
               alt: 'The OHC team with the TeleICU hub doctors in Ranchi',
               caption: 'Time in hospitals',
-              meta: 'JNIMS, Imphal',
+              meta: 'TeleICU hub, Ranchi',
             },
             {
               src: '/field/office-pair.webp',
               alt: 'Two engineers work through a problem together at their desks',
               caption: 'Build weeks',
-              meta: 'Kerala',
+              meta: 'OHC office',
             },
             {
               src: '/field/review-demo.webp',
               alt: 'An OHC engineer demonstrates CARE to doctors at JNIMS, Imphal',
               caption: 'Demos for doctors',
-              meta: 'IndiaFOSS 2026',
+              meta: 'JNIMS, Imphal',
             },
             {
               src: '/field/ramgarh-care-screen.webp',

@@ -300,7 +300,7 @@ export default function Impact() {
             <div className="mt-10 aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
               <img
                 src={'/field/gh-consultation.webp'}
-                alt="A doctor and a nurse consult by a sunlit window"
+                alt="A TeleICU specialist and a colleague talk over laptops by a sunlit window"
                 loading="lazy"
                 decoding="async"
                 className="block h-full w-full object-cover"
