@@ -201,12 +201,14 @@ const people: {
   alt: string
   role: string
   className?: string
+  imgClassName?: string
 }[] = [
   {
     src: `${today}/engineers.webp`,
-    alt: 'Engineers gather around a laptop, smiling at what is on the screen',
+    alt: 'The CARE engineering team, about twenty people, standing together and smiling outside their office',
     role: 'The engineers who build CARE',
-    className: 'col-span-2 row-span-2',
+    className: 'col-span-2 row-span-2 sm:col-span-4',
+    imgClassName: 'object-[50%_20%]',
   },
   {
     src: `${today}/bedside-doctor.webp`,
@@ -640,7 +642,10 @@ export default function Home() {
                 <Img
                   src={p.src}
                   alt={p.alt}
-                  className="transition-transform duration-700 group-hover:scale-[1.03]"
+                  className={cn(
+                    'transition-transform duration-700 group-hover:scale-[1.03]',
+                    p.imgClassName,
+                  )}
                 />
                 <span className="dark tone-ink absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/80 to-transparent px-3 pt-10 pb-3 text-sm/5 font-semibold text-foreground">
                   {p.role}
