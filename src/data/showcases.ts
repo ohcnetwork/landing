@@ -1,0 +1,589 @@
+/**
+ * Talks, demos, films, decks and press about CARE, for /showcases and the
+ * home page highlight. Every link here was checked when it was added
+ * (December 2026). Add new items at the top of their list, newest first.
+ *
+ * YouTube posters live in /public/showcases/yt/<id>.jpg so that nothing
+ * loads from YouTube until a visitor presses play.
+ */
+
+export type ShowcaseMedia =
+  | { kind: 'youtube'; id: string; poster?: string }
+  | { kind: 'film'; src: string; poster: string; duration: string }
+  | { kind: 'image'; src: string; alt: string; position?: string }
+
+export interface Talk {
+  title: string
+  kind: 'Keynote' | 'Talk' | 'Panel' | 'Demo' | 'Livestream' | 'Launch'
+  event: string
+  place?: string
+  speakers?: string
+  date: string
+  summary: string
+  href: string
+  linkLabel: string
+  external?: boolean
+  media?: ShowcaseMedia
+}
+
+export interface Video {
+  title: string
+  kind: 'Demo' | 'Film' | 'Field story' | 'Walkthrough'
+  by: string
+  date?: string
+  summary: string
+  media: ShowcaseMedia
+  /** For videos hosted elsewhere (Loom, Vimeo): opens in a new tab. */
+  href?: string
+  duration?: string
+}
+
+export interface Deck {
+  title: string
+  context: string
+  date?: string
+  href: string
+}
+
+export interface PressItem {
+  title: string
+  publisher: string
+  date?: string
+  summary: string
+  href: string
+}
+
+const yt = (id: string) => `/showcases/yt/${id}.jpg`
+
+/* ------------------------------------------------------------------ talks */
+
+export const talks: Talk[] = [
+  {
+    title: 'CARE Matcha Demo Day',
+    kind: 'Demo',
+    event: 'CARE 3.1 launch',
+    place: 'Online',
+    speakers: 'The CARE team',
+    date: 'December 2026',
+    summary:
+      'A live tour of CARE 3.1: admissions, forms that act, encounter workspaces, plugins and CARE AI, with the launch keynote.',
+    href: 'https://decks.ohc.network/core/care-3-1-keynote/',
+    linkLabel: 'Open the keynote deck',
+    external: true,
+    media: {
+      kind: 'image',
+      src: '/events/care-matcha/matcha-demo-day.jpg',
+      alt: 'CARE Matcha Demo Day',
+      position: 'object-left',
+    },
+  },
+  {
+    title: 'From Pull Requests to Patients',
+    kind: 'Talk',
+    event: 'IndiaFOSS 2026',
+    place: 'Bengaluru',
+    speakers: 'Bodhish Thomas',
+    date: 'September 2026',
+    summary:
+      'How CARE grew from a COVID-19 war room into a Digital Public Good, and the community, governance and funding work it takes to sustain it.',
+    href: 'https://decks.ohc.network/talks/pull-requests-to-patients/',
+    linkLabel: 'Open the deck',
+    external: true,
+    media: {
+      kind: 'image',
+      src: '/blog/activities/indiafoss-2026/care-stall.jpg',
+      alt: 'Visitors at the CARE stall at IndiaFOSS 2026',
+    },
+  },
+  {
+    title: 'CARE and Filly at the CAIK first cohort',
+    kind: 'Panel',
+    event: 'Centre for AI in Keralam',
+    place: 'Thiruvananthapuram',
+    speakers: 'Bodhish Thomas',
+    date: 'September 2026',
+    summary:
+      'CARE and its ambient clinical documentation assistant, shown to the first acceleration cohort of Kerala’s AI centre.',
+    href: '/blog/ohc-joins-caik-first-cohort-2026',
+    linkLabel: 'Read the story',
+    media: {
+      kind: 'image',
+      src: '/blog/photos/caik-first-cohort-2026-panel-meeting.jpg',
+      alt: 'The panel meeting at the Centre for AI in Keralam',
+      position: 'object-[50%_35%]',
+    },
+  },
+  {
+    title: 'Open healthcare on the GitHub Universe main stage',
+    kind: 'Keynote',
+    event: 'GitHub Universe 2025',
+    place: 'San Francisco',
+    speakers: 'Bodhish Thomas and Jigin Chandi George',
+    date: 'October 2025',
+    summary:
+      'How an open-source, AI-assisted hospital platform built on GitHub serves health systems for millions of people in India.',
+    href: 'https://www.xataka.com.br/informatica/quando-codigo-aberto-salva-vidas-open-source-e-ia-aceleram-gestao-hospitalar-para-milhoes-na-india',
+    linkLabel: 'Read the coverage',
+    external: true,
+  },
+  {
+    title: 'Better healthcare tools for everyone!',
+    kind: 'Talk',
+    event: 'COSCUP 2025',
+    place: 'Taipei',
+    speakers: 'Vysakh Premkumar',
+    date: 'August 2025',
+    summary:
+      'From a COVID-19 tool for ICU beds and oxygen in Kerala to TeleICUs in rural districts and a statewide palliative care grid.',
+    href: 'https://pretalx.coscup.org/coscup-2025/talk/PTURTS/',
+    linkLabel: 'See the talk',
+    external: true,
+  },
+  {
+    title: 'Launching the Kerala Palliative Care Grid',
+    kind: 'Launch',
+    event: 'Kerala Palliative Care Grid launch',
+    place: 'Kochi',
+    date: 'June 2025',
+    summary:
+      'At a launch presided over by the Chief Minister of Kerala, more than 3,000 people from palliative care units, NGOs and student volunteers saw CARE demonstrated.',
+    href: '/blog/pharmacy-module-and-kerala-care-scale',
+    linkLabel: 'Read the story',
+  },
+  {
+    title: 'CARE’s new architecture at the UN',
+    kind: 'Demo',
+    event: 'UN Open Source Week 2025',
+    place: 'United States',
+    speakers: 'Bodhish Thomas',
+    date: 'June 2025',
+    summary:
+      'A demonstration of CARE and its FHIR-aligned architecture, given while mentoring at the UN Tech Over Hackathon.',
+    href: '/blog/pharmacy-module-and-kerala-care-scale',
+    linkLabel: 'Read the story',
+  },
+  {
+    title: 'Open Source Friday with Open Healthcare Network',
+    kind: 'Livestream',
+    event: 'GitHub Open Source Friday',
+    speakers: 'Bodhish Thomas',
+    date: 'GitHub livestream',
+    summary:
+      'A conversation on GitHub’s livestream about building CARE in the open with hundreds of contributors.',
+    href: 'https://www.youtube.com/watch?v=ukMuK_eq8Rw',
+    linkLabel: 'Watch on YouTube',
+    external: true,
+    media: { kind: 'youtube', id: 'ukMuK_eq8Rw', poster: yt('ukMuK_eq8Rw') },
+  },
+  {
+    title: 'Satya Nadella on Open Healthcare Network and 10BedICU',
+    kind: 'Keynote',
+    event: 'Microsoft keynote',
+    speakers: 'Satya Nadella, Chairman and CEO of Microsoft',
+    date: '2024',
+    summary:
+      'Microsoft’s CEO points to the open-source EMR and TeleICU that OHC built with the 10BedICU project.',
+    href: 'https://www.youtube.com/watch?v=_qiFWr6adAc',
+    linkLabel: 'Watch on YouTube',
+    external: true,
+    media: { kind: 'youtube', id: '_qiFWr6adAc', poster: yt('_qiFWr6adAc') },
+  },
+  {
+    title: 'CoronaSafe Network',
+    kind: 'Talk',
+    event: 'FOSS United meetup',
+    place: 'Online',
+    speakers: 'Bodhish Thomas',
+    date: 'May 2021',
+    summary:
+      'How volunteers built the open-source platform behind Kerala’s COVID-19 war rooms, as the second wave hit.',
+    href: 'https://forum.fossunited.org/t/foss-meetup-may-2021/671',
+    linkLabel: 'See the meetup',
+    external: true,
+  },
+]
+
+/* ------------------------------------------------------- product demos */
+
+export const demos: Video[] = [
+  {
+    title: 'CARE 3.1 Matcha, a product walkthrough',
+    kind: 'Walkthrough',
+    by: 'Open Healthcare Network',
+    date: 'December 2026',
+    summary: 'The new admission flow, encounter workspaces and forms in 3.1.',
+    media: {
+      kind: 'image',
+      src: '/events/care-matcha/matcha-demo-day.jpg',
+      alt: 'CARE 3.1 Matcha',
+      position: 'object-left',
+    },
+    href: '/releases/care-matcha',
+  },
+  {
+    title: 'How to build healthcare apps on CARE',
+    kind: 'Walkthrough',
+    by: 'Open Healthcare Network',
+    summary:
+      'A developer tour of extending CARE with plugins, forms and open APIs.',
+    media: {
+      kind: 'image',
+      src: '/home/today/engineers.webp',
+      alt: 'The CARE engineering team',
+      position: 'object-[50%_20%]',
+    },
+    href: 'https://www.loom.com/share/524a50d9b57142d7853c3acf35035250',
+  },
+  {
+    title: 'TeleICU demo at the launch of 10BedICU in Assam',
+    kind: 'Demo',
+    by: '10BedICU',
+    date: '2023',
+    summary:
+      'Hub doctors follow district ICU patients live, with cameras, monitors and the CARE record side by side.',
+    media: { kind: 'youtube', id: 'Z69cNgOii6Y', poster: yt('Z69cNgOii6Y') },
+  },
+  {
+    title: 'CARE overview',
+    kind: 'Demo',
+    by: 'Open Healthcare Network',
+    date: 'June 2023',
+    summary:
+      'A walkthrough of patients, facilities, consultations and ICU monitoring in CARE 2.',
+    media: { kind: 'youtube', id: '0Lu9ecUWqYQ', poster: yt('0Lu9ecUWqYQ') },
+  },
+  {
+    title: 'MediSpeak, bilingual speech to the record',
+    kind: 'Demo',
+    by: 'MediSpeak',
+    date: 'October 2023',
+    summary:
+      'A conversation in Malayalam and English fills in the EMR form, the start of voice notes in CARE.',
+    media: {
+      kind: 'image',
+      src: '/home/today/arike-voice.webp',
+      alt: 'A nurse records a voice note on her phone',
+    },
+    href: 'https://vimeo.com/878532555',
+  },
+  {
+    title: 'The first CoronaSafe demo',
+    kind: 'Demo',
+    by: 'CoronaSafe Network',
+    date: 'April 2020',
+    summary:
+      'The very first walkthrough, weeks into Kerala’s COVID-19 response.',
+    media: { kind: 'youtube', id: 'gNZqeAAs3aM', poster: yt('gNZqeAAs3aM') },
+  },
+]
+
+/* --------------------------------------------------------------- films */
+
+export const films: Video[] = [
+  {
+    title: 'A district hospital on CARE: Ramgarh, Jharkhand',
+    kind: 'Film',
+    by: 'Open Healthcare Network',
+    summary: 'Registration to discharge on one record, at Sadar Hospital.',
+    media: {
+      kind: 'film',
+      src: '/home/today/ramgarh-film.mp4',
+      poster: '/home/today/ramgarh-film.webp',
+      duration: '2:00',
+    },
+  },
+  {
+    title: 'A palliative care nurse’s day with CARE, Kerala',
+    kind: 'Film',
+    by: 'Open Healthcare Network',
+    summary:
+      'Home visits with Arike, and voice notes in the nurse’s own language.',
+    media: {
+      kind: 'film',
+      src: '/home/today/arike-film.mp4',
+      poster: '/home/today/arike-film.webp',
+      duration: '1:30',
+    },
+  },
+  {
+    title: 'Improving healthcare in India',
+    kind: 'Film',
+    by: 'GitHub',
+    summary: 'A short from GitHub on how open source widens access to care.',
+    media: { kind: 'youtube', id: '7kU4-9iC1kg', poster: yt('7kU4-9iC1kg') },
+  },
+  {
+    title: 'The 10BedICU project in Nagaland',
+    kind: 'Field story',
+    by: '10BedICU',
+    summary:
+      'Ten-bed ICUs on CARE TeleICU reach the remote districts of Nagaland.',
+    media: { kind: 'youtube', id: 'lMTrirp__SI', poster: yt('lMTrirp__SI') },
+  },
+  {
+    title: 'TeleICU impact story, Mysuru',
+    kind: 'Field story',
+    by: '10BedICU',
+    summary:
+      'A medical college hub supports district hospital ICUs through CARE.',
+    media: { kind: 'youtube', id: 'vSu67-C8EnU', poster: yt('vSu67-C8EnU') },
+  },
+  {
+    title: 'Launch of the TeleICU hub at JNIMS, Imphal',
+    kind: 'Field story',
+    by: 'KhutSem Live',
+    summary:
+      'The Chief Minister of Manipur opens the hub that links district ICUs.',
+    media: { kind: 'youtube', id: '57-hIrwgo-o', poster: yt('57-hIrwgo-o') },
+  },
+  {
+    title: 'Transforming critical care in rural India',
+    kind: 'Field story',
+    by: '10BedICU',
+    summary: 'An overview of the 10BedICU programme and its TeleICU hubs.',
+    media: { kind: 'youtube', id: 'SuPxpmmHjSw', poster: yt('SuPxpmmHjSw') },
+  },
+  {
+    title: 'MediSpeak and Arike',
+    kind: 'Field story',
+    by: 'MediSpeak',
+    date: 'November 2023',
+    summary:
+      'How speaking the visit note changed documentation for Arike’s home care teams.',
+    media: {
+      kind: 'image',
+      src: '/home/today/arike-home.webp',
+      alt: 'A palliative care nurse on a home visit',
+    },
+    href: 'https://vimeo.com/882078797',
+  },
+  {
+    title: 'How Ernakulam ran its COVID-19 war room on CARE',
+    kind: 'Film',
+    by: 'CoronaSafe Network',
+    date: '2020',
+    summary: 'Beds, oxygen and ambulances for a whole district, on one screen.',
+    media: {
+      kind: 'film',
+      src: '/films/war-room-film.mp4',
+      poster: '/films/war-room-film.webp',
+      duration: '5:17',
+    },
+  },
+  {
+    title: 'The Ernakulam district mock drill',
+    kind: 'Film',
+    by: 'CoronaSafe Network',
+    date: '2020',
+    summary:
+      'Volunteers, ambulances and hospitals rehearse the district’s COVID-19 response on CoronaSafe.',
+    media: { kind: 'youtube', id: 'gu03tPszhII', poster: yt('gu03tPszhII') },
+  },
+]
+
+/* --------------------------------------------------------------- decks */
+
+export const decks: Deck[] = [
+  {
+    title: 'CARE 3.1 Keynote',
+    context: 'CARE Matcha Demo Day',
+    date: 'Dec 2026',
+    href: 'https://decks.ohc.network/core/care-3-1-keynote/',
+  },
+  {
+    title: 'CARE 3.1: What’s new',
+    context: 'Release overview',
+    date: 'Oct 2026',
+    href: 'https://decks.ohc.network/core/care-3-1/',
+  },
+  {
+    title: 'From Pull Requests to Patients',
+    context: 'IndiaFOSS 2026',
+    date: 'Sep 2026',
+    href: 'https://decks.ohc.network/talks/pull-requests-to-patients/',
+  },
+  {
+    title: 'Building healthcare models from Keralam, for the world',
+    context: 'Proposal',
+    date: 'Sep 2026',
+    href: 'https://decks.ohc.network/proposals/keralam-healthcare-models/',
+  },
+  {
+    title: 'CARE roadmap 2026 to 2027',
+    context: 'Roadmap',
+    href: 'https://decks.ohc.network/core/care-roadmap-2026-27/',
+  },
+  {
+    title: 'CARE HMIS: open-source intelligent hospitals',
+    context: 'Hospitals',
+    href: 'https://decks.ohc.network/core/care-hmis/',
+  },
+  {
+    title: 'CARE Palliative',
+    context: 'Home and palliative care',
+    href: 'https://decks.ohc.network/core/care-palliative/',
+  },
+  {
+    title: 'Building health platforms with FHIR',
+    context: 'Talk by Bodhish Thomas',
+    href: 'https://decks.ohc.network/talks/building-health-platforms-with-fhir/',
+  },
+  {
+    title: 'CARE 3.0',
+    context: 'The FHIR-aligned rebuild',
+    date: 'Feb 2025',
+    href: 'https://decks.ohc.network/core/care-3-0/',
+  },
+  {
+    title: 'CARE 2.0: Scaling beyond the pandemic',
+    context: 'History',
+    href: 'https://decks.ohc.network/core/care-1-0-threads/',
+  },
+  {
+    title: 'CARE 1.0: The CoronaSafe story',
+    context: 'History',
+    href: 'https://decks.ohc.network/core/care-1-0/',
+  },
+]
+
+/* --------------------------------------------------------------- press */
+
+export const press: PressItem[] = [
+  {
+    title:
+      'Forget proprietary LLMs, open networks can unlock health AI’s UPI moment',
+    publisher: 'Analytics India Magazine',
+    date: 'Sep 2026',
+    summary:
+      'Why states that own their data on CARE can choose and swap the AI models they use.',
+    href: 'https://analyticsindiamag.com/ai-features/forget-propreitary-llms-open-networks-can-unlock-health-ais-upi-moment',
+  },
+  {
+    title: 'Quando código aberto salva vidas',
+    publisher: 'Xataka Brasil',
+    date: 'Oct 2025',
+    summary:
+      'On OHC’s GitHub Universe keynote and open-source hospital software for millions in India.',
+    href: 'https://www.xataka.com.br/informatica/quando-codigo-aberto-salva-vidas-open-source-e-ia-aceleram-gestao-hospitalar-para-milhoes-na-india',
+  },
+  {
+    title: '10BedICU',
+    publisher: 'OpenAI',
+    summary:
+      'How 10BedICU builds CARE Scribe and discharge summaries for 200+ hospitals running CARE.',
+    href: 'https://openai.com/index/10bedicu/',
+  },
+  {
+    title:
+      'Building Digital Public Goods: journey with the Open Healthcare Network',
+    publisher: 'DEV Community, by Bodhish Thomas',
+    date: 'Sep 2023',
+    summary: 'How CoronaSafe became the Open Healthcare Network.',
+    href: 'https://dev.to/bodhish/building-digital-public-goods-2490',
+  },
+  {
+    title: 'Rio launches 10-bed ICU project and Tele ICU hub',
+    publisher: 'Government of Nagaland',
+    date: 'Jan 2023',
+    summary:
+      'Twelve district hospital ICUs and a hub in Kohima, on the open-source CARE platform.',
+    href: 'https://ipr.nagaland.gov.in/rio-launches-10-bed-icu-project-and-tele-icu-hub',
+  },
+  {
+    title:
+      '“10 Bed ICU” brings intensive care units to India’s rural towns and villages',
+    publisher: 'Think Global Health',
+    date: 'Oct 2022',
+    summary:
+      'Rural ICU teams linked to specialists through CARE, an open-source patient management tool.',
+    href: 'https://www.thinkglobalhealth.org/article/10-bed-icu-brings-intensive-care-units-indias-rural-towns-and-villages',
+  },
+  {
+    title:
+      'Connecting the dots: Kerala’s use of digital technology during the COVID-19 response',
+    publisher: 'BMJ Global Health',
+    date: 'Jul 2021',
+    summary:
+      'A peer-reviewed account of the volunteer-built CoronaSafe Network in Kerala’s response.',
+    href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8300548',
+  },
+  {
+    title:
+      '500 days after it was set up, India’s first Covid war room still teeming with activity',
+    publisher: 'Onmanorama',
+    date: 'Jun 2021',
+    summary:
+      'Inside Ernakulam’s war room, coordinated on the open-source CoronaSafe software.',
+    href: 'https://www.onmanorama.com/news/kerala/2021/06/18/india-first-covid-war-room0still-teeming-with-activity-in-kerala.html',
+  },
+  {
+    title:
+      'AICTE-trained engineering students’ COVID management software gets UN recognition',
+    publisher: 'Careers360',
+    date: 'Sep 2021',
+    summary:
+      'CoronaSafe Network, built by about 300 volunteers and student fellows, is named a Digital Public Good.',
+    href: 'https://news.careers360.com/aicte-trained-engineering-students-covid-management-software-gets-un-recognition',
+  },
+  {
+    title: 'Strength in numbers: handling disasters with data',
+    publisher: 'IndiaAI, Government of India',
+    date: 'May 2021',
+    summary:
+      'How CoronaSafe tracked beds, ICUs, oxygen and ambulances for a district.',
+    href: 'https://indiaai.gov.in/article/strength-in-numbers-handling-disasters-with-data',
+  },
+  {
+    title:
+      'After Ernakulam trial run, Kerala plans to launch Coronasafe in other districts',
+    publisher: 'Onmanorama',
+    date: 'Jun 2020',
+    summary: 'The state looks to take the Ernakulam model statewide.',
+    href: 'https://www.onmanorama.com/news/kerala/2020/06/11/ernakulam-model-covid-19-coronasafe-other-districts.html',
+  },
+  {
+    title: 'After Sprinklr debacle, Kerala comes up with Coronasafe',
+    publisher: 'Onmanorama',
+    date: 'Jun 2020',
+    summary:
+      'Kerala turns to the open-source CoronaSafe Network for live bed and ventilator data.',
+    href: 'https://www.onmanorama.com/news/kerala/2020/06/10/sprinklr-covid-19-coronasafe-health-department.html',
+  },
+  {
+    title: 'Kerala uses open source public utility to fight COVID-19',
+    publisher: 'Geospatial World',
+    date: 'Mar 2020',
+    summary:
+      'An early look at the CoronaSafe portal and its Care module for hospitals and care centres.',
+    href: 'https://www.geospatialworld.net/blogs/kerala-uses-open-source-public-utility-to-fight-covid-19/',
+  },
+]
+
+/* --------------------------------------------------------- recognition */
+
+export const recognition = [
+  {
+    title: 'Verified Digital Public Good',
+    by: 'Digital Public Goods Alliance',
+    date: 'CARE, since March 2023',
+    href: 'https://www.digitalpublicgoods.net/r/care',
+  },
+  {
+    title: 'CoronaSafe Care listed as a Digital Public Good',
+    by: 'Digital Public Goods Alliance',
+    date: '2021',
+    href: 'https://digitalpublicgoods.net/registry/coronasafe-care.html',
+  },
+  {
+    title: 'Maintainer of the Year, Vignesh Hari',
+    by: 'FOSS United, IndiaFOSS 2026',
+    date: 'September 2026',
+    href: '/blog/care-at-indiafoss-2026',
+  },
+  {
+    title: 'GitHub Open Source Grant, one of the first 15 in India',
+    by: 'GitHub',
+    date: 'September 2021',
+    href: 'https://github.blog/open-source/social-impact/recipients-open-source-grants-github-sponsors-india/',
+  },
+]
