@@ -462,7 +462,7 @@ export default function Home() {
             </ButtonLink>
           </div>
           <p className="mt-12 text-xs/5 font-medium tracking-wide text-soft-foreground uppercase">
-            From Kerala’s COVID-19 war room in 2020 to hospitals, homes and ICUs
+            From Kerala’s COVID-19 response in 2020 to hospitals, homes and ICUs
             today
           </p>
         </Container>

@@ -44,7 +44,7 @@ export function PeopleHeroFilm() {
         playsInline
         preload="auto"
         poster="/home/today/today-reel.webp"
-        aria-label="From 2020 to today: the COVID-19 war room in Ernakulam, health workers in PPE moving a patient, a volunteer and a doctor taking calls, an ICU team in PPE checking a patient's oxygen, an oxygen tanker under police escort, oxygen cylinders and a new oxygen ward, a jeep on a mountain road, women walking home by a river, doctors and nurses at a TeleICU hub, Sadar Hospital Ramgarh with its registration desk and a medical officer, a blood-pressure check, a palliative nurse on a home visit, a ward nurse, children in Ramgarh, a family at home, and the 2020 COVID-19 response team in Ernakulam standing together in PPE"
+        aria-label="From 2020 to today: an oxygen tanker under police escort, the COVID-19 war room in Ernakulam, empty lockdown streets, a volunteer and a doctor taking calls, health workers in PPE moving patients, an ICU team in PPE checking a patient's oxygen, oxygen cylinders and a new oxygen ward, a jeep on a mountain road, women walking home by a river, doctors and nurses at a TeleICU hub, Sadar Hospital Ramgarh with its registration desk and a medical officer, a blood-pressure check, a palliative nurse on a home visit, a ward nurse, children in Ramgarh, a family at home, and the 2020 COVID-19 response team in Ernakulam standing together in PPE"
         className="absolute inset-0 h-full w-full object-cover object-[75%_50%] sm:object-center"
         onPlay={() => setPaused(false)}
         onPause={() => setPaused(true)}
