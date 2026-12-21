@@ -11,6 +11,8 @@ export type ShowcaseMedia =
   | { kind: 'youtube'; id: string; poster?: string }
   | { kind: 'film'; src: string; poster: string; duration: string }
   | { kind: 'image'; src: string; alt: string; position?: string }
+  /** A typeset cover, for items with no picture of their own. */
+  | { kind: 'cover'; label: string; sub?: string }
 
 export interface Talk {
   title: string
@@ -23,7 +25,7 @@ export interface Talk {
   href: string
   linkLabel: string
   external?: boolean
-  media?: ShowcaseMedia
+  media: ShowcaseMedia
 }
 
 export interface Video {
@@ -44,6 +46,10 @@ export interface Deck {
   date?: string
   href: string
 }
+
+/** The deck's own share image, saved from decks.ohc.network/<path>/og.png. */
+export const deckImage = (href: string) =>
+  `/showcases/decks/${href.replace(/\/$/, '').split('/').pop()}.jpg`
 
 export interface PressItem {
   title: string
@@ -125,6 +131,11 @@ export const talks: Talk[] = [
     href: 'https://www.xataka.com.br/informatica/quando-codigo-aberto-salva-vidas-open-source-e-ia-aceleram-gestao-hospitalar-para-milhoes-na-india',
     linkLabel: 'Read the coverage',
     external: true,
+    media: {
+      kind: 'cover',
+      label: 'GitHub Universe 2025',
+      sub: 'San Francisco',
+    },
   },
   {
     title: 'Better healthcare tools for everyone!',
@@ -138,6 +149,7 @@ export const talks: Talk[] = [
     href: 'https://pretalx.coscup.org/coscup-2025/talk/PTURTS/',
     linkLabel: 'See the talk',
     external: true,
+    media: { kind: 'cover', label: 'COSCUP 2025', sub: 'Taipei' },
   },
   {
     title: 'Launching the Kerala Palliative Care Grid',
@@ -149,6 +161,12 @@ export const talks: Talk[] = [
       'At a launch presided over by the Chief Minister of Kerala, more than 3,000 people from palliative care units, NGOs and student volunteers saw CARE demonstrated.',
     href: '/blog/pharmacy-module-and-kerala-care-scale',
     linkLabel: 'Read the story',
+    media: {
+      kind: 'image',
+      src: '/showcases/decks/care-palliative.jpg',
+      alt: 'The CARE Palliative deck: coordinated care delivery',
+      position: 'object-left',
+    },
   },
   {
     title: 'CARE’s new architecture at the UN',
@@ -161,6 +179,12 @@ export const talks: Talk[] = [
       'A demonstration of CARE and its FHIR-aligned architecture, given while mentoring at the UN Tech Over Hackathon.',
     href: '/blog/pharmacy-module-and-kerala-care-scale',
     linkLabel: 'Read the story',
+    media: {
+      kind: 'image',
+      src: '/showcases/decks/care-3-0.jpg',
+      alt: 'The CARE 3.0 deck: an AI-ready health information system',
+      position: 'object-left',
+    },
   },
   {
     title: 'Open Source Friday with Open Healthcare Network',
@@ -176,19 +200,6 @@ export const talks: Talk[] = [
     media: { kind: 'youtube', id: 'ukMuK_eq8Rw', poster: yt('ukMuK_eq8Rw') },
   },
   {
-    title: 'Satya Nadella on Open Healthcare Network and 10BedICU',
-    kind: 'Keynote',
-    event: 'Microsoft keynote',
-    speakers: 'Satya Nadella, Chairman and CEO of Microsoft',
-    date: '2024',
-    summary:
-      'Microsoft’s CEO points to the open-source EMR and TeleICU that OHC built with the 10BedICU project.',
-    href: 'https://www.youtube.com/watch?v=_qiFWr6adAc',
-    linkLabel: 'Watch on YouTube',
-    external: true,
-    media: { kind: 'youtube', id: '_qiFWr6adAc', poster: yt('_qiFWr6adAc') },
-  },
-  {
     title: 'CoronaSafe Network',
     kind: 'Talk',
     event: 'FOSS United meetup',
@@ -200,8 +211,29 @@ export const talks: Talk[] = [
     href: 'https://forum.fossunited.org/t/foss-meetup-may-2021/671',
     linkLabel: 'See the meetup',
     external: true,
+    media: {
+      kind: 'image',
+      src: '/showcases/decks/care-1-0.jpg',
+      alt: 'The CARE 1.0 deck: the CoronaSafe story',
+      position: 'object-left',
+    },
   },
 ]
+
+/* ----------------------------------------------------------- highlight */
+
+export const highlight = {
+  title: 'Satya Nadella on Open Healthcare Network',
+  quote: 'It’s fantastic to see what they’re doing',
+  text: 'In a keynote, Microsoft’s Chairman and CEO points to the open-source EMR and TeleICU that Open Healthcare Network built with the 10BedICU project, a community born on GitHub.',
+  film: {
+    src: '/home/today/satya.mp4',
+    poster: '/home/today/satya.webp',
+    captions: '/home/today/satya.vtt',
+    duration: '0:33',
+  },
+  href: 'https://www.youtube.com/watch?v=_qiFWr6adAc',
+}
 
 /* ------------------------------------------------------- product demos */
 
@@ -214,9 +246,8 @@ export const demos: Video[] = [
     summary: 'The new admission flow, encounter workspaces and forms in 3.1.',
     media: {
       kind: 'image',
-      src: '/events/care-matcha/matcha-demo-day.jpg',
-      alt: 'CARE 3.1 Matcha',
-      position: 'object-left',
+      src: '/showcases/decks/care-3-1.jpg',
+      alt: 'CARE 3.1: what’s new',
     },
     href: '/releases/care-matcha',
   },
@@ -228,9 +259,8 @@ export const demos: Video[] = [
       'A developer tour of extending CARE with plugins, forms and open APIs.',
     media: {
       kind: 'image',
-      src: '/home/today/engineers.webp',
-      alt: 'The CARE engineering team',
-      position: 'object-[50%_20%]',
+      src: '/showcases/video/build-on-care.jpg',
+      alt: 'The first frame of the walkthrough',
     },
     href: 'https://www.loom.com/share/524a50d9b57142d7853c3acf35035250',
   },
@@ -261,8 +291,8 @@ export const demos: Video[] = [
       'A conversation in Malayalam and English fills in the EMR form, the start of voice notes in CARE.',
     media: {
       kind: 'image',
-      src: '/home/today/arike-voice.webp',
-      alt: 'A nurse records a voice note on her phone',
+      src: '/showcases/video/medispeak-demo.jpg',
+      alt: 'MediSpeak filling an EMR form from a conversation',
     },
     href: 'https://vimeo.com/878532555',
   },
@@ -352,8 +382,8 @@ export const films: Video[] = [
       'How speaking the visit note changed documentation for Arike’s home care teams.',
     media: {
       kind: 'image',
-      src: '/home/today/arike-home.webp',
-      alt: 'A palliative care nurse on a home visit',
+      src: '/showcases/video/medispeak-arike.jpg',
+      alt: 'A social worker at Arike takes a call',
     },
     href: 'https://vimeo.com/882078797',
   },
@@ -561,29 +591,51 @@ export const press: PressItem[] = [
 
 /* --------------------------------------------------------- recognition */
 
-export const recognition = [
+export const recognition: {
+  title: string
+  by: string
+  date: string
+  href: string
+  media: ShowcaseMedia
+}[] = [
   {
     title: 'Verified Digital Public Good',
     by: 'Digital Public Goods Alliance',
     date: 'CARE, since March 2023',
     href: 'https://www.digitalpublicgoods.net/r/care',
+    media: { kind: 'cover', label: 'Digital Public Good', sub: 'CARE' },
   },
   {
     title: 'CoronaSafe Care listed as a Digital Public Good',
     by: 'Digital Public Goods Alliance',
     date: '2021',
     href: 'https://digitalpublicgoods.net/registry/coronasafe-care.html',
+    media: {
+      kind: 'cover',
+      label: 'Digital Public Good',
+      sub: 'CoronaSafe Care',
+    },
   },
   {
     title: 'Maintainer of the Year, Vignesh Hari',
     by: 'FOSS United, IndiaFOSS 2026',
     date: 'September 2026',
     href: '/blog/care-at-indiafoss-2026',
+    media: {
+      kind: 'image',
+      src: '/blog/activities/indiafoss-2026/maintainer-award.jpg',
+      alt: 'Vignesh Hari receives the Maintainer of the Year award',
+    },
   },
   {
     title: 'GitHub Open Source Grant, one of the first 15 in India',
     by: 'GitHub',
     date: 'September 2021',
     href: 'https://github.blog/open-source/social-impact/recipients-open-source-grants-github-sponsors-india/',
+    media: {
+      kind: 'cover',
+      label: 'GitHub Open Source Grant',
+      sub: 'India, 2021',
+    },
   },
 ]

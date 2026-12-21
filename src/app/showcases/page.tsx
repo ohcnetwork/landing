@@ -1,15 +1,23 @@
-import { ArrowUpRight, Award, Presentation } from 'lucide-react'
+import { ArrowUpRight, Quote } from 'lucide-react'
 import type { Metadata } from 'next'
 
 import { FilmPlayer } from '@/components/home/film-player'
 import { StoryFilm } from '@/components/home/story-film'
 import { Link } from '@/components/link'
 import { YouTubePlayer } from '@/components/showcases/youtube-player'
-import { CtaBand, PageHero, Section, SectionHeader } from '@/components/site'
 import {
+  Backdrop,
+  CtaBand,
+  PageHero,
+  Section,
+  SectionHeader,
+} from '@/components/site'
+import {
+  deckImage,
   decks,
   demos,
   films,
+  highlight,
   press,
   recognition,
   type ShowcaseMedia,
@@ -88,17 +96,53 @@ function ExternalOrInternal({
   )
 }
 
+/** A typeset cover in the keynote-deck look, for items with no picture. */
+function Cover({
+  label,
+  sub,
+  className,
+}: {
+  label: string
+  sub?: string
+  className?: string
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        'dark tone-ink relative isolate flex h-full w-full flex-col justify-end overflow-hidden bg-background p-5 text-foreground sm:p-6',
+        className,
+      )}
+    >
+      <Backdrop glow="center" grid={false} />
+      {sub ? (
+        <span className="font-mono text-xs tracking-wide text-primary uppercase">
+          {sub}
+        </span>
+      ) : null}
+      <span className="mt-1 block text-2xl/7 font-bold tracking-[-0.02em] text-balance sm:text-3xl/9">
+        {label}
+      </span>
+    </div>
+  )
+}
+
 /** The picture or player at the top of a card. */
 function Media({
   media,
   title,
   href,
   by,
+  linkLabel,
+  aspect = 'aspect-video',
 }: {
   media: ShowcaseMedia
   title: string
   href?: string
   by?: string
+  /** Overrides the "Watch on …" label on linked pictures. */
+  linkLabel?: string
+  aspect?: string
 }) {
   if (media.kind === 'youtube') {
     return (
@@ -122,21 +166,33 @@ function Media({
       />
     )
   }
-  const img = (
-    <img
-      src={media.src}
-      alt={media.alt}
-      loading="lazy"
-      decoding="async"
-      className={cn(
-        'block h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]',
-        media.position,
-      )}
-    />
-  )
+  const img =
+    media.kind === 'cover' ? (
+      <Cover
+        label={media.label}
+        sub={media.sub}
+        className="transition-transform duration-700 group-hover:scale-[1.03]"
+      />
+    ) : (
+      <img
+        src={media.src}
+        alt={media.alt}
+        loading="lazy"
+        decoding="async"
+        className={cn(
+          'block h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]',
+          media.position,
+        )}
+      />
+    )
   if (!href) {
     return (
-      <div className="aspect-video overflow-hidden rounded-2xl bg-muted ring-1 ring-border">
+      <div
+        className={cn(
+          'overflow-hidden rounded-2xl bg-muted ring-1 ring-border',
+          aspect,
+        )}
+      >
         {img}
       </div>
     )
@@ -144,14 +200,19 @@ function Media({
   return (
     <ExternalOrInternal
       href={href}
-      label={`${hostLabel(href)}: ${title}`}
-      className="group relative block aspect-video overflow-hidden rounded-2xl bg-muted ring-1 ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+      label={`${linkLabel ?? hostLabel(href)}: ${title}`}
+      className={cn(
+        'group relative block overflow-hidden rounded-2xl bg-muted ring-1 ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500',
+        aspect,
+      )}
     >
       {img}
-      <span className="dark tone-ink absolute inset-x-0 bottom-0 flex items-center gap-2 bg-gradient-to-t from-background/85 to-transparent px-4 pt-10 pb-4 text-sm/5 font-semibold text-foreground">
-        {hostLabel(href)}
-        <ArrowUpRight className="size-4" aria-hidden="true" />
-      </span>
+      {media.kind === 'cover' ? null : (
+        <span className="dark tone-ink absolute inset-x-0 bottom-0 flex items-center gap-2 bg-gradient-to-t from-background/85 to-transparent px-4 pt-10 pb-4 text-sm/5 font-semibold text-foreground">
+          {linkLabel ?? hostLabel(href)}
+          <ArrowUpRight className="size-4" aria-hidden="true" />
+        </span>
+      )}
     </ExternalOrInternal>
   )
 }
@@ -177,10 +238,6 @@ const linkClass =
   'group inline-flex items-center gap-1 rounded-sm text-sm font-semibold text-primary hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500'
 
 export default function Showcases() {
-  const pictured = talks.filter((t) => t.media?.kind === 'image')
-  const recorded = talks.filter((t) => t.media?.kind === 'youtube')
-  const more = talks.filter((t) => !t.media)
-
   return (
     <main>
       <PageHero
@@ -206,10 +263,56 @@ export default function Showcases() {
         </nav>
       </PageHero>
 
+      {/* Highlight: Satya Nadella */}
+      <Section aria-labelledby="highlight-title">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <p className="text-sm/6 font-semibold text-primary">
+              Highlight · Keynote
+            </p>
+            <Quote
+              className="mt-6 size-8 text-primary"
+              fill="currentColor"
+              aria-hidden="true"
+            />
+            <h2
+              id="highlight-title"
+              className="mt-4 text-3xl/9 font-semibold tracking-tight text-balance text-foreground sm:text-4xl/11"
+            >
+              “{highlight.quote}”
+            </h2>
+            <p className="mt-4 text-base/7 font-semibold text-foreground">
+              Satya Nadella, Chairman and CEO of Microsoft
+            </p>
+            <p className="mt-4 text-lg/8 text-pretty text-muted-foreground">
+              {highlight.text}
+            </p>
+            <a
+              href={highlight.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(linkClass, 'mt-6 text-base')}
+            >
+              Watch the longer clip on YouTube
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </a>
+          </div>
+          <FilmPlayer
+            src={highlight.film.src}
+            poster={highlight.film.poster}
+            captions={highlight.film.captions}
+            title={highlight.title}
+            duration={highlight.film.duration}
+            large
+            className="shadow-xl lg:col-span-7"
+          />
+        </div>
+      </Section>
+
       {/* The film */}
-      <Section aria-labelledby="film-title">
+      <Section tone="muted" aria-labelledby="film-title">
         <SectionHeader
-          eyebrow="Start here · A film by GitHub"
+          eyebrow="A film by GitHub"
           titleId="film-title"
           title="The story of Open Healthcare Network"
           lead="GitHub went to Northeast India to meet the doctors, nurses and families behind CARE, and the engineers who turn a request from the ward into a release."
@@ -219,7 +322,6 @@ export default function Showcases() {
 
       {/* Talks */}
       <Section
-        tone="muted"
         id="talks"
         aria-labelledby="talks-title"
         className="scroll-mt-16"
@@ -230,116 +332,34 @@ export default function Showcases() {
           title="Where the team has told the story"
           lead="From open-source conferences in Bengaluru and Taipei to the GitHub Universe main stage and state launches in Kerala."
         />
-        <ul className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
-          {pictured.map((t) => (
+        <ul className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+          {talks.map((t) => (
             <li key={t.title} data-reveal="">
-              <ExternalOrInternal
+              <Media
+                media={t.media}
+                title={t.title}
                 href={t.href}
-                className="group block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-500"
-              >
-                {t.media?.kind === 'image' ? (
-                  <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted ring-1 ring-border">
-                    <img
-                      src={t.media.src}
-                      alt={t.media.alt}
-                      loading="lazy"
-                      decoding="async"
-                      className={cn(
-                        'block h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]',
-                        t.media.position,
-                      )}
-                    />
-                  </div>
-                ) : null}
-                <div className="mt-5">
-                  <Meta items={[t.kind, t.event, t.date]} />
-                  <h3 className="mt-1 text-xl/7 font-semibold tracking-tight text-balance text-foreground group-hover:text-primary">
+                by={t.event}
+                linkLabel={t.linkLabel}
+                aspect="aspect-[4/3]"
+              />
+              <div className="mt-5">
+                <Meta items={[t.kind, t.event, t.date]} />
+                <h3 className="mt-1 text-xl/7 font-semibold tracking-tight text-balance text-foreground">
+                  <ExternalOrInternal
+                    href={t.href}
+                    className="rounded-sm hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+                  >
                     {t.title}
-                  </h3>
-                  <p className="mt-2 text-base/7 text-pretty text-muted-foreground">
-                    {t.summary}
-                  </p>
-                  <p className="mt-3 text-sm/6 text-muted-foreground">
-                    {[t.speakers, t.place].filter(Boolean).join(' · ')}
-                  </p>
-                  <span className={cn(linkClass, 'mt-3')}>
-                    {t.linkLabel}
-                    <ArrowUpRight className="size-4" aria-hidden="true" />
-                  </span>
-                </div>
-              </ExternalOrInternal>
-            </li>
-          ))}
-        </ul>
-
-        <ul className="mt-16 grid gap-10 md:grid-cols-2 md:gap-8">
-          {recorded.map((t) =>
-            t.media?.kind === 'youtube' ? (
-              <li key={t.title} data-reveal="">
-                <YouTubePlayer
-                  id={t.media.id}
-                  poster={t.media.poster}
-                  title={t.title}
-                  meta={t.event}
-                  className="ring-1 ring-border"
-                />
-                <div className="mt-5">
-                  <Meta items={[t.kind, t.event, t.date]} />
-                  <h3 className="mt-1 text-xl/7 font-semibold tracking-tight text-balance text-foreground">
-                    {t.title}
-                  </h3>
-                  <p className="mt-2 text-base/7 text-pretty text-muted-foreground">
-                    {t.summary}
-                  </p>
-                  {t.speakers ? (
-                    <p className="mt-3 text-sm/6 text-muted-foreground">
-                      {t.speakers}
-                    </p>
-                  ) : null}
-                </div>
-              </li>
-            ) : null,
-          )}
-        </ul>
-
-        <ul className="mt-16 divide-y divide-border border-y border-border">
-          {more.map((t) => (
-            <li key={t.title}>
-              <ExternalOrInternal
-                href={t.href}
-                className="group grid gap-2 py-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 sm:grid-cols-12 sm:gap-8"
-              >
-                <p className="text-sm/6 text-muted-foreground sm:col-span-3">
-                  <span className="block font-semibold text-foreground">
-                    {t.date}
-                  </span>
-                  {t.event}
-                  {t.place ? `, ${t.place}` : ''}
+                  </ExternalOrInternal>
+                </h3>
+                <p className="mt-2 text-base/7 text-pretty text-muted-foreground">
+                  {t.summary}
                 </p>
-                <div className="sm:col-span-8">
-                  <p className="text-sm/6 font-semibold text-primary">
-                    {t.kind}
-                    {t.speakers ? (
-                      <span className="font-normal text-muted-foreground">
-                        {' · '}
-                        {t.speakers}
-                      </span>
-                    ) : null}
-                  </p>
-                  <h3 className="mt-1 text-lg/7 font-semibold text-balance text-foreground group-hover:text-primary">
-                    {t.title}
-                  </h3>
-                  <p className="mt-1 text-base/7 text-pretty text-muted-foreground">
-                    {t.summary}
-                  </p>
-                </div>
-                <span className="hidden justify-end sm:col-span-1 sm:flex">
-                  <ArrowUpRight
-                    className="mt-1 size-5 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary"
-                    aria-label={t.linkLabel}
-                  />
-                </span>
-              </ExternalOrInternal>
+                <p className="mt-3 text-sm/6 text-muted-foreground">
+                  {[t.speakers, t.place].filter(Boolean).join(' · ')}
+                </p>
+              </div>
             </li>
           ))}
         </ul>
@@ -347,6 +367,7 @@ export default function Showcases() {
 
       {/* Demos */}
       <Section
+        tone="muted"
         id="demos"
         aria-labelledby="demos-title"
         className="scroll-mt-16"
@@ -366,7 +387,6 @@ export default function Showcases() {
 
       {/* Films */}
       <Section
-        tone="muted"
         id="films"
         aria-labelledby="films-title"
         className="scroll-mt-16"
@@ -384,87 +404,55 @@ export default function Showcases() {
         </ul>
       </Section>
 
-      {/* Decks and recognition */}
+      {/* Decks */}
       <Section
+        tone="muted"
         id="decks"
         aria-labelledby="decks-title"
         className="scroll-mt-16"
       >
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-8">
-            <SectionHeader
-              eyebrow="Decks"
-              titleId="decks-title"
-              title="The slides behind the talks"
-              lead="Keynotes, release overviews and talks, open for anyone to read or reuse."
-            />
-            <ul className="mt-10 grid gap-x-8 border-t border-border sm:grid-cols-2">
-              {decks.map((d) => (
-                <li key={d.href} className="border-b border-border">
-                  <a
-                    href={d.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-start gap-4 py-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
-                  >
-                    <Presentation
-                      className="mt-1 size-5 shrink-0 text-primary"
-                      aria-hidden="true"
-                    />
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-base/6 font-semibold text-foreground group-hover:text-primary">
-                        {d.title}
-                      </span>
-                      <span className="mt-1 block text-sm/6 text-muted-foreground">
-                        {[d.context, d.date].filter(Boolean).join(' · ')}
-                      </span>
-                    </span>
-                    <ArrowUpRight
-                      className="mt-1 size-4 shrink-0 text-muted-foreground group-hover:text-primary"
-                      aria-hidden="true"
-                    />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <aside aria-labelledby="recognition-title" className="lg:col-span-4">
-            <h2
-              id="recognition-title"
-              className="text-sm/6 font-semibold text-primary"
-            >
-              Recognition
-            </h2>
-            <ul className="mt-6 space-y-4">
-              {recognition.map((r) => (
-                <li key={r.title}>
-                  <ExternalOrInternal
-                    href={r.href}
-                    className="group flex gap-4 rounded-xl border border-border bg-card p-5 shadow-xs transition-colors hover:border-strong-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
-                  >
-                    <Award
-                      className="mt-0.5 size-5 shrink-0 text-primary"
-                      aria-hidden="true"
-                    />
-                    <span>
-                      <span className="block text-base/6 font-semibold text-foreground group-hover:text-primary">
-                        {r.title}
-                      </span>
-                      <span className="mt-1 block text-sm/6 text-muted-foreground">
-                        {r.by} · {r.date}
-                      </span>
-                    </span>
-                  </ExternalOrInternal>
-                </li>
-              ))}
-            </ul>
-          </aside>
-        </div>
+        <SectionHeader
+          eyebrow="Decks"
+          titleId="decks-title"
+          title="The slides behind the talks"
+          lead="Keynotes, release overviews and talks, open for anyone to read or reuse."
+        />
+        <ul className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {decks.map((d) => (
+            <li key={d.href}>
+              <a
+                href={d.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-500"
+              >
+                <div className="aspect-[40/21] overflow-hidden rounded-xl bg-muted ring-1 ring-border">
+                  <img
+                    src={deckImage(d.href)}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <p className="mt-4 text-sm/6 text-muted-foreground">
+                  {[d.context, d.date].filter(Boolean).join(' · ')}
+                </p>
+                <h3 className="mt-0.5 flex items-start gap-1 text-base/6 font-semibold text-balance text-foreground group-hover:text-primary">
+                  {d.title}
+                  <ArrowUpRight
+                    className="mt-0.5 size-4 shrink-0 text-muted-foreground group-hover:text-primary"
+                    aria-hidden="true"
+                  />
+                </h3>
+              </a>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       {/* Press */}
       <Section
-        tone="muted"
         id="press"
         aria-labelledby="press-title"
         className="scroll-mt-16"
@@ -484,23 +472,57 @@ export default function Showcases() {
             <ArrowUpRight className="size-4" aria-hidden="true" />
           </Link>
         </div>
-        <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-2">
+        <ul className="mt-12 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
           {press.map((p) => (
-            <li key={p.href} className="bg-background md:last:odd:col-span-2">
+            <li key={p.href}>
               <a
                 href={p.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex h-full flex-col p-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-500 sm:p-8"
+                className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-500"
               >
-                <Meta items={[p.publisher, p.date]} />
-                <h3 className="mt-2 text-lg/7 font-semibold text-balance text-foreground group-hover:text-primary">
+                <div className="aspect-[2/1] overflow-hidden rounded-xl ring-1 ring-border">
+                  <Cover
+                    label={p.publisher}
+                    sub={p.date ?? 'Feature'}
+                    className="transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <h3 className="mt-4 text-lg/7 font-semibold text-balance text-foreground group-hover:text-primary">
                   {p.title}
                 </h3>
-                <p className="mt-2 text-base/7 text-pretty text-muted-foreground">
+                <p className="mt-1 text-base/7 text-pretty text-muted-foreground">
                   {p.summary}
                 </p>
               </a>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      {/* Recognition */}
+      <Section tone="muted" aria-labelledby="recognition-title">
+        <SectionHeader
+          eyebrow="Recognition"
+          titleId="recognition-title"
+          title="Recognised as public infrastructure"
+        />
+        <ul className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {recognition.map((r) => (
+            <li key={r.title}>
+              <Media
+                media={r.media}
+                title={r.title}
+                href={r.href}
+                linkLabel="Read more"
+                aspect="aspect-[4/3]"
+              />
+              <h3 className="mt-4 text-base/6 font-semibold text-balance text-foreground">
+                {r.title}
+              </h3>
+              <p className="mt-1 text-sm/6 text-muted-foreground">
+                {r.by} · {r.date}
+              </p>
             </li>
           ))}
         </ul>
