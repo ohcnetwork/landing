@@ -5,7 +5,9 @@ import type { Metadata } from 'next'
 import { AmbientClip } from '@/components/home/ambient-clip'
 import { FieldPhoto } from '@/components/home/field-photo'
 import { FilmPlayer } from '@/components/home/film-player'
+import { HeroReel } from '@/components/home/hero-reel'
 import { PeopleHeroFilm } from '@/components/home/people-hero'
+import { StoryFilm } from '@/components/home/story-film'
 import { SupporterLogos } from '@/components/home/supporter-logos'
 import { Testimonials } from '@/components/home/testimonials'
 import { Link } from '@/components/link'
@@ -13,6 +15,7 @@ import {
   ButtonLink,
   Container,
   CtaBand,
+  DemoClip,
   Section,
   SectionHeader,
 } from '@/components/site'
@@ -28,9 +31,9 @@ import { cn } from '@/lib/utils'
 export const metadata: Metadata = {
   title: 'Open Healthcare Network Foundation - Open Health Infrastructure',
   description:
-    'CARE was built with the nurses, doctors, volunteers and district officers who ran Kerala’s COVID-19 response. Today the open-source, MIT-licensed Digital Public Good runs across 16 deployments covering 193 million people.',
+    'Nurses, doctors and health officers run their day on CARE, open-source health software their governments own. CARE is an MIT-licensed Digital Public Good live across 16 deployments covering 193 million people.',
   keywords:
-    'Open Healthcare Network Foundation, CARE, CARE 3.1, Digital Public Goods, open source health infrastructure, healthcare DPI, EMR, HMIS, FHIR R5, MIT license, ABDM, TeleICU, CoronaSafe',
+    'Open Healthcare Network Foundation, CARE, CARE 3.1, CARE AI, Digital Public Goods, open source health infrastructure, healthcare DPI, EMR, HMIS, FHIR R5, MIT license, ABDM, TeleICU',
   alternates: { canonical: '/' },
   openGraph: {
     ...siteOpenGraph,
@@ -52,111 +55,124 @@ export const metadata: Metadata = {
 const linkClass =
   'group inline-flex items-center gap-1 rounded-sm font-semibold text-primary hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500'
 
+const today = '/home/today'
+
 /* ---------------------------------------------------------------- content */
 
-const faces: { photo: FieldPhotoName; role: string }[] = [
-  { photo: 'help-desk', role: 'Help desk' },
-  { photo: 'rapid-response-team', role: 'Rapid response team' },
-  { photo: 'volunteer-laptop', role: 'Helpline volunteers' },
-  { photo: 'ambulance-handover', role: '108 ambulance crew' },
-  { photo: 'triage-team', role: 'Triage team' },
-]
-
-type Chapter = {
-  step: string
-  kicker: string
-  title: string
-  text: string
-  media:
-    | { kind: 'photo'; name: FieldPhotoName }
-    | { kind: 'clip'; src: string; poster: string; label: string }
-  inset?: FieldPhotoName
-  caption: string
-}
-
-const chapters: Chapter[] = [
-  {
-    step: '01',
-    kicker: 'The call',
-    title: 'A volunteer picks up the phone',
-    text: 'Families called the district helpline. Volunteers in a school turned control room logged symptoms and oxygen levels straight into CARE, so every request became a patient record the whole district could see.',
-    media: { kind: 'photo', name: 'volunteer-laptop' },
-    inset: 'control-room-desks',
-    caption: 'Temporary control room, Ernakulam',
-  },
-  {
-    step: '02',
-    kicker: 'The war room',
-    title: 'Officers see every bed and every cylinder',
-    text: 'In the district war room, doctors and officers watched beds, oxygen stock and ambulance requests update live, and decided where each patient should go next.',
-    media: {
-      kind: 'clip',
-      src: '/home/war-room-loop.mp4',
-      poster: '/home/war-room-loop.webp',
-      label: 'Staff at work in the district oxygen war room',
-    },
-    inset: 'oxygen-dashboard',
-    caption: 'Oxygen war room, Ernakulam',
-  },
-  {
-    step: '03',
-    kicker: 'The road',
-    title: 'Oxygen moves before it runs out',
-    text: 'CARE tracked burn rates and time-to-empty for every hospital, so tankers could be routed to where oxygen would run out first, not to whoever called loudest.',
-    media: { kind: 'photo', name: 'oxygen-tankers' },
-    inset: 'oxygen-road',
-    caption: 'Oxygen transport, Ernakulam',
-  },
-  {
-    step: '04',
-    kicker: 'The bedside',
-    title: 'The team at the door already knows the patient',
-    text: 'When the ambulance arrives, the triage team has the patient’s history, vitals and referral in hand. Shifting, admission and discharge all land on the same record.',
-    media: { kind: 'photo', name: 'triage-team' },
-    inset: 'ward-corridor',
-    caption: 'Triage, Ernakulam',
-  },
-  {
-    step: '05',
-    kicker: 'The ward',
-    title: 'New wards open in weeks, not months',
-    text: 'Schools and halls became oxygen wards. Because CARE was open source and already running, each new centre went live on day one with its beds, staff and stock in the system.',
-    media: { kind: 'photo', name: 'oxygen-beds' },
-    inset: 'oxygen-lines',
-    caption: 'First-line treatment centre, Ernakulam',
-  },
-]
-
-const todayStats = [
+const stats = [
   { value: '193M', label: 'people covered by live deployments' },
   { value: '16', label: 'live deployments' },
   { value: '3,456', label: 'facilities running CARE' },
   { value: '4.7M', label: 'patient-care records' },
 ]
 
-const films = [
+type Place = {
+  kicker: string
+  place: string
+  title: string
+  text: string
+  href: string
+  media:
+    | { kind: 'clip'; src: string; poster: string; label: string }
+    | { kind: 'image'; src: string; alt: string }
+}
+
+const places: Place[] = [
   {
-    src: '/films/war-room-film.mp4',
-    poster: '/films/war-room-film.webp',
-    title:
-      'How Ernakulam ran its COVID-19 war room on free and open-source tools',
-    duration: '5:17',
+    kicker: 'TeleICU',
+    place: 'Ranchi, Jharkhand',
+    title: 'A specialist at every district ICU bed',
+    text: 'From the hub in Ranchi, intensivists round on patients in district hospitals with live cameras, monitors and the full record in front of them.',
+    href: '/solutions/teleicu',
+    media: {
+      kind: 'clip',
+      src: `${today}/teleicu-ranchi.mp4`,
+      poster: `${today}/teleicu-ranchi.webp`,
+      label: 'A doctor explains how remote rounds work at the TeleICU hub',
+    },
   },
   {
-    src: '/films/volunteers-film.mp4',
-    poster: '/films/volunteers-film.webp',
-    title: 'The volunteers behind the district helpline',
-    duration: '1:32',
+    kicker: 'Hospitals',
+    place: 'Sadar Hospital, Ramgarh, Jharkhand',
+    title: 'One record from the front desk to the lab',
+    text: 'Registration, consultations, the lab, pharmacy and billing run on the same patient record, on whatever computer the hospital already has.',
+    href: '/solutions/hospital-management',
+    media: {
+      kind: 'clip',
+      src: `${today}/ramgarh-lab.mp4`,
+      poster: `${today}/ramgarh-lab.webp`,
+      label: 'A technician collecting a printout from a laboratory analyser',
+    },
   },
   {
-    src: '/films/field-hospital-film.mp4',
-    poster: '/films/field-hospital-film.webp',
-    title: 'Building a 1,500-bed oxygen treatment centre',
-    duration: '1:00',
+    kicker: 'Home care',
+    place: 'Bhutan',
+    title: 'A national home care grid',
+    text: 'Since August 2026, CARE runs Bhutan’s national home care grid, helping nurses follow patients who are cared for at home.',
+    href: '/blog/care-goes-live-as-bhutans-national-home-care-grid',
+    media: {
+      kind: 'image',
+      src: '/blog/activities/care-live-in-bhutan/demonstration.jpg',
+      alt: 'Health workers in Bhutan gather around a laptop for a demonstration of CARE',
+    },
+  },
+  {
+    kicker: 'Teaching hospitals',
+    place: 'JNIMS, Imphal, Manipur',
+    title: 'Built with the doctors who use it',
+    text: 'The team spends time on the wards and in outpatient clinics with the doctors and nurses, and their requests shape the next release.',
+    href: '/solutions/hospital-management',
+    media: {
+      kind: 'image',
+      src: `${today}/imphal-outpatients.webp`,
+      alt: 'The OHC team and hospital staff talking in an outpatient department',
+    },
   },
 ]
 
-const careToday = [
+const people: {
+  src: string
+  alt: string
+  role: string
+  className?: string
+}[] = [
+  {
+    src: `${today}/doctor-pointing.webp`,
+    alt: 'A doctor points to patient vitals on the screens of a TeleICU hub',
+    role: 'Intensivist, TeleICU hub',
+    className: 'col-span-2 row-span-2',
+  },
+  {
+    src: `${today}/nurse-bp.webp`,
+    alt: 'A health worker checks a patient’s blood pressure at his bedside',
+    role: 'Bedside care',
+  },
+  {
+    src: `${today}/woman-smiling.webp`,
+    alt: 'A health worker smiles as she talks about her hospital',
+    role: 'Hospital staff',
+  },
+  {
+    src: `${today}/ramgarh-visit.webp`,
+    alt: 'Doctors and the CARE team review a workflow together on a laptop',
+    role: 'Workflow review, Ramgarh',
+    className: 'col-span-2',
+  },
+  {
+    src: `${today}/imphal-team.webp`,
+    alt: 'Three members of the team look at a phone together and smile',
+    role: 'The OHC team, Imphal',
+    className: 'col-span-2',
+  },
+  {
+    src: `${today}/ramgarh-phc.webp`,
+    alt: 'A health worker using a stethoscope and cuff to check blood pressure',
+    role: 'Primary health centre',
+    className: 'col-span-2',
+  },
+]
+
+const solutions = [
   {
     href: '/solutions/hospital-management',
     title: 'Hospitals',
@@ -170,12 +186,12 @@ const careToday = [
   {
     href: '/solutions/teleicu',
     title: 'TeleICU',
-    text: 'Specialists rounding on district ICUs through live cameras and monitors.',
+    text: 'Hub-and-spoke critical care with remote rounds, cameras and monitors.',
   },
   {
     href: '/solutions/palliative-care',
     title: 'Palliative and home care',
-    text: 'Nurses visiting patients at home, with the history in their hands.',
+    text: 'Community nurses visiting patients at home, with the history in hand.',
   },
   {
     href: '/solutions/mother-child-health',
@@ -189,47 +205,62 @@ const careToday = [
   },
 ]
 
-const gallery: {
-  photo: FieldPhotoName
-  caption: string
-  className: string
-  sizes: string
-}[] = [
+const next = [
   {
-    photo: 'phc-gate',
-    caption: 'A panchayat family health centre, Thuravoor',
-    className: 'sm:row-span-2',
-    sizes: '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw',
+    slug: 'filly',
+    label: 'Filly, the AI scribe, drafting a clinical note from a consultation',
+    kicker: 'CARE AI',
+    title: 'Filly listens, so the doctor can look at the patient',
+    text: 'An AI scribe drafts the note from the consultation. The clinician reviews and signs it, and CARE records it.',
+    href: '/product/care-ai',
+    linkLabel: 'Meet CARE AI',
   },
   {
-    photo: 'war-room',
-    caption: 'The district war room, watching beds and oxygen live',
-    className: 'lg:col-span-2',
-    sizes: '(min-width: 1024px) 66vw, (min-width: 640px) 50vw, 100vw',
+    slug: 'ai-vision',
+    label: 'CARE AI reading a photographed paper form into structured fields',
+    kicker: 'CARE AI',
+    title: 'Paper forms become structured data',
+    text: 'Photograph a form or a report and CARE AI fills the fields, ready for a human to check.',
+    href: '/product/care-ai',
+    linkLabel: 'How AI works in CARE',
   },
   {
-    photo: 'isolation-ward',
-    caption: 'An isolation ward, signposted in Malayalam and English',
-    className: '',
-    sizes: '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw',
+    slug: 'app-store',
+    label: 'Browsing and installing apps from the CARE App Store',
+    kicker: 'App Store',
+    title: 'Every health system can add what it needs',
+    text: 'Install apps at runtime, or build your own workspaces, forms and integrations on open APIs.',
+    href: '/apps',
+    linkLabel: 'Browse the App Store',
+  },
+]
+
+const origin: { photo: FieldPhotoName; role: string }[] = [
+  { photo: 'help-desk', role: 'Help desk' },
+  { photo: 'volunteer-laptop', role: 'Helpline volunteers' },
+  { photo: 'war-room', role: 'District war room' },
+  { photo: 'ambulance-handover', role: '108 ambulance crew' },
+  { photo: 'triage-team', role: 'Triage team' },
+]
+
+const originFilms = [
+  {
+    src: '/films/war-room-film.mp4',
+    poster: '/films/war-room-film.webp',
+    title: 'How Ernakulam ran its COVID-19 war room on CARE',
+    duration: '5:17',
   },
   {
-    photo: 'control-room',
-    caption: 'A school classroom turned control room',
-    className: '',
-    sizes: '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw',
+    src: '/films/volunteers-film.mp4',
+    poster: '/films/volunteers-film.webp',
+    title: 'The volunteers behind the district helpline',
+    duration: '1:32',
   },
   {
-    photo: 'phc-ambulance',
-    caption: 'Ready at the door of a primary health centre',
-    className: '',
-    sizes: '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw',
-  },
-  {
-    photo: 'field-hospital-build',
-    caption: 'A 1,000-bed centre being built',
-    className: 'lg:col-span-2',
-    sizes: '(min-width: 1024px) 66vw, (min-width: 640px) 50vw, 100vw',
+    src: '/films/field-hospital-film.mp4',
+    poster: '/films/field-hospital-film.webp',
+    title: 'Building a 1,500-bed oxygen treatment centre',
+    duration: '1:00',
   },
 ]
 
@@ -256,49 +287,34 @@ const waysIn = [
   },
 ]
 
-/* -------------------------------------------------------------- sections */
+/* ------------------------------------------------------------- helpers */
 
-function ChapterMedia({ chapter, flip }: { chapter: Chapter; flip: boolean }) {
-  const { media } = chapter
+function Img({
+  src,
+  alt,
+  className,
+}: {
+  src: string
+  alt: string
+  className?: string
+}) {
   return (
-    <figure className="relative">
-      <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted shadow-xl ring-1 ring-border sm:aspect-[3/2]">
-        {media.kind === 'photo' ? (
-          <FieldPhoto
-            name={media.name}
-            sizes="(min-width: 1024px) 58vw, 100vw"
-          />
-        ) : (
-          <AmbientClip
-            src={media.src}
-            poster={media.poster}
-            label={media.label}
-          />
-        )}
-      </div>
-      {chapter.inset && (
-        <div
-          className={cn(
-            'absolute -bottom-8 hidden aspect-[3/2] w-2/5 overflow-hidden rounded-xl shadow-2xl ring-4 ring-soft-background sm:block lg:-bottom-10',
-            flip ? '-left-4 lg:-left-8' : '-right-4 lg:-right-8',
-          )}
-        >
-          <FieldPhoto
-            name={chapter.inset}
-            sizes="(min-width: 1024px) 24vw, 40vw"
-          />
-        </div>
-      )}
-      <figcaption
-        className={cn(
-          'mt-3 text-sm/6 text-muted-foreground',
-          flip ? 'sm:text-right' : 'sm:text-left',
-          chapter.inset && 'sm:mt-12 lg:mt-14',
-        )}
-      >
-        {chapter.caption}, 2021
-      </figcaption>
-    </figure>
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      className={cn('block h-full w-full object-cover', className)}
+    />
+  )
+}
+
+function Arrow() {
+  return (
+    <ArrowRight
+      className="size-4 transition-transform group-hover:translate-x-0.5"
+      aria-hidden="true"
+    />
   )
 }
 
@@ -306,7 +322,7 @@ export default function Home() {
   const posts = getFeaturedPosts(3)
   return (
     <main>
-      {/* 1. Hero: the people, full bleed */}
+      {/* 1. Hero: people working with CARE today */}
       <section
         aria-labelledby="hero-title"
         className="dark tone-ink relative isolate flex min-h-[calc(100svh-4rem)] items-end overflow-hidden bg-background text-foreground"
@@ -344,78 +360,171 @@ export default function Home() {
             </span>
           </h1>
           <p className="mt-6 max-w-xl text-lg/8 text-pretty text-muted-foreground sm:text-xl/8">
-            CARE was built in 2020 with the nurses, doctors, volunteers and
-            district officers of Kerala’s COVID-19 response. Today the same
-            open-source platform runs across 16 deployments covering 193 million
-            people.
+            Intensivists, nurses, lab technicians and health officers run their
+            day on CARE: open-source health software that their governments own.
+            Live today across 16 deployments covering 193 million people.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="#their-story" size="xl">
-              See how it began
-            </ButtonLink>
-            <ButtonLink href="/product/care-core" variant="outline" size="xl">
+            <ButtonLink href="/product/care-core" size="xl">
               Explore CARE
+            </ButtonLink>
+            <ButtonLink href="#story" variant="outline" size="xl">
+              Watch the story
             </ButtonLink>
           </div>
           <p className="mt-12 text-xs/5 font-medium tracking-wide text-soft-foreground uppercase">
-            Filmed in Ernakulam, Kerala, 2021
+            Filmed at hospitals running CARE in Northeast India and Jharkhand
           </p>
         </Container>
       </section>
 
-      {/* 2. The people */}
+      {/* 2. Today, in numbers */}
+      <Section tone="muted" spacing="compact" aria-label="CARE today">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+          {stats.map((stat) => (
+            <div key={stat.label} className="flex flex-col">
+              <dt className="text-sm/6 text-muted-foreground">{stat.label}</dt>
+              <dd className="order-first text-4xl font-bold tracking-tight text-foreground tabular-nums sm:text-5xl">
+                {stat.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-6 text-sm/6 text-muted-foreground">
+          Live from{' '}
+          <a
+            href="https://metrics.ohc.network"
+            className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
+          >
+            metrics.ohc.network
+          </a>
+          , 3 December 2026.{' '}
+          <Link
+            href="/impact"
+            className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
+          >
+            See every deployment
+          </Link>
+        </p>
+      </Section>
+
+      {/* 3. Where CARE runs today */}
+      <Section aria-labelledby="places-title">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeader
+            eyebrow="Where CARE runs today"
+            titleId="places-title"
+            title="In ICUs, district hospitals and patients’ homes"
+            lead="Governments run CARE for whole regions, and even whole countries. These are a few of the places, and the people, it serves right now."
+          />
+          <Link
+            href="/impact"
+            className={cn(linkClass, 'shrink-0 text-sm sm:text-base')}
+          >
+            Deployments and impact
+            <Arrow />
+          </Link>
+        </div>
+        <ul className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2">
+          {places.map((p) => (
+            <li key={p.title} data-reveal="">
+              <Link
+                href={p.href}
+                className="group block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-500"
+              >
+                <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted ring-1 ring-border">
+                  {p.media.kind === 'clip' ? (
+                    <AmbientClip
+                      src={p.media.src}
+                      poster={p.media.poster}
+                      label={p.media.label}
+                    />
+                  ) : (
+                    <Img
+                      src={p.media.src}
+                      alt={p.media.alt}
+                      className="transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                  )}
+                </div>
+                <p className="mt-5 text-sm/6 font-semibold text-primary">
+                  {p.kicker}
+                  <span className="font-normal text-muted-foreground">
+                    {' '}
+                    · {p.place}
+                  </span>
+                </p>
+                <h3 className="mt-1 text-2xl/tight font-semibold tracking-tight text-balance text-foreground group-hover:text-primary">
+                  {p.title}
+                </h3>
+                <p className="mt-2 text-base/7 text-pretty text-muted-foreground">
+                  {p.text}
+                </p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      {/* 4. The story, told by GitHub */}
+      <Section
+        tone="muted"
+        id="story"
+        aria-labelledby="story-title"
+        className="scroll-mt-16"
+      >
+        <SectionHeader
+          eyebrow="The story of Open Healthcare Network"
+          titleId="story-title"
+          title="What a local ICU means to a family"
+          lead="A mountain road can put the nearest specialist hours away. With CARE, a doctor in another city joins rounds and reviews a patient’s vitals with the nurse at the bedside. GitHub went to see it."
+        />
+        <StoryFilm className="mt-12" />
+      </Section>
+
+      {/* 5. The people who shape it */}
       <Section aria-labelledby="people-title">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5 lg:pt-8">
-            <h2
-              id="people-title"
-              data-reveal=""
-              className="text-3xl/tight font-semibold tracking-tight text-balance text-foreground sm:text-5xl/[1.08]"
-            >
-              Care doesn’t happen in software. It happens at a help desk, on a
-              midnight phone call, at an ambulance door.
-            </h2>
-            <p
-              data-reveal=""
-              className="mt-6 text-lg/8 text-pretty text-muted-foreground"
-            >
-              The people in these photographs are the reason CARE exists. They
-              told us what they needed, tested it on the job and asked for more.
-              Open Healthcare Network Foundation keeps that software open, so
-              anyone who does this work can use it, for free, forever.
-            </p>
-            <div data-reveal="" className="mt-8">
-              <Link href="/about" className={cn(linkClass, 'text-base')}>
-                About the foundation
-                <ArrowRight
-                  className="size-4 transition-transform group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
+          <div className="lg:col-span-4 lg:pt-4">
+            <SectionHeader
+              eyebrow="Built with the people who use it"
+              titleId="people-title"
+              title="A request from the ward becomes the next release"
+              lead="Doctors, nurses and engineers build CARE together, in the open. Clinicians report what slows them down, and the fix ships to every deployment."
+            />
+            <div className="mt-8 flex flex-col gap-3">
+              <Link
+                href="/ecosystem/clinicians"
+                className={cn(linkClass, 'text-base')}
+              >
+                For clinicians
+                <Arrow />
+              </Link>
+              <Link href="/developers" className={cn(linkClass, 'text-base')}>
+                For developers
+                <Arrow />
               </Link>
             </div>
           </div>
           <ul
             data-reveal-children=""
-            className="grid auto-rows-[10rem] grid-cols-2 gap-3 sm:auto-rows-[13rem] sm:grid-cols-3 sm:gap-4 lg:col-span-7 lg:auto-rows-[15rem]"
+            className="grid auto-rows-[9rem] grid-cols-2 gap-3 sm:auto-rows-[11rem] sm:grid-cols-4 sm:gap-4 lg:col-span-8 lg:auto-rows-[12rem]"
           >
-            {faces.map((face, i) => (
+            {people.map((p) => (
               <li
-                key={face.photo}
+                key={p.src}
                 className={cn(
                   'group relative overflow-hidden rounded-2xl bg-muted',
-                  i === 0 && 'row-span-2',
+                  p.className,
                 )}
               >
-                <FieldPhoto
-                  name={face.photo}
-                  sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
-                  className={cn(
-                    'transition-transform duration-700 group-hover:scale-[1.03]',
-                    face.photo === 'help-desk' && 'object-[50%_40%]',
-                  )}
+                <Img
+                  src={p.src}
+                  alt={p.alt}
+                  className="transition-transform duration-700 group-hover:scale-[1.03]"
                 />
                 <span className="dark tone-ink absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/80 to-transparent px-3 pt-10 pb-3 text-sm/5 font-semibold text-foreground">
-                  {face.role}
+                  {p.role}
                 </span>
               </li>
             ))}
@@ -423,259 +532,130 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* 3. Their story, chapter by chapter */}
-      <Section
-        tone="muted"
-        id="their-story"
-        aria-labelledby="story-title"
-        className="scroll-mt-16"
-      >
+      {/* 6. The software they run on today */}
+      <Section tone="ink" aria-labelledby="care-title">
         <SectionHeader
-          eyebrow="Kerala, 2021"
-          titleId="story-title"
-          title="One patient, five teams, one record"
-          lead="During the second COVID-19 wave, Ernakulam district ran its response on CARE. Follow a patient from the first phone call to a bed with oxygen."
+          align="center"
+          eyebrow="CARE 3.1 Matcha"
+          titleId="care-title"
+          title="The software they run on, today"
+          lead="One open, FHIR-aligned core that health systems self-host and own. MIT licensed and a verified Digital Public Good: no licence fees and no lock-in."
         />
-        <ol className="mt-16 space-y-24 sm:mt-20 sm:space-y-32">
-          {chapters.map((chapter, i) => {
-            const flip = i % 2 === 1
-            return (
-              <li
-                key={chapter.step}
-                className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16"
+        <div className="mx-auto mt-12 max-w-5xl">
+          <HeroReel />
+        </div>
+        <ul className="mx-auto mt-16 grid max-w-5xl gap-x-10 border-t border-border sm:grid-cols-2 lg:grid-cols-3">
+          {solutions.map((s) => (
+            <li key={s.href} className="border-b border-border">
+              <Link
+                href={s.href}
+                className="group flex h-full items-start justify-between gap-4 py-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
               >
-                <div
-                  data-reveal=""
-                  className={cn('lg:col-span-7', flip && 'lg:order-2')}
-                >
-                  <ChapterMedia chapter={chapter} flip={flip} />
-                </div>
-                <div
-                  data-reveal=""
-                  className={cn('lg:col-span-5', flip && 'lg:order-1')}
-                >
-                  <p className="flex items-baseline gap-3 text-sm/6 font-semibold text-primary">
-                    <span className="font-mono text-muted-foreground tabular-nums">
-                      {chapter.step}
-                    </span>
-                    {chapter.kicker}
-                  </p>
-                  <h3 className="mt-3 text-2xl/tight font-semibold tracking-tight text-balance text-foreground sm:text-4xl/tight">
-                    {chapter.title}
-                  </h3>
-                  <p className="mt-4 text-lg/8 text-pretty text-muted-foreground">
-                    {chapter.text}
-                  </p>
-                </div>
-              </li>
-            )
-          })}
-        </ol>
-      </Section>
-
-      {/* 4. From one district to 193 million people */}
-      <section
-        aria-labelledby="today-title"
-        className="dark tone-ink relative isolate overflow-hidden bg-background py-24 text-foreground sm:py-32"
-      >
-        <div className="absolute inset-0 -z-10 opacity-70">
-          <FieldPhoto name="war-room-wide" sizes="100vw" alt="" />
-        </div>
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-gradient-to-r from-background via-background/80 to-background/30"
-        />
-        <Container>
-          <div className="max-w-3xl" data-reveal="">
-            <p className="text-sm/6 font-semibold tracking-wide text-primary">
-              Today
-            </p>
-            <h2
-              id="today-title"
-              className="mt-3 text-3xl/tight font-semibold tracking-tight text-balance sm:text-5xl/[1.08]"
-            >
-              What started in one district now serves 193 million people
-            </h2>
-            <p className="mt-6 text-lg/8 text-pretty text-muted-foreground">
-              The COVID-19 deployment has been retired, after 334,000 patients
-              across 465 facilities. The software those teams shaped kept
-              growing, and now runs hospitals, ICUs, clinics and home care
-              programs for governments that own it outright.
-            </p>
-          </div>
-          <dl
-            data-reveal-children=""
-            className="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-strong-border pt-10 lg:grid-cols-4"
-          >
-            {todayStats.map((stat) => (
-              <div key={stat.label}>
-                <dt className="text-sm/6 text-muted-foreground">
-                  {stat.label}
-                </dt>
-                <dd className="order-first text-5xl font-bold tracking-tight tabular-nums sm:text-6xl">
-                  {stat.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-10 text-sm/6 text-soft-foreground">
-            Source:{' '}
-            <a
-              href="https://metrics.ohc.network"
-              className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
-            >
-              metrics.ohc.network
-            </a>
-            , 3 December 2026.{' '}
-            <Link
-              href="/impact"
-              className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
-            >
-              See our impact
-            </Link>
-          </p>
-        </Container>
-      </section>
-
-      {/* 5. Films */}
-      <Section aria-labelledby="films-title">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeader
-            eyebrow="Films"
-            titleId="films-title"
-            title="Hear it from the people who were there"
-            lead="Short documentaries from 2021, with sound. Nothing downloads until you press play."
-          />
-        </div>
-        <div className="mt-12 grid gap-6 lg:grid-cols-3 lg:gap-8">
-          <FilmPlayer
-            {...films[0]}
-            large
-            className="lg:col-span-2 lg:row-span-2 lg:aspect-auto lg:h-full"
-          />
-          <FilmPlayer {...films[1]} />
-          <FilmPlayer {...films[2]} />
-        </div>
-        <p className="mt-6 text-sm/6 text-muted-foreground">
-          Films by the Ernakulam District Administration and CoronaSafe Network.
-        </p>
-      </Section>
-
-      {/* 6. Field gallery */}
-      <Section tone="muted" aria-labelledby="field-title">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeader
-            eyebrow="In the field"
-            titleId="field-title"
-            title="Where the work happens"
-            lead="Health centres, ambulances and makeshift control rooms: the places CARE has to work, on whatever device and connection is at hand."
-          />
-          <Link
-            href="/impact"
-            className={cn(linkClass, 'shrink-0 text-sm sm:text-base')}
-          >
-            Deployments and impact
-            <ArrowRight
-              className="size-4 transition-transform group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
-          </Link>
-        </div>
-        <ul
-          data-reveal-children=""
-          className="mt-12 grid auto-rows-[16rem] gap-4 sm:auto-rows-[14rem] sm:grid-cols-2 lg:auto-rows-[16rem] lg:grid-cols-3"
-        >
-          {gallery.map((item) => (
-            <li
-              key={item.photo}
-              className={cn(
-                'group relative overflow-hidden rounded-2xl bg-muted',
-                item.className,
-              )}
-            >
-              <figure className="h-full">
-                <FieldPhoto
-                  name={item.photo}
-                  sizes={item.sizes}
-                  className="transition-transform duration-700 group-hover:scale-[1.03]"
+                <span>
+                  <span className="block text-base/7 font-semibold text-foreground group-hover:text-primary">
+                    {s.title}
+                  </span>
+                  <span className="mt-1 block text-sm/6 text-pretty text-muted-foreground">
+                    {s.text}
+                  </span>
+                </span>
+                <ArrowUpRight
+                  className="mt-1 size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary"
+                  aria-hidden="true"
                 />
-                <figcaption className="dark tone-ink absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/85 to-transparent px-4 pt-12 pb-4 text-sm/5 font-medium text-foreground">
-                  {item.caption}
-                </figcaption>
-              </figure>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+          <ButtonLink href="/releases/care-matcha" size="lg">
+            What’s new in 3.1
+          </ButtonLink>
+          <ButtonLink href="/solutions" variant="outline" size="lg">
+            All solutions
+          </ButtonLink>
+        </div>
+      </Section>
+
+      {/* 7. What comes next */}
+      <Section aria-labelledby="next-title">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-16">
+          <SectionHeader
+            className="lg:col-span-6"
+            eyebrow="What comes next"
+            titleId="next-title"
+            title="AI drafts. Clinicians decide. CARE records."
+            lead="The next chapter puts AI inside the clinical workflow, on structured and auditable data that governments own, so it gives time back to the people at the bedside instead of replacing their judgement."
+            actions={
+              <ButtonLink href="/product/care-ai" size="lg">
+                Explore CARE AI
+              </ButtonLink>
+            }
+          />
+          <figure className="lg:col-span-6">
+            <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted ring-1 ring-border">
+              <Img
+                src={`${today}/jnims-imphal.webp`}
+                alt="Clinicians at a session on transforming clinical workflows with AI, with CARE on the screen"
+              />
+            </div>
+            <figcaption className="mt-3 text-sm/6 text-muted-foreground">
+              Clinicians at a session on AI in clinical workflows, JNIMS, Imphal
+            </figcaption>
+          </figure>
+        </div>
+        <ul className="mt-16 grid gap-10 md:grid-cols-3 md:gap-8">
+          {next.map((n) => (
+            <li key={n.slug} data-reveal="">
+              <DemoClip
+                slug={n.slug}
+                label={n.label}
+                className="ring-1 ring-border"
+              />
+              <p className="mt-5 text-sm/6 font-semibold text-primary">
+                {n.kicker}
+              </p>
+              <h3 className="mt-1 text-xl/7 font-semibold text-balance text-foreground">
+                {n.title}
+              </h3>
+              <p className="mt-2 text-base/7 text-pretty text-muted-foreground">
+                {n.text}
+              </p>
+              <Link href={n.href} className={cn(linkClass, 'mt-3 text-sm')}>
+                {n.linkLabel}
+                <Arrow />
+              </Link>
             </li>
           ))}
         </ul>
       </Section>
 
-      {/* 7. CARE today, by the people it serves */}
-      <Section aria-labelledby="care-title">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+      {/* 8. Voices */}
+      <Section tone="muted" aria-labelledby="voices-title">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <SectionHeader
-              eyebrow="CARE today"
-              titleId="care-title"
-              title="Open software for every place care is given"
-              lead="One open, FHIR-aligned core that health systems self-host and own. MIT licensed and a verified Digital Public Good, with no licence fees and no lock-in."
-              actions={
-                <>
-                  <ButtonLink href="/product/care-core" size="lg">
-                    Explore CARE
-                  </ButtonLink>
-                  <ButtonLink href="/solutions" variant="outline" size="lg">
-                    All solutions
-                  </ButtonLink>
-                </>
-              }
+              eyebrow="Voices"
+              titleId="voices-title"
+              title="“A community that was born on GitHub”"
+              lead="Satya Nadella, Chairman and CEO of Microsoft, on Open Healthcare Network and the open-source TeleICU it built."
             />
-            <div className="relative mt-12 hidden aspect-[4/3] overflow-hidden rounded-2xl lg:block">
-              <FieldPhoto name="phc-front" sizes="40vw" />
-            </div>
+            <Link href="/network" className={cn(linkClass, 'mt-8 text-base')}>
+              Meet the network
+              <Arrow />
+            </Link>
           </div>
-          <ul className="divide-y divide-border border-y border-border lg:col-span-7">
-            {careToday.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="group grid gap-1 py-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 sm:grid-cols-[13rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-8"
-                >
-                  <span className="text-lg/7 font-semibold text-foreground group-hover:text-primary">
-                    {item.title}
-                  </span>
-                  <span className="text-base/7 text-pretty text-muted-foreground">
-                    {item.text}
-                  </span>
-                  <ArrowUpRight
-                    className="hidden size-5 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary sm:block"
-                    aria-hidden="true"
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Section>
-
-      {/* 8. Voices and supporters */}
-      <Section tone="muted" aria-labelledby="voices-title">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeader
-            eyebrow="Voices"
-            titleId="voices-title"
-            title="People who build infrastructure, on why this matters"
+          <FilmPlayer
+            src={`${today}/satya.mp4`}
+            poster={`${today}/satya.webp`}
+            captions={`${today}/satya.vtt`}
+            title="Satya Nadella on Open Healthcare Network"
+            duration="0:33"
+            large
+            className="lg:col-span-7"
           />
-          <Link
-            href="/network"
-            className={cn(linkClass, 'shrink-0 text-sm sm:text-base')}
-          >
-            Meet the network
-            <ArrowRight
-              className="size-4 transition-transform group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
-          </Link>
         </div>
-        <Testimonials className="mt-12" />
+        <Testimonials className="mt-16" showFeatured={false} />
         <div className="mt-16 border-t border-border pt-10">
           <p className="text-center text-sm/6 font-semibold text-muted-foreground">
             Supported by institutions that back open infrastructure
@@ -684,9 +664,51 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* 9. Blog */}
+      {/* 9. Where it began */}
+      <Section aria-labelledby="origin-title">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <SectionHeader
+            className="lg:col-span-5"
+            eyebrow="Where it began · Kerala, 2020"
+            titleId="origin-title"
+            title="Built in a crisis, by the people in it"
+            lead="CARE started in March 2020, when volunteers, doctors and district officers in Kerala needed one place to see every patient, bed and oxygen cylinder. It served 334,000 patients across 465 facilities before that deployment was retired, and everything since has grown from it."
+          />
+          <ul className="grid grid-cols-3 gap-3 sm:grid-cols-5 lg:col-span-7 lg:self-center">
+            {origin.map((o) => (
+              <li
+                key={o.photo}
+                className="group relative aspect-[3/4] overflow-hidden rounded-xl bg-muted"
+              >
+                <FieldPhoto
+                  name={o.photo}
+                  sizes="(min-width: 1024px) 12vw, 33vw"
+                  className={cn(
+                    'transition-transform duration-700 group-hover:scale-[1.03]',
+                    o.photo === 'help-desk' && 'object-[50%_40%]',
+                  )}
+                />
+                <span className="dark tone-ink absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/80 to-transparent px-2 pt-8 pb-2 text-xs/4 font-semibold text-foreground">
+                  {o.role}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {originFilms.map((f) => (
+            <FilmPlayer key={f.src} {...f} />
+          ))}
+        </div>
+        <p className="mt-4 text-sm/6 text-muted-foreground">
+          Photographs and films from Ernakulam, Kerala, 2021, by CoronaSafe
+          Network and the Ernakulam District Administration.
+        </p>
+      </Section>
+
+      {/* 10. Blog */}
       {posts.length > 0 && (
-        <Section aria-labelledby="blog-title">
+        <Section tone="muted" aria-labelledby="blog-title">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeader
               eyebrow="From the field"
@@ -710,21 +732,11 @@ export default function Home() {
                   className="group block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-500"
                 >
                   <div className="aspect-[3/2] overflow-hidden rounded-2xl bg-muted ring-1 ring-border">
-                    {post.mainImage ? (
-                      <img
-                        src={post.mainImage.src}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                      />
-                    ) : (
-                      <FieldPhoto
-                        name="control-room-desks"
-                        alt=""
-                        sizes="(min-width: 768px) 33vw, 100vw"
-                      />
-                    )}
+                    <Img
+                      src={post.mainImage?.src ?? `${today}/ramgarh-visit.webp`}
+                      alt=""
+                      className="transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
                   </div>
                   <time
                     dateTime={post.publishedAt}
@@ -745,8 +757,8 @@ export default function Home() {
         </Section>
       )}
 
-      {/* 10. Ways in */}
-      <Section tone="muted" spacing="compact" aria-labelledby="ways-title">
+      {/* 11. Ways in */}
+      <Section spacing="compact" aria-labelledby="ways-title">
         <h2
           id="ways-title"
           className="text-2xl/tight font-semibold tracking-tight text-foreground sm:text-3xl/tight"
@@ -776,10 +788,10 @@ export default function Home() {
         </ul>
       </Section>
 
-      {/* 11. CTA */}
+      {/* 12. CTA */}
       <CtaBand
-        title="Keep the commons open for the next crisis"
-        lead="The foundation maintains the shared core, governance, security and documentation that let any health system run CARE without asking permission."
+        title="Build what health care runs on next"
+        lead="The foundation maintains the shared core, governance, security and documentation that let any health system run CARE, and the AI on top of it, without asking permission."
         primary={{ href: '/support', label: 'Fund the commons' }}
         secondary={{ href: '/contact', label: 'Start a conversation' }}
       />

@@ -16,6 +16,7 @@ export function FilmPlayer({
   duration,
   className,
   large = false,
+  captions,
 }: {
   src: string
   poster: string
@@ -24,6 +25,8 @@ export function FilmPlayer({
   duration: string
   className?: string
   large?: boolean
+  /** A WebVTT file of English captions, shown by default. */
+  captions?: string
 }) {
   const ref = useRef<HTMLVideoElement>(null)
   const [started, setStarted] = useState(false)
@@ -50,8 +53,19 @@ export function FilmPlayer({
         poster={poster}
         controls={started}
         aria-label={title}
+        crossOrigin="anonymous"
         className="absolute inset-0 h-full w-full object-cover"
-      />
+      >
+        {captions && (
+          <track
+            kind="captions"
+            src={captions}
+            srcLang="en"
+            label="English"
+            default
+          />
+        )}
+      </video>
       {!started && (
         <button
           type="button"

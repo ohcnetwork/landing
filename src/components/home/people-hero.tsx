@@ -4,11 +4,12 @@ import { Pause, Play } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
 /**
- * The home page's full-bleed hero film: a 19-second silent reel of the
- * people who ran Kerala's COVID-19 response on CARE (a home video consult, a
- * helpline call, medicines being unpacked, a PPE team, a medical officer,
- * the district war room). Phones in portrait get a 4:5 cut. Plays only while
- * on screen; with reduced motion it shows the poster and waits for play.
+ * The home page's full-bleed hero film: a 19-second silent reel of people
+ * working with CARE today (a mountain road to a district hospital, nurses on
+ * a ward, a TeleICU hub, a blood-pressure check and a lab in Ramgarh, a
+ * family at home). Cut from GitHub's film about OHC and field footage from
+ * Jharkhand. Phones in portrait get a 4:5 cut. Plays only while on screen;
+ * with reduced motion it shows the poster and waits for play.
  */
 export function PeopleHeroFilm() {
   const ref = useRef<HTMLVideoElement>(null)
@@ -42,23 +43,23 @@ export function PeopleHeroFilm() {
         loop
         playsInline
         preload="auto"
-        poster="/home/people-reel.webp"
-        aria-label="Health workers and volunteers during Kerala's COVID-19 response: a woman on a video consultation, a helpline volunteer on a call, medicines being unpacked, a coordinator on the phone, a health worker in PPE, a medical officer at her desk and the district war room"
+        poster="/home/today/today-reel.webp"
+        aria-label="People working with CARE today: a jeep on a mountain road, nurses on a hospital ward, a doctor at a TeleICU hub, a blood-pressure check and a lab technician in Ramgarh, Jharkhand, a team reviewing CARE on a laptop, and a family at home"
         className="absolute inset-0 h-full w-full object-cover"
         onPlay={() => setPaused(false)}
         onPause={() => setPaused(true)}
       >
         <source
-          src="/home/people-reel-portrait.mp4"
+          src="/home/today/today-reel-portrait.mp4"
           type="video/mp4"
           media="(max-width: 640px) and (orientation: portrait)"
         />
         <source
-          src="/home/people-reel-960.mp4"
+          src="/home/today/today-reel-960.mp4"
           type="video/mp4"
           media="(max-width: 1024px)"
         />
-        <source src="/home/people-reel.mp4" type="video/mp4" />
+        <source src="/home/today/today-reel.mp4" type="video/mp4" />
       </video>
       <button
         type="button"
