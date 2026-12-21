@@ -22,11 +22,18 @@ import {
 import { getFeaturedPosts } from '@/lib/blog'
 import type { FieldPhotoName } from '@/lib/field-photos'
 import {
+  type ShareImage,
   siteOpenGraph,
-  siteShareImage,
   siteTwitter,
 } from '@/lib/share-metadata'
 import { cn } from '@/lib/utils'
+
+const homeShareImage: ShareImage = {
+  url: '/og/ohc-home.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'Health care is people. We build the tools they run on. Photos of a COVID-19 response team in PPE, a staff nurse in Ramgarh and the engineers who build CARE.',
+}
 
 export const metadata: Metadata = {
   title: 'Open Healthcare Network Foundation - Open Health Infrastructure',
@@ -41,14 +48,14 @@ export const metadata: Metadata = {
     title: 'Open Healthcare Network Foundation - Open Health Infrastructure',
     description:
       'Open-source health infrastructure, built with the people who deliver care. CARE 3.1 Matcha is out now.',
-    images: [siteShareImage],
+    images: [homeShareImage],
   },
   twitter: {
     ...siteTwitter,
     title: 'Open Healthcare Network Foundation - Open Health Infrastructure',
     description:
       'Open-source health infrastructure, built with the people who deliver care. CARE 3.1 Matcha is out now.',
-    images: ['/og/ohc-landing-cover.png'],
+    images: [{ url: homeShareImage.url, alt: homeShareImage.alt }],
   },
 }
 
@@ -771,8 +778,8 @@ export default function Home() {
             <SectionHeader
               eyebrow="Voices"
               titleId="voices-title"
-              title="“A community that was born on GitHub”"
-              lead="Satya Nadella, Chairman and CEO of Microsoft, on Open Healthcare Network and the open-source TeleICU it built."
+              title="“It’s fantastic to see what they’re doing”"
+              lead="Satya Nadella, Chairman and CEO of Microsoft, on the open-source EMR and TeleICU that Open Healthcare Network built, a community born on GitHub."
             />
             <Link href="/network" className={cn(linkClass, 'mt-8 text-base')}>
               Meet the network
