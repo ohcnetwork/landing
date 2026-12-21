@@ -83,36 +83,45 @@ function Person({ t }: { t: Testimonial }) {
  * Recognition for OHC and CARE: one featured quote and a masonry of the rest.
  * Quotes are reproduced as published; do not add new ones without a source.
  */
-export function Testimonials({ className }: { className?: string }) {
+export function Testimonials({
+  className,
+  showFeatured = true,
+}: {
+  className?: string
+  /** Hide the featured quote, for pages that show it another way. */
+  showFeatured?: boolean
+}) {
   return (
     <div className={cn('space-y-6 lg:space-y-8', className)}>
-      <figure className="relative overflow-hidden rounded-3xl bg-primary-950 px-6 py-10 text-white shadow-xl sm:px-12 sm:py-14 lg:px-16 lg:py-20">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-32 -right-24 size-[28rem] rounded-full bg-primary-500/25 blur-3xl"
-        />
-        <div className="relative grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-          <img
-            src={featured.img}
-            alt={featured.name}
-            className="size-28 rounded-2xl object-cover object-top ring-1 ring-white/15 sm:size-36 lg:col-span-3 lg:aspect-square lg:size-auto lg:w-full"
+      {showFeatured && (
+        <figure className="relative overflow-hidden rounded-3xl bg-primary-950 px-6 py-10 text-white shadow-xl sm:px-12 sm:py-14 lg:px-16 lg:py-20">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-32 -right-24 size-[28rem] rounded-full bg-primary-500/25 blur-3xl"
           />
-          <div className="lg:col-span-9">
-            <Quote
-              className="size-10 text-primary-300"
-              strokeWidth={1.5}
-              aria-hidden="true"
+          <div className="relative grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+            <img
+              src={featured.img}
+              alt={featured.name}
+              className="size-28 rounded-2xl object-cover object-top ring-1 ring-white/15 sm:size-36 lg:col-span-3 lg:aspect-square lg:size-auto lg:w-full"
             />
-            <blockquote className="mt-6 text-3xl/tight font-semibold tracking-tight text-balance sm:text-4xl/tight lg:text-5xl/tight">
-              <p>{featured.quote}</p>
-            </blockquote>
-            <figcaption className="mt-8">
-              <p className="text-lg/7 font-semibold">{featured.name}</p>
-              <p className="text-base/7 text-primary-200">{featured.title}</p>
-            </figcaption>
+            <div className="lg:col-span-9">
+              <Quote
+                className="size-10 text-primary-300"
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
+              <blockquote className="mt-6 text-3xl/tight font-semibold tracking-tight text-balance sm:text-4xl/tight lg:text-5xl/tight">
+                <p>{featured.quote}</p>
+              </blockquote>
+              <figcaption className="mt-8">
+                <p className="text-lg/7 font-semibold">{featured.name}</p>
+                <p className="text-base/7 text-primary-200">{featured.title}</p>
+              </figcaption>
+            </div>
           </div>
-        </div>
-      </figure>
+        </figure>
+      )}
       <div className="columns-1 gap-6 sm:columns-2 lg:columns-3 lg:gap-8">
         {testimonials.map((t) => (
           <figure
