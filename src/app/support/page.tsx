@@ -1,27 +1,16 @@
-import {
-  BadgeIndianRupee,
-  Building2,
-  FileText,
-  Globe2,
-  HeartHandshake,
-  Layers3,
-  ShieldCheck,
-  Sparkles,
-  Users,
-} from 'lucide-react'
 import type { Metadata } from 'next'
 
 import {
   ButtonLink,
   CtaBand,
-  FeatureCard,
-  FeatureGrid,
-  PageHero,
+  MediaHero,
+  PhotoBand,
+  PhotoCards,
   Section,
   SectionHeader,
   StatBand,
+  TextPoints,
 } from '@/components/site'
-import { Lead } from '@/components/ui/typography'
 import { pageMetadata } from '@/lib/share-metadata'
 
 export const metadata: Metadata = pageMetadata({
@@ -33,77 +22,71 @@ export const metadata: Metadata = pageMetadata({
   path: '/support',
 })
 
+const today = '/home/today'
+
 const fundingSupports = [
   {
+    src: `${today}/engineers.webp`,
+    alt: 'The CARE engineering team standing together outside their office',
     title: 'CARE Core',
-    description:
-      'Shared healthcare primitives, APIs, workflows, FHIR-aligned data models and platform reliability.',
-    icon: Layers3,
+    text: 'The shared platform every deployment runs on.',
+    position: 'object-[50%_20%]',
   },
   {
-    title: 'Security and LTS',
-    description:
-      'Release discipline, quality assurance, vulnerability response, auditability and long-term support direction.',
-    icon: ShieldCheck,
+    src: `${today}/registration.webp`,
+    alt: 'A registration clerk enters a patient’s details at a hospital desk',
+    title: 'Security and long-term support',
+    text: 'Releases, audits and vulnerability response.',
   },
   {
-    title: 'Documentation and guides',
-    description:
-      'Implementation guides, deployment packs, technical references, training material and reusable playbooks.',
-    icon: FileText,
+    src: '/blog/activities/care-live-in-bhutan/demonstration.jpg',
+    alt: 'Health workers in Bhutan gather around a laptop for a demonstration of CARE',
+    title: 'Guides and training',
+    text: 'Playbooks that make the next deployment cheaper.',
   },
   {
-    title: 'Implementation ecosystem',
-    description:
-      'System integrator enablement, plugin compatibility, contribution pathways and localisation support.',
-    icon: Users,
+    src: `${today}/ramgarh-ai-scribe.webp`,
+    alt: 'A health worker uses a tablet beside a patient',
+    title: 'Assistive AI',
+    text: 'AI that drafts and leaves the clinician in charge.',
   },
   {
-    title: 'Assistive AI for health',
-    description:
-      'Human-in-the-loop documentation, voice-native forms, summarisation and safe workflow support.',
-    icon: Sparkles,
-  },
-  {
-    title: 'South-to-South reuse',
-    description:
-      'Deployment patterns and country-ready infrastructure that can be adapted beyond one state or programme.',
-    icon: Globe2,
+    src: '/blog/activities/care-live-in-bhutan/cover.jpg',
+    alt: 'Health workers in Bhutan stand together on a hillside',
+    title: 'Reuse beyond India',
+    text: 'Patterns other countries can adopt, as Bhutan is piloting now.',
   },
 ]
 
 const sponsorTypes = [
   {
     title: 'Visionary Sponsor',
-    description:
-      'Major philanthropic or institutional support for stewarding open healthcare digital public infrastructure.',
+    text: 'Major philanthropic or institutional support.',
   },
   {
     title: 'Foundation Member',
-    description:
-      'Company, healthcare provider, implementation partner or ecosystem organisation support for long-term stewardship.',
+    text: 'Companies, providers and partners backing stewardship.',
   },
   {
     title: 'Program Sponsor',
-    description:
-      'Targeted support for CARE Core, security, AI documentation, palliative care, TeleICU or deployment packs.',
+    text: 'Targeted support for one area, such as TeleICU or AI.',
   },
   {
     title: 'Individual Sponsor',
-    description:
-      'Support from individuals who want to back open healthcare infrastructure and the OHC mission.',
+    text: 'People who want to back open health software.',
   },
 ]
 
 export default function Support() {
   return (
     <main>
-      <PageHero
-        size="page"
-        align="left"
-        eyebrow="Support OHC Foundation"
-        title="Fund the open healthcare commons."
-        lead="Help maintain the shared infrastructure, governance, security, documentation and ecosystem that make open healthcare systems possible at scale."
+      <MediaHero
+        poster={`${today}/family.webp`}
+        label="Three generations of a family sitting together outside their home"
+        eyebrow="Support the foundation"
+        title="Fund the software"
+        accent="behind their care."
+        lead="One gift strengthens every deployment at once, for every family it serves."
         actions={
           <>
             <ButtonLink href="/support/how-to-fund" size="xl">
@@ -111,112 +94,101 @@ export default function Support() {
             </ButtonLink>
             <ButtonLink
               href="mailto:finance@ohc.network"
-              size="xl"
               variant="outline"
+              size="xl"
             >
               Contact finance
-            </ButtonLink>
-            <ButtonLink href="/funding.json" size="xl" variant="ghost">
-              View funding.json
             </ButtonLink>
           </>
         }
       />
 
-      <Section spacing="compact" className="pt-0 sm:pt-0">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <SectionHeader
-            className="lg:col-span-5"
-            eyebrow="Why fund"
-            title="Funding OHC is not funding one deployment."
-          />
-          <div className="space-y-6 lg:col-span-7 lg:pt-10">
-            <Lead>
-              It funds the shared platform, governance, release practices,
-              documentation, security and implementation ecosystem that make
-              many deployments safer and less expensive to repeat.
-            </Lead>
-            <Lead>
-              The foundation model lets funders support public-good
-              infrastructure that governments, hospitals, NGOs and
-              implementation partners can reuse without licence lock-in.
-            </Lead>
-          </div>
-        </div>
+      <Section aria-labelledby="why-title">
+        <SectionHeader
+          eyebrow="Why fund"
+          titleId="why-title"
+          title="Not one deployment. The core all of them share."
+        />
         <StatBand
-          className="mt-14"
+          className="mt-12"
           stats={[
-            { value: '16', label: 'Live deployments on one shared core' },
-            { value: '193M', label: 'People covered' },
-            { value: '3,456', label: 'Facilities' },
-            { value: '127', label: 'Features in CARE 3.1' },
+            {
+              value: '193M',
+              label: 'People covered',
+              detail: 'in the eight states that run CARE state-wide',
+            },
+            {
+              value: '20,833',
+              label: 'Users',
+              detail: 'nurses, doctors and staff with a CARE account',
+            },
+            {
+              value: '3,457',
+              label: 'Facilities',
+              detail: 'from medical colleges to primary health centres',
+            },
+            {
+              value: '4.9M',
+              label: 'Patient care recorded',
+              detail: 'visits, admissions and ICU stays logged in CARE',
+            },
           ]}
         />
       </Section>
 
-      <Section tone="muted">
+      <Section tone="muted" aria-labelledby="funds-title">
         <SectionHeader
           eyebrow="What support funds"
-          title="The institutional work behind reusable deployments."
+          titleId="funds-title"
+          title="The work behind every deployment."
         />
-        <FeatureGrid columns={3} className="mt-12">
-          {fundingSupports.map((item) => (
-            <FeatureCard key={item.title} icon={item.icon} title={item.title}>
-              {item.description}
-            </FeatureCard>
-          ))}
-        </FeatureGrid>
+        <PhotoCards className="mt-12" columns={5} cards={fundingSupports} />
       </Section>
 
-      <Section>
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <SectionHeader
-            className="lg:col-span-5"
-            eyebrow="Sponsor paths"
-            title="Institutional support for a public-good infrastructure layer."
-            lead="Funding conversations can follow the public funding.json plans while tailoring scope, governance, reporting and compliance needs with the foundation."
-          />
-          <FeatureGrid columns={2} className="lg:col-span-7">
-            {sponsorTypes.map((type) => (
-              <FeatureCard
-                key={type.title}
-                icon={BadgeIndianRupee}
-                title={type.title}
-              >
-                {type.description}
-              </FeatureCard>
-            ))}
-          </FeatureGrid>
+      <Section aria-labelledby="paths-title">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-6">
+            <SectionHeader
+              eyebrow="Sponsor paths"
+              titleId="paths-title"
+              title="Ways to give."
+              actions={
+                <ButtonLink href="/funding.json" variant="outline">
+                  View funding.json
+                </ButtonLink>
+              }
+            />
+            <TextPoints className="mt-10" items={sponsorTypes} />
+          </div>
+          <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted lg:col-span-6">
+            <img
+              src="/blog/activities/care-clinic-launch/launch.jpg"
+              alt="The CARE Clinic launch on stage at IMA House, Kochi"
+              loading="lazy"
+              decoding="async"
+              className="block h-full w-full object-cover"
+            />
+          </div>
         </div>
       </Section>
 
-      <Section tone="primary-dark">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <SectionHeader
-            className="lg:col-span-5"
-            eyebrow="Start the conversation"
-            title="Back the commons that health systems can own, adapt and scale."
-          />
-          <FeatureGrid columns={2} className="lg:col-span-7 lg:self-center">
-            <FeatureCard
-              icon={HeartHandshake}
-              title="Grants and sponsorships"
-              href="mailto:finance@ohc.network"
-              linkLabel="finance@ohc.network"
-            >
-              Grants, sponsorships, receipts and compliance documents.
-            </FeatureCard>
-            <FeatureCard
-              icon={Building2}
-              title="Partnerships"
-              href="/contact"
-              linkLabel="Contact us"
-            >
-              Government, hospital, SI and ecosystem conversations.
-            </FeatureCard>
-          </FeatureGrid>
+      <PhotoBand
+        src={`${today}/staff-nurse.webp`}
+        position="object-[70%_30%]"
+        titleId="talk-title"
+        eyebrow="Start the conversation"
+        title="Back the commons health systems can own."
+        lead="Grants, sponsorships and receipts: finance@ohc.network. Governments, hospitals and partners: the contact page."
+      >
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <ButtonLink href="mailto:finance@ohc.network" size="lg">
+            Email finance
+          </ButtonLink>
+          <ButtonLink href="/contact" variant="outline" size="lg">
+            Contact us
+          </ButtonLink>
         </div>
-      </Section>
+      </PhotoBand>
 
       <CtaBand
         title="Ready to fund? Bank, wire and tax details are on one page."

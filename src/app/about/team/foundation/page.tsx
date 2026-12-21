@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 
 import { type Person } from '@/components/company'
 import { FoundationLinks } from '@/components/foundation/foundation-links'
-import { PhotoBand } from '@/components/foundation/photo-band'
 import { PortraitGrid } from '@/components/foundation/portrait-grid'
 import {
   ButtonLink,
@@ -12,6 +11,7 @@ import {
   Section,
   SectionHeader,
 } from '@/components/site'
+import { PhotoBand } from '@/components/site/photo-band'
 import leadershipData from '@/data/leadership.json'
 import { pageMetadata } from '@/lib/share-metadata'
 
