@@ -94,9 +94,11 @@ const programmes: Programme[] = [
   {
     name: 'Pandemic response',
     media: {
-      kind: 'image',
-      src: '/home/photos/field-hospital-build-1600.webp',
-      alt: 'Workers set up beds in a large field hospital in Ernakulam, 2020',
+      kind: 'clip',
+      src: '/impact/clips/field-hospital.mp4',
+      poster: '/impact/clips/field-hospital.webp',
+      label:
+        'Rows of beds fill the COVID first-line treatment centre at Adlux, Ernakulam, 2020',
     },
     status: 'Retired',
     title: 'Where CARE began, in March 2020.',
