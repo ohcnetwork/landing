@@ -14,7 +14,7 @@ import {
   ButtonLink,
   FeatureCard,
   FeatureGrid,
-  PageHero,
+  MediaHero,
   Section,
   SectionHeader,
 } from '@/components/site'
@@ -95,11 +95,14 @@ const resources = [
 export default function Contact() {
   return (
     <main>
-      <PageHero
-        size="page"
+      <MediaHero
+        poster="/home/today/arike-coordinator.webp"
+        label="A social worker takes a call at her desk and writes down the details"
+        position="object-[30%_40%]"
         eyebrow="Contact"
-        title="Start the right conversation."
-        lead="Reach OHC Foundation about deployment models, implementation partnerships, funding, contribution pathways and clinical workflow collaboration."
+        title="Talk to"
+        accent="a real person."
+        lead="Deployments, partnerships, funding, contributing or clinical review: start here."
         actions={
           <ButtonLink href="mailto:support@ohc.network" size="xl">
             Email support@ohc.network
@@ -107,7 +110,7 @@ export default function Contact() {
         }
       />
 
-      <Section spacing="compact" className="pt-0 sm:pt-0">
+      <Section>
         <ul
           role="list"
           className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4"

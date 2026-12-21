@@ -1,14 +1,14 @@
-import { Check, Clock, Code2, Globe2, MapPin } from 'lucide-react'
+import { Check, Clock, MapPin } from 'lucide-react'
 import type { Metadata } from 'next'
 
 import {
   ButtonLink,
   CtaBand,
-  FeatureCard,
-  FeatureGrid,
-  PageHero,
+  MediaHero,
+  PhotoMosaic,
   Section,
   SectionHeader,
+  TextPoints,
 } from '@/components/site'
 import { Badge } from '@/components/ui/badge'
 import careersData from '@/data/careers.json'
@@ -28,19 +28,17 @@ export default function Careers() {
 
   return (
     <main>
-      <PageHero
-        size="page"
-        align="left"
+      <MediaHero
+        poster="/home/today/engineers.webp"
+        label="The CARE engineering team, about twenty people, standing together and smiling outside their office"
+        position="object-[50%_25%]"
         eyebrow="Careers"
-        title={
-          hasPositions
-            ? 'Build healthcare infrastructure that stays open.'
-            : 'No open roles right now.'
-        }
+        title={hasPositions ? 'Build software' : 'No open roles'}
+        accent={hasPositions ? 'a country can own.' : 'right now.'}
         lead={
           hasPositions
-            ? 'Join our mission to build open, interoperable Digital Public Goods for healthcare. CARE runs across 16 live deployments covering 193 million people, and every release is built in public.'
-            : 'There are no open positions at the moment. Check back soon, or start contributing on GitHub today.'
+            ? 'Work in the open on CARE, used by 20,833 health workers in states home to 193 million people.'
+            : 'Check back soon, or start contributing on GitHub today.'
         }
         actions={
           <>
@@ -62,7 +60,7 @@ export default function Careers() {
       />
 
       {hasPositions && (
-        <Section id="open-roles" spacing="compact" className="pt-0 sm:pt-0">
+        <Section id="open-roles" className="scroll-mt-16">
           <SectionHeader
             eyebrow="Open positions"
             title="Current opportunities."
@@ -127,24 +125,65 @@ export default function Careers() {
           eyebrow="Working at OHC"
           title="Small team, public work, real deployments."
         />
-        <FeatureGrid columns={3} className="mt-12">
-          <FeatureCard icon={Code2} title="Built in the open">
-            CARE is MIT licensed. Your work ships in public repositories that
-            1,491 contributors have shaped over six years.
-          </FeatureCard>
-          <FeatureCard icon={Globe2} title="Used at public scale">
-            Governments run CARE across entire regions for palliative care,
-            hospital management and TeleICU.
-          </FeatureCard>
-          <FeatureCard
-            icon={Check}
-            title="See what we just shipped"
-            href="/releases/care-matcha"
-            linkLabel="CARE 3.1 release"
-          >
-            127 features and 115 fixes from 35+ contributors in one release.
-          </FeatureCard>
-        </FeatureGrid>
+        <PhotoMosaic
+          className="mt-12"
+          tiles={[
+            {
+              src: '/home/today/imphal-outpatients.webp',
+              alt: 'The OHC team and hospital staff talking in an outpatient department',
+              caption: 'Time on the wards',
+              meta: 'JNIMS, Imphal',
+            },
+            {
+              src: '/blog/activities/dev-days-ernakulam-calicut/cover.jpg',
+              alt: 'Contributors at a CARE Dev Day in Kerala',
+              caption: 'Dev Days',
+              meta: 'Kerala',
+            },
+            {
+              src: '/blog/activities/indiafoss-2026/care-stall.jpg',
+              alt: 'The CARE team at their stall at IndiaFOSS 2026',
+              caption: 'Talks and meetups',
+              meta: 'IndiaFOSS 2026',
+            },
+            {
+              src: '/home/today/ramgarh-visit.webp',
+              alt: 'The OHC team and hospital staff gathered around a laptop in Ramgarh',
+              caption: 'Shipping with hospitals',
+              meta: 'Ramgarh, Jharkhand',
+              wide: true,
+            },
+          ]}
+        />
+        <TextPoints
+          className="mt-12"
+          columns={3}
+          items={[
+            {
+              title: 'Built in the open',
+              text: 'MIT licensed, shaped by 1,491 contributors.',
+            },
+            {
+              title: 'Used at public scale',
+              text: 'Palliative care, hospitals and TeleICU, across whole states.',
+            },
+            {
+              title: 'Shipping now',
+              text: (
+                <>
+                  127 features in{' '}
+                  <a
+                    href="/releases/care-matcha"
+                    className="font-medium text-primary underline-offset-4 hover:underline"
+                  >
+                    CARE 3.1
+                  </a>
+                  .
+                </>
+              ),
+            },
+          ]}
+        />
       </Section>
 
       <CtaBand

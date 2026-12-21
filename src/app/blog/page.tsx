@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 
-import { ButtonLink, PageHero } from '@/components/site'
+import { ButtonLink, MediaHero } from '@/components/site'
 import { getAllCategories, getAllPosts } from '@/lib/blog'
 import { pageMetadata } from '@/lib/share-metadata'
 import { BlogArchive, BlogArchiveView } from './blog-archive'
@@ -29,12 +29,14 @@ export default function Blog() {
 
   return (
     <main>
-      <PageHero
-        size="page"
-        align="left"
+      <MediaHero
+        poster="/home/today/ramgarh-visit.webp"
+        label="The OHC team and hospital staff gathered around a laptop in Ramgarh"
+        className="min-h-[calc(65svh-4rem)]"
         eyebrow="Blog"
-        title="Writing for the open healthcare commons."
-        lead="Foundation essays, release notes, field stories and implementation guidance from Open Healthcare Network."
+        title="Stories from"
+        accent="the field."
+        lead="Field stories, release notes and essays from Open Healthcare Network."
         actions={
           <>
             <ButtonLink href="/releases/care-matcha" size="lg">
@@ -45,7 +47,6 @@ export default function Blog() {
             </ButtonLink>
           </>
         }
-        className="[&>div:last-child]:pb-8 sm:[&>div:last-child]:pb-12"
       />
       <Suspense
         fallback={
