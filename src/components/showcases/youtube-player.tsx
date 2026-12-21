@@ -30,7 +30,7 @@ export function YouTubePlayer({
   return (
     <div
       className={cn(
-        'group/yt relative aspect-video overflow-hidden rounded-2xl bg-neutral-950',
+        'group/yt relative aspect-video overflow-hidden rounded-2xl bg-primary-950',
         className,
       )}
     >
@@ -47,7 +47,7 @@ export function YouTubePlayer({
           type="button"
           onClick={() => setPlaying(true)}
           aria-label={`Play on YouTube: ${title}`}
-          className="dark tone-ink absolute inset-0 cursor-pointer bg-gradient-to-br from-primary-950 via-neutral-950 to-primary-900 text-left text-foreground focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-indigo-500"
+          className="dark tone-ink absolute inset-0 cursor-pointer bg-gradient-to-br from-primary-950 via-primary-950 to-primary-900 text-left text-foreground focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-indigo-500"
         >
           {poster && posterOk ? (
             <img

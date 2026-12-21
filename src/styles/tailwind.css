@@ -146,22 +146,28 @@
 }
 
 /*
- * The keynote-deck surface: CareUI's dark tokens on a near-black to emerald
- * gradient (see <Backdrop>). Use with `dark`, so `dark:` variants apply:
- * className="dark tone-ink". Cards turn into translucent glass.
+ * The keynote-deck surface, in OHC green: CareUI's dark tokens on a deep
+ * emerald gradient (see <Backdrop>). Use with `dark`, so `dark:` variants
+ * apply: className="dark tone-ink". Cards turn into translucent glass.
+ * Kept green rather than near-black on purpose: the brand reads as green.
  */
 .tone-ink {
-  --background: var(--color-neutral-950);
-  --card: --alpha(var(--color-white) / 4%);
-  --muted: --alpha(var(--color-white) / 6%);
+  --background: var(--color-primary-950);
   --soft-background: --alpha(var(--color-white) / 3%);
-  --muted-foreground: var(--color-neutral-300);
-  --soft-foreground: var(--color-neutral-400);
-  --primary: var(--color-primary-400);
+  --muted-background: --alpha(var(--color-white) / 6%);
+  --strong-background: var(--color-primary-800);
+  --card: --alpha(var(--color-white) / 5%);
+  --muted: --alpha(var(--color-white) / 7%);
+  --popover: var(--color-primary-950);
+  --secondary: var(--color-primary-900);
+  --accent: var(--color-primary-800);
+  --muted-foreground: var(--color-primary-100);
+  --soft-foreground: var(--color-primary-200);
+  --primary: var(--color-primary-300);
   --primary-foreground: var(--color-primary-950);
-  --border: --alpha(var(--color-white) / 10%);
-  --strong-border: --alpha(var(--color-white) / 16%);
-  --stronger-border: --alpha(var(--color-white) / 24%);
+  --border: --alpha(var(--color-white) / 12%);
+  --strong-border: --alpha(var(--color-white) / 18%);
+  --stronger-border: --alpha(var(--color-white) / 26%);
 }
 
 @theme inline {

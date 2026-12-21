@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils'
 
 /**
- * The keynote-deck backdrop for dark bands: a near-black to deep-emerald
+ * The keynote-deck backdrop for dark bands: a deep OHC green
  * gradient, two soft emerald glows, a faint grid and a CARE icon watermark.
  * Purely decorative; place it as the first child of a `relative isolate`
  * element with the `dark tone-ink` classes.
@@ -29,7 +29,7 @@ export function Backdrop({
         className,
       )}
     >
-      <div className="absolute inset-0 bg-[linear-gradient(155deg,var(--color-neutral-950)_0%,var(--color-neutral-950)_38%,var(--color-primary-950)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(155deg,var(--color-primary-950)_0%,var(--color-primary-950)_40%,var(--color-primary-900)_100%)]" />
       <div
         className={cn(
           'absolute left-1/2 h-[44rem] w-[80rem] -translate-x-1/2 bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-primary-500)_30%,transparent),transparent)]',
