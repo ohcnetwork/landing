@@ -67,8 +67,8 @@ export const metadata: Metadata = {
 function Hero() {
   return (
     <MediaHero
-      poster="/blog/activities/dev-days-ernakulam-calicut/calicut.jpg"
-      label="Contributors at a CARE Dev Day in Calicut"
+      poster="/field/gh-copilot.webp"
+      label="Code for CARE in an editor, with GitHub Copilot in the side panel"
       eyebrow="Build on CARE"
       title="Build the app"
       accent="your hospital needs."

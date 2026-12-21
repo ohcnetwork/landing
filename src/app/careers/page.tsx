@@ -29,8 +29,8 @@ export default function Careers() {
   return (
     <main>
       <MediaHero
-        poster="/home/today/engineers.webp"
-        label="The CARE engineering team, about twenty people, standing together and smiling outside their office"
+        poster="/field/gh-office-meeting.webp"
+        label="CARE engineers talk through a plan around a long table at the office"
         position="object-[50%_25%]"
         eyebrow="Careers"
         title={hasPositions ? 'Build software' : 'No open roles'}
@@ -129,26 +129,26 @@ export default function Careers() {
           className="mt-12"
           tiles={[
             {
-              src: '/home/today/imphal-outpatients.webp',
-              alt: 'The OHC team and hospital staff talking in an outpatient department',
-              caption: 'Time on the wards',
+              src: '/field/teleicu-team.webp',
+              alt: 'The OHC team with the TeleICU hub doctors in Ranchi',
+              caption: 'Time in hospitals',
               meta: 'JNIMS, Imphal',
             },
             {
-              src: '/blog/activities/dev-days-ernakulam-calicut/cover.jpg',
-              alt: 'Contributors at a CARE Dev Day in Kerala',
-              caption: 'Dev Days',
+              src: '/field/office-pair.webp',
+              alt: 'Two engineers work through a problem together at their desks',
+              caption: 'Build weeks',
               meta: 'Kerala',
             },
             {
-              src: '/blog/activities/indiafoss-2026/care-stall.jpg',
-              alt: 'The CARE team at their stall at IndiaFOSS 2026',
-              caption: 'Talks and meetups',
+              src: '/field/review-demo.webp',
+              alt: 'An OHC engineer demonstrates CARE to doctors at JNIMS, Imphal',
+              caption: 'Demos for doctors',
               meta: 'IndiaFOSS 2026',
             },
             {
-              src: '/home/today/ramgarh-visit.webp',
-              alt: 'The OHC team and hospital staff gathered around a laptop in Ramgarh',
+              src: '/field/ramgarh-care-screen.webp',
+              alt: 'CARE on the registration desk screen at Sadar Hospital, Ramgarh',
               caption: 'Shipping with hospitals',
               meta: 'Ramgarh, Jharkhand',
               wide: true,

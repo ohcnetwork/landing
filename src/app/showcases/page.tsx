@@ -247,7 +247,7 @@ export default function Showcases() {
           { src: '/showcases/reel/reel.mp4' },
         ]}
         poster="/showcases/reel/reel.webp"
-        label="The CARE Clinic launch in Kochi, the CARE stall at IndiaFOSS, Satya Nadella on stage in front of the Open Healthcare Network logo, a panel at the Centre for AI in Keralam, the Maintainer of the Year award, a CARE demonstration in Bhutan, a Dev Day in Kerala and the home care team in Bhutan"
+        label="An OHC engineer presents CARE 3.1 to doctors at JNIMS Imphal, Aparna from Open Healthcare Network, a live CARE demo on the big screen, doctors in the audience and a still from the GitHub film"
         eyebrow="Showcases"
         title="CARE, on stage"
         accent="and on screen."

@@ -114,8 +114,8 @@ export default function FAQ() {
   return (
     <main>
       <MediaHero
-        poster="/home/today/specialist-smile.webp"
-        label="A smiling doctor in glasses at a TeleICU hub"
+        poster="/field/icu-ward.webp"
+        label="The ICU ward at the hospital in Ranchi"
         className="min-h-[calc(65svh-4rem)]"
         eyebrow="FAQ"
         title="Questions,"

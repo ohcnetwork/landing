@@ -71,8 +71,8 @@ export default function IsoPage() {
   return (
     <main>
       <MediaHero
-        poster="/home/today/staff-nurse.webp"
-        label="A nurse in scrubs smiles on a hospital ward, holding a folder"
+        poster="/field/gh-pulse-oximeter.webp"
+        label="A nurse checks on a child in a hospital ward"
         position="object-[60%_30%]"
         eyebrow="ISO certifications"
         title="Independently checked,"
@@ -153,22 +153,22 @@ export default function IsoPage() {
         <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-6">
             <img
-              src="/home/today/teleicu-ranchi.webp"
-              alt="A doctor at the TeleICU hub in Ranchi"
+              src="/field/teleicu-door.webp"
+              alt="The door to the second-floor ICU at the hospital in Ranchi"
               loading="lazy"
               decoding="async"
               className="col-span-2 aspect-[16/9] w-full rounded-2xl object-cover"
             />
             <img
-              src="/home/today/bedside-doctor.webp"
-              alt="A doctor listens to a patient’s chest with a stethoscope"
+              src="/field/gh-icu-monitor.webp"
+              alt="A bedside monitor showing a patient’s vitals"
               loading="lazy"
               decoding="async"
               className="aspect-square w-full rounded-2xl object-cover"
             />
             <img
-              src="/home/today/arike-home.webp"
-              alt="A palliative care nurse leaves for a home visit"
+              src="/field/arike-social-worker.webp"
+              alt="A social worker takes a call at Arike palliative care"
               loading="lazy"
               decoding="async"
               className="aspect-square w-full rounded-2xl object-cover"

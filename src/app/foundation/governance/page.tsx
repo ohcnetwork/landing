@@ -96,8 +96,8 @@ export default function Governance() {
   return (
     <main>
       <MediaHero
-        poster="/blog/activities/care-live-in-bhutan/meeting.jpg"
-        label="Officials and the OHC team meet about CARE around a long table in Bhutan"
+        poster="/field/review-question.webp"
+        label="A senior doctor asks a question at the CARE Review at JNIMS, Imphal"
         position="object-[50%_15%]"
         eyebrow="Governance"
         title="Decisions made"
@@ -152,8 +152,8 @@ export default function Governance() {
           <figure className="lg:col-span-6">
             <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
               <img
-                src="/blog/activities/indiafoss-2026/care-stall.jpg"
-                alt="The CARE team at their stall at IndiaFOSS 2026"
+                src="/field/gh-patient-screen.webp"
+                alt="A patient on a CARE camera feed, seen from the TeleICU hub"
                 loading="lazy"
                 decoding="async"
                 className="block h-full w-full object-cover"
@@ -218,15 +218,15 @@ export default function Governance() {
               className="col-span-2 aspect-[16/9] w-full rounded-2xl object-cover"
             />
             <img
-              src="/blog/activities/dev-days-ernakulam-calicut/calicut.jpg"
-              alt="Contributors at a CARE Dev Day in Calicut"
+              src="/field/hsc-building.webp"
+              alt="A health sub-centre in Ramgarh, decorated with bunting"
               loading="lazy"
               decoding="async"
               className="aspect-square w-full rounded-2xl object-cover"
             />
             <img
-              src="/home/today/jnims-imphal.webp"
-              alt="Clinicians at a session on AI in clinical workflows, with CARE on the screen"
+              src="/field/jnims-hub-room.webp"
+              alt="Clinicians and the OHC team at work in the JNIMS hub room"
               loading="lazy"
               decoding="async"
               className="aspect-square w-full rounded-2xl object-cover"
@@ -249,7 +249,7 @@ export default function Governance() {
 
       {/* Safety */}
       <PhotoBand
-        src="/home/today/arike-film.webp"
+        src="/field/gh-ward-patient.webp"
         position="object-[70%_40%]"
         titleId="safety-title"
         eyebrow="Trust and safety"

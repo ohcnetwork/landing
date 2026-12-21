@@ -21,26 +21,24 @@ export const metadata: Metadata = pageMetadata({
   path: '/ecosystem/implementation-partners',
 })
 
-const today = '/home/today'
-
 const shapes = [
   {
-    src: `${today}/ramgarh-hospital.webp`,
-    alt: 'Sadar Hospital, Ramgarh',
+    src: '/field/gh-civil-hospital.webp',
+    alt: 'The emergency block of a district hospital in Northeast India',
     title: 'Hospital HMIS and EMR',
     text: 'Registration to discharge, with labs, pharmacy and billing.',
     href: '/solutions/hospital-management',
   },
   {
-    src: `${today}/teleicu-ranchi.webp`,
-    alt: 'A doctor at the TeleICU hub in Ranchi',
+    src: '/field/gh-ward-doctor.webp',
+    alt: 'A doctor in a district hospital ward with a bedside monitor',
     title: 'TeleICU',
     text: 'Hub-and-spoke critical care across districts.',
     href: '/solutions/teleicu',
   },
   {
-    src: `${today}/arike-home.webp`,
-    alt: 'A palliative care nurse leaves for a home visit',
+    src: '/field/arike-office.webp',
+    alt: 'The Arike Palliative Home Care office in Kochi',
     title: 'Palliative and home care',
     text: 'Field teams following patients at home.',
     href: '/solutions/palliative-care',
@@ -94,8 +92,8 @@ export default function ImplementationPartners() {
   return (
     <main>
       <MediaHero
-        poster="/blog/activities/care-live-in-bhutan/demonstration.jpg"
-        label="Health workers in Bhutan gather around a laptop for a demonstration of CARE"
+        poster="/field/gh-hospital-street.webp"
+        label="The OPD complex of a district hospital in Manipur, with an auto-rickshaw outside"
         eyebrow="Implementation partners"
         title="Deploy it locally."
         accent="Keep one core."
@@ -173,8 +171,8 @@ export default function ImplementationPartners() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted lg:col-span-6">
             <img
-              src="/blog/activities/dev-days-ernakulam-calicut/calicut.jpg"
-              alt="Contributors at a CARE Dev Day in Calicut"
+              src="/field/gh-hub-wall.webp"
+              alt="Doctors at a TeleICU hub watch live ICU feeds on the wall screens"
               loading="lazy"
               decoding="async"
               className="block h-full w-full object-cover"

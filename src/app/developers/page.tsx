@@ -154,7 +154,7 @@ function Hero() {
         { src: '/developers/reel/reel.mp4' },
       ]}
       poster="/developers/reel/reel.webp"
-      label="Contributors at CARE Dev Days in Ernakulam and Calicut, the CARE engineering team, the CARE stall and the Maintainer of the Year award at IndiaFOSS, clinicians at JNIMS Imphal and a volunteer at a laptop"
+      label="CARE engineers at work in the office during CARE Matcha: a code editor, pairing at a desk, laughing over a phone, planning at the whiteboard"
       eyebrow="Developers"
       title="Write code"
       accent="that nurses use."

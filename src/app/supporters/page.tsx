@@ -90,8 +90,8 @@ export default function Supporters() {
   return (
     <main>
       <MediaHero
-        poster="/home/photos/volunteer-laptop-1600.webp"
-        label="A volunteer works on a laptop at a desk"
+        poster="/field/gh-river-village.webp"
+        label="People carry bananas up from a river landing in Northeast India"
         position="object-[50%_35%]"
         eyebrow="Supporters"
         title="The partners"
@@ -143,15 +143,15 @@ export default function Supporters() {
             className="lg:col-span-7 lg:grid-cols-2"
             cards={[
               {
-                src: '/home/today/family.webp',
-                alt: 'A family sitting together outside their home',
+                src: '/field/gh-specialists-screen.webp',
+                alt: 'A doctor at a TeleICU hub reviews a district ICU on screen',
                 title: 'Fund the commons',
                 text: 'Sponsorships, grants and foundation membership.',
                 href: '/support',
               },
               {
-                src: '/home/today/engineers.webp',
-                alt: 'The CARE engineering team standing together outside their office',
+                src: '/field/gh-hub-desks.webp',
+                alt: 'Monitors showing vitals and a live ICU feed at a TeleICU hub',
                 title: 'Contribute technology',
                 text: 'Software, tools or infrastructure credits. Write to finance@ohc.network.',
                 href: '/contact',
