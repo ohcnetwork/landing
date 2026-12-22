@@ -1,5 +1,6 @@
 'use client'
 
+import { pauseClip, playMuted } from '@/components/site/play-muted'
 import { Pause, Play } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
@@ -21,8 +22,8 @@ export function PeopleHeroFilm() {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (motion.matches) return
     const io = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) void video.play().catch(() => {})
-      else video.pause()
+      if (entry.isIntersecting) playMuted(video)
+      else pauseClip(video)
     })
     io.observe(video)
     return () => io.disconnect()
@@ -31,8 +32,8 @@ export function PeopleHeroFilm() {
   function toggle() {
     const video = ref.current
     if (!video) return
-    if (video.paused) void video.play().catch(() => {})
-    else video.pause()
+    if (video.paused) playMuted(video)
+    else pauseClip(video)
   }
 
   return (
@@ -63,6 +64,7 @@ export function PeopleHeroFilm() {
       </video>
       <button
         type="button"
+        data-clip-toggle
         onClick={toggle}
         className="absolute right-4 bottom-4 z-10 grid size-10 cursor-pointer place-items-center rounded-full bg-background/60 text-foreground ring-1 ring-strong-border backdrop-blur transition-colors hover:bg-background/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 sm:right-6 sm:bottom-6 lg:right-8 lg:bottom-8"
         aria-label={paused ? 'Play the film' : 'Pause the film'}
