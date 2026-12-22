@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import { cn } from '@/lib/utils'
 import { Container } from './container'
+import { pauseClip, playMuted } from './play-muted'
 
 export interface HeroSource {
   src: string
@@ -68,8 +69,8 @@ export function MediaHero({
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (motion.matches) return
     const io = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) void video.play().catch(() => {})
-      else video.pause()
+      if (entry.isIntersecting) playMuted(video)
+      else pauseClip(video)
     })
     io.observe(video)
     return () => io.disconnect()
@@ -78,8 +79,8 @@ export function MediaHero({
   function toggle() {
     const video = ref.current
     if (!video) return
-    if (video.paused) void video.play().catch(() => {})
-    else video.pause()
+    if (video.paused) playMuted(video)
+    else pauseClip(video)
   }
 
   return (
@@ -154,6 +155,7 @@ export function MediaHero({
       {sources.length > 0 ? (
         <button
           type="button"
+          data-clip-toggle
           onClick={toggle}
           className="absolute right-4 bottom-4 z-10 grid size-10 cursor-pointer place-items-center rounded-full bg-background/60 text-foreground ring-1 ring-strong-border backdrop-blur transition-colors hover:bg-background/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 sm:right-6 sm:bottom-6 lg:right-8 lg:bottom-8"
           aria-label={paused ? 'Play the film' : 'Pause the film'}

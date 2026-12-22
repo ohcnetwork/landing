@@ -3,6 +3,7 @@
 import { Pause, Play } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
+import { pauseClip, playMuted } from '@/components/site/play-muted'
 import { cn } from '@/lib/utils'
 
 // Chapter start times (seconds) in /home/hero-reel.mp4. The reel is cut from
@@ -42,8 +43,8 @@ export function HeroReel() {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (motion.matches) return
     const io = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) void video.play().catch(() => {})
-      else video.pause()
+      if (entry.isIntersecting) playMuted(video)
+      else pauseClip(video)
     })
     io.observe(video)
     return () => io.disconnect()
@@ -54,14 +55,14 @@ export function HeroReel() {
     if (!video) return
     video.currentTime = chapters[i].at + 0.05
     setActive(i)
-    void video.play().catch(() => {})
+    playMuted(video)
   }
 
   function toggle() {
     const video = ref.current
     if (!video) return
-    if (video.paused) void video.play().catch(() => {})
-    else video.pause()
+    if (video.paused) playMuted(video)
+    else pauseClip(video)
   }
 
   return (
@@ -94,6 +95,7 @@ export function HeroReel() {
           </div>
           <button
             type="button"
+            data-clip-toggle
             onClick={toggle}
             className="grid size-7 cursor-pointer place-items-center rounded-full text-muted-foreground hover:bg-background hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
             aria-label={

@@ -1,3 +1,5 @@
+import { pauseClip, playMuted } from './play-muted'
+
 /**
  * Loads and plays a muted clip only while it is near the screen, and unloads
  * it again when it is scrolled far away, so a page of many clips stays light
@@ -13,7 +15,7 @@ export function watchClip(video: HTMLVideoElement, src: string) {
   }
   const unload = () => {
     if (!video.getAttribute('src')) return
-    video.pause()
+    pauseClip(video)
     video.removeAttribute('src')
     video.load()
   }
@@ -23,9 +25,9 @@ export function watchClip(video: HTMLVideoElement, src: string) {
     ([entry]) => {
       if (entry.isIntersecting) {
         load()
-        if (!motion.matches) void video.play().catch(() => {})
+        if (!motion.matches) playMuted(video)
       } else {
-        video.pause()
+        pauseClip(video)
       }
     },
     { rootMargin: '200px 0px' },

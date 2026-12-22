@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import { cn } from '@/lib/utils'
 
+import { pauseClip, playMuted } from './play-muted'
 import { watchClip } from './watch-clip'
 
 const defaultBase = '/releases/care-matcha'
@@ -57,8 +58,8 @@ export function DemoClip({
     const video = ref.current
     if (!video) return
     if (!video.getAttribute('src')) video.src = src
-    if (video.paused) void video.play().catch(() => {})
-    else video.pause()
+    if (video.paused) playMuted(video)
+    else pauseClip(video)
   }
 
   return (
@@ -90,6 +91,7 @@ export function DemoClip({
             'absolute right-3 bottom-3 grid size-9 cursor-pointer place-items-center rounded-full bg-background text-foreground opacity-0 shadow-sm ring-1 ring-border transition-opacity group-hover/clip:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 data-visible:opacity-100',
           toggleClassName,
         )}
+        data-clip-toggle
         data-visible={reducedMotion || !paused ? 'true' : undefined}
         onClick={toggle}
         aria-label={paused ? `Play ${label}` : `Pause ${label}`}
