@@ -615,14 +615,17 @@ export default function Home() {
           eyebrow="Films from the field"
           titleId="films-title"
           title="See CARE at work"
-          lead="GitHub went to Northeast India to meet the doctors, nurses and families behind CARE. Below it, a district hospital in Jharkhand and a palliative home care team in Kerala show their day on CARE."
+          lead="Start at a district hospital in Jharkhand and with a palliative care team on home visits in Kerala, where patients and the people caring for them run their day on CARE. Then GitHub’s film from district hospitals in Northeast India."
         />
-        <StoryFilm className="mt-12" />
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:gap-8">
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:gap-8">
           {films.map((f) => (
-            <FilmPlayer key={f.src} {...f} />
+            <FilmPlayer key={f.src} {...f} large />
           ))}
         </div>
+        <p className="mt-16 text-xs/5 font-medium tracking-wide text-soft-foreground uppercase">
+          The bigger story, a film by GitHub
+        </p>
+        <StoryFilm className="mt-6" />
       </Section>
 
       {/* 5. The people who shape it */}
