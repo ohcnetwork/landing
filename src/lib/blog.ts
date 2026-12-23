@@ -2,6 +2,7 @@ import fs from 'fs'
 import matter from 'gray-matter'
 import { Renderer, marked, type Tokens } from 'marked'
 import path from 'path'
+import { demoMetaHtml, parseDemos, type Demo } from './demos'
 
 export interface BlogHeading {
   id: string
@@ -42,6 +43,8 @@ export interface BlogPost {
     resource: string
     fields?: string[]
   }
+  /** What was demoed on the call, with each demo's status and PRs. */
+  demos?: Demo[]
 }
 
 const postsDirectory = path.join(process.cwd(), 'content/blog')
@@ -100,15 +103,58 @@ function extractHeadings(markdown: string): BlogHeading[] {
   return headings
 }
 
-function renderMarkdown(markdown: string): string {
+function escapeAttribute(value: string): string {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('"', '&quot;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+}
+
+/**
+ * A paragraph holding only an image becomes a figure, captioned by the
+ * image's title. An image of an `.mp4` becomes a demo clip: a placeholder
+ * with the clip's `.jpg` poster that the post page turns into a DemoClip.
+ */
+function renderFigure(image: Tokens.Image): string {
+  const alt = escapeAttribute(image.text)
+  const caption = image.title
+    ? `<figcaption>${escapeAttribute(image.title)}</figcaption>`
+    : ''
+
+  if (/\.mp4$/i.test(image.href)) {
+    // The post page swaps this for a DemoClip; feeds keep the poster.
+    const poster = escapeAttribute(image.href.replace(/\.mp4$/i, '.jpg'))
+    const captionData = image.title
+      ? ` data-caption="${escapeAttribute(image.title)}"`
+      : ''
+    return `<figure data-demo-clip="${escapeAttribute(image.href)}" data-label="${alt}"${captionData}><img src="${poster}" alt="${alt}" loading="lazy">${caption}</figure>\n`
+  }
+
+  return `<figure><img src="${escapeAttribute(image.href)}" alt="${alt}" loading="lazy">${caption}</figure>\n`
+}
+
+function renderMarkdown(markdown: string, demos: Demo[] = []): string {
   const createId = createHeadingIdGenerator()
   const renderer = new Renderer()
 
+  renderer.paragraph = function ({ tokens }: Tokens.Paragraph) {
+    const [only] = tokens
+    if (tokens.length === 1 && only.type === 'image') {
+      return renderFigure(only as Tokens.Image)
+    }
+    return `<p>${this.parser.parseInline(tokens)}</p>\n`
+  }
+
   renderer.heading = function ({ tokens, depth }: Tokens.Heading) {
     const html = this.parser.parseInline(tokens)
-    const id = createId(stripHtml(html))
+    const text = stripHtml(html)
+    const id = createId(text)
+    const heading = `<h${depth} id="${id}">${html}</h${depth}>\n`
+    // A demo's heading carries its status and PR tags underneath.
+    const demo = depth === 3 && demos.find((item) => item.title === text)
 
-    return `<h${depth} id="${id}">${html}</h${depth}>\n`
+    return demo ? heading + demoMetaHtml(demo) : heading
   }
 
   return marked(markdown, { renderer }) as string
@@ -145,14 +191,31 @@ function buildPost(
   content: string,
 ): BlogPost {
   const title = data.title || ''
+  const headings = extractHeadings(content)
+  // Demos follow the order of their headings in the post; any without a
+  // heading go last.
+  const headingIndex = (demo: Demo) => {
+    const index = headings.findIndex(
+      (heading) => heading.level === 3 && heading.text === demo.title,
+    )
+    return index < 0 ? headings.length : index
+  }
+  const demos = parseDemos(data.demos)
+    ?.map((demo) => ({
+      ...demo,
+      id: headings.find(
+        (heading) => heading.level === 3 && heading.text === demo.title,
+      )?.id,
+    }))
+    .sort((a, b) => headingIndex(a) - headingIndex(b))
 
   return {
     slug,
     title,
     excerpt: data.excerpt || '',
-    content: renderMarkdown(content),
+    content: renderMarkdown(content, demos),
     publishedAt: normalizePublishedAt(data.publishedAt || data.date),
-    headings: extractHeadings(content),
+    headings,
     readingTime: getReadingTime(content),
     author: data.author,
     categories: data.categories || [],
@@ -169,6 +232,7 @@ function buildPost(
             fields: stringList(data.cover.fields),
           }
         : undefined,
+    demos,
   }
 }
 

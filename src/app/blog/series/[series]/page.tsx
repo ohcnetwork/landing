@@ -8,6 +8,7 @@ import {
   groupEntriesByMonth,
   issueLabel,
 } from '@/lib/blog-series'
+import { demoTally } from '@/lib/demos'
 import dayjs from 'dayjs'
 import { ArrowRight } from 'lucide-react'
 import type { Metadata } from 'next'
@@ -227,6 +228,11 @@ export default async function SeriesPage({
                               </code>
                             </p>
                           )}
+                          {entry.demos?.length ? (
+                            <p className="mt-4 font-mono text-xs/5 text-muted-foreground">
+                              {demoTally(entry.demos).join(' · ')}
+                            </p>
+                          ) : null}
                         </div>
                         {entry.mainImage && (
                           <img

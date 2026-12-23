@@ -6,9 +6,24 @@ import {
   type BlogSeries,
   type SeriesEntry,
 } from '@/lib/blog-series'
+import {
+  demoTally,
+  linkTagClass,
+  type Demo,
+  type DemoLink,
+  type DemoLinkState,
+} from '@/lib/demos'
 import { cn } from '@/lib/utils'
 import dayjs from 'dayjs'
-import { ArrowLeft, ArrowRight, Check, CircleDot } from 'lucide-react'
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  CircleDot,
+  GitBranch,
+  GitMerge,
+  GitPullRequest,
+} from 'lucide-react'
 
 const focusRing =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500'
@@ -127,6 +142,99 @@ export function AtAGlance({
           </span>
         </p>
       )}
+    </section>
+  )
+}
+
+const linkIcons: Record<DemoLinkState, typeof GitMerge> = {
+  merged: GitMerge,
+  open: GitPullRequest,
+  repo: GitBranch,
+}
+
+/** A pull request (or repository) tag: purple when merged, grey when open. */
+function LinkTag({ link, className }: { link: DemoLink; className?: string }) {
+  const Icon = linkIcons[link.state]
+  return (
+    <a
+      href={link.href}
+      title={link.title}
+      className={cn(linkTagClass[link.state], focusRing, className)}
+    >
+      <Icon className="size-3" aria-hidden="true" />
+      {link.label}
+    </a>
+  )
+}
+
+/** Every demo from the call and its PRs, linked to its section. */
+export function DemoBoard({ demos }: { demos?: Demo[] }) {
+  if (!demos?.length) return null
+  // Demos arrive in the order the post covers them, so areas do too.
+  const areas = Array.from(new Set(demos.map((demo) => demo.area || 'Demos')))
+  return (
+    <section
+      aria-labelledby="on-the-call"
+      className="rounded-2xl border border-border bg-card p-6 shadow-xs sm:p-8"
+    >
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h2
+          id="on-the-call"
+          className="text-xs/5 font-semibold tracking-wide text-muted-foreground uppercase"
+        >
+          On the call
+        </h2>
+        <p className="font-mono text-xs/5 text-soft-foreground">
+          {demoTally(demos).join(' · ')}
+        </p>
+      </div>
+      <div className="mt-4 space-y-5">
+        {areas.map((area) => (
+          <div key={area}>
+            <h3 className="font-mono text-xs/5 tracking-wide text-soft-foreground uppercase">
+              {area}
+            </h3>
+            <ul role="list" className="mt-1 divide-y divide-border">
+              {demos
+                .filter((demo) => (demo.area || 'Demos') === area)
+                .map((demo) => (
+                  <li
+                    key={demo.title}
+                    className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+                  >
+                    {demo.id ? (
+                      <Link
+                        href={`#${demo.id}`}
+                        className={cn(
+                          'text-base/6 font-medium text-foreground hover:text-primary',
+                          focusRing,
+                        )}
+                      >
+                        {demo.title}
+                      </Link>
+                    ) : (
+                      <span className="text-base/6 font-medium text-foreground">
+                        {demo.title}
+                      </span>
+                    )}
+                    {demo.links.length > 0 && (
+                      <span className="flex shrink-0 flex-wrap items-center gap-2">
+                        {demo.links.slice(0, 3).map((link) => (
+                          <LinkTag key={link.href} link={link} />
+                        ))}
+                        {demo.links.length > 3 && (
+                          <span className="font-mono text-xs/5 text-soft-foreground">
+                            +{demo.links.length - 3}
+                          </span>
+                        )}
+                      </span>
+                    )}
+                  </li>
+                ))}
+            </ul>
+          </div>
+        ))}
+      </div>
     </section>
   )
 }
