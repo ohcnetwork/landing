@@ -10,8 +10,8 @@ categories:
   - title: Standards
     slug: standards
 mainImage:
-  src: "/blog/covers/ai-ready-not-ai-hyped.svg"
-  alt: "AI-ready, not AI-hyped cover illustration"
+  src: "/blog/photos/ai-ready-not-ai-hyped.webp"
+  alt: "A medical officer at Sadar Hospital, Ramgarh, types up a consultation on CARE"
 featured: true
 ---
 

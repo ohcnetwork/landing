@@ -1,3 +1,4 @@
+import { keralaGrid } from '@/lib/stats'
 import {
   Baby,
   Building2,
@@ -90,7 +91,7 @@ export const solutions: Record<SolutionSlug, Solution> = {
     poster: 'referrals',
     posterAlt: 'A referral between care teams in CARE',
     tags: ['Home visits', 'Care teams', 'Referrals'],
-    status: '330,000+ patients in Kerala',
+    status: `${keralaGrid.patients} patients in Kerala`,
   },
   'care-clinics': {
     slug: 'care-clinics',

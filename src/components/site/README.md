@@ -120,7 +120,21 @@ For a button that navigates, use `ButtonLink` (below), not `<Button>` in `<a>`.
              link?={{ href, label }} reverse? priority?>Paragraph</DemoFeature>
 
 <MediaFrame elevated?><DemoClip slug="bed-board" label="…" /></MediaFrame>
+
+// The home page theme (photo and video first, little text):
+<MediaHero sources={[{ src: '/x-960.mp4', media: '(max-width: 1024px)' }, { src: '/x.mp4' }]}
+           poster="/x.webp" label="What the reel shows" eyebrow title accent? lead? actions? />
+// Leave out `sources` for a still photo hero (poster = the photo, label = its alt text).
+
+<PhotoMosaic tiles={[{ src, alt, caption, meta?, href?, position?, wide? }]} />
 ```
+
+For a page in the home theme, open with `MediaHero` (a silent reel, about
+25s, 1280px and 960px cuts plus a webp poster), let photos and films carry
+each section, and keep text to an eyebrow, a title and short captions. See
+`/showcases` (`src/app/showcases/page.tsx`) and the foundation pages
+(`/about`, `/foundation/*`), which also use `FoundationLinks`, `PhotoBand`
+and `PortraitGrid` from `src/components/foundation`.
 
 Icons: `lucide-react`, passed as the component (`icon={Siren}`), not an element.
 

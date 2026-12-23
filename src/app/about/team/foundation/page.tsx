@@ -1,108 +1,187 @@
-import { BrainCircuit, ClipboardCheck, Code2, Handshake } from 'lucide-react'
 import type { Metadata } from 'next'
 
-import { PeopleGrid, type Person } from '@/components/company'
+import { type Person } from '@/components/company'
+import { FoundationLinks } from '@/components/foundation/foundation-links'
+import { PortraitGrid } from '@/components/foundation/portrait-grid'
 import {
   ButtonLink,
   CtaBand,
-  FeatureCard,
-  FeatureGrid,
-  PageHero,
+  MediaHero,
+  PhotoMosaic,
   Section,
   SectionHeader,
 } from '@/components/site'
-
+import { PhotoBand } from '@/components/site/photo-band'
 import leadershipData from '@/data/leadership.json'
+import { pageMetadata } from '@/lib/share-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Foundation Team - Open Healthcare Network Foundation',
   description:
     'The foundation team operating OHC Foundation, CARE Core, open healthcare infrastructure, AI, product, engineering, partnerships, and ecosystem enablement.',
   keywords:
     'OHC foundation team, Open Healthcare Network CEO, Open Healthcare Network CTO, CARE team',
-}
+  path: '/about/team/foundation',
+})
 
 const foundationTeam = leadershipData.foundationTeam as Person[]
 
-const operatingAreas = [
+const field = [
+  {
+    src: '/field/jnims-opd-hall.webp',
+    alt: 'Patients queue at the outpatient registration windows at JNIMS, Imphal',
+    caption: 'In the outpatient department',
+    meta: 'JNIMS, Imphal',
+  },
+  {
+    src: '/field/ramgarh-records-room.webp',
+    alt: 'The OHC team and hospital staff gathered around a computer in Ramgarh',
+    caption: 'With hospital staff',
+    meta: 'Ramgarh, Jharkhand',
+  },
+  {
+    src: '/field/hsc-health-worker.webp',
+    alt: 'A health worker checks a woman’s blood pressure at a health sub-centre in Ramgarh',
+    caption: 'With health workers',
+    meta: 'Ramgarh, Jharkhand',
+  },
+  {
+    src: '/field/jnims-hub-session.webp',
+    alt: 'Clinicians and the OHC team at a working session in the JNIMS hub room, with CARE on the screens',
+    caption: 'A workshop for clinicians',
+    meta: 'Imphal',
+    wide: true,
+  },
+  {
+    src: '/field/civil-surgeon-meeting.webp',
+    alt: 'The OHC team meets district health officials at the Civil Surgeon’s office in Ramgarh',
+    caption: 'With district health officials',
+    meta: 'Ramgarh, Jharkhand',
+    wide: true,
+  },
+  {
+    src: '/field/review-less-clicking.webp',
+    alt: 'An OHC engineer presents CARE to doctors at JNIMS, under a slide that reads “Less clicking. More caring.”',
+    caption: 'Presenting CARE',
+    meta: 'JNIMS, Imphal',
+    wide: true,
+  },
+]
+
+const areas = [
   {
     title: 'Product and AI',
-    text: 'Roadmap, workflow strategy, assistive AI direction and product quality for healthcare users.',
-    icon: BrainCircuit,
+    text: 'Roadmap, clinical workflows and assistive AI.',
   },
   {
-    title: 'Architecture and engineering',
-    text: 'CARE Core, APIs, plugins, implementation quality and platform maintainability.',
-    icon: Code2,
+    title: 'Engineering',
+    text: 'CARE Core, APIs, plugins and quality.',
   },
   {
-    title: 'Foundation operations',
-    text: 'Governance support, documentation, fundraising readiness, reporting and institutional systems.',
-    icon: ClipboardCheck,
+    title: 'Operations',
+    text: 'Governance, documentation, funding and reporting.',
   },
   {
-    title: 'Ecosystem enablement',
-    text: 'Implementation partners, hospitals, governments, funders, clinicians and open-source contributors.',
-    icon: Handshake,
+    title: 'Ecosystem',
+    text: 'Partners, hospitals, governments and contributors.',
   },
 ]
 
 export default function FoundationTeam() {
   return (
     <main>
-      <PageHero
-        size="page"
-        align="left"
+      <MediaHero
+        poster="/field/office-smiles.webp"
+        label="Two CARE engineers smile at their desks in the office"
+        position="object-[50%_25%]"
         eyebrow="Foundation team"
-        title="The operators building the institution."
-        lead="The foundation team roster starts with the CEO and CTO, and will grow as product, engineering, AI, partnerships, documentation, community and operations roles are published."
+        title="The team"
+        accent="behind CARE."
+        lead="Engineers, designers and operators who build CARE, and spend their days with the nurses and doctors who use it."
         actions={
           <>
-            <ButtonLink href="/about/team" size="xl">
-              Board and advisors
+            <ButtonLink href="/careers" size="xl">
+              Join us
             </ButtonLink>
-            <ButtonLink href="/careers" size="xl" variant="outline">
-              Open roles
+            <ButtonLink href="/about/team" variant="outline" size="xl">
+              Board and advisors
             </ButtonLink>
           </>
         }
       />
 
-      <Section aria-labelledby="team-title">
-        <SectionHeader
-          titleId="team-title"
-          eyebrow="Current team"
-          title="Foundation operating leads."
-          lead="Accountable for the institution behind CARE: what ships, how it is governed, and who it serves."
-        />
-        <PeopleGrid
-          className="mt-12 max-w-4xl"
-          people={foundationTeam}
-          columns={2}
-          size="lg"
-        />
+      <Section aria-labelledby="leads-title">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <SectionHeader
+              eyebrow="Leadership"
+              titleId="leads-title"
+              title="Accountable for what ships, and who it serves."
+            />
+            <dl className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+              {areas.map((a) => (
+                <div key={a.title} className="border-t border-border pt-4">
+                  <dt className="text-base/7 font-semibold text-foreground">
+                    {a.title}
+                  </dt>
+                  <dd className="mt-1 text-sm/6 text-muted-foreground">
+                    {a.text}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <PortraitGrid
+            className="md:grid-cols-2 lg:col-span-7 lg:grid-cols-2"
+            people={foundationTeam}
+          />
+        </div>
       </Section>
 
-      <Section tone="muted">
+      <Section tone="muted" aria-labelledby="field-title">
         <SectionHeader
-          eyebrow="Operating model"
-          title="A small foundation team with high leverage."
-          lead="The foundation team exists to make CARE reusable, governable and fundable beyond any one deployment."
+          eyebrow="Out in the field"
+          titleId="field-title"
+          title="Most of the roadmap starts on a hospital floor."
         />
-        <FeatureGrid columns={4} className="mt-12">
-          {operatingAreas.map((area) => (
-            <FeatureCard key={area.title} icon={area.icon} title={area.title}>
-              {area.text}
-            </FeatureCard>
-          ))}
-        </FeatureGrid>
+        <PhotoMosaic className="mt-12" tiles={field} />
+      </Section>
+
+      <PhotoBand
+        src="/field/gh-two-devs.webp"
+        titleId="community-title"
+        eyebrow="Beyond the team"
+        title="A small team, and 1,491 contributors."
+        lead="Developers from around the world fix bugs and build features in the open, alongside the foundation."
+      >
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <ButtonLink href="/developers" size="lg">
+            Contribute
+          </ButtonLink>
+          <ButtonLink
+            href="https://contributors.ohc.network"
+            external
+            variant="outline"
+            size="lg"
+          >
+            See the contributors
+          </ButtonLink>
+        </div>
+      </PhotoBand>
+
+      <Section aria-labelledby="more-title">
+        <SectionHeader
+          eyebrow="Inside the foundation"
+          titleId="more-title"
+          title="More about the foundation"
+        />
+        <FoundationLinks current="/about/team/foundation" className="mt-12" />
       </Section>
 
       <CtaBand
-        eyebrow="Public roster"
-        title="Leadership should be visible, current and deliberate."
-        lead="A public roster helps governments, funders, hospitals and contributors see who is accountable for the institution behind CARE."
-        primary={{ href: '/foundation/governance', label: 'Governance model' }}
+        eyebrow="Work with us"
+        title="Build health software that a whole country can own."
+        primary={{ href: '/careers', label: 'Open roles' }}
         secondary={{ href: '/contact', label: 'Contact the team' }}
       />
     </main>

@@ -164,6 +164,21 @@
   --stronger-border: --alpha(var(--color-white) / 24%);
 }
 
+/*
+ * The top nav: deep OHC green rather than black, with the CARE mark set into
+ * it (see <SiteHeader>). Use with `dark`.
+ */
+.tone-nav {
+  --background: var(--color-primary-950);
+  --muted: --alpha(var(--color-white) / 8%);
+  --muted-foreground: var(--color-primary-100);
+  --soft-foreground: var(--color-primary-200);
+  --primary: var(--color-primary-300);
+  --primary-foreground: var(--color-primary-950);
+  --border: --alpha(var(--color-white) / 10%);
+  --strong-border: --alpha(var(--color-white) / 16%);
+}
+
 @theme inline {
   --font-sans: var(--font-figtree);
   /* Legacy pages use font-display for headings; it is Figtree now too. */

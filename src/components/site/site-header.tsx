@@ -63,7 +63,8 @@ export function SiteHeader() {
       >
         Skip to content
       </a>
-      <header className="dark tone-ink sticky top-0 z-50 border-b border-border bg-background text-foreground">
+      <header className="dark tone-nav sticky top-0 isolate z-50 overflow-hidden bg-background text-foreground">
+        <NavBackdrop />
         <Container className="flex h-16 items-center gap-6">
           <Link
             href="/"
@@ -132,6 +133,25 @@ export function SiteHeader() {
         pathname={pathname}
       />
     </>
+  )
+}
+
+/**
+ * The keynote-deck look from <Backdrop>, sized for a thin bar: near-black
+ * fading into deep OHC green, a soft emerald glow, and one oversized, faint
+ * CARE mark bleeding off the right edge.
+ */
+function NavBackdrop() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+    >
+      <div className="absolute inset-0 bg-[linear-gradient(100deg,color-mix(in_oklab,var(--color-neutral-950)_70%,var(--color-primary-950))_0%,color-mix(in_oklab,var(--color-neutral-950)_55%,var(--color-primary-950))_30%,var(--color-primary-950)_70%,color-mix(in_oklab,var(--color-primary-900)_70%,var(--color-primary-950))_100%)]" />
+      <div className="absolute -top-40 right-[10%] h-72 w-[48rem] bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-primary-500)_22%,transparent),transparent)]" />
+      <div className="absolute -top-[5.5rem] right-[-3rem] size-[18rem] bg-white opacity-[0.05] [mask:url(/brand/Care-Icon-on-light.svg)_center/contain_no-repeat] sm:right-[4%]" />
+      <div className="absolute inset-x-0 bottom-0 h-px bg-white/10" />
+    </div>
   )
 }
 

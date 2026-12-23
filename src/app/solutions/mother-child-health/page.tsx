@@ -23,6 +23,11 @@ import {
   SectionHeader,
 } from '@/components/site'
 import {
+  siteOpenGraph,
+  siteShareImage,
+  siteTwitter,
+} from '@/lib/share-metadata'
+import {
   FaqSection,
   JsonLd,
   ProblemGrid,
@@ -55,20 +60,15 @@ export const metadata: Metadata = {
     canonical: '/solutions/mother-child-health',
   },
   openGraph: {
+    ...siteOpenGraph,
     title,
     description:
       'Antenatal visits, growth, milestones and every vaccine dose, tracked for each child on CARE 3.1.',
     url: '/solutions/mother-child-health',
-    images: [
-      {
-        url: '/og/ohc-landing-cover.png',
-        width: 1200,
-        height: 630,
-        alt: 'Open Healthcare Network Foundation',
-      },
-    ],
+    images: [siteShareImage],
   },
   twitter: {
+    ...siteTwitter,
     title,
     description:
       'Mother and child clinic workspace, immunization schedules, referrals and form rules on open-source CARE.',

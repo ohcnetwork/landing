@@ -1,5 +1,8 @@
 import type { MetadataRoute } from 'next'
 
+import type { StoreApp } from '@/lib/app-store'
+import { getStoreApps } from '@/lib/app-store-data'
+
 export const dynamic = 'force-static'
 
 const baseUrl = 'https://ohc.network'
@@ -17,6 +20,7 @@ const routes = [
   ['/releases/care-matcha', 0.85, '2026-12-03'],
   ['/product/care-ai', 0.95],
   ['/product/apps-integrations', 0.85],
+  ['/apps', 0.9, '2026-12-11'],
   ['/product/standards-architecture', 0.85],
   ['/solutions', 0.8],
   ['/solutions/hospital-management', 0.95],
@@ -42,17 +46,45 @@ const routes = [
   ['/blog/ai-ready-not-ai-hyped', 0.75],
   ['/blog/care-core-as-operating-layer', 0.7],
   ['/press-media', 0.65],
+  ['/showcases', 0.7],
   ['/faq', 0.65],
   ['/system-requirements', 0.65, '2026-10-12'],
   ['/careers', 0.45],
   ['/contact', 0.65],
 ] as const
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return routes.map(([route, priority, modified]) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: modified ? new Date(modified) : lastModified,
-    changeFrequency: route === '' ? 'weekly' : 'monthly',
-    priority,
+function appModified(app: StoreApp) {
+  return new Date(app.updated_at ?? app.approved_at ?? lastModified)
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const storeApps = await getStoreApps()
+  const pages: MetadataRoute.Sitemap = routes.map(
+    ([route, priority, modified]) => {
+      let date = modified ? new Date(modified) : lastModified
+      // The App Store lists every app, so it changes when any of them does.
+      if (route === '/apps') {
+        date = new Date(
+          Math.max(
+            date.getTime(),
+            ...storeApps.map((app) => +appModified(app)),
+          ),
+        )
+      }
+      return {
+        url: `${baseUrl}${route}`,
+        lastModified: date,
+        changeFrequency: route === '' ? 'weekly' : 'monthly',
+        priority,
+      }
+    },
+  )
+  // A page per App Store app, as of this build.
+  const apps: MetadataRoute.Sitemap = storeApps.map((app) => ({
+    url: `${baseUrl}/apps/${app.id}`,
+    lastModified: appModified(app),
+    changeFrequency: 'weekly',
+    priority: 0.7,
   }))
+  return [...pages, ...apps]
 }

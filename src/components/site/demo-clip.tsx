@@ -5,6 +5,9 @@ import { useEffect, useRef, useState } from 'react'
 
 import { cn } from '@/lib/utils'
 
+import { pauseClip, playMuted } from './play-muted'
+import { watchClip } from './watch-clip'
+
 const defaultBase = '/releases/care-matcha'
 
 export interface DemoClipProps {
@@ -45,52 +48,18 @@ export function DemoClip({
   useEffect(() => {
     const video = ref.current
     if (!video) return
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    setReducedMotion(motion.matches)
-
-    const load = () => {
-      if (!video.getAttribute('src')) video.src = src
-    }
-    const unload = () => {
-      if (!video.getAttribute('src')) return
-      video.pause()
-      video.removeAttribute('src')
-      video.load()
-    }
-
-    // Near the viewport: load, and play unless reduced motion is on.
-    const near = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          load()
-          if (!motion.matches) void video.play().catch(() => {})
-        } else {
-          video.pause()
-        }
-      },
-      { rootMargin: '200px 0px' },
+    setReducedMotion(
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     )
-    // Well off screen: drop the clip so its decoded frames are released.
-    const far = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) unload()
-      },
-      { rootMargin: '150% 0px' },
-    )
-    near.observe(video)
-    far.observe(video)
-    return () => {
-      near.disconnect()
-      far.disconnect()
-    }
+    return watchClip(video, src)
   }, [src])
 
   function toggle() {
     const video = ref.current
     if (!video) return
     if (!video.getAttribute('src')) video.src = src
-    if (video.paused) void video.play().catch(() => {})
-    else video.pause()
+    if (video.paused) playMuted(video)
+    else pauseClip(video)
   }
 
   return (
@@ -122,6 +91,7 @@ export function DemoClip({
             'absolute right-3 bottom-3 grid size-9 cursor-pointer place-items-center rounded-full bg-background text-foreground opacity-0 shadow-sm ring-1 ring-border transition-opacity group-hover/clip:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 data-visible:opacity-100',
           toggleClassName,
         )}
+        data-clip-toggle
         data-visible={reducedMotion || !paused ? 'true' : undefined}
         onClick={toggle}
         aria-label={paused ? `Play ${label}` : `Pause ${label}`}

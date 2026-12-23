@@ -12,9 +12,9 @@ categories:
   - title: Product
     slug: product
 mainImage:
-  src: "/blog/covers/prescription-billing-access-improvements-care.svg"
-  alt: "Prescription, billing, and access improvements in CARE cover illustration"
-featured: false
+  src: "/blog/photos/prescription-billing-access-improvements-care.webp"
+  alt: "A registration clerk at Sadar Hospital, Ramgarh, enters a patient’s details at the front desk"
+featured: true
 ---
 
 July's release spanned prescriptions, appointments and billing, clinical data alignment, and access security, along with a broadened administration workflow that now covers nutrition, and a steady round of platform work underneath.

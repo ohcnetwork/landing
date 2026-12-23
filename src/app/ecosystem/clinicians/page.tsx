@@ -1,58 +1,53 @@
-import {
-  BrainCircuit,
-  Check,
-  ClipboardList,
-  FilePenLine,
-  HeartPulse,
-  Stethoscope,
-  Users,
-} from 'lucide-react'
+import { Check } from 'lucide-react'
 import type { Metadata } from 'next'
 
 import {
   ButtonLink,
   CtaBand,
-  DemoClip,
   DemoFeature,
-  FeatureCard,
-  FeatureGrid,
-  PageHero,
+  MediaHero,
+  PhotoBand,
+  PhotoCards,
   Section,
   SectionHeader,
+  TextPoints,
 } from '@/components/site'
+import { pageMetadata } from '@/lib/share-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Clinicians - Shape CARE Workflows',
   description:
     'Clinicians help OHC shape CARE workflows, forms, terminology, notes, rounds, prescriptions, safety, and assistive AI documentation, from Questionnaire Studio to the Filly AI scribe.',
   keywords:
     'CARE clinicians, clinical workflows, open source EMR clinicians, AI scribe healthcare, clinical forms FHIR, Questionnaire Studio',
-}
+  path: '/ecosystem/clinicians',
+})
 
 const workflowAreas = [
   {
-    title: 'Clinical notes and rounds',
-    description:
-      'Make documentation fit real bedside, outpatient, emergency, home care, and critical care workflows.',
-    icon: FilePenLine,
+    src: '/field/icu-charts.webp',
+    alt: 'A doctor reads a patient’s charts in the ICU in Ranchi',
+    title: 'Notes and rounds',
+    text: 'Documentation that fits the bedside, OPD and ICU.',
+    position: 'object-[50%_30%]',
   },
   {
+    src: '/field/jnims-opd-counter.webp',
+    alt: 'A clerk registers outpatients at a counter in JNIMS, Imphal',
     title: 'Forms and terminology',
-    description:
-      'Review questionnaires, SNOMED CT, LOINC, UCUM, ICD-10 mappings, and local terminology needs.',
-    icon: ClipboardList,
+    text: 'Questionnaires and codes checked against practice.',
   },
   {
+    src: '/field/teleicu-pointing.webp',
+    alt: 'A doctor points to a patient’s prescriptions in CARE on the hub screen',
     title: 'Care coordination',
-    description:
-      'Shape tasks, referrals, care plans, home visits, follow-up, and continuity of care patterns.',
-    icon: HeartPulse,
+    text: 'Referrals, home visits and follow-up.',
   },
   {
-    title: 'AI documentation review',
-    description:
-      'Guide voice-native forms, AI draft flags, summarization, and human-in-the-loop safety expectations.',
-    icon: BrainCircuit,
+    src: '/field/phc-care-screen.webp',
+    alt: 'CARE open on a computer at a primary health centre desk',
+    title: 'AI documentation',
+    text: 'AI drafts, flagged for a clinician to review.',
   },
 ]
 
@@ -68,70 +63,60 @@ const principles = [
 const involvement = [
   {
     title: 'Share workflow needs',
-    icon: Stethoscope,
     text: 'Tell us where documentation slows care down.',
   },
   {
     title: 'Review forms and modules',
-    icon: ClipboardList,
     text: 'Check questionnaires and terminology against practice.',
   },
   {
-    title: 'Test AI documentation flows',
-    icon: BrainCircuit,
+    title: 'Test AI documentation',
     text: 'Try AI drafts on synthetic cases and flag what is unsafe.',
   },
   {
-    title: 'Mentor implementation teams',
-    icon: Users,
-    text: 'Help new deployments set up workflows that fit.',
+    title: 'Mentor new deployments',
+    text: 'Help new teams set up workflows that fit.',
   },
 ]
 
 export default function Clinicians() {
   return (
     <main>
-      <PageHero
+      <MediaHero
+        poster={'/field/gh-newborn-nicu.webp'}
+        label="A doctor watches over a newborn in a neonatal ICU"
+        position="object-[60%_30%]"
         eyebrow="Clinical community"
-        title="CARE should feel like clinical infrastructure, not only IT."
-        lead="OHC needs clinicians and frontline workers to shape workflows, forms, terminology, safety practices, and assistive AI tools so CARE reflects how care is actually delivered."
-        size="page"
-        layout="split"
+        title="Built with the people"
+        accent="at the bedside."
+        lead="Doctors and nurses shape CARE’s workflows, forms and AI tools, so it fits how care is really given."
         actions={
           <>
             <ButtonLink href="/contact" size="xl">
               Join clinical review
             </ButtonLink>
-            <ButtonLink href="/product/care-core" size="xl" variant="outline">
-              Review CARE modules
+            <ButtonLink href="#tools" variant="outline" size="xl">
+              See what you can shape
             </ButtonLink>
           </>
-        }
-        media={
-          <DemoClip
-            slug="ws-wardround"
-            label="A ward-round workspace in CARE, laid out for the clinical team"
-            priority
-          />
         }
       />
 
       <Section aria-labelledby="workflow-title">
         <SectionHeader
           eyebrow="Where clinicians shape the platform"
-          title="Clinical governance belongs close to product decisions."
+          title="Clinicians sit next to the product decisions."
           titleId="workflow-title"
         />
-        <FeatureGrid columns={4} className="mt-12">
-          {workflowAreas.map((area) => (
-            <FeatureCard key={area.title} icon={area.icon} title={area.title}>
-              {area.description}
-            </FeatureCard>
-          ))}
-        </FeatureGrid>
+        <PhotoCards className="mt-12" cards={workflowAreas} />
       </Section>
 
-      <Section tone="muted" aria-labelledby="tools-title">
+      <Section
+        tone="muted"
+        id="tools"
+        aria-labelledby="tools-title"
+        className="scroll-mt-16"
+      >
         <SectionHeader
           eyebrow="Tools clinicians shape in CARE 3.1"
           title="Forms and safety checks, designed with the people who use them."
@@ -171,38 +156,45 @@ export default function Clinicians() {
       </Section>
 
       <Section aria-labelledby="safety-title">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted lg:col-span-6">
+            <img
+              src={'/field/jnims-obgy-meeting.webp'}
+              alt="Obstetrics doctors at JNIMS talk through their workflow with the OHC team"
+              loading="lazy"
+              decoding="async"
+              className="block h-full w-full object-cover"
+            />
+          </div>
+          <div className="lg:col-span-6">
             <SectionHeader
               eyebrow="Safety and adoption"
               title="Better records only matter if frontline teams can use them."
-              lead="CARE's clinical design should reduce documentation burden, preserve accountability, and support continuity of care across facilities, home visits, referrals, and program workflows."
               titleId="safety-title"
             />
+            <ul className="mt-8 space-y-3">
+              {principles.map((principle) => (
+                <li
+                  key={principle}
+                  className="flex gap-3 text-base/7 text-foreground"
+                >
+                  <Check
+                    className="mt-1.5 size-4 shrink-0 text-primary"
+                    strokeWidth={2.5}
+                    aria-hidden="true"
+                  />
+                  {principle}
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
-            {principles.map((principle) => (
-              <li
-                key={principle}
-                className="flex gap-3 rounded-xl border border-border bg-card p-5 text-base/7 font-medium text-foreground shadow-xs"
-              >
-                <Check
-                  className="mt-1 size-5 shrink-0 text-primary"
-                  strokeWidth={2.25}
-                  aria-hidden="true"
-                />
-                {principle}
-              </li>
-            ))}
-          </ul>
         </div>
       </Section>
 
-      <Section tone="primary-dark" aria-labelledby="ai-title">
+      <Section tone="ink" aria-labelledby="ai-title">
         <SectionHeader
           eyebrow="Assistive AI"
           title="Voice and AI should draft, not decide."
-          lead="The foundation's role is to make AI safer by grounding it in open standards, structured clinical data, human review, and deployment choices that health systems can govern locally."
           titleId="ai-title"
         />
         <div className="mt-16">
@@ -223,20 +215,14 @@ export default function Clinicians() {
         </div>
       </Section>
 
-      <Section aria-labelledby="involved-title">
-        <SectionHeader
-          eyebrow="Get involved"
-          title="Help turn clinical reality into reusable open workflows."
-          titleId="involved-title"
-        />
-        <FeatureGrid columns={4} className="mt-12">
-          {involvement.map((item) => (
-            <FeatureCard key={item.title} icon={item.icon} title={item.title}>
-              {item.text}
-            </FeatureCard>
-          ))}
-        </FeatureGrid>
-      </Section>
+      <PhotoBand
+        src={'/field/review-doctors.webp'}
+        titleId="involved-title"
+        eyebrow="Get involved"
+        title="Turn what happens on your ward into the next release."
+      >
+        <TextPoints className="mt-8" items={involvement} />
+      </PhotoBand>
 
       <CtaBand
         title="Bring your clinical experience to CARE."

@@ -17,17 +17,21 @@ import type { Metadata } from 'next'
 
 import {
   ButtonLink,
+  careStat,
   CtaBand,
   DemoClip,
   DemoFeature,
   FeatureCard,
   FeatureGrid,
+  LiveStatsDate,
   PageHero,
   Section,
   SectionHeader,
   StatBand,
 } from '@/components/site'
 import { Muted } from '@/components/ui/typography'
+import { siteOpenGraph, siteTwitter } from '@/lib/share-metadata'
+import { headline } from '@/lib/stats'
 import { ChipList, DemoTile, DemoTileGrid, JsonLd } from '../_components'
 
 const title = 'CARE Core - The Open Clinical and Operational Platform'
@@ -57,6 +61,7 @@ export const metadata: Metadata = {
     canonical: '/product/care-core',
   },
   openGraph: {
+    ...siteOpenGraph,
     title,
     description:
       'Encounters, admission and beds, forms that act, workspaces per department, diagnostics, pharmacy, scheduling, billing and printing on one open, standards-aligned core.',
@@ -71,6 +76,7 @@ export const metadata: Metadata = {
     ],
   },
   twitter: {
+    ...siteTwitter,
     title,
     description:
       'The open clinical and operational platform for hospitals, clinics and public health programs.',
@@ -590,19 +596,22 @@ export default function CareCore() {
           titleId="proof-title"
           eyebrow="In use today"
           title="Running across entire regions, every day."
-          lead="Governments and hospitals run CARE for palliative care, hospital management and TeleICU: 16 live deployments covering 193 million people."
+          lead={`Governments and hospitals run CARE for palliative care, hospital management and TeleICU: ${headline.deployments} live deployments covering ${headline.people} people.`}
         />
         <StatBand
           className="mt-12"
           stats={[
-            { value: '4.7M', label: 'Patient-care records' },
-            { value: '1.9M', label: 'Patients' },
-            { value: '3,456', label: 'Facilities' },
-            { value: '20,375', label: 'Care-team users' },
+            careStat('encounters', {
+              label: 'Patient-care records',
+              detail: undefined,
+            }),
+            careStat('patients', { detail: undefined }),
+            careStat('facilities', { detail: undefined }),
+            careStat('users', { label: 'Care-team users', detail: undefined }),
           ]}
         />
         <Muted className="mt-6">
-          Source: metrics.ohc.network, 3 December 2026.
+          Source: metrics.ohc.network, <LiveStatsDate />.
         </Muted>
       </Section>
 

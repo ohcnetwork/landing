@@ -1,4 +1,3 @@
-import { ShieldCheck } from 'lucide-react'
 import type { Metadata } from 'next'
 
 import {
@@ -6,15 +5,24 @@ import {
   DocumentGrid,
   type FoundationDocument,
 } from '@/components/company'
-import { ButtonLink, PageHero, Section, SectionHeader } from '@/components/site'
+import { FoundationLinks } from '@/components/foundation/foundation-links'
+import {
+  ButtonLink,
+  MediaHero,
+  Section,
+  SectionHeader,
+} from '@/components/site'
+import { PhotoBand } from '@/components/site/photo-band'
+import { pageMetadata } from '@/lib/share-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Foundation Documents - Open Healthcare Network Foundation',
   description:
     'Legal registration, compliance, and certification documents for Open Healthcare Network Foundation, including COI, MOA, AOA, PAN, GST, 80G, 12A, and ISO certificates.',
   keywords:
     'OHC Foundation documents, certificate of incorporation, MOA, AOA, PAN, GST, 80G, 12A, Section 8, MSME, Darpan',
-}
+  path: '/foundation/documents',
+})
 
 const registrationDetails = [
   { label: 'Entity name', value: 'Open Healthcare Network Foundation' },
@@ -129,20 +137,22 @@ const sections = [
 export default function FoundationDocumentsPage() {
   return (
     <main>
-      <PageHero
-        size="page"
-        align="left"
+      <MediaHero
+        poster="/field/jnims-admin-block.webp"
+        label="The administrative block at JNIMS, Imphal"
+        position="object-[30%_40%]"
         eyebrow="Open Healthcare Network Foundation"
-        title="Foundation documents."
-        lead="Legal, compliance and certification documents for Open Healthcare Network Foundation, for funders, partners and implementation organisations."
+        title="Foundation"
+        accent="documents."
+        lead="Registration, tax and certification papers, for funders, partners and implementers."
       >
-        <nav aria-label="On this page">
+        <nav aria-label="On this page" className="mt-10">
           <ul role="list" className="flex flex-wrap gap-2">
             {sections.map((section) => (
               <li key={section.id}>
                 <a
                   href={`#${section.id}`}
-                  className="inline-flex rounded-full border border-border bg-card px-3 py-1 text-sm/6 font-medium text-muted-foreground transition-colors hover:border-primary-300 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+                  className="inline-flex rounded-full bg-background/50 px-4 py-1.5 text-sm/6 font-medium text-foreground ring-1 ring-strong-border backdrop-blur transition-colors hover:bg-background/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
                 >
                   {section.label}
                 </a>
@@ -150,9 +160,9 @@ export default function FoundationDocumentsPage() {
             ))}
           </ul>
         </nav>
-      </PageHero>
+      </MediaHero>
 
-      <Section id="registration" spacing="compact" className="pt-0 sm:pt-0">
+      <Section id="registration" className="scroll-mt-16">
         <SectionHeader
           eyebrow="Registration details"
           title="Key identifiers at a glance."
@@ -160,7 +170,7 @@ export default function FoundationDocumentsPage() {
         <DetailList className="mt-10" items={registrationDetails} />
       </Section>
 
-      <Section id="incorporation" tone="muted">
+      <Section className="scroll-mt-16" id="incorporation" tone="muted">
         <SectionHeader
           eyebrow="Incorporation & constitution"
           title="Foundational legal documents."
@@ -170,7 +180,7 @@ export default function FoundationDocumentsPage() {
         </div>
       </Section>
 
-      <Section id="tax">
+      <Section className="scroll-mt-16" id="tax">
         <SectionHeader
           eyebrow="Tax & compliance"
           title="Tax registration and statutory compliance."
@@ -193,7 +203,7 @@ export default function FoundationDocumentsPage() {
         </div>
       </Section>
 
-      <Section id="other" tone="muted">
+      <Section className="scroll-mt-16" id="other" tone="muted">
         <SectionHeader
           eyebrow="Other registrations"
           title="Portal and programme registrations."
@@ -203,28 +213,30 @@ export default function FoundationDocumentsPage() {
         </div>
       </Section>
 
-      <Section id="iso">
-        <div className="tone-primary-dark grid gap-8 rounded-3xl bg-background p-6 text-foreground sm:p-12 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-8">
-            <div className="flex items-center gap-2 text-primary">
-              <ShieldCheck className="size-5" aria-hidden="true" />
-              <p className="text-sm/6 font-semibold">ISO certifications</p>
-            </div>
-            <h2 className="mt-3 text-2xl/8 font-semibold tracking-tight text-balance sm:text-3xl/10">
-              Certified for information security and health software safety.
-            </h2>
-            <p className="mt-4 text-base/7 text-muted-foreground">
-              OHC Foundation holds ISO 27001:2022, ISO 82304-1:2016 and ISO
-              82304-2:2021 certifications covering information security
-              management and health software safety requirements.
-            </p>
-          </div>
-          <div className="lg:col-span-4 lg:flex lg:justify-end">
-            <ButtonLink href="/foundation/iso" size="lg">
-              View ISO certifications
-            </ButtonLink>
-          </div>
+      <PhotoBand
+        src="/field/ramgarh-sample-tubes.webp"
+        position="object-[60%_30%]"
+        id="iso"
+        titleId="iso-title"
+        eyebrow="ISO certifications"
+        title="Certified for information security and health software safety."
+        lead="ISO 27001:2022, ISO 82304-1:2016 and ISO 82304-2:2021."
+        className="scroll-mt-16"
+      >
+        <div className="mt-8">
+          <ButtonLink href="/foundation/iso" size="lg">
+            View ISO certifications
+          </ButtonLink>
         </div>
+      </PhotoBand>
+
+      <Section aria-labelledby="more-title">
+        <SectionHeader
+          eyebrow="Inside the foundation"
+          titleId="more-title"
+          title="More about the foundation"
+        />
+        <FoundationLinks current="/foundation/documents" className="mt-12" />
       </Section>
     </main>
   )

@@ -14,6 +14,11 @@ import { TextLink } from '@/components/developers/text-link'
 import { Link } from '@/components/link'
 import { ButtonLink, Container } from '@/components/site'
 import { Eyebrow, Lead, PageTitle } from '@/components/ui/typography'
+import {
+  siteOpenGraph,
+  siteShareImage,
+  siteTwitter,
+} from '@/lib/share-metadata'
 import { ArticleActions, ArticleNavigation } from './article-navigation'
 import {
   practicalSpecifications,
@@ -30,24 +35,16 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: '/system-requirements' },
   openGraph: {
+    ...siteOpenGraph,
     title,
     description,
     url: '/system-requirements',
-    type: 'website',
-    siteName: 'Open Healthcare Network',
-    images: [
-      {
-        url: '/og/ohc-landing-cover.png',
-        width: 1920,
-        height: 1080,
-        alt: 'CARE browser requirements',
-      },
-    ],
+    images: [siteShareImage],
   },
   twitter: {
+    ...siteTwitter,
     title,
     description,
-    card: 'summary_large_image',
     site: '@ohcnetwork',
     images: ['/og/ohc-landing-cover.png'],
   },

@@ -19,12 +19,15 @@ import {
 import { clsx } from 'clsx'
 import dayjs from 'dayjs'
 import { useSearchParams } from 'next/navigation'
+import type { ReactNode } from 'react'
 
 export type ArchivePost = Omit<BlogPost, 'content' | 'headings'>
 
 interface ArchiveProps {
   allPosts: ArchivePost[]
   categories: Array<{ title: string; slug: string; count: number }>
+  /** Shown under the Featured shelf, and on every page and filter. */
+  series?: ReactNode
 }
 
 const postsPerPage = 30
@@ -418,6 +421,7 @@ function Pagination({
 export function BlogArchiveView({
   allPosts,
   categories,
+  series,
   query = {},
 }: ArchiveProps & {
   query?: Record<string, string | string[] | undefined>
@@ -444,6 +448,7 @@ export function BlogArchiveView({
       {page === 1 && !filters.category && !filters.month && (
         <FeaturedPosts posts={allPosts} />
       )}
+      {series}
       <Container className="pt-12 pb-16 sm:pt-16 sm:pb-24">
         <Categories filters={filters} months={months} categories={categories} />
         <p role="status" className="mt-6 text-sm/6 text-muted-foreground">
