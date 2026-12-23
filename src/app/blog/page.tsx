@@ -31,6 +31,7 @@ export default function Blog() {
   const series = blogSeries
     .map((item) => ({ ...item, entries: getSeriesEntries(item.slug) }))
     .filter((item) => item.entries.length > 0)
+  const seriesFeature = <SeriesFeature series={series} />
 
   return (
     <main>
@@ -53,13 +54,20 @@ export default function Blog() {
           </>
         }
       />
-      <SeriesFeature series={series} />
       <Suspense
         fallback={
-          <BlogArchiveView allPosts={allPosts} categories={categories} />
+          <BlogArchiveView
+            allPosts={allPosts}
+            categories={categories}
+            series={seriesFeature}
+          />
         }
       >
-        <BlogArchive allPosts={allPosts} categories={categories} />
+        <BlogArchive
+          allPosts={allPosts}
+          categories={categories}
+          series={seriesFeature}
+        />
       </Suspense>
     </main>
   )
