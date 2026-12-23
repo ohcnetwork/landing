@@ -45,10 +45,11 @@ function FeaturedPosts({ posts }: { posts: ArchivePost[] }) {
         <div className="flex items-end justify-between gap-6">
           <div>
             <h2 className="text-2xl/8 font-semibold tracking-tight text-foreground">
-              Essays
+              Featured
             </h2>
             <p className="mt-2 max-w-2xl text-sm/6 text-muted-foreground sm:text-base/7">
-              Longer writing that frames CARE as open healthcare infrastructure.
+              Essays and field notes that frame the CARE platform as open
+              healthcare infrastructure.
             </p>
           </div>
         </div>
