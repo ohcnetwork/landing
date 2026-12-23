@@ -403,7 +403,13 @@ export default function CareMatchaRelease() {
         title="Bring CARE 3.1 to your health system"
         lead="Run it on your own servers, extend it with plugins, or talk to us about a deployment."
         primary={{ href: '/contact', label: 'Partner with us' }}
-        secondary={{ href: '/releases', label: 'All releases' }}
+        secondary={{
+          href: experience,
+          label: 'Try CARE 3.1',
+          external: true,
+          icon: <ArrowUpRight className="size-4" aria-hidden="true" />,
+        }}
+        tertiary={{ href: '/releases', label: 'All releases' }}
       />
     </main>
   )

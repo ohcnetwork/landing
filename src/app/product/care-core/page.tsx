@@ -1,4 +1,5 @@
 import {
+  ArrowUpRight,
   BedDouble,
   Boxes,
   CalendarClock,
@@ -37,6 +38,7 @@ import { ChipList, DemoTile, DemoTileGrid, JsonLd } from '../_components'
 const title = 'CARE Core - The Open Clinical and Operational Platform'
 const description =
   'CARE Core is the open, MIT-licensed, FHIR-aligned platform behind CARE: admission and bed board, encounters, Questionnaire Studio, Workspace Studio, diagnostics, medications and pharmacy, scheduling, billing, printing and accessibility, in one self-hostable system.'
+const experience = 'https://experience.ohc.network/'
 
 export const metadata: Metadata = {
   title,
@@ -212,6 +214,10 @@ export default function CareCore() {
           <>
             <ButtonLink href="/releases/care-matcha" size="xl">
               See what’s new in CARE 3.1
+            </ButtonLink>
+            <ButtonLink href={experience} external variant="outline" size="xl">
+              Try CARE 3.1
+              <ArrowUpRight className="size-4" aria-hidden="true" />
             </ButtonLink>
             <ButtonLink href="/contact" variant="outline" size="xl">
               Talk to us
@@ -672,6 +678,12 @@ export default function CareCore() {
         lead="The CARE 3.1 release page walks through admission, forms, workspaces, operations, plugins and AI, with a demo of each."
         primary={{ href: '/releases/care-matcha', label: 'Explore CARE 3.1' }}
         secondary={{ href: '/contact', label: 'Bring CARE to your hospital' }}
+        tertiary={{
+          href: experience,
+          label: 'Try CARE 3.1',
+          external: true,
+          icon: <ArrowUpRight className="size-4" aria-hidden="true" />,
+        }}
       />
     </main>
   )
