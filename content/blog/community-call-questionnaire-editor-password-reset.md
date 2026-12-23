@@ -35,7 +35,7 @@ demos:
     pr: care_fe#14906
   - title: A redesigned patient login
     area: Core
-    pr: [care_fe#16612 (open), care#3720 (open)]
+    pr: [care_fe#17587, care#3720]
   - title: Design work on medicines, questionnaires and the encounter overview
     area: Core
     repo: https://github.com/ohcnetwork/careui
@@ -111,7 +111,7 @@ The facility overview, the home page of each facility in CARE, has a new design.
 
 ### A redesigned patient login
 
-Patients can sign in to CARE with their phone number to book appointments and see their records. The redesign lets patients choose whose details to view after logging in: when several patients are registered under the same phone number, the person picks one, starting with the first patient registered. From there they can book an appointment or look through their history, including prescriptions. The redesign has layouts for both phones and desktops. The redesign is still awaiting backend support and has not been merged yet.
+Patients can sign in to CARE with their phone number to book appointments and see their records. The redesign lets patients choose whose details to view after logging in: when several patients are registered under the same phone number, the person picks one, starting with the first patient registered. From there they can book an appointment or look through their history, including prescriptions. The redesign has layouts for both phones and desktops. At the time of the call, the redesign was awaiting backend support. A later version was merged in December and shown on the [23 December call](/blog/community-call-push-notifications-patient-portal).
 
 ### Design work on medicines, questionnaires and the encounter overview
 
