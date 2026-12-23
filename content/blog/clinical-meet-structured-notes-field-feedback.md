@@ -46,14 +46,14 @@ Where that line falls varies by department, and textbooks do not settle it. Only
 
 ### Defining the terms
 
-- **Presenting complaint**: the problem the patient comes with, stated briefly, usually with its duration.
+- **Presenting complaint**: the main problem the patient comes with, stated briefly, usually with its duration.
 - **History of presenting complaint**: the story around it, including onset, associated symptoms, and what makes it worse or better.
 
 In CARE today, a presenting complaint entered as a structured symptom is stored as a FHIR `Condition`. A Condition has a `clinicalStatus`, so the symptom stays active and visible at later visits until someone marks it resolved. History typed into notes does not carry forward.
 
 ## Structured entries follow the patient
 
-That difference matters in the consulting room. When a patient returns, only structured items surface in the overview. A recorded "no known drug allergy" appears at every encounter. Photophobia typed into a note on the first visit means scrolling back through ten encounters on the tenth.
+That difference matters in the consulting room. When a patient returns, only structured items surface in the overview. A recorded "no known drug allergy" appears at every encounter. Photophobia typed into a note on the first visit means scrolling back through ten encounters on the tenth visit.
 
 Clinicians have asked to see what happened before the current visit without browsing while the patient waits. CARE's overview already lets each doctor choose which widgets to show. An AI encounter brief, a one- or two-sentence summary of each past visit, is not yet in use at the hospital.
 

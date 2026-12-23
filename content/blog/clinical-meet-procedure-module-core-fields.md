@@ -81,6 +81,6 @@ Planning a procedure sits outside this resource. In FHIR, the request is a Servi
 >
 > — a clinician who also helps run a large hospital
 
-Two boundary questions got answers. Pain management is not a procedure in itself: pain is a symptom, assessed with a structured history, and giving an analgesic is a medication administration, which FHIR models as MedicationAdministration. And not every procedure needs a device.
+Two boundary questions got answers. Pain management is not a procedure in itself: pain is a symptom, assessed with a structured history, and giving an analgesic is a medication administration, which FHIR models as MedicationAdministration.
 
 Not everyone found the scope easy. A first-time participant called it overwhelming, with dropdowns that differ by department and mandatory fields that do not suit every case. The work continued [on 28 September](/blog/clinical-meet-procedure-module-observation-outcomes).

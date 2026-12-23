@@ -14,13 +14,12 @@ categories:
 highlights:
   - CARE 3.1 workspaces let a facility, a department or a person choose which pages and widgets make up the case sheet.
   - Video consultations open the consultation form beside the call, and each one is logged in that patient's own case sheet.
-  - Decision support will start as prompts rather than a full system, which the team thinks may be treated as a medical device.
+  - Decision support will start as prompts rather than a full system.
 decisions:
   - Each teleconsultation is recorded against one patient's case sheet, even when one doctor sees several patients in a row.
   - Near-term decision support will take the form of prompts that leave the decision with the clinician, not a full decision support system.
 openQuestions:
   - Whether booking or joining a teleconsultation counts as consent is an open question the team is taking to lawyers; consent at registration is only a proposal.
-  - Whether full decision support would count as a medical device in India is still an open regulatory question.
   - A single-screen video view and changes for hub-and-spoke tele-ICU rounds are still to be worked out.
   - The terminology repository will go to clinicians for checking before it is published, and clinicians are asked for simulated handwritten case sheets to test the vision model.
   - The clinical lead proposed taking one part of the clinical team's draft guide to each call, with negative history, examination findings and procedure reporting formats flagged as topics still to cover.
@@ -64,17 +63,17 @@ In the demo, a teleconsultation appointment shows a join button, and its link ca
 
 The product team described large sets of medicines, lab values and procedure definitions built with a partner team. The partner's set has been through its own clinical reviewers. The rest needs clinicians to check it before it is published as open data. CARE's current medicine list still misses many drugs used every day, especially in government settings. A terminology server for these custom values is planned after 3.1. India already has a national body for EHR standards, and the aim is to give it a template it could adopt.
 
-That list also underpins decision support. The team's working assumption, still to be checked, is that a full clinical decision support system could be treated as a medical device in India. The clinical lead also argued that clinicians accept a prompt more readily than a verdict, and a prompt leaves the decision with them. Medication interactions were named as a likely first use, and that needs a complete formulary. A participant noted that state administrators want decision support; others pointed out that the AIIMS system some vendors use covers mainly hypertension and diabetes. The long-term aim is decision support built from structured data collected across CARE instances.
+That list also underpins decision support. The clinical lead also argued that clinicians accept a prompt more readily than a verdict, and a prompt leaves the decision with them. Medication interactions were named as a likely first use, and that needs a complete formulary. A participant noted that state administrators want decision support; others pointed out that the AIIMS system some vendors use covers mainly hypertension and diabetes. The long-term aim is decision support built from structured data collected across CARE instances.
 
 CARE's vision model reads printed documents. Handwritten case sheets are the next test, and each doctor was asked to write one in their own format, since real ones are hard to share.
 
 ### Where these sit in FHIR R5
 
-| Idea                                     | FHIR R5                                                                                                               |
-| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| A booked video visit                     | `Appointment`, whose `virtualService` holds the meeting details                                                       |
-| The consultation                         | An `Encounter` for one patient, `class` VR (virtual)                                                                  |
-| Consent                                  | `Consent`, with a `decision` of permit or deny                                                                        |
-| Shared medicine, lab and procedure lists | `CodeSystem` and `ValueSet`, served by a terminology server through operations such as `$expand` and `$validate-code` |
+| Idea                                     | FHIR R5                                                         |
+| ---------------------------------------- | --------------------------------------------------------------- |
+| A booked video visit                     | `Appointment`, whose `virtualService` holds the meeting details |
+| The consultation                         | An `Encounter` for one patient, `class` VR (virtual)            |
+| Consent                                  | `Consent`, with a `decision` of permit or deny                  |
+| Shared medicine, lab and procedure lists | `CodeSystem` and `ValueSet`, served by a terminology server     |
 
 The table shows where these ideas sit in the standard, not how CARE implements them.

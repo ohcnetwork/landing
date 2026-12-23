@@ -41,7 +41,7 @@ mainImage:
   alt: "An ABDM plugin, encounter workspaces and a new sign-in page cover illustration"
 ---
 
-The Community Call on 13 October 2026 was a short one, and much of it was design. The designer showed a new sign-in page, a quicker way to add medicines and a service request design for phones. An engineer walked through a plugin that connects CARE to India's national digital health mission, and the product team showed encounter workspaces that each facility can lay out for itself.
+The Community Call on 13 October 2026 was brief, and much of it focused on design. The designer showed a new sign-in page, a quicker way to add medicines and a service request design for phones. An engineer walked through a plugin that connects CARE to India's national digital health mission, and the product team showed encounter workspaces that each facility can lay out for itself.
 
 ## Core
 
@@ -51,13 +51,13 @@ Every department reads an encounter differently. Workspaces let a facility decid
 
 Workspaces live in the facility's settings. A workspace can keep CARE's standard encounter pages as they are and add custom pages of its own. For each custom page, an administrator picks a layout of one to four columns and adds widgets to each column, such as the encounter's service requests. Staff can then switch between the workspaces available to them from the encounter itself.
 
-The product team had already used it for four facilities that each wanted their encounters to look different, with a workspace for each. They called it a first version: the set of widgets needs to grow and improve, and they asked the team to try it and send suggestions. They also raised the idea of a similar workspace for a patient's clinical history, so that a doctor can lay out the whole history the way they want to read it.
+The product team had already used it at four facilities, each of which wanted a different encounter layout and had its own workspace. They called it a first version: the set of widgets needs to grow and improve, and they asked the team to try it and send suggestions. They also raised the idea of a similar workspace for a patient's clinical history, so that a doctor can lay out the whole history the way they want to read it.
 
 Both have since landed. At the start of November the workspace editor was redesigned around layout presets and a preview with sample content, and a new workspace can start from a template such as an outpatient visit or ward rounds. New widgets such as latest vitals and outstanding orders were added, and the same workspace now configures the clinical history pages as well.
 
 ### A redesigned sign-in page
 
-The sign-in page is the first screen everyone sees, and the designer gave it a new look, built as a block in [CareUI](https://careui.ohc.network), the design library for CARE. The choice between staff and patient sign-in moved from the bottom of the page to the top, and resting the pointer on the page draws the Care cross around it in pixels.
+The sign-in page is the first screen everyone sees, and the designer gave it a new look, built as a block in [CareUI](https://careui.ohc.network), the design library for CARE. The choice between staff and patient sign-in moved from the bottom of the page to the top. When the pointer rests on the page, the Care cross is drawn in pixels around it.
 
 Many deployments replace the Care logo with their own, so the team talked through where Care itself should still appear. A dark version was also asked for, and the design gained dark-mode logos the following week.
 
@@ -69,15 +69,15 @@ The new page was merged into CARE 3.1 on 1 November. A deployment's logo now tak
 
 Prescribing several medicines should not take several trips through a form. As a follow-up to the [medication request template shown at the previous call](/blog/community-call-medication-template-result-entry), the designer showed a list for adding medicines that works from the keyboard. The arrow keys move between rows, the focused row is highlighted, and several rows can be selected at once. Each entry can be changed or removed from the list itself, and the requester is set once for all the entries.
 
-Search changes too. The design has one common search over every list of medicines, with a filter to narrow it to one, such as the formulary or the general catalogue. Typing a slash filters by type and then by category, and backspace steps back out of a category. The same filters sit behind a filter button for those who prefer not to type. The designer pointed out that the current form asks for the product first, then the type, then the category, and only then the medicine. The aim is to start typing the medicine's name straight away.
+Search changes too. The design has a single search across all medicine lists, with a filter to narrow the results to one list, such as the formulary or the general catalogue. Typing a slash filters by type and then by category, and backspace steps back out of a category. The same filters sit behind a filter button for those who prefer not to type. The designer pointed out that the current form asks users to select the product, type and category before they can choose the medicine. The aim is to start typing the medicine's name straight away.
 
 The design was built as a template in CareUI. A pull request that rebuilds CARE's medication request form to match it was opened in December and is still under review.
 
 ### Service requests on a phone
 
-Lab and ward staff often collect samples and enter results away from a desk. The designer showed a cleaned-up service request design for both screens. On a desktop, results are entered in a compact layout instead of a full-width row of fields for each result. On a phone, the request is split into its parts, such as charge items, specimen collection and result entry, and tapping one opens only that part. The person holding the phone can see what to do next.
+Lab and ward staff often collect samples and enter results away from a desk. The designer showed a redesigned service request interface for both screens. On a desktop, results are entered in a compact layout instead of a full-width row of fields for each result. On a phone, the request is split into its parts, such as charge items, specimen collection and result entry, and tapping one opens only that part. The person holding the phone can see what to do next.
 
-The designer also proposed changes to specimen collection: generate and show the specimen's QR code as soon as Collect now is pressed, scan an existing QR code to link a pre-printed label, show the minimum and maximum quantity for the sample, ask for fasting status from a list and the hours of fasting only when it applies, and show a timeline of what has happened to the specimen.
+The designer also proposed changes to specimen collection: generating and showing the specimen's QR code as soon as Collect now is pressed, scanning an existing QR code to link a pre-printed label, displaying the minimum and maximum sample quantities, asking for fasting status from a list and the hours of fasting only when applicable, and showing a timeline of the specimen's progress.
 
 The service request page was rebuilt in this direction at the end of November. It now has compact specimen, result and review cards, a details column that stays in view on wide screens, and Request, Specimen, Results and Review tabs on phones. Specimens for several requests can be collected in one go, with scanned IDs and printed QR labels.
 
@@ -85,7 +85,7 @@ The service request page was rebuilt in this direction at the end of November. I
 
 ### Filtering observations by status
 
-An observation can be marked as entered in error, or still be partial. A component being built for the Diagnostic Report tab was showing those alongside final results. CARE's observation API can now filter by several statuses at once, and the observation history that opens from a diagnostic report uses it to ask for final and amended results only. A clinician reading a result's history no longer sees entries that were marked as errors.
+An observation can be marked as entered in error or as partial. A component being built for the Diagnostic Report tab was showing those alongside final results. CARE's observation API can now filter by several statuses at once, and the observation history that opens from a diagnostic report uses it to retrieve only final and amended results. A clinician reading a result's history no longer sees entries that were marked as errors.
 
 ## Platform
 

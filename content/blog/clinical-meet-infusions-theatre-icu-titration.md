@@ -37,7 +37,7 @@ mainImage:
   alt: 'What theatre and ICU taught us about recording infusions cover illustration'
 ---
 
-CARE can prescribe a tablet three times a day for five days. The question for the Clinical Call on 12 October 2026 was how it should record a syringe holding two drugs, diluted to 50 ml, running at a rate that changes every few minutes. The week before, the group had set the direction that continuous infusions need a module of their own and asked for input from anaesthesiologists. This week an anaesthesiologist and intensivist, joining for the first time, provided it.
+The question for the Clinical Call on 12 October 2026 was how CARE should record a syringe holding two drugs, diluted to 50 ml, running at a rate that changes every few minutes. The week before, the group had set the direction that continuous infusions need a module of their own and asked for input from anaesthesiologists. This week an anaesthesiologist and intensivist, joining for the first time, provided it.
 
 ## Procedure v1 is written down
 

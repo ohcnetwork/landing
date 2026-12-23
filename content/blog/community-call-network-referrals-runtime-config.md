@@ -58,7 +58,7 @@ mainImage:
   alt: "Referrals between CARE instances, observation trends and one build for every clinic cover illustration"
 ---
 
-The Community Call on 24 November 2026 came in the middle of the CARE 3.1 work, and most of what the team showed had already been merged. A referral crossed from one CARE instance to another and came back with an answer. Observations gained a history view wherever they appear. And CARE's frontend no longer has to be built on every clinic's machine.
+The Community Call on 24 November 2026 came in the middle of the CARE 3.1 work, and most of what the team showed had already been merged. A referral crossed from one CARE instance to another and came back with an answer. Observations gained a history view wherever they appear. CARE's frontend no longer has to be built on every clinic's machine.
 
 ## Core
 
@@ -74,7 +74,7 @@ The same view now opens from the Plots tab, where a reading with several compone
 
 The encounter list used to add a separate pill to the toolbar for every filter. The redesign replaces them with a single control that shows how many filters are active. Clicking it opens a popover that lists the active filters, and each one can be edited from there.
 
-Not everyone was sold. An engineer noted that most users apply just a status, a care team and a date, and that nurses and doctors may want to see those at a glance rather than hover to find them. The product team answered that showing many filters inline quickly gets cluttered. The designer suggested saved filter groups, such as high-priority encounters in progress, as a way to have both.
+Not everyone was convinced. An engineer noted that most users apply just a status, a care team and a date, and that nurses and doctors may want to see those filters at a glance rather than open the control to find them. The product team answered that showing many filters inline quickly gets cluttered. The designer suggested saved filter groups, such as high-priority encounters in progress, as a way to have both.
 
 Patient search on the same page had separate controls for the search type, the identifier and scanning. The designer folded them into one box: start typing and it searches by name, or pick a field such as phone number or another identifier first. The scan button lives in the same control. The product team pointed out that the patient search page has the same problem, with people typing names into the phone number field. The designer called the combined box an experiment that still needed testing. It was merged two days after the call, together with the new filter toolbar.
 
@@ -82,7 +82,7 @@ Patient search on the same page had separate controls for the search type, the i
 
 ### A date range picker built for filters
 
-Much of a hospital's work is read by period: today's visits, last week's discharges, a month of lab orders. The new date range picker makes that period quick to set and easy to check. The start and end dates sit above the calendar as fields you can type into, the month and year change with the arrow keys instead of two dropdowns, and the picker shows the span you have chosen, such as "Nov 10 – Nov 20, 2026, 11 days", before you apply it. It is built as a shared component, so any filter in CARE that needs a date range can use the same picker.
+Much of a hospital's work is reviewed by date range: today's visits, last week's discharges, a month's lab orders. The new date range picker makes that period quick to set and easy to check. The start and end dates sit above the calendar as fields you can type into, the month and year change with the arrow keys instead of two dropdowns, and the picker shows the span you have chosen, such as "Nov 10 – Nov 20, 2026, 11 days", before you apply it. It is built as a shared component, so any filter in CARE that needs a date range can use the same picker.
 
 ![The custom date range picker on the All Encounters list, with start and end date fields above a November calendar, the 10th to the 20th selected, and a summary of 11 days beside the Apply button](/blog/community-call/community-call-network-referrals-runtime-config/date-range-picker.jpg)
 
@@ -94,13 +94,13 @@ Token categories, which set the prefix on each queue token, are now listed in gr
 
 ![The Token Categories settings page of City General Hospital, with a category each for practitioner, location and healthcare service schedules, and the prefix each category's tokens carry](/blog/community-call/community-call-network-referrals-runtime-config/token-categories.jpg)
 
-Print templates used to live in a sheet inside the facility settings that was hard to use. They now have their own settings page with an entry for each print type, such as invoices, so a template can be adjusted without being built up from nothing. The Files tab was also brought in line with the new category components.
+Print templates used to live in a sheet inside the facility settings that was hard to use. They now have their own settings page with an entry for each print type, such as invoices, so a template can be adjusted rather than created from scratch. The Files tab was also brought in line with the new category components.
 
 ![The Print Templates settings page, with a default template and a Customize button for each billing document: invoice, multi-invoice, charge items and payment receipt](/blog/community-call/community-call-network-referrals-runtime-config/print-templates.jpg)
 
 ### Printing every prescription in a dispense
 
-Pharmacists who dispense several prescriptions at once could not print them all together. Now they can, and the print list holds only that patient's prescriptions rather than everything on the encounter.
+Pharmacists who dispense several prescriptions at once could not print them all together. Now they can, and the print list includes only that patient's prescriptions rather than all the prescriptions associated with the encounter.
 
 ### Token cancellation moves to the backend
 
@@ -120,7 +120,7 @@ Plugins had to be configured with a full URL, origin included. They can now use 
 
 ### One frontend build, configured at runtime
 
-When updates rolled out to CARE Clinic, each clinic's machine had to build the frontend itself, which takes four to five gigabytes of memory and was more than some machines could manage. CARE now loads a small runtime settings file before the app starts. The file is empty in core, and a deployment can replace it, for example through its Nginx configuration.
+When updates rolled out to CARE Clinic, each clinic's machine had to build the frontend itself, a process that required four to five gigabytes of memory, more than some machines could manage. CARE now loads a small runtime settings file before the app starts. The file is empty in core, and a deployment can replace it, for example through its Nginx configuration.
 
 So the frontend can be built once, published, and reused by every clinic, each overriding only its own settings. The prebuilt bundles are now published to GitHub Container Registry.
 
@@ -128,11 +128,11 @@ So the frontend can be built once, published, and reused by every clinic, each o
 
 ### Referrals between CARE instances
 
-CARE 3.1 has a proper referral model, and the CCN referral plugin now builds on it. Until this sprint, network referrals rode on resource requests. A backend engineer has moved them onto the referral model and split the work into a [frontend plugin](https://github.com/ohcnetwork/care_ccn_fe) and a backend plugin. Between instances, referrals travel over the CCN network, which is built on the open Beckn protocol.
+CARE 3.1 has a proper referral model, and the CCN referral plugin now builds on it. Until this sprint, network referrals were built on resource requests. A backend engineer has moved them onto the referral model, splitting the work between a [frontend plugin](https://github.com/ohcnetwork/care_ccn_fe) and a backend plugin. Between instances, referrals travel over the CCN network, which is built on the open Beckn protocol.
 
-The demo used two separate CARE instances. From an encounter on the first, the engineer started a referral and searched the network for providers. The second instance's facility showed up, because it publishes itself to the network along with the services it accepts referrals for. Each of those services has a request form and a response form, set up in the facility's settings. Choosing the lab referral service pulled in its request form, which asked whether the case was an emergency and about past conditions. The engineer filled it in, attached a document and sent the referral.
+The demo used two separate CARE instances. From an encounter on the first, the engineer started a referral and searched the network for providers. The second instance's facility showed up, because it publishes itself to the network along with the services it accepts referrals for. Each of those services has a request form and a response form, set up in the facility's settings. Choosing the lab referral service pulled in its request form, which asked whether the case was an emergency and requested details about past conditions. The engineer filled it in, attached a document and sent the referral.
 
-On the second instance, the referral appeared with the time it was created and the attached file. From there, staff can start a consultation or book an appointment. The engineer booked an appointment, then filled in the response form once the visit was done. The response showed up on the first instance after a refresh, and so did the referral's status when it was marked complete.
+On the second instance, the referral appeared with the time it was created and the attached file. From there, staff can start a consultation or book an appointment. The engineer booked an appointment, then filled in the response form once the visit was done. After the referral was marked complete, its response and updated status appeared on the first instance after a refresh.
 
 Structured clinical records do not travel with the referral yet. Network transactions are capped at 1 MB, and sending patient data through the network is currently restricted.
 
