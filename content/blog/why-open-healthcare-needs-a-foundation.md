@@ -10,8 +10,8 @@ categories:
   - title: Digital Public Infrastructure
     slug: digital-public-infrastructure
 mainImage:
-  src: "/blog/covers/why-open-healthcare-needs-a-foundation.svg"
-  alt: "Why open healthcare infrastructure needs a foundation cover illustration"
+  src: "/blog/photos/why-open-healthcare-needs-a-foundation.webp"
+  alt: "A doctor and nurses talk with a patient and his family on a ward at Sadar Hospital, Ramgarh"
 featured: true
 ---
 

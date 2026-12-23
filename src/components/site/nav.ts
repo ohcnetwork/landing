@@ -22,11 +22,13 @@ import {
   Network,
   Newspaper,
   PawPrint,
+  Presentation,
   Rocket,
   ShieldCheck,
   Siren,
   Sparkles,
   Stethoscope,
+  Store,
   Users,
   Workflow,
 } from 'lucide-react'
@@ -98,6 +100,7 @@ export const siteNav: NavGroup[] = [
       label: 'Newsroom',
       items: [
         { href: '/blog', label: 'Blog', icon: Newspaper },
+        { href: '/showcases', label: 'Showcases', icon: Presentation },
         { href: '/press-media', label: 'Press & Media', icon: FileText },
         { href: '/careers', label: 'Careers', icon: Rocket },
       ],
@@ -123,8 +126,14 @@ export const siteNav: NavGroup[] = [
       {
         href: '/product/apps-integrations',
         label: 'Apps & Integrations',
-        description: 'The App Store, plugins and connectors',
+        description: 'Plugins, integrations and connectors',
         icon: Boxes,
+      },
+      {
+        href: '/apps',
+        label: 'App Store',
+        description: 'Every app you can install on CARE today',
+        icon: Store,
       },
       {
         href: '/product/standards-architecture',
@@ -313,6 +322,7 @@ export const footerNav: { label: string; items: NavLink[] }[] = [
       { href: '/product/care-core', label: 'CARE Core' },
       { href: '/product/care-ai', label: 'CARE AI' },
       { href: '/product/apps-integrations', label: 'Apps & Integrations' },
+      { href: '/apps', label: 'App Store' },
       {
         href: '/product/standards-architecture',
         label: 'Standards & Architecture',
@@ -373,6 +383,7 @@ export const footerNav: { label: string; items: NavLink[] }[] = [
       { href: '/blog', label: 'Blog' },
       { href: '/faq', label: 'FAQ' },
       { href: '/system-requirements', label: 'Browser requirements' },
+      { href: '/showcases', label: 'Showcases' },
       { href: '/press-media', label: 'Press & Media' },
       { href: '/contact', label: 'Contact' },
     ],

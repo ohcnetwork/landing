@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 import type { Metadata } from 'next'
 
+import { AppStoreStrip } from '@/components/app-store/app-store-strip'
 import { ExtensionPoints } from '@/components/developers/extension-points'
 import { ResourceCard } from '@/components/developers/resource-card'
 import { bootstrapUrl, resources } from '@/components/developers/resources'
@@ -24,16 +25,21 @@ import { Walkthrough } from '@/components/developers/walkthrough'
 import {
   ButtonLink,
   CtaBand,
-  DemoClip,
   DemoFeature,
   FeatureCard,
   FeatureGrid,
   MediaFrame,
-  PageHero,
+  MediaHero,
   Section,
   SectionHeader,
 } from '@/components/site'
 import { SubsectionTitle } from '@/components/ui/typography'
+import { getCatalogueApps } from '@/lib/app-store-data'
+import {
+  siteOpenGraph,
+  siteShareImage,
+  siteTwitter,
+} from '@/lib/share-metadata'
 
 const title = 'Build on CARE | Open Healthcare Network'
 const description =
@@ -44,22 +50,14 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: 'https://ohc.network/build-on-care' },
   openGraph: {
+    ...siteOpenGraph,
     title,
     description,
-    type: 'website',
     url: 'https://ohc.network/build-on-care',
-    siteName: 'Open Healthcare Network',
-    images: [
-      {
-        url: '/og/ohc-landing-cover.png',
-        width: 2548,
-        height: 1238,
-        alt: 'Open Healthcare Network — Digital Public Goods for Healthcare',
-      },
-    ],
+    images: [siteShareImage],
   },
   twitter: {
-    card: 'summary_large_image',
+    ...siteTwitter,
     title,
     description,
     images: ['/og/ohc-landing-cover.png'],
@@ -68,12 +66,13 @@ export const metadata: Metadata = {
 
 function Hero() {
   return (
-    <PageHero
+    <MediaHero
+      poster="/field/gh-copilot.webp"
+      label="Code for CARE in an editor, with GitHub Copilot in the side panel"
       eyebrow="Build on CARE"
-      title="Build your next healthcare application on CARE."
-      lead="Create plugins, integrations and AI-assisted workflows on an open-source healthcare platform. Start with the walkthrough, use the developer tools, and bring your idea to life."
-      size="page"
-      layout="split"
+      title="Build the app"
+      accent="your hospital needs."
+      lead="Plugins, integrations and AI workflows on an open-source health platform, without forking it."
       actions={
         <>
           <ButtonLink href="#start-building" size="xl">
@@ -89,32 +88,28 @@ function Hero() {
           </ButtonLink>
         </>
       }
-      media={
-        <DemoClip
-          slug="build-on-care"
-          label="A tour of the Build on CARE developer hub: extension types, the first-plugin path, the toolkit and reference implementations"
-          priority
-        />
-      }
     >
-      <nav aria-label="On this page" className="flex flex-wrap gap-x-6 gap-y-2">
-        {[
-          ['#walkthrough', 'Watch'],
-          ['#architecture', 'Understand'],
-          ['#start-building', 'Build'],
-          ['#examples', 'Explore'],
-        ].map(([href, label]) => (
-          <a
-            key={href}
-            href={href}
-            className="inline-flex items-center gap-1 rounded-sm text-sm font-semibold text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
-          >
-            {label}
-            <ArrowDown className="size-3.5" aria-hidden="true" />
-          </a>
-        ))}
+      <nav aria-label="On this page" className="mt-10">
+        <ul className="flex flex-wrap gap-2">
+          {[
+            ['#walkthrough', 'Watch'],
+            ['#architecture', 'Understand'],
+            ['#start-building', 'Build'],
+            ['#examples', 'Explore'],
+          ].map(([href, label]) => (
+            <li key={href}>
+              <a
+                href={href}
+                className="inline-flex items-center gap-1 rounded-full bg-background/50 px-4 py-1.5 text-sm/6 font-medium text-foreground ring-1 ring-strong-border backdrop-blur transition-colors hover:bg-background/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+              >
+                {label}
+                <ArrowDown className="size-3.5" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
       </nav>
-    </PageHero>
+    </MediaHero>
   )
 }
 
@@ -296,7 +291,8 @@ function Architecture() {
   )
 }
 
-function WhatsNew() {
+async function WhatsNew() {
+  const apps = await getCatalogueApps()
   return (
     <Section aria-labelledby="new-title">
       <SectionHeader
@@ -310,11 +306,11 @@ function WhatsNew() {
           eyebrow="App Store"
           title="Ship to hospitals without a CARE release."
           clip="app-store"
-          clipLabel="Browsing, installing and configuring a plugin from the CARE App Store"
+          clipLabel="Browsing the App Store in CARE, opening an app and installing it"
           points={[
-            'Admins browse, install and configure plugins from inside CARE',
-            'No rebuild, no redeploy',
-            'Configuration is read at runtime, so one build serves many deployments',
+            'Admins find your plugin in the Store, by tag or search, and install it from inside CARE',
+            'CARE checks for your server plugin and asks for its settings first',
+            'No rebuild, no redeploy: updates reach every deployment from the App Store',
           ]}
           link={{
             href: '/releases/care-matcha',
@@ -355,6 +351,11 @@ function WhatsNew() {
           camera; Care Widgets uses one for AI briefs and NEWS2.
         </DemoFeature>
       </div>
+      <AppStoreStrip
+        apps={apps}
+        eyebrow="Already in the App Store"
+        className="mt-20 sm:mt-28"
+      />
       <SubsectionTitle as="h3" className="mt-20 sm:mt-28">
         Where your plugin can attach
       </SubsectionTitle>

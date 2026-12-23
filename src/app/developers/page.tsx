@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 import type { Metadata } from 'next'
 
+import { AppStoreStrip } from '@/components/app-store/app-store-strip'
 import { ExtensionPoints } from '@/components/developers/extension-points'
 import { ResourceCard } from '@/components/developers/resource-card'
 import { links } from '@/components/developers/resources'
@@ -28,20 +29,27 @@ import {
   DemoFeature,
   FeatureCard,
   FeatureGrid,
-  PageHero,
+  LiveStat,
+  MediaFrame,
+  MediaHero,
+  PhotoMosaic,
   Section,
   SectionHeader,
   StatBand,
 } from '@/components/site'
 import { SubsectionTitle } from '@/components/ui/typography'
+import { getCatalogueApps } from '@/lib/app-store-data'
+import { pageMetadata } from '@/lib/share-metadata'
+import { headline } from '@/lib/stats'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Developers — Contribute to CARE Open Source EMR',
   description:
     'Join the 1,491 contributors building CARE, the open-source, FHIR-aligned EMR. Contribute to the Django and React codebase, or extend CARE 3.1 with plugins from the App Store.',
   keywords:
     'CARE EMR, open source healthcare, Django DRF, React TypeScript, FHIR, healthcare developers, CARE plugins, CARE App Store, questionnaire plugins, EMR development, healthcare API, medical records system',
-}
+  path: '/developers',
+})
 
 const communityStats = [
   {
@@ -56,9 +64,9 @@ const communityStats = [
     detail: 'From 35+ contributors',
   },
   {
-    value: '16',
-    label: 'Live deployments',
-    detail: 'Covering 193M people, metrics.ohc.network',
+    value: <LiveStat path="totals.users" />,
+    label: 'Health workers use it',
+    detail: 'metrics.ohc.network',
   },
 ]
 
@@ -142,12 +150,17 @@ const learning = [
 
 function Hero() {
   return (
-    <PageHero
+    <MediaHero
+      sources={[
+        { src: '/developers/reel/reel-960.mp4', media: '(max-width: 1024px)' },
+        { src: '/developers/reel/reel.mp4' },
+      ]}
+      poster="/developers/reel/reel.webp"
+      label="CARE engineers at work in the office during CARE Matcha: a code editor, pairing at a desk, laughing over a phone, planning at the whiteboard"
       eyebrow="Developers"
-      title="Build open-source healthcare infrastructure."
-      lead="CARE is an open-source, FHIR-aligned EMR built with Django REST Framework and React TypeScript. It runs in 16 live deployments covering 193 million people, and 1,491 contributors have helped build it."
-      size="page"
-      layout="split"
+      title="Write code"
+      accent="that nurses use."
+      lead={`CARE is an open-source, FHIR-aligned EMR in Django and React, used by ${headline.users} health workers and built by 1,491 contributors.`}
       actions={
         <>
           <ButtonLink href={links.github} size="xl" external>
@@ -160,15 +173,8 @@ function Hero() {
           </ButtonLink>
         </>
       }
-      media={
-        <DemoClip
-          slug="contributors"
-          label="The contributors dashboard at contributors.ohc.network: contributor totals, activity trend and recent pull requests"
-          priority
-        />
-      }
     >
-      <p className="text-sm/6 text-muted-foreground">
+      <p className="mt-6 text-sm/6 text-muted-foreground">
         New here? Read the{' '}
         <TextLink href={links.docs} arrow={false}>
           developer docs
@@ -179,7 +185,7 @@ function Hero() {
         </TextLink>
         .
       </p>
-    </PageHero>
+    </MediaHero>
   )
 }
 
@@ -219,11 +225,11 @@ function TwoPaths() {
 
 function Community() {
   return (
-    <Section tone="primary-dark" aria-labelledby="community-title">
+    <Section tone="ink" aria-labelledby="community-title">
       <SectionHeader
         eyebrow="Open source community"
         title="Built in the open, by 1,491 people."
-        lead="Every commit, pull request and review is public. Follow the community on the contributors dashboard, and see where CARE runs on the metrics site."
+        lead="Every commit, pull request and review is public."
         titleId="community-title"
         actions={
           <>
@@ -241,10 +247,48 @@ function Community() {
           </>
         }
       />
+      <PhotoMosaic
+        className="mt-12"
+        tiles={[
+          {
+            src: '/blog/activities/dev-days-ernakulam-calicut/cover.jpg',
+            alt: 'Contributors at a CARE Dev Day in Kerala',
+            caption: 'CARE Dev Days',
+            meta: 'Ernakulam and Calicut',
+          },
+          {
+            src: '/blog/activities/indiafoss-2026/maintainer-award.jpg',
+            alt: 'Vignesh Hari receives the Maintainer of the Year award',
+            caption: 'Maintainer of the Year',
+            meta: 'IndiaFOSS 2026',
+          },
+          {
+            src: '/blog/activities/indiafoss-2026/care-stall.jpg',
+            alt: 'The CARE team at their stall at IndiaFOSS 2026',
+            caption: 'The CARE stall',
+            meta: 'IndiaFOSS 2026',
+          },
+          {
+            src: '/blog/activities/dev-days-ernakulam-calicut/calicut.jpg',
+            alt: 'Contributors at a CARE Dev Day in Calicut',
+            caption: 'Contributors in Calicut',
+            meta: 'Dev Day',
+            wide: true,
+          },
+        ]}
+      />
       <StatBand className="mt-12" stats={communityStats} />
+      <div className="mt-12">
+        <MediaFrame>
+          <DemoClip
+            slug="contributors"
+            label="The contributors dashboard at contributors.ohc.network: contributor totals, activity trend and recent pull requests"
+          />
+        </MediaFrame>
+      </div>
       <p className="mt-4 text-sm/6 text-muted-foreground">
-        Figures from contributors.ohc.network and metrics.ohc.network, 3
-        December 2026.
+        Figures from contributors.ohc.network and metrics.ohc.network, December
+        2026.
       </p>
     </Section>
   )
@@ -295,7 +339,8 @@ function TechStack() {
   )
 }
 
-function Extend() {
+async function Extend() {
+  const apps = await getCatalogueApps()
   return (
     <Section tone="muted" aria-labelledby="extend-title">
       <SectionHeader
@@ -309,16 +354,13 @@ function Extend() {
           eyebrow="App Store"
           title="Install a plugin from inside CARE."
           clip="app-store"
-          clipLabel="Browsing the CARE App Store, installing a plugin and configuring it"
+          clipLabel="Browsing the App Store in CARE, opening an app and installing it"
           points={[
-            'Browse, install and configure apps under Admin',
-            'No rebuild and no redeploy',
-            'Configuration is read at runtime, so one build serves many deployments',
+            'Find apps under Admin › Apps, by featured picks, tags or search',
+            'CARE checks the app’s server plugin and asks for its settings before installing',
+            'No rebuild and no redeploy; updates arrive from the App Store',
           ]}
-          link={{
-            href: '/product/apps-integrations',
-            label: 'Apps & integrations',
-          }}
+          link={{ href: '/apps', label: 'Browse the App Store' }}
         >
           Deployments switch plugins on from the App Store. Your plugin reaches
           a hospital without a new release of CARE.
@@ -355,6 +397,11 @@ function Extend() {
           camera; Care Widgets uses one for AI briefs and NEWS2.
         </DemoFeature>
       </div>
+      <AppStoreStrip
+        apps={apps}
+        eyebrow="Already in the App Store"
+        className="mt-20 sm:mt-28"
+      />
       <SubsectionTitle as="h3" className="mt-20 sm:mt-28">
         Where your plugin can attach
       </SubsectionTitle>

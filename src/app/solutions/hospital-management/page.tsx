@@ -27,6 +27,7 @@ import {
   SectionHeader,
   StatBand,
 } from '@/components/site'
+import { siteOpenGraph, siteTwitter } from '@/lib/share-metadata'
 import {
   ChipList,
   FactGrid,
@@ -58,6 +59,7 @@ export const metadata: Metadata = {
     canonical: '/solutions/hospital-management',
   },
   openGraph: {
+    ...siteOpenGraph,
     title: 'CARE HMIS - Open Source Hospital Information System',
     description:
       'Admission to discharge in one record: bed board, encounter workspaces, diagnostics, pharmacy, billing and printouts on CARE 3.1.',
@@ -65,13 +67,14 @@ export const metadata: Metadata = {
     images: [
       {
         url: '/screenshots/hmis-encounter-overview.jpeg',
-        width: 1600,
-        height: 900,
+        width: 1280,
+        height: 714,
         alt: 'CARE HMIS encounter overview screen',
       },
     ],
   },
   twitter: {
+    ...siteTwitter,
     title: 'CARE HMIS - Open Source Hospital Information System',
     description:
       'Open-source HIS/HMIS: one-screen admission, live bed board, workspaces, labs, pharmacy, billing and printouts.',

@@ -14,19 +14,21 @@ import {
   ButtonLink,
   FeatureCard,
   FeatureGrid,
-  PageHero,
+  MediaHero,
   Section,
   SectionHeader,
 } from '@/components/site'
 import { Muted } from '@/components/ui/typography'
+import { pageMetadata } from '@/lib/share-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Contact OHC - Build Open Health Systems',
   description:
     'Contact Open Healthcare Network Foundation for deployments, partnerships, funding conversations, contribution pathways, and community participation.',
   keywords:
     'OHC contact, open healthcare foundation, CARE deployment, healthcare collaboration',
-}
+  path: '/contact',
+})
 
 const contactPaths = [
   {
@@ -93,11 +95,14 @@ const resources = [
 export default function Contact() {
   return (
     <main>
-      <PageHero
-        size="page"
+      <MediaHero
+        poster="/field/ramgarh-abha-counter.webp"
+        label="People at the ABHA card and token counter at Sadar Hospital, Ramgarh"
+        position="object-[30%_40%]"
         eyebrow="Contact"
-        title="Start the right conversation."
-        lead="Reach OHC Foundation about deployment models, implementation partnerships, funding, contribution pathways and clinical workflow collaboration."
+        title="Talk to"
+        accent="a real person."
+        lead="Deployments, partnerships, funding, contributing or clinical review: start here."
         actions={
           <ButtonLink href="mailto:support@ohc.network" size="xl">
             Email support@ohc.network
@@ -105,7 +110,7 @@ export default function Contact() {
         }
       />
 
-      <Section spacing="compact" className="pt-0 sm:pt-0">
+      <Section>
         <ul
           role="list"
           className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4"

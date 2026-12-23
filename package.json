@@ -4,11 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/stats-snapshot.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
     "test:blog": "node --experimental-strip-types --test scripts/blog-filters.test.mjs scripts/blog-media.test.mjs",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "app-store:snapshot": "node scripts/app-store-snapshot.mjs",
+    "stats:snapshot": "node scripts/stats-snapshot.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

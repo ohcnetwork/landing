@@ -23,6 +23,11 @@ import {
   SectionHeader,
 } from '@/components/site'
 import {
+  siteOpenGraph,
+  siteShareImage,
+  siteTwitter,
+} from '@/lib/share-metadata'
+import {
   ChipList,
   FaqSection,
   JsonLd,
@@ -55,20 +60,15 @@ export const metadata: Metadata = {
     canonical: '/solutions/diagnostics-pharmacy',
   },
   openGraph: {
+    ...siteOpenGraph,
     title,
     description:
       'Batch specimen collection, multi-report orders and FEFO dispensing, billed in one step, on CARE 3.1.',
     url: '/solutions/diagnostics-pharmacy',
-    images: [
-      {
-        url: '/og/ohc-landing-cover.png',
-        width: 1200,
-        height: 630,
-        alt: 'Open Healthcare Network Foundation',
-      },
-    ],
+    images: [siteShareImage],
   },
   twitter: {
+    ...siteTwitter,
     title,
     description:
       'Labs, pharmacy, inventory, billing and printouts on the same open-source CARE record.',
