@@ -66,24 +66,6 @@ export const blogSeries: BlogSeries[] = [
     contentsLabel: 'Community calls',
   },
   {
-    slug: 'care-monthly',
-    title: 'CARE Monthly',
-    kind: 'Monthly update',
-    schedule: 'Last day of every month',
-    tagline: 'What changed in CARE this month, and where it went live.',
-    description:
-      'A monthly round-up of the CARE platform since December 2024: the features that shipped, the hospitals and programmes that went live, and what the team is building next.',
-    quote: 'Open infrastructure grows a month at a time.',
-    cta: {
-      title: "See what's new in CARE 3.1.",
-      lead: 'The latest release brings together a year of these monthly updates, from one-screen admission to the plugin App Store.',
-      primary: { href: '/releases/care-matcha', label: 'Explore CARE 3.1' },
-    },
-    noun: { one: 'update', many: 'updates' },
-    indexTitle: 'Earlier months',
-    allLabel: 'All monthly updates',
-  },
-  {
     slug: 'from-the-field',
     title: 'From the Field',
     kind: 'Field reports',

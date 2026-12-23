@@ -32,7 +32,7 @@ export function SeriesFeature({
         </h2>
         <p className="mt-2 max-w-2xl text-sm/6 text-muted-foreground sm:text-base/7">
           Writing that recurs, numbered and kept in order: the calls where CARE
-          is shaped, its monthly updates and reports from the field.
+          is shaped and reports from the field.
         </p>
         <ul role="list" className="mt-8 grid gap-6">
           {series.map((item) => (
@@ -90,8 +90,7 @@ function SeriesCard({
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 lg:mt-auto lg:pt-8">
           <span className="inline-flex items-center gap-1.5 text-sm/6 font-semibold text-primary">
-            Browse all {series.entries.length}{' '}
-            {seriesWords(series).noun.many}
+            Browse all {series.entries.length} {seriesWords(series).noun.many}
             <ArrowRight
               className="size-4 transition-transform group-hover:translate-x-0.5"
               aria-hidden="true"

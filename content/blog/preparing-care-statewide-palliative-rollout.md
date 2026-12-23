@@ -5,8 +5,6 @@ publishedAt: 2025-02-28
 author:
   name: Open Healthcare Network Foundation
 categories:
-  - title: CARE Monthly
-    slug: care-monthly
   - title: CARE
     slug: care
   - title: Deployment
