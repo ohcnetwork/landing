@@ -25,6 +25,12 @@ import {
   StatBand,
 } from '@/components/site'
 import {
+  siteOpenGraph,
+  siteShareImage,
+  siteTwitter,
+} from '@/lib/share-metadata'
+import { headline, keralaGrid } from '@/lib/stats'
+import {
   CheckList,
   ChipList,
   FaqSection,
@@ -37,8 +43,7 @@ import {
 
 export const metadata: Metadata = {
   title: 'CARE Home Care Grid - Open Source Palliative Care Platform',
-  description:
-    'CARE powers palliative and home-based care grids: patient registry, home-visit forms, care teams, referrals between facilities and teams, follow-ups and dashboards. Kerala’s grid serves 330,000+ registered patients.',
+  description: `CARE powers palliative and home-based care grids: patient registry, home-visit forms, care teams, referrals between facilities and teams, follow-ups and dashboards. Kerala’s grid serves ${keralaGrid.patients} registered patients.`,
   keywords: [
     'CARE palliative care',
     'CARE Home Care Grid',
@@ -59,24 +64,19 @@ export const metadata: Metadata = {
     canonical: '/solutions/palliative-care',
   },
   openGraph: {
+    ...siteOpenGraph,
     title: 'CARE Home Care Grid - Open Palliative Care Infrastructure',
     description:
       'A CARE-powered operating layer for home-based and community-based palliative care: visits, care teams, referrals and follow-ups.',
     url: '/solutions/palliative-care',
-    images: [
-      {
-        url: '/logos/care-palliative.svg',
-        width: 512,
-        height: 512,
-        alt: 'CARE Palliative logo',
-      },
-    ],
+    images: [siteShareImage],
   },
   twitter: {
+    ...siteTwitter,
     title: 'CARE Home Care Grid - Open Palliative Care Infrastructure',
     description:
       'Coordinate vulnerable patients, home visits, care teams, referrals, follow-ups and dashboards with CARE.',
-    images: ['/logos/care-palliative.svg'],
+    images: [siteShareImage.url],
   },
 }
 
@@ -323,15 +323,18 @@ export default function PalliativeCare() {
         <StatBand
           className="mt-10"
           stats={[
-            { value: '330,000+', label: 'Registered patients' },
-            { value: '1.3M+', label: 'Home-care consultations' },
+            { value: keralaGrid.patients, label: 'Registered patients' },
+            {
+              value: keralaGrid.homeVisits,
+              label: 'Home-care visits recorded',
+            },
             { value: '1,300+', label: 'Primary care centres' },
-            { value: '12,000+', label: 'Daily users' },
+            { value: keralaGrid.users, label: 'Care-team users' },
           ]}
         />
         <p className="mt-4 text-sm/6 text-muted-foreground">
-          Deployment snapshot for CARE-powered home and palliative-care
-          programmes, which also involve 1,300+ NGOs and care organisations.
+          Kerala Palliative Care on metrics.ohc.network, {headline.date}. The
+          grid also involves 1,300+ NGOs and care organisations.
         </p>
       </Section>
 

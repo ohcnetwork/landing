@@ -1,35 +1,31 @@
 import {
   BadgeIndianRupee,
-  Building2,
-  FileText,
   Globe2,
   HeartHandshake,
-  Layers3,
   ReceiptText,
-  ShieldCheck,
-  Sparkles,
-  Users,
 } from 'lucide-react'
 import type { Metadata } from 'next'
 
 import { DetailList, RowList } from '@/components/company'
 import {
   ButtonLink,
-  FeatureCard,
-  FeatureGrid,
-  PageHero,
+  CtaBand,
+  MediaHero,
   Section,
   SectionHeader,
+  TextPoints,
 } from '@/components/site'
 import { Muted, SubsectionTitle } from '@/components/ui/typography'
+import { pageMetadata } from '@/lib/share-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'How to Fund OHC Foundation',
   description:
     'Send a direct grant, bank transfer, or donation to Open Healthcare Network Foundation. Account details, wire transfer instructions, and tax benefit information for Indian and international funders.',
   keywords:
     'fund OHC Foundation, donate open healthcare, bank transfer OHC, 80G tax deduction, healthcare foundation funding',
-}
+  path: '/support/how-to-fund',
+})
 
 const bankDetails = [
   { label: 'Account name', value: 'Open Healthcare Network Foundation' },
@@ -52,45 +48,6 @@ const orgDetails = [
     label: 'Registered address',
     value:
       '1st Floor, C M Complex, Kalavath Road, Palarivattom, Kochi, Ernakulam, Kerala – 682025',
-  },
-]
-
-const whatYouFund = [
-  {
-    icon: Layers3,
-    title: 'CARE Core',
-    description:
-      'Shared healthcare primitives, APIs, workflows, FHIR-aligned data models and platform reliability that every deployment depends on.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Security and LTS',
-    description:
-      'Release discipline, quality assurance, vulnerability response, auditability and long-term support across active deployments.',
-  },
-  {
-    icon: FileText,
-    title: 'Documentation and guides',
-    description:
-      'Implementation guides, deployment packs, technical references, training material and reusable playbooks for new deployments.',
-  },
-  {
-    icon: Users,
-    title: 'Implementation ecosystem',
-    description:
-      'System integrator enablement, plugin compatibility, contribution pathways and localisation support across languages and regions.',
-  },
-  {
-    icon: Sparkles,
-    title: 'Assistive AI for health',
-    description:
-      'Human-in-the-loop documentation, voice-native forms, summarisation and safe workflow support for clinicians and staff.',
-  },
-  {
-    icon: Globe2,
-    title: 'South-to-South reuse',
-    description:
-      'Deployment patterns and country-ready infrastructure that can be adapted beyond one state or programme.',
   },
 ]
 
@@ -142,29 +99,31 @@ const taxBenefits = [
 export default function HowToFund() {
   return (
     <main>
-      <PageHero
-        size="page"
-        align="left"
+      <MediaHero
+        poster="/field/gh-phc-staff.webp"
+        label="Health workers at a primary health centre"
+        position="object-[30%_40%]"
         eyebrow="Open Healthcare Network Foundation"
-        title="How to fund us."
-        lead="Send a direct bank transfer or international wire to OHC Foundation. Donations support open healthcare infrastructure used by hospitals, public health programmes and governments."
+        title="How to"
+        accent="fund us."
+        lead="A bank transfer or international wire to OHC Foundation. Indian donors can claim 80G."
         actions={
           <>
-            <ButtonLink href="mailto:finance@ohc.network" size="xl">
-              Contact the finance team
+            <ButtonLink href="#bank" size="xl">
+              Bank details
             </ButtonLink>
             <ButtonLink
-              href="/foundation/documents"
-              size="xl"
+              href="mailto:finance@ohc.network"
               variant="outline"
+              size="xl"
             >
-              View legal documents
+              Contact finance
             </ButtonLink>
           </>
         }
       />
 
-      <Section spacing="compact" className="pt-0 sm:pt-0">
+      <Section id="bank" className="scroll-mt-16">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <SectionHeader
@@ -253,69 +212,39 @@ export default function HowToFund() {
 
       <Section tone="muted">
         <SectionHeader
-          eyebrow="What your funding supports"
-          title="The institutional work behind every deployment."
-          lead="Funding OHC Foundation is not funding one hospital or one deployment. It funds the shared platform, governance, release practices, documentation, security and implementation ecosystem that make many deployments safer and less expensive to repeat."
-        />
-        <FeatureGrid columns={3} className="mt-12">
-          {whatYouFund.map((item) => (
-            <FeatureCard key={item.title} icon={item.icon} title={item.title}>
-              {item.description}
-            </FeatureCard>
-          ))}
-        </FeatureGrid>
-      </Section>
-
-      <Section>
-        <SectionHeader
           eyebrow="Funding structures"
           title="Flexible arrangements for any funder."
           lead="A one-time grant, annual sponsorship, institutional membership or programme-targeted support. Contact the finance team to discuss what fits your organisation."
         />
-        <FeatureGrid columns={4} className="mt-12">
-          {sponsorTiers.map((tier) => (
-            <FeatureCard
-              key={tier.title}
-              icon={BadgeIndianRupee}
-              title={tier.title}
-            >
-              <p>{tier.description}</p>
-              <p className="mt-4 text-sm/6 font-medium text-primary">
-                {tier.note}
-              </p>
-            </FeatureCard>
-          ))}
-        </FeatureGrid>
+        <TextPoints
+          className="mt-12"
+          columns={4}
+          items={sponsorTiers.map((t) => ({
+            title: t.title,
+            text: (
+              <>
+                {t.description}
+                <span className="mt-2 block font-medium text-primary">
+                  {t.note}
+                </span>
+              </>
+            ),
+          }))}
+        />
       </Section>
 
-      <Section tone="primary-dark">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <SectionHeader
-            className="lg:col-span-5"
-            eyebrow="Get in touch"
-            title="We'll guide you through the process."
-            lead="From a small individual contribution to a large institutional grant, the finance team helps with receipts, documentation, compliance and reporting."
-          />
-          <FeatureGrid columns={2} className="lg:col-span-7 lg:self-center">
-            <FeatureCard
-              icon={HeartHandshake}
-              title="Finance team"
-              href="mailto:finance@ohc.network"
-              linkLabel="finance@ohc.network"
-            >
-              Receipts, wire instructions and grant documentation.
-            </FeatureCard>
-            <FeatureCard
-              icon={Building2}
-              title="Foundation documents"
-              href="/foundation/documents"
-              linkLabel="View all documents"
-            >
-              COI, MOA, PAN, 80G, 12A, GST and other legal certificates.
-            </FeatureCard>
-          </FeatureGrid>
-        </div>
-      </Section>
+      <CtaBand
+        title="We’ll guide you through it."
+        lead="Receipts, wire instructions and grant documents, from the finance team."
+        primary={{
+          href: 'mailto:finance@ohc.network',
+          label: 'finance@ohc.network',
+        }}
+        secondary={{
+          href: '/foundation/documents',
+          label: 'Foundation documents',
+        }}
+      />
     </main>
   )
 }

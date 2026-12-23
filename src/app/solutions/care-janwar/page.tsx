@@ -28,6 +28,11 @@ import {
   SectionHeader,
 } from '@/components/site'
 import {
+  siteOpenGraph,
+  siteShareImage,
+  siteTwitter,
+} from '@/lib/share-metadata'
+import {
   CheckList,
   ChipList,
   FaqSection,
@@ -57,24 +62,19 @@ export const metadata: Metadata = {
     canonical: '/solutions/care-janwar',
   },
   openGraph: {
+    ...siteOpenGraph,
     title: 'CARE Janwar - Open Source Animal Health Infrastructure',
     description:
       'A CARE blueprint for veterinary clinics, public animal-health programs, field visits, vaccination, diagnostics, pharmacy and dashboards.',
     url: '/solutions/care-janwar',
-    images: [
-      {
-        url: '/logos/care-janwar.svg',
-        width: 512,
-        height: 512,
-        alt: 'CARE Janwar logo',
-      },
-    ],
+    images: [siteShareImage],
   },
   twitter: {
+    ...siteTwitter,
     title: 'CARE Janwar - Open Source Animal Health Infrastructure',
     description:
       'Veterinary and public animal-health workflows built on CARE Core.',
-    images: ['/logos/care-janwar.svg'],
+    images: [siteShareImage.url],
   },
 }
 

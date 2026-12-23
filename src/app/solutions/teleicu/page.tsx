@@ -28,6 +28,7 @@ import {
   SectionHeader,
   StatBand,
 } from '@/components/site'
+import { siteOpenGraph, siteTwitter } from '@/lib/share-metadata'
 import {
   ChipList,
   FaqSection,
@@ -62,6 +63,7 @@ export const metadata: Metadata = {
     canonical: '/solutions/teleicu',
   },
   openGraph: {
+    ...siteOpenGraph,
     title: 'CARE TeleICU - Open Critical Care Infrastructure',
     description:
       'A CARE-powered TeleICU model for 10-bed ICUs, specialist hubs, live bedside camera review, protocols, training and critical care documentation.',
@@ -76,6 +78,7 @@ export const metadata: Metadata = {
     ],
   },
   twitter: {
+    ...siteTwitter,
     title: 'CARE TeleICU - Open Critical Care Infrastructure',
     description:
       'Hub-and-spoke critical care networks powered by CARE: live bedside camera, TeleICU workspace, protocols and training.',

@@ -29,6 +29,7 @@ import {
   SectionHeader,
 } from '@/components/site'
 import { Eyebrow, Lead, SectionTitle } from '@/components/ui/typography'
+import { siteOpenGraph, siteTwitter } from '@/lib/share-metadata'
 import {
   ChipList,
   FaqSection,
@@ -61,6 +62,7 @@ export const metadata: Metadata = {
     canonical: '/solutions/care-clinics',
   },
   openGraph: {
+    ...siteOpenGraph,
     title: pageTitle,
     description:
       'The whole clinic on one computer. No licence fees, no subscription, and patient records on a computer your clinic controls.',
@@ -75,6 +77,7 @@ export const metadata: Metadata = {
     ],
   },
   twitter: {
+    ...siteTwitter,
     title: pageTitle,
     description:
       'Free, open-source clinic software that runs on your clinic’s own computer.',

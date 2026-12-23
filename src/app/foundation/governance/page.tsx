@@ -1,135 +1,117 @@
-import {
-  ClipboardCheck,
-  FileCheck2,
-  GitPullRequest,
-  Landmark,
-  LockKeyhole,
-  Scale,
-  ShieldCheck,
-  Stethoscope,
-  Tag,
-  Users,
-} from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import type { Metadata } from 'next'
 
-import { RowList } from '@/components/company'
+import { FoundationLinks } from '@/components/foundation/foundation-links'
+import { Link } from '@/components/link'
 import {
   ButtonLink,
   CtaBand,
-  FeatureCard,
-  FeatureGrid,
-  PageHero,
+  MediaHero,
   Section,
   SectionHeader,
 } from '@/components/site'
+import { PhotoBand } from '@/components/site/photo-band'
+import { pageMetadata } from '@/lib/share-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Governance - Open Healthcare Network Foundation',
   description:
     'How OHC Foundation separates fiduciary stewardship, technical direction, maintainership, contribution, security, and release governance.',
   keywords:
     'OHC governance, open source healthcare governance, technical steering committee, CARE maintainers, open healthcare foundation',
-}
+  path: '/foundation/governance',
+})
 
 const layers = [
   {
     title: 'Foundation Board',
-    description:
-      'Mission, legal, fiduciary, financial, fundraising, risk and long-term institutional stewardship.',
-    icon: Landmark,
+    text: 'Mission, law, money and risk.',
   },
   {
     title: 'Technical Steering Committee',
-    description:
-      'Architecture, technical vision, maintainership, release discipline and community process oversight.',
-    icon: Scale,
+    text: 'Architecture, technical direction and release discipline.',
   },
   {
-    title: 'Project maintainers',
-    description:
-      'Day-to-day code review, roadmap execution, issue triage, documentation and contributor mentorship.',
-    icon: GitPullRequest,
+    title: 'Maintainers',
+    text: 'Code review, roadmap work and mentoring contributors.',
   },
   {
     title: 'Project groups',
-    description:
-      'Focused ownership for CARE Core, Apps, standards, security, implementation guides and clinical workflows.',
-    icon: Users,
+    text: 'CARE Core, Apps, standards, security and clinical workflows.',
   },
 ]
 
 const decisions = [
-  { title: 'Mission, legal, finance, risk', text: 'Foundation Board' },
+  { area: 'Mission, legal, finance and risk', owner: 'Foundation Board' },
   {
-    title: 'Architecture and technical roadmap',
-    text: 'Technical Steering Committee',
+    area: 'Architecture and technical roadmap',
+    owner: 'Technical Steering Committee',
   },
-  { title: 'Code review and release readiness', text: 'Maintainers' },
+  { area: 'Code review and release readiness', owner: 'Maintainers' },
   {
-    title: 'Plugin compatibility and extensions',
-    text: 'Project groups and maintainers',
-  },
-  {
-    title: 'Clinical workflow safety',
-    text: 'Clinicians, maintainers and product leads',
+    area: 'Plugins and extensions',
+    owner: 'Project groups and maintainers',
   },
   {
-    title: 'Security disclosure and response',
-    text: 'Security maintainers and the foundation',
+    area: 'Clinical workflow safety',
+    owner: 'Clinicians, maintainers and product leads',
+  },
+  {
+    area: 'Security disclosure and response',
+    owner: 'Security maintainers and the foundation',
   },
 ]
 
-const policies = [
+const commitments = [
   {
     title: 'Open contribution',
-    text: 'Contributions flow through public repositories, clear review rules and a documented maintainer path.',
-    icon: GitPullRequest,
+    text: 'Public repositories, clear review rules and a path to maintainer.',
   },
   {
-    title: 'Licence clarity',
-    text: 'CARE code is MIT licensed. Documentation and implementation guides use open content licences where appropriate.',
-    icon: FileCheck2,
+    title: 'Clear licences',
+    text: 'Code is MIT licensed. Docs and guides use open content licences.',
   },
   {
-    title: 'Release governance',
-    text: 'Stable releases, compatibility expectations and long-term support direction are visible to implementers.',
-    icon: Tag,
+    title: 'Visible releases',
+    text: 'Stable releases and compatibility promises implementers can plan on.',
   },
   {
     title: 'Security reporting',
-    text: 'Vulnerability reporting, disclosure expectations, access-control practices and auditability are foundation concerns.',
-    icon: LockKeyhole,
+    text: 'Responsible disclosure, access controls and audit trails.',
   },
   {
-    title: 'Conflict handling',
-    text: 'Conflicts of interest and decision escalation paths are made explicit as the ecosystem grows.',
-    icon: Scale,
+    title: 'Conflicts in the open',
+    text: 'Conflicts of interest and escalation paths are written down.',
   },
   {
     title: 'Clinical accountability',
-    text: 'Clinical workflow and AI-related changes need review paths that respect safety, auditability and human accountability.',
-    icon: Stethoscope,
+    text: 'Clinical and AI changes are reviewed with clinicians, and a person signs off.',
   },
 ]
+
+const linkClass =
+  'group inline-flex items-center gap-1 rounded-sm text-base font-semibold text-primary hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500'
 
 export default function Governance() {
   return (
     <main>
-      <PageHero
-        size="page"
-        align="left"
+      <MediaHero
+        poster="/field/review-question.webp"
+        label="A senior doctor asks a question at the CARE Review at JNIMS, Imphal"
+        position="object-[50%_15%]"
         eyebrow="Governance"
-        title="Shared infrastructure needs visible decision-making."
-        lead="OHC Foundation exists so CARE is not controlled by one vendor, one donor, one state or one implementation partner. Governance separates fiduciary stewardship from technical direction while keeping maintainers close to the work."
+        title="Decisions made"
+        accent="in the open."
+        lead="No single vendor, donor, state or partner controls CARE. Here is who decides what."
         actions={
           <>
             <ButtonLink href="/about/team" size="xl">
-              Board &amp; advisors
+              Board and advisors
             </ButtonLink>
             <ButtonLink
               href="/foundation/documents"
-              size="xl"
               variant="outline"
+              size="xl"
             >
               Legal documents
             </ButtonLink>
@@ -137,89 +119,166 @@ export default function Governance() {
         }
       />
 
-      <Section>
-        <SectionHeader
-          eyebrow="Stewardship model"
-          title="Clear roles for institutional oversight and technical ownership."
-        />
-        <FeatureGrid columns={4} className="mt-12">
-          {layers.map((layer) => (
-            <FeatureCard
-              key={layer.title}
-              icon={layer.icon}
-              title={layer.title}
-            >
-              {layer.description}
-            </FeatureCard>
-          ))}
-        </FeatureGrid>
-      </Section>
-
-      <Section tone="muted">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <SectionHeader
-            className="lg:col-span-5"
-            eyebrow="How decisions are made"
-            title="The board stewards the institution. Technical leaders steward the platform."
-          />
-          <div className="lg:col-span-7">
-            <div className="mb-3 hidden grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-6 px-6 text-sm/6 font-medium text-muted-foreground sm:grid">
-              <span>Decision area</span>
-              <span>Owned by</span>
-            </div>
-            <RowList rows={decisions} />
+      {/* Four layers */}
+      <Section aria-labelledby="layers-title">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-6">
+            <SectionHeader
+              eyebrow="Stewardship model"
+              titleId="layers-title"
+              title="The board looks after the institution. Engineers look after the code."
+            />
+            <ol className="mt-10 space-y-6">
+              {layers.map((l, i) => (
+                <li key={l.title} className="flex gap-5">
+                  <span
+                    aria-hidden="true"
+                    className="font-mono text-sm/7 font-semibold text-primary"
+                  >
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <div>
+                    <p className="text-lg/7 font-semibold text-foreground">
+                      {l.title}
+                    </p>
+                    <p className="mt-1 text-base/7 text-muted-foreground">
+                      {l.text}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
+          <figure className="lg:col-span-6">
+            <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
+              <img
+                src="/field/gh-patient-screen.webp"
+                alt="A patient on a CARE camera feed, seen from the TeleICU hub"
+                loading="lazy"
+                decoding="async"
+                className="block h-full w-full object-cover"
+              />
+            </div>
+            <figcaption className="mt-3 text-sm/6 text-muted-foreground">
+              A patient on a CARE camera feed, watched from a TeleICU hub.
+            </figcaption>
+          </figure>
         </div>
       </Section>
 
-      <Section>
+      {/* Who decides what */}
+      <Section tone="muted" aria-labelledby="decisions-title">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <SectionHeader
+              eyebrow="Who decides what"
+              titleId="decisions-title"
+              title="Every decision has an owner."
+            />
+            <div className="mt-10 aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
+              <img
+                src="/blog/photos/tamil-nadu-nhm-care-mtm-discussion.jpg"
+                alt="The OHC team discusses CARE with Tamil Nadu’s National Health Mission"
+                loading="lazy"
+                decoding="async"
+                className="block h-full w-full object-cover"
+              />
+            </div>
+          </div>
+          <dl className="divide-y divide-border self-center border-y border-border lg:col-span-7">
+            {decisions.map((d) => (
+              <div
+                key={d.area}
+                className="grid gap-1 py-5 sm:grid-cols-2 sm:gap-6"
+              >
+                <dt className="text-base/7 font-semibold text-foreground">
+                  {d.area}
+                </dt>
+                <dd className="text-base/7 text-muted-foreground">{d.owner}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </Section>
+
+      {/* Commitments */}
+      <Section aria-labelledby="commitments-title">
         <SectionHeader
           eyebrow="Public commitments"
-          title="Governance published as operating practice, not branding."
+          titleId="commitments-title"
+          title="Governance as practice, not branding."
         />
-        <FeatureGrid columns={3} className="mt-12">
-          {policies.map((policy) => (
-            <FeatureCard
-              key={policy.title}
-              icon={policy.icon}
-              title={policy.title}
-            >
-              {policy.text}
-            </FeatureCard>
-          ))}
-        </FeatureGrid>
+        <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-5">
+            <img
+              src="/blog/activities/indiafoss-2026/maintainer-award.jpg"
+              alt="Vignesh Hari receives the Maintainer of the Year award at IndiaFOSS 2026"
+              loading="lazy"
+              decoding="async"
+              className="col-span-2 aspect-[16/9] w-full rounded-2xl object-cover"
+            />
+            <img
+              src="/field/hsc-building.webp"
+              alt="A health sub-centre in Ramgarh, decorated with bunting"
+              loading="lazy"
+              decoding="async"
+              className="aspect-square w-full rounded-2xl object-cover"
+            />
+            <img
+              src="/field/jnims-hub-room.webp"
+              alt="Clinicians and the OHC team at work in the JNIMS hub room"
+              loading="lazy"
+              decoding="async"
+              className="aspect-square w-full rounded-2xl object-cover"
+            />
+          </div>
+          <dl className="grid content-start gap-x-8 gap-y-8 sm:grid-cols-2 lg:col-span-7">
+            {commitments.map((c) => (
+              <div key={c.title} className="border-t border-border pt-4">
+                <dt className="text-base/7 font-semibold text-foreground">
+                  {c.title}
+                </dt>
+                <dd className="mt-1 text-sm/6 text-muted-foreground">
+                  {c.text}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </Section>
 
-      <Section tone="primary-dark">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <SectionHeader
-            className="lg:col-span-6"
-            eyebrow="Trust and safety"
-            title="Security, release quality and clinical safety are governance work."
-            lead="Open healthcare infrastructure must be auditable, maintainable and safe to operate in real clinical settings. Governance connects technical review, responsible disclosure, release compatibility and human-in-the-loop AI."
-            actions={
-              <>
-                <ButtonLink href="/about/security-compliance">
-                  Security &amp; compliance
-                </ButtonLink>
-                <ButtonLink href="/developers" variant="outline">
-                  Contribute
-                </ButtonLink>
-              </>
-            }
-          />
-          <FeatureGrid columns={2} className="lg:col-span-6 lg:self-center">
-            <FeatureCard icon={ShieldCheck} title="Audit trails" />
-            <FeatureCard icon={LockKeyhole} title="Access controls" />
-            <FeatureCard icon={ClipboardCheck} title="Release readiness" />
-            <FeatureCard icon={GitPullRequest} title="Maintainer review" />
-          </FeatureGrid>
+      {/* Safety */}
+      <PhotoBand
+        src="/field/gh-ward-patient.webp"
+        position="object-[70%_40%]"
+        titleId="safety-title"
+        eyebrow="Trust and safety"
+        title="A nurse’s patient is on the other end of every release."
+        lead="Security, release quality and clinical safety are governance work, reviewed before anything ships."
+      >
+        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:gap-8">
+          <Link href="/about/security-compliance" className={linkClass}>
+            Security and compliance
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+          <Link href="/foundation/iso" className={linkClass}>
+            ISO certifications
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
         </div>
+      </PhotoBand>
+
+      <Section tone="muted" aria-labelledby="more-title">
+        <SectionHeader
+          eyebrow="Inside the foundation"
+          titleId="more-title"
+          title="More about the foundation"
+        />
+        <FoundationLinks current="/foundation/governance" className="mt-12" />
       </Section>
 
       <CtaBand
         title="Help shape how the commons is governed."
-        lead="Governments, funders, implementation partners and contributors all have a seat in how CARE evolves."
         primary={{ href: '/contact', label: 'Start a conversation' }}
         secondary={{ href: '/support', label: 'Support the foundation' }}
       />

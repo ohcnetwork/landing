@@ -1,8 +1,10 @@
+import type { ReactNode } from 'react'
+
 import { cn } from '@/lib/utils'
 
 export interface Stat {
-  /** The big number, pre-formatted: "2,100+", "48M", "99.9%". */
-  value: string
+  /** The big number, pre-formatted ("2,100+", "48M", "99.9%") or a <LiveStat>. */
+  value: ReactNode
   label: string
   /** Optional one-line source or context under the label. */
   detail?: string

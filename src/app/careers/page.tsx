@@ -1,23 +1,25 @@
-import { Check, Clock, Code2, Globe2, MapPin } from 'lucide-react'
+import { Check, Clock, MapPin } from 'lucide-react'
 import type { Metadata } from 'next'
 
 import {
   ButtonLink,
   CtaBand,
-  FeatureCard,
-  FeatureGrid,
-  PageHero,
+  MediaHero,
+  PhotoMosaic,
   Section,
   SectionHeader,
+  TextPoints,
 } from '@/components/site'
 import { Badge } from '@/components/ui/badge'
 import careersData from '@/data/careers.json'
+import { pageMetadata } from '@/lib/share-metadata'
+import { headline } from '@/lib/stats'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Careers — Join Open Healthcare Network',
-  description:
-    'Join the Open Healthcare Network Foundation team building CARE, open healthcare infrastructure live for 193 million people. See open roles and internships.',
-}
+  description: `Join the Open Healthcare Network Foundation team building CARE, open healthcare infrastructure live for ${headline.people} people. See open roles and internships.`,
+  path: '/careers',
+})
 
 const positions = careersData.positions
 
@@ -26,19 +28,17 @@ export default function Careers() {
 
   return (
     <main>
-      <PageHero
-        size="page"
-        align="left"
+      <MediaHero
+        poster="/field/gh-office-meeting.webp"
+        label="CARE engineers talk through a plan around a long table at the office"
+        position="object-[50%_25%]"
         eyebrow="Careers"
-        title={
-          hasPositions
-            ? 'Build healthcare infrastructure that stays open.'
-            : 'No open roles right now.'
-        }
+        title={hasPositions ? 'Build software' : 'No open roles'}
+        accent={hasPositions ? 'a country can own.' : 'right now.'}
         lead={
           hasPositions
-            ? 'Join our mission to build open, interoperable Digital Public Goods for healthcare. CARE runs across 16 live deployments covering 193 million people, and every release is built in public.'
-            : 'There are no open positions at the moment. Check back soon, or start contributing on GitHub today.'
+            ? `Work in the open on CARE, used by ${headline.users} health workers in states home to ${headline.people} people.`
+            : 'Check back soon, or start contributing on GitHub today.'
         }
         actions={
           <>
@@ -60,7 +60,7 @@ export default function Careers() {
       />
 
       {hasPositions && (
-        <Section id="open-roles" spacing="compact" className="pt-0 sm:pt-0">
+        <Section id="open-roles" className="scroll-mt-16">
           <SectionHeader
             eyebrow="Open positions"
             title="Current opportunities."
@@ -125,24 +125,65 @@ export default function Careers() {
           eyebrow="Working at OHC"
           title="Small team, public work, real deployments."
         />
-        <FeatureGrid columns={3} className="mt-12">
-          <FeatureCard icon={Code2} title="Built in the open">
-            CARE is MIT licensed. Your work ships in public repositories that
-            1,491 contributors have shaped over six years.
-          </FeatureCard>
-          <FeatureCard icon={Globe2} title="Used at public scale">
-            Governments run CARE across entire regions for palliative care,
-            hospital management and TeleICU.
-          </FeatureCard>
-          <FeatureCard
-            icon={Check}
-            title="See what we just shipped"
-            href="/releases/care-matcha"
-            linkLabel="CARE 3.1 release"
-          >
-            127 features and 115 fixes from 35+ contributors in one release.
-          </FeatureCard>
-        </FeatureGrid>
+        <PhotoMosaic
+          className="mt-12"
+          tiles={[
+            {
+              src: '/field/teleicu-team.webp',
+              alt: 'The OHC team with the TeleICU hub doctors in Ranchi',
+              caption: 'Time in hospitals',
+              meta: 'TeleICU hub, Ranchi',
+            },
+            {
+              src: '/field/office-pair.webp',
+              alt: 'Two engineers work through a problem together at their desks',
+              caption: 'Build weeks',
+              meta: 'OHC office',
+            },
+            {
+              src: '/field/review-demo.webp',
+              alt: 'An OHC engineer demonstrates CARE to doctors at JNIMS, Imphal',
+              caption: 'Demos for doctors',
+              meta: 'JNIMS, Imphal',
+            },
+            {
+              src: '/field/ramgarh-care-screen.webp',
+              alt: 'CARE on the registration desk screen at Sadar Hospital, Ramgarh',
+              caption: 'Shipping with hospitals',
+              meta: 'Ramgarh, Jharkhand',
+              wide: true,
+            },
+          ]}
+        />
+        <TextPoints
+          className="mt-12"
+          columns={3}
+          items={[
+            {
+              title: 'Built in the open',
+              text: 'MIT licensed, shaped by 1,491 contributors.',
+            },
+            {
+              title: 'Used at public scale',
+              text: 'Palliative care, hospitals and TeleICU, across whole states.',
+            },
+            {
+              title: 'Shipping now',
+              text: (
+                <>
+                  127 features in{' '}
+                  <a
+                    href="/releases/care-matcha"
+                    className="font-medium text-primary underline-offset-4 hover:underline"
+                  >
+                    CARE 3.1
+                  </a>
+                  .
+                </>
+              ),
+            },
+          ]}
+        />
       </Section>
 
       <CtaBand

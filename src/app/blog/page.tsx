@@ -1,17 +1,19 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 
-import { ButtonLink, PageHero } from '@/components/site'
+import { ButtonLink, MediaHero } from '@/components/site'
 import { getAllCategories, getAllPosts } from '@/lib/blog'
 import { blogSeries, getSeriesEntries } from '@/lib/blog-series'
+import { pageMetadata } from '@/lib/share-metadata'
 import { BlogArchive, BlogArchiveView } from './blog-archive'
 import { SeriesFeature } from './series-feature'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Blog',
   description:
     'Writing from Open Healthcare Network Foundation on CARE, open healthcare infrastructure, standards, deployments, and ecosystem work.',
-}
+  path: '/blog',
+})
 
 export default function Blog() {
   const allPosts = getAllPosts().map((post) => ({
@@ -32,12 +34,14 @@ export default function Blog() {
 
   return (
     <main>
-      <PageHero
-        size="page"
-        align="left"
+      <MediaHero
+        poster="/field/ramgarh-paediatric-opd.webp"
+        label="The OHC team outside the children’s OPD at Sadar Hospital, Ramgarh"
+        className="min-h-[calc(65svh-4rem)]"
         eyebrow="Blog"
-        title="Writing for the open healthcare commons."
-        lead="Foundation essays, release notes, field stories and implementation guidance from Open Healthcare Network."
+        title="Stories from"
+        accent="the field."
+        lead="Field stories, release notes and essays from Open Healthcare Network."
         actions={
           <>
             <ButtonLink href="/releases/care-matcha" size="lg">
@@ -48,7 +52,6 @@ export default function Blog() {
             </ButtonLink>
           </>
         }
-        className="[&>div:last-child]:pb-8 sm:[&>div:last-child]:pb-12"
       />
       <SeriesFeature series={series} />
       <Suspense

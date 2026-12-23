@@ -1,24 +1,25 @@
-import { HeartHandshake, Wrench } from 'lucide-react'
 import type { Metadata } from 'next'
 
 import { LogoWall, type Logo } from '@/components/company'
 import {
   ButtonLink,
   CtaBand,
-  FeatureCard,
-  FeatureGrid,
-  PageHero,
+  MediaHero,
+  PhotoCards,
   Section,
   SectionHeader,
 } from '@/components/site'
+import { pageMetadata } from '@/lib/share-metadata'
+import { headline } from '@/lib/stats'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Supporters - Technology Partners Behind OHC',
   description:
     'The technology partners contributing software, tools, and infrastructure that volunteers use to build, upgrade, and maintain Open Healthcare Network products.',
   keywords:
     'OHC supporters, open healthcare technology partners, open source sponsors, CARE platform supporters',
-}
+  path: '/supporters',
+})
 
 const currentSupporters: Logo[] = [
   { name: 'GitHub', image: 'github.png', url: 'https://github.com' },
@@ -89,12 +90,14 @@ const pastSupporters: Logo[] = [
 export default function Supporters() {
   return (
     <main>
-      <PageHero
-        size="page"
-        align="left"
+      <MediaHero
+        poster="/field/gh-river-village.webp"
+        label="People carry bananas up from a river landing in Northeast India"
+        position="object-[50%_35%]"
         eyebrow="Supporters"
-        title="The partners behind the commons."
-        lead="Technology partners contribute software, tools and infrastructure that volunteers use to build, upgrade and maintain Open Healthcare Network products."
+        title="The partners"
+        accent="behind the commons."
+        lead="Companies that give the tools and infrastructure CARE is built and run on."
         actions={
           <>
             <ButtonLink href="/support" size="xl">
@@ -102,8 +105,8 @@ export default function Supporters() {
             </ButtonLink>
             <ButtonLink
               href="mailto:finance@ohc.network"
-              size="xl"
               variant="outline"
+              size="xl"
             >
               Contact finance
             </ButtonLink>
@@ -111,12 +114,11 @@ export default function Supporters() {
         }
       />
 
-      <Section className="pt-0 sm:pt-0 lg:pt-0" aria-labelledby="current-title">
+      <Section aria-labelledby="current-title">
         <SectionHeader
           titleId="current-title"
           eyebrow="Current supporters"
           title="Contributing to the commons today."
-          lead="These technology partners currently contribute software and tools that volunteers use to build, upgrade and maintain Open Healthcare Network products."
         />
         <LogoWall className="mt-10" logos={currentSupporters} />
       </Section>
@@ -126,7 +128,6 @@ export default function Supporters() {
           titleId="past-title"
           eyebrow="Past supporters"
           title="Support we remain grateful for."
-          lead="These partners supported Open Healthcare Network in the past and helped it grow."
         />
         <LogoWall className="mt-10" logos={pastSupporters} />
       </Section>
@@ -138,29 +139,31 @@ export default function Supporters() {
             eyebrow="Join them"
             title="Support the infrastructure open healthcare runs on."
           />
-          <FeatureGrid columns={2} className="lg:col-span-7">
-            <FeatureCard
-              icon={HeartHandshake}
-              title="Fund the commons"
-              href="/support"
-              linkLabel="Ways to support"
-            >
-              Sponsorships, grants and foundation membership.
-            </FeatureCard>
-            <FeatureCard
-              icon={Wrench}
-              title="Contribute technology"
-              href="mailto:finance@ohc.network"
-              linkLabel="finance@ohc.network"
-            >
-              Offer software, tools or infrastructure credits.
-            </FeatureCard>
-          </FeatureGrid>
+          <PhotoCards
+            columns={2}
+            className="lg:col-span-7 lg:grid-cols-2"
+            cards={[
+              {
+                src: '/field/gh-specialists-screen.webp',
+                alt: 'A doctor at a TeleICU hub reviews a district ICU on screen',
+                title: 'Fund the commons',
+                text: 'Sponsorships, grants and foundation membership.',
+                href: '/support',
+              },
+              {
+                src: '/field/gh-hub-desks.webp',
+                alt: 'Monitors showing vitals and a live ICU feed at a TeleICU hub',
+                title: 'Contribute technology',
+                text: 'Software, tools or infrastructure credits. Write to finance@ohc.network.',
+                href: '/contact',
+              },
+            ]}
+          />
         </div>
       </Section>
 
       <CtaBand
-        title="Back the shared core that 16 deployments run on."
+        title={`Back the shared core ${headline.users} health workers use.`}
         primary={{ href: '/support/how-to-fund', label: 'How to fund us' }}
         secondary={{ href: '/contact', label: 'Talk to us' }}
       />

@@ -10,8 +10,8 @@ categories:
   - title: Architecture
     slug: architecture
 mainImage:
-  src: "/blog/covers/care-core-as-operating-layer.svg"
-  alt: "CARE Core as an operating layer for healthcare workflows cover illustration"
+  src: "/blog/photos/care-core-as-operating-layer.webp"
+  alt: "A doctor points to patient monitors on the wall of a TeleICU hub"
 featured: true
 ---
 

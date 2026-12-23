@@ -1,106 +1,103 @@
-import {
-  Activity,
-  Blocks,
-  BookOpenCheck,
-  Building2,
-  ClipboardCheck,
-  Code2,
-  FlaskConical,
-  GitMerge,
-  GraduationCap,
-  Handshake,
-  HeartPulse,
-  IdCard,
-  LayoutTemplate,
-  ShieldCheck,
-  Wrench,
-} from 'lucide-react'
 import type { Metadata } from 'next'
 
 import {
   ButtonLink,
   CtaBand,
   DemoFeature,
-  FeatureCard,
-  FeatureGrid,
-  PageHero,
+  MediaHero,
+  PhotoCards,
   Section,
   SectionHeader,
+  TextPoints,
 } from '@/components/site'
+import { pageMetadata } from '@/lib/share-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Implementation Partners - Deploy and Extend CARE',
   description:
     'Join the OHC implementation ecosystem to deploy, localize, and extend CARE while strengthening the shared open core. CARE 3.1 adds runtime plugins from the App Store and Workspace Studio for per-department screens.',
   keywords:
     'CARE implementation partners, healthcare system integrators, CARE plugins, CARE App Store, open source healthcare deployment, HMIS implementation',
-}
+  path: '/ecosystem/implementation-partners',
+})
 
-const capabilities = [
-  { title: 'Hospital HMIS and EMR deployments', icon: Building2 },
+const shapes = [
   {
-    title: 'TeleICU and hub-and-spoke critical care workflows',
-    icon: Activity,
+    src: '/field/gh-civil-hospital.webp',
+    alt: 'The emergency block of a district hospital in Northeast India',
+    title: 'Hospital HMIS and EMR',
+    text: 'Registration to discharge, with labs, pharmacy and billing.',
+    href: '/solutions/hospital-management',
   },
   {
-    title: 'Palliative care and home-based care coordination',
-    icon: HeartPulse,
-  },
-  { title: 'ABDM, national rails, and identity integrations', icon: IdCard },
-  {
-    title: 'Labs, pharmacy, billing, inventory, and analytics modules',
-    icon: FlaskConical,
+    src: '/field/gh-ward-doctor.webp',
+    alt: 'A doctor in a district hospital ward with a bedside monitor',
+    title: 'TeleICU',
+    text: 'Hub-and-spoke critical care across districts.',
+    href: '/solutions/teleicu',
   },
   {
-    title: 'Custom forms, terminology bindings, reports, and dashboards',
-    icon: LayoutTemplate,
+    src: '/field/arike-office.webp',
+    alt: 'The Arike Palliative Home Care office in Kochi',
+    title: 'Palliative and home care',
+    text: 'Field teams following patients at home.',
+    href: '/solutions/palliative-care',
+  },
+]
+
+const modules = [
+  {
+    title: 'National rails',
+    text: 'ABDM, identity and registry integrations.',
+  },
+  {
+    title: 'Forms and reports',
+    text: 'Custom forms, terminology bindings and dashboards.',
+  },
+  {
+    title: 'Plugins',
+    text: 'Local integrations from the App Store, no fork.',
   },
 ]
 
 const expectations = [
   {
-    title: 'Deploy without fragmenting',
-    description:
-      'Localize workflows through configuration, plugins, and documented extensions before forking the core.',
-    icon: GitMerge,
+    title: 'Configure before you fork',
+    text: 'Localise through configuration, plugins and documented extensions.',
   },
   {
-    title: 'Contribute improvements back',
-    description:
-      'Bug fixes, reusable modules, forms, integrations, and documentation should strengthen the shared core.',
-    icon: Code2,
+    title: 'Contribute back',
+    text: 'Fixes, modules, forms and docs strengthen the shared core.',
   },
   {
-    title: 'Respect release compatibility',
-    description:
-      'Implementations should track supported releases, upgrade paths, and security advisories.',
-    icon: ShieldCheck,
+    title: 'Stay on supported releases',
+    text: 'Track upgrade paths and security advisories.',
   },
   {
     title: 'Build clinical trust',
-    description:
-      'Workflow changes should be tested with frontline staff and reviewed for safety, usability, and auditability.',
-    icon: ClipboardCheck,
+    text: 'Test changes with frontline staff before they go live.',
   },
 ]
 
 const roadmap = [
-  { title: 'Partner onboarding', icon: Handshake },
-  { title: 'Implementation guides', icon: BookOpenCheck },
-  { title: 'Plugin submission rules', icon: Blocks },
-  { title: 'Training and certification direction', icon: GraduationCap },
-  { title: 'Deployment quality checklist', icon: ClipboardCheck },
-  { title: 'Support and escalation boundaries', icon: Wrench },
+  'Partner onboarding',
+  'Implementation guides',
+  'Plugin submission rules',
+  'Training and certification',
+  'Deployment quality checklist',
+  'Support and escalation',
 ]
 
 export default function ImplementationPartners() {
   return (
     <main>
-      <PageHero
-        eyebrow="Implementation ecosystem"
-        title="Deploy open healthcare infrastructure while strengthening the shared core."
-        lead="OHC Foundation enables implementation partners to deploy, extend, and localize CARE for governments, hospitals, NGOs, and public health programs without creating a fragmented product landscape."
-        size="page"
+      <MediaHero
+        poster="/field/gh-hospital-street.webp"
+        label="The OPD complex of a district hospital in Manipur, with an auto-rickshaw outside"
+        eyebrow="Implementation partners"
+        title="Deploy it locally."
+        accent="Keep one core."
+        lead="Partners deploy, localise and support CARE for governments, hospitals and NGOs, and every improvement flows back to everyone."
         actions={
           <>
             <ButtonLink href="/contact" size="xl">
@@ -108,10 +105,10 @@ export default function ImplementationPartners() {
             </ButtonLink>
             <ButtonLink
               href="/product/apps-integrations"
-              size="xl"
               variant="outline"
+              size="xl"
             >
-              Explore the plugin model
+              The plugin model
             </ButtonLink>
           </>
         }
@@ -119,22 +116,17 @@ export default function ImplementationPartners() {
 
       <Section aria-labelledby="capabilities-title">
         <SectionHeader
-          eyebrow="What partners can implement"
-          title="CARE is a platform for many deployment shapes, not one fixed app."
+          eyebrow="What partners deploy"
+          title="Many deployment shapes, one platform."
           titleId="capabilities-title"
         />
-        <FeatureGrid columns={3} className="mt-12">
-          {capabilities.map((item) => (
-            <FeatureCard key={item.title} icon={item.icon} title={item.title} />
-          ))}
-        </FeatureGrid>
+        <PhotoCards className="mt-12" columns={3} cards={shapes} />
+        <TextPoints className="mt-12" columns={3} items={modules} />
       </Section>
-
       <Section tone="muted" aria-labelledby="localize-title">
         <SectionHeader
           eyebrow="New in CARE 3.1"
           title="Localize by configuration, not by fork."
-          lead="CARE 3.1 gives partners more room to fit a deployment without touching the core: plugins install at runtime, and each department gets the screen it needs."
           titleId="localize-title"
         />
         <div className="mt-16 space-y-20 sm:space-y-28">
@@ -142,10 +134,10 @@ export default function ImplementationPartners() {
             eyebrow="App Store"
             title="Switch plugins on per deployment."
             clip="app-store"
-            clipLabel="Installing and configuring a plugin from the CARE App Store"
+            clipLabel="Browsing the App Store in CARE, opening an app and installing it"
             points={[
-              'Browse, install and configure plugins from inside CARE',
-              'No rebuild and no redeploy',
+              'Install plugins from the App Store inside CARE, each with its own settings',
+              'No rebuild and no redeploy; updates arrive from the App Store',
               'Prebuilt CARE bundles, configured at runtime with environment variables',
             ]}
             link={{
@@ -176,32 +168,43 @@ export default function ImplementationPartners() {
       </Section>
 
       <Section aria-labelledby="expectations-title">
-        <SectionHeader
-          eyebrow="Partner expectations"
-          title="Commercial opportunity and public-good discipline can work together."
-          titleId="expectations-title"
-        />
-        <FeatureGrid columns={2} className="mt-12">
-          {expectations.map((item) => (
-            <FeatureCard key={item.title} icon={item.icon} title={item.title}>
-              {item.description}
-            </FeatureCard>
-          ))}
-        </FeatureGrid>
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted lg:col-span-6">
+            <img
+              src="/field/gh-hub-wall.webp"
+              alt="Doctors at a TeleICU hub watch live ICU feeds on the wall screens"
+              loading="lazy"
+              decoding="async"
+              className="block h-full w-full object-cover"
+            />
+          </div>
+          <div className="lg:col-span-6">
+            <SectionHeader
+              eyebrow="Partner expectations"
+              title="Commercial work and public-good discipline, together."
+              titleId="expectations-title"
+            />
+            <TextPoints className="mt-10" items={expectations} />
+          </div>
+        </div>
       </Section>
 
       <Section tone="muted" aria-labelledby="program-title">
         <SectionHeader
-          eyebrow="Partner program direction"
-          title="The ecosystem needs playbooks, not one-off handholding."
-          lead="OHC can support more deployments by publishing implementation guides, compatibility expectations, contribution rules, and training paths that let partners deliver locally while improving the shared commons."
+          eyebrow="Coming to the partner programme"
+          title="Playbooks, not one-off handholding."
           titleId="program-title"
         />
-        <FeatureGrid columns={3} className="mt-12">
+        <ul className="mt-10 flex flex-wrap gap-2">
           {roadmap.map((item) => (
-            <FeatureCard key={item.title} icon={item.icon} title={item.title} />
+            <li
+              key={item}
+              className="rounded-full bg-background px-4 py-1.5 text-sm/6 font-medium text-foreground ring-1 ring-border"
+            >
+              {item}
+            </li>
           ))}
-        </FeatureGrid>
+        </ul>
       </Section>
 
       <CtaBand

@@ -5,6 +5,11 @@ import type { Metadata } from 'next'
 
 import { SiteFooter } from '@/components/site/site-footer'
 import { SiteHeader } from '@/components/site/site-header'
+import {
+  siteOpenGraph,
+  siteShareImage,
+  siteTwitter,
+} from '@/lib/share-metadata'
 
 // Figtree (CareUI's typeface) is bundled from npm, not fetched from Google at
 // build time: next/font's download has failed on Cloudflare Pages.
@@ -25,35 +30,14 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  // Only what holds for every page: each page gives its own title, URL and
+  // canonical (see pageMetadata), or every page would claim to be the home
+  // page. Twitter takes its title, description and image from openGraph.
   openGraph: {
-    type: 'website',
-    siteName: 'Open Healthcare Network',
-    url: 'https://ohc.network/',
-    title:
-      'Open Healthcare Network Foundation - Open Healthcare Infrastructure',
-    description:
-      'A neutral foundation stewarding CARE and related open-source Digital Public Goods for healthcare.',
-    images: [
-      {
-        url: '/og/ohc-landing-cover.png',
-        width: 1920,
-        height: 1080,
-        alt: 'Open Healthcare Network — Digital Public Goods for Healthcare',
-      },
-    ],
+    ...siteOpenGraph,
+    images: [siteShareImage],
   },
-  twitter: {
-    card: 'summary_large_image',
-    site: '@ohcnetwork',
-    title:
-      'Open Healthcare Network Foundation - Open Healthcare Infrastructure',
-    description:
-      'OHC Foundation stewards open, standards-based digital public infrastructure for healthcare.',
-    images: ['/og/ohc-landing-cover.png'],
-  },
-  alternates: {
-    canonical: 'https://ohc.network/',
-  },
+  twitter: siteTwitter,
 }
 
 export default function RootLayout({

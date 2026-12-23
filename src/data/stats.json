@@ -1,0 +1,550 @@
+{
+  "schema": 1,
+  "source": "https://metrics.ohc.network",
+  "generated_at": "2026-12-20T18:37:36.443Z",
+  "as_of": "2026-12-20",
+  "coverage": {
+    "population": 193009000,
+    "population_year": 2026,
+    "states": [
+      "Karnataka",
+      "Jharkhand",
+      "Assam",
+      "Kerala",
+      "Meghalaya",
+      "Manipur",
+      "Nagaland",
+      "Sikkim"
+    ]
+  },
+  "totals": {
+    "deployments": 17,
+    "live": 16,
+    "patients": 1947989,
+    "encounters": 4893254,
+    "users": 20833,
+    "facilities": 3457,
+    "encounters_by_type": {
+      "amb": 1252461,
+      "emer": 42412,
+      "hh": 2814923,
+      "imp": 195258,
+      "obsenc": 19221,
+      "unknown": 0,
+      "vr": 33979
+    }
+  },
+  "by_setting": {
+    "palliative": {
+      "label": "Palliative and home care",
+      "deployments": 4,
+      "live": 4,
+      "patients": 552926,
+      "encounters": 2888525,
+      "users": 16537,
+      "facilities": 2716,
+      "encounters_by_type": {
+        "amb": 17894,
+        "emer": 6500,
+        "hh": 2814806,
+        "imp": 1034,
+        "obsenc": 14431,
+        "unknown": 0,
+        "vr": 33860
+      }
+    },
+    "hmis": {
+      "label": "Hospital management",
+      "deployments": 5,
+      "live": 5,
+      "patients": 960672,
+      "encounters": 1366962,
+      "users": 1507,
+      "facilities": 92,
+      "encounters_by_type": {
+        "amb": 1234471,
+        "emer": 35809,
+        "hh": 0,
+        "imp": 91919,
+        "obsenc": 4763,
+        "unknown": 0,
+        "vr": 0
+      }
+    },
+    "teleicu": {
+      "label": "TeleICU",
+      "deployments": 7,
+      "live": 7,
+      "patients": 100391,
+      "encounters": 102767,
+      "users": 2789,
+      "facilities": 184,
+      "encounters_by_type": {
+        "amb": 96,
+        "emer": 103,
+        "hh": 117,
+        "imp": 102305,
+        "obsenc": 27,
+        "unknown": 0,
+        "vr": 119
+      }
+    },
+    "pandemic": {
+      "label": "Pandemic response",
+      "deployments": 1,
+      "live": 0,
+      "patients": 334000,
+      "encounters": 535000,
+      "users": 0,
+      "facilities": 465,
+      "encounters_by_type": {}
+    }
+  },
+  "deployments": [
+    {
+      "id": "kerala",
+      "name": "Kerala Palliative Care",
+      "setting": "palliative",
+      "tags": [
+        "kerala",
+        "palliative-care",
+        "government"
+      ],
+      "went_live": "2025-01-05",
+      "retired": false,
+      "status": "ok",
+      "last_date": "2026-12-20",
+      "patients": 514935,
+      "encounters": 2781700,
+      "users": 16167,
+      "facilities": 2707,
+      "encounters_by_type": {
+        "amb": 1193,
+        "emer": 1108,
+        "hh": 2775754,
+        "imp": 110,
+        "obsenc": 403,
+        "unknown": 0,
+        "vr": 3132
+      }
+    },
+    {
+      "id": "ssmm",
+      "name": "SSMM Hospital",
+      "setting": "hmis",
+      "tags": [
+        "hmis",
+        "hospital",
+        "private"
+      ],
+      "went_live": "2026-01-17",
+      "retired": false,
+      "status": "ok",
+      "last_date": "2026-12-20",
+      "patients": 326242,
+      "encounters": 969938,
+      "users": 488,
+      "facilities": 1,
+      "encounters_by_type": {
+        "amb": 877845,
+        "emer": 23589,
+        "hh": 0,
+        "imp": 63741,
+        "obsenc": 4763,
+        "unknown": 0,
+        "vr": 0
+      }
+    },
+    {
+      "id": "pallium-india",
+      "name": "Pallium India",
+      "setting": "palliative",
+      "tags": [
+        "palliative-care",
+        "kerala"
+      ],
+      "went_live": "2025-12-08",
+      "retired": false,
+      "status": "ok",
+      "last_date": "2026-12-20",
+      "patients": 32772,
+      "encounters": 59014,
+      "users": 142,
+      "facilities": 2,
+      "encounters_by_type": {
+        "amb": 15949,
+        "emer": 5335,
+        "hh": 14949,
+        "imp": 422,
+        "obsenc": 14020,
+        "unknown": 0,
+        "vr": 8339
+      }
+    },
+    {
+      "id": "arike",
+      "name": "Arike",
+      "setting": "palliative",
+      "tags": [
+        "palliative-care",
+        "kerala"
+      ],
+      "went_live": "2022-08-11",
+      "retired": false,
+      "status": "ok",
+      "last_date": "2026-12-20",
+      "patients": 4919,
+      "encounters": 45804,
+      "users": 204,
+      "facilities": 6,
+      "encounters_by_type": {
+        "amb": 179,
+        "emer": 55,
+        "hh": 23191,
+        "imp": 281,
+        "obsenc": 2,
+        "unknown": 0,
+        "vr": 22096
+      }
+    },
+    {
+      "id": "niram",
+      "name": "Niram Palliative Care",
+      "setting": "palliative",
+      "tags": [
+        "palliative-care"
+      ],
+      "went_live": "2025-10-28",
+      "retired": false,
+      "status": "ok",
+      "last_date": "2026-12-20",
+      "patients": 300,
+      "encounters": 2007,
+      "users": 24,
+      "facilities": 1,
+      "encounters_by_type": {
+        "amb": 573,
+        "emer": 2,
+        "hh": 912,
+        "imp": 221,
+        "obsenc": 6,
+        "unknown": 0,
+        "vr": 293
+      }
+    },
+    {
+      "id": "karnataka-teleicu",
+      "name": "Karnataka TeleICU",
+      "setting": "teleicu",
+      "tags": [
+        "karnataka",
+        "teleicu",
+        "government"
+      ],
+      "went_live": "2022-11-08",
+      "retired": false,
+      "status": "ok",
+      "last_date": "2026-12-20",
+      "patients": 59328,
+      "encounters": 60966,
+      "users": 1612,
+      "facilities": 101,
+      "encounters_by_type": {
+        "amb": 46,
+        "emer": 24,
+        "hh": 13,
+        "imp": 60856,
+        "obsenc": 0,
+        "unknown": 0,
+        "vr": 27
+      }
+    },
+    {
+      "id": "sikkim-teleicu",
+      "name": "Sikkim TeleICU",
+      "setting": "teleicu",
+      "tags": [
+        "sikkim",
+        "teleicu",
+        "government"
+      ],
+      "went_live": "2023-02-23",
+      "retired": false,
+      "status": "ok",
+      "last_date": "2026-12-20",
+      "patients": 1910,
+      "encounters": 1935,
+      "users": 152,
+      "facilities": 6,
+      "encounters_by_type": {
+        "amb": 1,
+        "emer": 5,
+        "hh": 43,
+        "imp": 1881,
+        "obsenc": 3,
+        "unknown": 0,
+        "vr": 2
+      }
+    },
+    {
+      "id": "meghalaya-teleicu",
+      "name": "Meghalaya TeleICU",
+      "setting": "teleicu",
+      "tags": [
+        "meghalaya",
+        "teleicu",
+        "government"
+      ],
+      "went_live": "2023-09-04",
+      "retired": false,
+      "status": "ok",
+      "last_date": "2026-12-20",
+      "patients": 2102,
+      "encounters": 2131,
+      "users": 193,
+      "facilities": 15,
+      "encounters_by_type": {
+        "amb": 1,
+        "emer": 9,
+        "hh": 0,
+        "imp": 2121,
+        "obsenc": 0,
+        "unknown": 0,
+        "vr": 0
+      }
+    },
+    {
+      "id": "manipur-teleicu",
+      "name": "Manipur TeleICU",
+      "setting": "teleicu",
+      "tags": [
+        "manipur",
+        "teleicu",
+        "government"
+      ],
+      "went_live": "2022-04-22",
+      "retired": false,
+      "status": "ok",
+      "last_date": "2026-12-20",
+      "patients": 9513,
+      "encounters": 9860,
+      "users": 259,
+      "facilities": 17,
+      "encounters_by_type": {
+        "amb": 38,
+        "emer": 28,
+        "hh": 40,
+        "imp": 9670,
+        "obsenc": 4,
+        "unknown": 0,
+        "vr": 80
+      }
+    },
+    {
+      "id": "nagaland-teleicu",
+      "name": "Nagaland TeleICU",
+      "setting": "teleicu",
+      "tags": [
+        "nagaland",
+        "teleicu",
+        "government"
+      ],
+      "went_live": "2022-12-10",
+      "retired": false,
+      "status": "ok",
+      "last_date": "2026-12-20",
+      "patients": 7023,
+      "encounters": 7429,
+      "users": 143,
+      "facilities": 12,
+      "encounters_by_type": {
+        "amb": 3,
+        "emer": 25,
+        "hh": 9,
+        "imp": 7380,
+        "obsenc": 10,
+        "unknown": 0,
+        "vr": 2
+      }
+    },
+    {
+      "id": "assam-teleicu",
+      "name": "Assam TeleICU",
+      "setting": "teleicu",
+      "tags": [
+        "assam",
+        "teleicu",
+        "government"
+      ],
+      "went_live": "2022-11-07",
+      "retired": false,
+      "status": "ok",
+      "last_date": "2026-12-20",
+      "patients": 15965,
+      "encounters": 15985,
+      "users": 318,
+      "facilities": 27,
+      "encounters_by_type": {
+        "amb": 7,
+        "emer": 11,
+        "hh": 6,
+        "imp": 15950,
+        "obsenc": 7,
+        "unknown": 0,
+        "vr": 4
+      }
+    },
+    {
+      "id": "jharkhand-teleicu",
+      "name": "Jharkhand TeleICU",
+      "setting": "teleicu",
+      "tags": [
+        "jharkhand",
+        "teleicu",
+        "government"
+      ],
+      "went_live": "2025-06-11",
+      "retired": false,
+      "status": "ok",
+      "last_date": "2026-12-20",
+      "patients": 4550,
+      "encounters": 4461,
+      "users": 112,
+      "facilities": 6,
+      "encounters_by_type": {
+        "amb": 0,
+        "emer": 1,
+        "hh": 6,
+        "imp": 4447,
+        "obsenc": 3,
+        "unknown": 0,
+        "vr": 4
+      }
+    },
+    {
+      "id": "assam-hmis",
+      "name": "Assam HMIS",
+      "setting": "hmis",
+      "tags": [
+        "assam",
+        "hmis",
+        "government"
+      ],
+      "went_live": "2026-01-16",
+      "retired": false,
+      "status": "ok",
+      "last_date": "2026-12-20",
+      "patients": 81417,
+      "encounters": 75455,
+      "users": 142,
+      "facilities": 3,
+      "encounters_by_type": {
+        "amb": 69015,
+        "emer": 6358,
+        "hh": 0,
+        "imp": 82,
+        "obsenc": 0,
+        "unknown": 0,
+        "vr": 0
+      }
+    },
+    {
+      "id": "jharkhand-hmis",
+      "name": "Jharkhand HMIS",
+      "setting": "hmis",
+      "tags": [
+        "jharkhand",
+        "hmis",
+        "government"
+      ],
+      "went_live": "2026-01-31",
+      "retired": false,
+      "status": "ok",
+      "last_date": "2026-12-20",
+      "patients": 128484,
+      "encounters": 155060,
+      "users": 376,
+      "facilities": 84,
+      "encounters_by_type": {
+        "amb": 142896,
+        "emer": 5784,
+        "hh": 0,
+        "imp": 6380,
+        "obsenc": 0,
+        "unknown": 0,
+        "vr": 0
+      }
+    },
+    {
+      "id": "karnataka-hmis",
+      "name": "Karnataka HMIS",
+      "setting": "hmis",
+      "tags": [
+        "karnataka",
+        "hmis",
+        "government"
+      ],
+      "went_live": "2026-01-30",
+      "retired": false,
+      "status": "ok",
+      "last_date": "2026-12-20",
+      "patients": 312073,
+      "encounters": 87839,
+      "users": 285,
+      "facilities": 3,
+      "encounters_by_type": {
+        "amb": 78848,
+        "emer": 62,
+        "hh": 0,
+        "imp": 8929,
+        "obsenc": 0,
+        "unknown": 0,
+        "vr": 0
+      }
+    },
+    {
+      "id": "manipur-hmis",
+      "name": "Manipur HMIS",
+      "setting": "hmis",
+      "tags": [
+        "manipur",
+        "hmis",
+        "government"
+      ],
+      "went_live": "2026-01-31",
+      "retired": false,
+      "status": "ok",
+      "last_date": "2026-12-20",
+      "patients": 112456,
+      "encounters": 78670,
+      "users": 216,
+      "facilities": 1,
+      "encounters_by_type": {
+        "amb": 65867,
+        "emer": 16,
+        "hh": 0,
+        "imp": 12787,
+        "obsenc": 0,
+        "unknown": 0,
+        "vr": 0
+      }
+    },
+    {
+      "id": "coronasafe",
+      "name": "Coronasafe",
+      "setting": "pandemic",
+      "tags": [
+        "pandemic"
+      ],
+      "went_live": "2020-03-08",
+      "retired": true,
+      "status": null,
+      "last_date": null,
+      "patients": 334000,
+      "encounters": 535000,
+      "users": null,
+      "facilities": 465,
+      "encounters_by_type": null
+    }
+  ]
+}
