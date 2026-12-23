@@ -1,5 +1,5 @@
 // Cover art for the Community Call series (posts in the `community-call`
-// category). It shares the Clinical Meet covers' dark keynote look, in indigo,
+// category). It shares the Clinical Call covers' dark keynote look, in indigo,
 // with a commit graph in place of the heartbeat and an "On the call" card that
 // lists the first demos from the post's `demos` frontmatter with their area:
 //

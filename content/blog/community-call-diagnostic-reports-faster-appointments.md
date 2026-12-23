@@ -1,6 +1,6 @@
 ---
 title: Several diagnostic reports per service request, and a faster front desk
-excerpt: A service request in CARE can now hold several diagnostic reports, each entered, approved and printed on its own. The call also showed a redesigned service request page and two appointment plugins that issue the queue token, and in clinics the invoice, as the visit is booked.
+excerpt: 'A service request in CARE can now hold several diagnostic reports, each entered and approved on its own, and all printed together as one document. The call also showed a redesigned service request page and two appointment plugins: one that lets government hospitals issue a queue token while booking, and one that generates the token, issues the invoice and takes the payment in clinics.'
 publishedAt: 2026-10-27
 author:
   name: Open Healthcare Network Foundation
@@ -47,9 +47,9 @@ In the demo, a complete blood count had three report types set up. On the servic
 
 ![On an Anaemia Profile service request whose blood count report is already final, the iron panel is created as a second report, the Iron Studies observation is added and its four results are entered, and the review section then lists both reports, one final and one preliminary](/blog/community-call/community-call-diagnostic-reports-faster-appointments/multiple-diagnostic-reports.mp4 "Two reports on one request: the blood count is final while the iron panel waits for review.")
 
-A new report starts with the observations the test defines. An Add observation button adds more to that report, and a report can also be created empty and filled in with the observations it needs. Single results can be removed, which marks them as entered in error, but a whole report cannot be deleted. A report's menu opens its observation history, where a removed result, such as a white cell count, still shows with its old value.
+A new report starts with the observations the test defines. An Add observation button lets staff add more observations to that report, and a report can also be created empty and filled in with the observations it needs. Single results can be removed, which marks them as entered in error, but a whole report cannot be deleted. A report's menu opens its observation history, where a removed result, such as a white cell count, remains visible with its previous value.
 
-The service request can be completed only once no report is pending. When every report has been approved, the request is ready to complete, and all of its reports print together as one document. The work was merged the day before the call.
+The service request can be completed once all its reports have been approved, and all reports print together as one document. The changes were merged the day before the call.
 
 ### A redesigned service request page
 
@@ -59,7 +59,7 @@ On a phone, a row of tabs at the top of the page (Request, Specimen, Results and
 
 ### Token categories keep their resource type
 
-Each token category belongs to one kind of schedule: a practitioner, a location or a healthcare service. While building the booking feature below, the team found that an existing category's resource type could be changed, which could cause unexpected problems. The backend now keeps a category's resource type fixed once it has been created.
+Each token category belongs to one kind of schedule: a practitioner, a location or a healthcare service. While building the booking feature below, the team found that an existing category's resource type could be changed, potentially causing unexpected problems. The backend now keeps a category's resource type fixed once it has been created.
 
 ## Plugins and apps
 
@@ -71,4 +71,4 @@ In the plugin built for a government hospital deployment, booking an appointment
 
 [Faster CARE Appointments](https://github.com/ohcnetwork/care_fasterappointments_fe) is a frontend plugin for clinics running CARE, and clinics are already using it. It cuts the steps between booking a visit and taking the payment. When the front desk books an appointment, the practitioner chosen last time is already selected. If that practitioner has a charge item, such as a consultation fee, the invoice can be issued from the appointment page with one click, or automatically. Without a charge item, the plugin only generates the token.
 
-Payment is taken on the appointment page itself. If staff close the payment sheet without collecting, the page keeps a reminder so the payment can be taken later. A part payment is recorded, but the invoice stays open with the balance shown until the full amount has been paid. The payment methods on offer can be configured, while the default method and whether a location has to be chosen follow the deployment's core settings. Once the invoice is paid, it can be printed from the same page, and keyboard shortcuts cover the common steps. Most of these steps, including whether the invoice is created automatically, can be turned on or off in the plugin's configuration.
+Payment is taken on the appointment page itself. If staff close the payment sheet without collecting payment, a reminder remains on the page so it can be collected later. A part payment is recorded, but the invoice stays open with the balance shown until the full amount has been paid. The payment methods on offer can be configured, while the default method and whether a location has to be chosen follow the deployment's core settings. Once the invoice is paid, it can be printed from the same page, and keyboard shortcuts cover the common steps. Most of these behaviours, including automatic invoice creation, can be enabled or disabled in the plugin's configuration.

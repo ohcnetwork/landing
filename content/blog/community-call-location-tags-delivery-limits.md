@@ -49,7 +49,7 @@ mainImage:
   alt: "Location tags, safer supply deliveries and a lighter dev server cover illustration"
 ---
 
-The Community Call on 16 September 2026 was a short one. Locations gained tags that follow a patient into bed management, supply deliveries now stop at the backend's limit instead of failing, and the frontend's dev server shed most of its memory. The designer also walked through proposals for forms, the questionnaire builder and the sidebar as the team prepared CARE 3.1.
+The Community Call on 16 September 2026 was a short one. Locations gained tags that follow a patient into bed management, supply deliveries now stop at the backend's limit instead of failing, and the frontend's dev server now uses far less memory. The designer also walked through proposals for forms, the questionnaire builder and the sidebar as the team prepared CARE 3.1.
 
 ## Core
 
@@ -63,7 +63,7 @@ The tags themselves are set up by the facility, like the tags it already uses fo
 
 ### A limit on items per supply delivery
 
-When a store receives stock from a supplier, or dispatches stock to another store, CARE saves every item of the delivery in a single request. The backend accepts only so many items per request, so a large delivery failed when it was saved. A frontend engineer showed the fix: once a delivery reaches the limit, a warning says that no more items can be added to it, and CARE stops further items from being added. Staff split the stock across deliveries instead of having the save fail at the last step.
+When a store receives stock from a supplier, or dispatches stock to another store, CARE saves every item of the delivery in a single request. The backend accepts only so many items per request, so a large delivery failed when it was saved. A frontend engineer showed the fix: once a delivery reaches the limit, CARE displays a warning and prevents staff from adding more items. Staff split the stock across deliveries instead of having the save fail at the last step.
 
 The limit is a deployment setting, 100 items by default, and should match what the deployment's backend allows. In the demo it was set to two.
 
@@ -79,11 +79,11 @@ CARE has a new loading animation: a pixel-art heart that beats and turns into th
 
 The designer showed designs, not yet built, for forms that belong to a facility, a device or a location rather than to a patient. A new "My forms" section would list the facility's forms and others, such as department forms, while a location's forms would sit with that location. Opening a form would show two tabs, one to fill it in and one for past responses, with a link that opens the responses directly. The designer also suggested a table of responses as an alternative to the timeline.
 
-The questionnaire builder currently spreads one questionnaire across two pages and edits questions in a third column. The proposal: creating a questionnaire asks only for its title, description, status and subject, then opens a single builder page with the questions in a sidebar. Questions, including nested sub-questions, would be edited inline, which matters on a laptop screen where a third column leaves little room. A question would open as a preview first, with editing a switch away, and actions such as clone, import, JSON download and versions would move into one menu.
+The questionnaire builder currently spreads one questionnaire across two pages and edits questions in a third column. The proposal: creating a questionnaire asks only for its title, description, status and subject, then opens a single builder page with the questions in a sidebar. Questions, including nested sub-questions, would be edited inline, which matters on a laptop screen where a third column leaves little room. A question would open in preview mode, with editing available separately, and actions such as clone, import, JSON download and versions would move into one menu.
 
 ### Reduced motion and a quieter sidebar
 
-On older phones, the slide-in animations of drawers and sheets are slow. In CareUI, the designer tried a reduced motion setting that keeps a mild fade but drops the movement, so a drawer appears and closes at once. The suggestion is to offer the same in CARE for slower devices.
+On older phones, the slide-in animations of drawers and sheets are slow. In CareUI, the designer tried a reduced motion setting that keeps a mild fade but drops the movement, so a drawer appears and closes at once. The designer suggested offering the same option in CARE for slower devices.
 
 For the sidebar, the proposal is to list a section's sub-links in a popover instead of all at once, and to let a user pick a default link, for example inpatient encounters, so the most-used page is one click away. Clicking a link should close the sidebar and load the page straight away. On mobile, the sub-links would open in a drawer rather than a popover.
 
@@ -91,11 +91,11 @@ For the sidebar, the proposal is to list a section's sub-links in a popover inst
 
 ### A vision prescription question
 
-An engineer built a plugin that adds a vision prescription as a structured question in CARE's forms. For each eye, it records the spherical power, the cylindrical power, the axis and the add power for near vision. An eye clinic gets the prescription as fixed values rather than free text. The product team plans to review it with optometrists to see what else it needs.
+An engineer built a plugin that adds a vision prescription as a structured question in CARE's forms. For each eye, it records the spherical power, the cylindrical power, the axis and the add power for near vision. The prescription is recorded as structured values rather than free text. The product team plans to review it with optometrists to see what else it needs.
 
 ### Completing a dispense with nothing to pay
 
-In CARE, a pharmacist can complete a dispense only once all its invoices are balanced. Some dispenses in a government hospital deployment come to nothing, with no amount to collect, and that rule held them up. The deployment's plugin now lets pharmacists complete a dispense when its invoices total zero, without waiting for them to be balanced.
+In CARE, a pharmacist can complete a dispense only once all its invoices are balanced. Some dispenses in a government hospital deployment have no amount to collect, but the same rule held them up. The deployment's plugin now lets pharmacists complete a dispense when its invoices total zero, without waiting for them to be balanced.
 
 ### A new mascot for Filly
 
@@ -105,7 +105,7 @@ Filly, OHC's AI scribe, has a new mascot: a [3D character](https://github.com/oh
 
 ### A dev server that needs far less memory
 
-Engineers now often have AI agents building in several git worktrees at once, each with its own frontend dev server, and together they used a lot of memory. The dev server ran a plugin that type-checked and linted the code inside the server process and kept both checks in memory. Removing it took a dev server from around 6.5 GB of memory to around 1.5 GB. No check is lost: the same checks run in the editor, in pre-commit hooks and in CI, which stops code with type errors from being merged.
+Engineers now often have AI agents building in several git worktrees at once, each with its own frontend dev server, and together they use a lot of memory. The dev server ran a plugin that type-checked and linted the code inside the server process and kept both checks in memory. Removing it took a dev server from around 6.5 GB of memory to around 1.5 GB. No check is lost: the same checks run in the editor, in pre-commit hooks and in CI, which stops code with type errors from being merged.
 
 ### Dev servers without port numbers
 

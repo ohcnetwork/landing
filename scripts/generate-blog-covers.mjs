@@ -352,7 +352,7 @@ const canRenderPng = Boolean(ogRenderer)
 
 // Optional slug prefixes limit the run, e.g.
 // `node scripts/generate-blog-covers.mjs clinical-meet-` regenerates only the
-// Clinical Meet covers and leaves every other post untouched.
+// Clinical Call covers and leaves every other post untouched.
 const slugPrefixes = process.argv.slice(2)
 
 const files = fs

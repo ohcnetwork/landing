@@ -54,7 +54,7 @@ The Community Call on 21 July 2026 was mostly about how CARE is built, tested an
 
 ### Dosages that stand out
 
-Most doses are one tablet or one unit, so it is easy to assume that every dose is. On a phone, the dose may not even be on screen until the nurse scrolls. CARE now highlights any dose that is not exactly one unit, and any dose given as a range, so two tablets are less likely to pass for one.
+Most doses are one tablet or one unit, so it is easy to assume they are all the same. On a phone, the dose may not be visible until the nurse scrolls. CARE now highlights any dose that is not exactly one unit, and any dose given as a range, so two tablets are less likely to pass for one.
 
 ![The Administration tab of an admitted patient's Medications, listing amlodipine, metformin, omeprazole and paracetamol, with paracetamol's dose of 2 tablets highlighted in yellow](/blog/community-call/community-call-dosage-highlights-care-desktop/dosage-administration.jpg "The one dose that is not a single tablet is the one that stands out.")
 
@@ -62,7 +62,7 @@ The highlight appears wherever CARE shows a dose: the administration view that n
 
 ### Questionnaire notes and drafts
 
-A question that takes a web address showed its note field twice. It now shows it once. Separately, the option to save a questionnaire response as a draft is now part of CARE's configuration, listed and checked with the deployment's other settings. It is off unless a deployment turns it on.
+A question that accepts a web address showed its note field twice. It now shows it once. Separately, the option to save a questionnaire response as a draft is now part of CARE's configuration, listed and checked with the deployment's other settings. It is off unless a deployment turns it on.
 
 ### Filters that fit smaller screens
 
@@ -72,11 +72,11 @@ The filter control used across CARE's lists did not adapt well to narrow screens
 
 ### CARE Desktop runs CARE offline on one computer
 
-CARE Desktop puts the whole of CARE, with its backend, frontend, database and file storage, on one computer for a small clinic. Setup starts with a check that everything it needs is installed. It then asks for a password for backups and a password for the administrator's login, and builds CARE in the background.
+CARE Desktop brings CARE's backend, frontend, database and file storage together on a single computer, making it suitable for small clinics. Setup starts with a check that everything it needs is installed. It then asks for a password for backups and a password for the administrator's login, and builds CARE in the background.
 
 The app's overview starts, stops and restarts CARE, and can start it whenever the computer starts. Backups are listed in the app and can be restored from there. Advanced settings cover the backend and frontend, including backend plugins chosen from a predefined list or added by hand for testing.
 
-After the first setup, CARE Desktop runs completely offline. Other devices on the same network, such as a phone or a second laptop, open it by typing care.local, and staff log in with the credentials set during installation. Plugin settings for the frontend and HTTPS were next on the list.
+Once setup is complete, CARE Desktop runs completely offline. Other devices on the same network, such as a phone or a second laptop, access it by entering care.local, and staff log in with the credentials set during installation. Plugin settings for the frontend and HTTPS were next on the list.
 
 CARE Desktop has since been renamed [CARE Clinic](/blog/launching-care-clinic-for-small-clinics), which launched in October.
 
@@ -88,7 +88,7 @@ When a new version of CARE was released, the app used to update and reload by it
 
 ### Load tests of whole patient journeys
 
-A backend engineer has been writing load tests with Locust, an open source load testing tool, that follow patients through a hospital instead of calling one endpoint over and over. Each simulated patient goes through three workflows:
+A backend engineer has been developing load tests with Locust, an open source load testing tool. Instead of calling a single endpoint over and over, the tests follow patients through a hospital visit. Each simulated patient goes through three workflows:
 
 - **Reception:** an appointment is booked with a practitioner, creating a schedule if one is needed, and the patient is checked in.
 - **Consultation:** vitals are recorded, the doctor prescribes medicines, records a diagnosis, writes a note, orders lab tests and completes the encounter.
@@ -100,17 +100,17 @@ Tests like these show how CARE's backend holds up under a realistic day's work, 
 
 ### From a Jira ticket to a pull request
 
-A frontend engineer showed an agent workflow that takes a ticket from Jira to a pull request. When a ticket is assigned, a Jira automation sends it to GitHub, where agents built with GitHub Agentic Workflows take over in a copy of CARE's frontend repository. Labels on the pull request track each stage: one agent writes the change, a review label starts a code review, a QA label starts testing that attaches screenshots on desktop and mobile, and a ready label marks the work as done.
+A frontend engineer showed how an agent takes a Jira ticket through to a pull request. When a ticket is assigned, a Jira automation sends it to GitHub, where agents built with GitHub Agentic Workflows take over in a copy of CARE's frontend repository. Labels on the pull request track each stage: one agent writes the change, a review label starts a code review, a QA label starts testing that attaches screenshots on desktop and mobile, and a ready label marks the work as done.
 
-A small ticket, adding search to the healthcare services list, went through without any rework. A larger one added support for several diagnostic reports on one service request. The engineer left a comment that the view report button was confusing, an agent that watches comments decided that a change was needed, and the work went back through rework, review and QA.
+A small ticket, adding search to the healthcare services list, went through without any rework. A larger one added support for several diagnostic reports on one service request. When the engineer commented that the View Report button was confusing, an agent monitoring comments decided a change was needed, and the work went back through rework, review and QA.
 
-For now the workflow runs in a separate repository. How it will join CARE's main repository had not been decided.
+For now the workflow runs in a separate repository. How it would join CARE's main repository had not been decided.
 
 ### An agent loop driven from the command line
 
-Another frontend engineer showed a similar loop that is started from the command line. Given a task, it first asks clarifying questions, then proposes a plan that can be approved, amended or rejected. Once the plan is approved, the loop writes the change and reviews it. For a more complex task, it can run two reviewing agents on different AI models. It then tests the change, adds test specs where they are needed, and opens a pull request on CARE's frontend repository. Comments from automated reviewers are resolved by the loop, with a note on why.
+Another frontend engineer showed a similar loop that starts from the command line. Given a task, it first asks clarifying questions, then proposes a plan that can be approved, amended or rejected. Once the plan is approved, the loop writes the change and reviews it. For a more complex task, it can run two reviewing agents on different AI models. It then tests the change, adds test specs where they are needed, and opens a pull request on CARE's frontend repository. Comments from automated reviewers are resolved by the loop, with a note on why.
 
-The examples ranged from small to larger: pagination for a user's departments, an expiry date column in the supply delivery table, "completed" as the default reason when an account with nothing left to pay is settled and closed, and a generic autocomplete component. The engineer was trying the loop on tasks of different sizes and handling edge cases, such as a person pushing to the branch while the loop runs, or the requirements changing midway. The expiry date column and the default close reason were later merged into CARE.
+The examples covered tasks of varying complexity: pagination for a user's departments, an expiry date column in the supply delivery table, "completed" as the default reason when an account with nothing left to pay is settled and closed, and a generic autocomplete component. The engineer was trying the loop on tasks of different sizes and handling edge cases, such as a person pushing to the branch while the loop runs, or the requirements changing midway. The expiry date column and the default close reason were later merged into CARE.
 
 ### Ticket keys in pull request titles
 

@@ -1,4 +1,4 @@
-// Cover art for the Clinical Meet series (posts in the `clinical-meet`
+// Cover art for the Clinical Call series (posts in the `clinical-meet`
 // category). Every cover shares the keynote-deck look: near-black to emerald,
 // a heartbeat line, and a card that maps the week's clinical term to the FHIR
 // resource CARE records it as. Each post sets that card in its frontmatter:
@@ -113,7 +113,7 @@ export function createClinicalMeetCover({
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title-${id} desc-${id}">
   <title id="title-${id}">${escapeXml(title)}</title>
-  <desc id="desc-${id}">${escapeXml(`Clinical Meet, ${date}. ${term} maps to the FHIR ${resource} resource. ${excerpt}`)}</desc>
+  <desc id="desc-${id}">${escapeXml(`Clinical Call, ${date}. ${term} maps to the FHIR ${resource} resource. ${excerpt}`)}</desc>
   <defs>
     <linearGradient id="bg-${id}" x1="0" y1="0" x2="0.9" y2="1">
       <stop offset="0" stop-color="${ink.base}"/>
@@ -158,8 +158,8 @@ export function createClinicalMeetCover({
     <rect x="112" y="122" width="288" height="52" rx="26" fill="${ink.green}" fill-opacity="0.12" stroke="${ink.green}" stroke-opacity="0.38" stroke-width="2"/>
     <circle cx="144" cy="148" r="12" fill="${ink.green}" opacity="0.25"/>
     <circle cx="144" cy="148" r="6" fill="${ink.green}"/>
-    <text x="168" y="156" fill="${ink.greenSoft}" font-family="${sans}" font-size="22" font-weight="700" letter-spacing="4">CLINICAL MEET</text>
-    <text x="428" y="156" fill="${ink.muted}" font-family="${sans}" font-size="22" font-weight="600" letter-spacing="3">MONDAYS · 8 PM IST</text>
+    <text x="168" y="156" fill="${ink.greenSoft}" font-family="${sans}" font-size="22" font-weight="700" letter-spacing="4">CLINICAL CALL</text>
+    <text x="428" y="156" fill="${ink.muted}" font-family="${sans}" font-size="22" font-weight="600" letter-spacing="3">EVERY MONDAY · 8 PM IST</text>
   </g>
 
   <g font-family="${sans}" font-size="${titleSize}" font-weight="700" fill="${ink.text}" letter-spacing="-1">

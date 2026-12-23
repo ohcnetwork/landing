@@ -5,7 +5,7 @@ publishedAt: 2026-09-28
 author:
   name: Open Healthcare Network Foundation
 categories:
-  - title: Clinical Meet
+  - title: Clinical Call
     slug: clinical-meet
   - title: CARE
     slug: care
@@ -20,7 +20,7 @@ decisions:
   - 'The procedure module will be a minimum common template whose detail comes from observation definitions created per procedure, not predefined in the module.'
   - 'Clinical input on the procedure module closes in one week, and the module will be finalised on the suggestions received by then.'
 openQuestions:
-  - 'Clinicians who promised lists of procedures to add or remove are to post them in the shared document this week.'
+  - 'Clinicians are to post lists of procedures to add or remove in the shared document this week.'
   - 'The clinical lead will circulate a consolidated procedure document next week for final suggestions.'
   - 'Should imaging and its impression, such as X-rays, be recorded with the procedure beyond dental procedures?'
   - 'A shared repository of procedure observation forms, such as one for total knee replacement, is a goal for later.'
@@ -36,13 +36,11 @@ mainImage:
   alt: "Building CARE's procedure module around observation outcomes cover illustration"
 ---
 
-A catheterisation, a dental procedure and a knee replacement each need very different details recorded. When the Clinical Meet returned to the procedure module on 28 September 2026, the question had moved on from which procedures to list to what the module itself should hold. How can one module serve them all without engineering building something that has to be redone?
+A catheterisation, a dental procedure and a knee replacement each need very different details recorded. When the Clinical Call returned to the procedure module on 28 September 2026, the question had moved on from which procedures to list to what the module itself should hold. How can one module serve them all without engineering building something that has to be redone?
 
 ## Say what to cut before engineering builds
 
-OHC's clinical lead restated the ask from [the previous meeting](/blog/clinical-meet-procedure-module-core-fields): each clinician and partner was to bring a list of procedures to add to, or remove from, the draft. A few had added suggestions to the shared working document; several promised lists had not come in.
-
-Once engineering builds the module, he said, it is too late to ask for changes or for more. Input has to come before the build.
+OHC's clinical lead restated the ask from [the previous meeting](/blog/clinical-meet-procedure-module-core-fields): each clinician and partner was to bring a list of procedures to add to, or remove from, the draft. A few had added suggestions to the shared working document.
 
 Two threads from earlier calls came back:
 

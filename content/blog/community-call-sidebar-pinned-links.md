@@ -11,7 +11,7 @@ categories:
     slug: care
 highlights:
   - When the sidebar is collapsed, moving the pointer to the left edge of the screen opens it, so there is no need to reach the toggle at the top.
-  - Pinned links now have a limit of ten for each facility rather than ten in all, which gives hub doctors who cover several hospitals room for each of them.
+  - Pinned links are now limited to ten per facility rather than ten across all facilities, giving hub doctors who cover several hospitals room to pin links for each one.
   - Drawers and side sheets were reworked for CARE 3.1 so pickers and forms stay usable on phones, iPhones in particular.
   - The designer proposed a discharge section for completed encounters, and the discharge disposition now shows in the encounter's Discharge Details.
 demos:
@@ -34,7 +34,7 @@ mainImage:
   alt: "A sidebar that opens from the edge and pinned links for each facility cover illustration"
 ---
 
-The Community Call on 10 November 2026 was a short one. For the past two weeks the team had worked mainly on CARE 3.1, and most of that work was bug fixing rather than new features. The call covered the styling work for 3.1, a proposal for showing discharge details on completed encounters, an update on scan and pay in a government hospital deployment and a change to pinned links.
+The Community Call on 10 November 2026 was a short one. For the past two weeks the team had worked mainly on CARE 3.1, with most of the work going towards bug fixes rather than new features. The call covered the styling work for 3.1, a proposal for showing discharge details on completed encounters, an update on scan and pay in a government hospital deployment and a change to pinned links.
 
 ## Core
 
@@ -52,7 +52,7 @@ An engineer asked whether an OPD nurse working through appointments would keep o
 
 The designer worked with a frontend engineer on drawers, sheets and their layout. The engineer reported that the drawer and sheet issues had been fixed in 3.1, and asked everyone to try the demo instance and report anything that broke, especially on iPhones.
 
-On a phone, many of CARE's pickers and forms open as a drawer from the bottom of the screen. Search drawers no longer change height as results come in, and the on-screen keyboard no longer pushes them off the screen. On iOS, the keyboard opens for the search field as soon as the drawer does, and the dimmed background stays in place when the page is scrolled.
+On a phone, many of CARE's pickers and forms open as a drawer from the bottom of the screen. Search drawers no longer change height as results come in, and the on-screen keyboard no longer pushes them off the screen. On iOS, the keyboard opens for the search field when the drawer opens, and the dimmed background remains in place when the page is scrolled.
 
 ### Pinned links counted per facility
 
@@ -66,7 +66,7 @@ An engineer explained why. Doctors and staff at hubs, such as tele-ICU hubs, loo
 
 The designer also raised a gap seen in tele-ICU hospitals. Once an encounter is complete, its discharge summary does not show, so it is hard to find out why a patient was discharged. The proposal is a discharge section for completed encounters, showing the admission date, the length of stay, the discharge date, the discharge summary and advice, and the record details. The design had been sent for review.
 
-A first step merged two days after the call. The encounter's Discharge Details now show the discharge disposition, such as Home, which until then was recorded in the discharge form but shown nowhere.
+The first part of this work was merged two days after the call. The encounter's Discharge Details now show the discharge disposition, such as Home, which until then was recorded in the discharge form but shown nowhere.
 
 ## Plugins and apps
 

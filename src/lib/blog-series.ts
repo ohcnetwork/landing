@@ -4,7 +4,7 @@ import { getAllPosts, type BlogPost } from './blog'
  * Recurring sections of the blog. A post joins a series by carrying the
  * series' slug as a category; it is numbered by date within the series and
  * gets the series layout (contents, "at a glance", outcomes). Add a new
- * series (a community call, a field journal…) by adding an entry here.
+ * series by adding an entry here and its slug to each post's categories.
  */
 export interface BlogSeries {
   slug: string
@@ -21,14 +21,22 @@ export interface BlogSeries {
     lead: string
     primary: { href: string; label: string }
   }
+  /** What one post is called ("notes", "update", "report"), and many. */
+  noun?: { one: string; many: string }
+  /** Heading of the series page's list of posts. */
+  indexTitle?: string
+  /** Label of the link back to the series index from a post. */
+  allLabel?: string
+  /** Heading of the series' contents beside a post. */
+  contentsLabel?: string
 }
 
 export const blogSeries: BlogSeries[] = [
   {
     slug: 'clinical-meet',
-    title: 'Clinical Meet',
-    kind: 'Field notes',
-    schedule: 'Mondays · 8 PM IST',
+    title: 'Clinical Call',
+    kind: 'Meeting notes',
+    schedule: 'Every Monday · 8 PM IST',
     tagline: 'Where clinicians decide how CARE records care.',
     description:
       'Notes from the weekly call where doctors, nurses and the CARE team review what the field is seeing, define clinical terms, and agree how CARE should model them in FHIR.',
@@ -38,6 +46,7 @@ export const blogSeries: BlogSeries[] = [
       lead: 'Clinicians review forms, workflows and terminology every week before they reach the bedside. Join them.',
       primary: { href: '/ecosystem/clinicians', label: 'Join clinical review' },
     },
+    contentsLabel: 'Clinical calls',
   },
   {
     slug: 'community-call',
@@ -53,8 +62,40 @@ export const blogSeries: BlogSeries[] = [
       lead: 'Every demo in these notes starts as a pull request that anyone can read, test and improve.',
       primary: { href: '/developers', label: 'Start contributing' },
     },
+    indexTitle: 'Earlier calls',
+    contentsLabel: 'Community calls',
+  },
+  {
+    slug: 'from-the-field',
+    title: 'From the Field',
+    kind: 'Field reports',
+    tagline: 'Where CARE meets hospitals, governments and communities.',
+    description:
+      'Reports from deployments, launches and events: where the CARE team went, who it worked with, and what came of it.',
+    quote: 'Software for public health is proven on the ground.',
+    cta: {
+      title: 'Bring CARE to your hospital or programme.',
+      lead: 'From a single clinic to a national programme, the CARE team works alongside the people who run care on the ground.',
+      primary: { href: '/contact', label: 'Talk to us' },
+    },
+    noun: { one: 'report', many: 'reports' },
+    indexTitle: 'Earlier reports',
+    allLabel: 'All field reports',
   },
 ]
+
+const defaultNoun = { one: 'notes', many: 'notes' }
+
+/** The words a series uses for its posts, with defaults for meeting notes. */
+export function seriesWords(series: BlogSeries) {
+  const noun = series.noun || defaultNoun
+  return {
+    noun,
+    indexTitle: series.indexTitle || 'Earlier meetings',
+    allLabel: series.allLabel || `All ${series.title} ${noun.many}`,
+    contentsLabel: series.contentsLabel || `${series.title} contents`,
+  }
+}
 
 export interface SeriesEntry extends BlogPost {
   /** Position in the series, oldest first, starting at 1. */

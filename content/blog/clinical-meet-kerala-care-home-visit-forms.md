@@ -5,7 +5,7 @@ publishedAt: 2026-08-10
 author:
   name: Open Healthcare Network Foundation
 categories:
-  - title: Clinical Meet
+  - title: Clinical Call
     slug: clinical-meet
   - title: Palliative Care
     slug: palliative-care
@@ -37,7 +37,7 @@ mainImage:
   alt: "Reviewing Kerala Care's home-visit forms after nearly 18 months cover illustration"
 ---
 
-Nearly 18 months after the Kerala Care palliative care grid went live across the state, its home-visit forms came up for review. On 10 August 2026, a palliative care physician who has worked on the grid from its first day showed the Clinical Meet, form by form, what nurses record in a patient's home. The forms were built to be easy for nurses to adopt; the question was whether they still record the right things.
+Nearly 18 months after the Kerala Care palliative care grid went live across the state, its home-visit forms came up for review. On 10 August 2026, a palliative care physician who has worked on the grid from its first day showed the Clinical Call, form by form, what nurses record in a patient's home. The forms were built to be easy for nurses to adopt; the question was whether they still record the right things.
 
 ## How the grid organises home care
 

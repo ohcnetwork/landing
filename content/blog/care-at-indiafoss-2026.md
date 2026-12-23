@@ -5,6 +5,8 @@ publishedAt: 2026-09-27
 author:
   name: Open Healthcare Network Foundation
 categories:
+  - title: From the Field
+    slug: from-the-field
   - title: Activities
     slug: activities
   - title: CARE
