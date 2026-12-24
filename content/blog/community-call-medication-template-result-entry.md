@@ -37,6 +37,8 @@ Prescribing in CARE involves filling in a medication request with each medicine'
 
 In the template, the medicines form a numbered table. Adding a medicine creates a new row, highlights the whole row and puts the cursor straight into the dose, so the prescriber can start typing at once. A button beside the dose adds a second dose line to the same medicine, for example, when prescribing a tapering course. Clicking a medicine makes its row the active one again.
 
+![In the CareUI medication request template, typing aml finds amlodipine; choosing it adds a highlighted fifth row with the cursor in the dose, and the next field is the frequency](/blog/community-call/community-call-medication-template-result-entry/medication-template.mp4 "Search, choose, and type the dose straight away.")
+
 Each medicine can carry a note, typed into a box under its row. When the prescriber moves to another row, the note turns into a line of plain text. Instructions such as "after food" behave the same way: the active row lists all of them, and the other rows show the first one and a count of the rest. A long prescription stays readable, while the row being edited shows everything.
 
 Some details apply to the whole request rather than to each medicine. The requester and a note are set once for the whole request, so they do not have to be entered separately for each medicine. Less common options, such as the route, were planned for a separate section, which had not yet been built.
@@ -50,5 +52,7 @@ When a lab or imaging test is ordered in CARE, it becomes a service request, and
 Lab and imaging staff record their findings on this screen, and the requesting doctor reads the report it produces, so a clearer layout helps both.
 
 Engineers later implemented the design in CARE. It was merged in October, together with support for several diagnostic reports in one service request, and [shown at the Community Call on 27 October](/blog/community-call-diagnostic-reports-faster-appointments).
+
+![The result entry for a complete blood count, with compact fields for haemoglobin, haematocrit, erythrocytes and platelets, an Add observation button and a conclusion box](/blog/community-call/community-call-medication-template-result-entry/result-entry.jpg "The result entry as it was built in CARE.")
 
 The designer also reported work on the Questionnaire Builder page and on the charts that show an observation's history. After discussing the charts with an engineer, the designer went through several versions so that the graph fits the space it is given. On a narrow screen the labels along the time axis had to be adapted, and the mobile view for the charts was still to be done.

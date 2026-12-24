@@ -55,6 +55,8 @@ The service request can be completed once all its reports have been approved, an
 
 The service request page was redesigned alongside it. Charge items moved into the request's details card instead of sitting in a section of their own. When a test has only one report type, that type is already selected, so creating the report takes one click.
 
+![A lipid panel request with its charge item and price inside the details card, and the specimen to collect in a card below](/blog/community-call/community-call-diagnostic-reports-faster-appointments/service-request-page.jpg "Charge items now sit in the details card.")
+
 On a phone, a row of tabs at the top of the page (Request, Specimen, Results and Review) jumps straight to that part of the request, so staff no longer have to scroll through the whole page to reach the results.
 
 ### Token categories keep their resource type

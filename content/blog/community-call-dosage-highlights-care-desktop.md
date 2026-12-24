@@ -68,6 +68,8 @@ A question that accepts a web address showed its note field twice. It now shows 
 
 The filter control used across CARE's lists did not adapt well to narrow screens. A fix was in progress at the time of the call and was merged in September. Filters and the values chosen in them now wrap and shorten cleanly on the appointments, encounters, billing, pharmacy, inventory and service request pages.
 
+![The invoice list on a phone: the filter menu with invoice status, created by and invoice date, and the chosen Balanced status shown in a box that fits the screen width](/blog/community-call/community-call-dosage-highlights-care-desktop/filters-phone.jpg "Choosing a filter on a phone, and the chosen filter above the list.")
+
 ## Platform
 
 ### CARE Desktop runs CARE offline on one computer

@@ -54,6 +54,8 @@ The designer worked with a frontend engineer on drawers, sheets and their layout
 
 On a phone, many of CARE's pickers and forms open as a drawer from the bottom of the screen. Search drawers no longer change height as results come in, and the on-screen keyboard no longer pushes them off the screen. On iOS, the keyboard opens for the search field when the drawer opens, and the dimmed background remains in place when the page is scrolled.
 
+![Two drawers on a phone: the list of encounter filters, and a diagnosis search for asthma with its results](/blog/community-call/community-call-sidebar-pinned-links/phone-drawers.jpg "Picking a filter and searching for a diagnosis, each in a drawer.")
+
 ### Pinned links counted per facility
 
 Any page in a facility can be pinned to its Overview as a link, with its filters if you choose, so the lists someone opens every day are one click away. Until now, each user could pin ten links in all, across every facility they work in. The limit is now ten links for each facility.
@@ -67,6 +69,8 @@ An engineer explained why. Doctors and staff at hubs, such as tele-ICU hubs, loo
 The designer also raised a gap seen in tele-ICU hospitals. Once an encounter is complete, its discharge summary does not show, so it is hard to find out why a patient was discharged. The proposal is a discharge section for completed encounters, showing the admission date, the length of stay, the discharge date, the discharge summary and advice, and the record details. The design had been sent for review.
 
 The first part of this work was merged two days after the call. The encounter's Discharge Details now show the discharge disposition, such as Home, which until then was recorded in the discharge form but shown nowhere.
+
+![The Discharge Details card of an encounter, with the discharge date and time, the disposition Home and a link to the discharge summary advice](/blog/community-call/community-call-sidebar-pinned-links/discharge-details.jpg "Discharge details now include where the patient went.")
 
 ## Plugins and apps
 

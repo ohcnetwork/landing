@@ -75,6 +75,8 @@ The same change fixed the button that marks a delivery order complete: it is now
 
 CARE has a new loading animation: a pixel-art heart that beats and turns into the CARE logo, taken from CareUI, OHC's component library. A static version of the heart shows while the app's first files load, so the screen is not blank before CARE starts.
 
+![A red pixel-art heart beats, then its pixels turn into the green CARE logo and back again](/blog/community-call/community-call-location-tags-delivery-limits/loading-heart.mp4 "The heart turns into the CARE logo while a page loads.")
+
 ### Proposals for forms and the questionnaire builder
 
 The designer showed designs, not yet built, for forms that belong to a facility, a device or a location rather than to a patient. A new "My forms" section would list the facility's forms and others, such as department forms, while a location's forms would sit with that location. Opening a form would show two tabs, one to fill it in and one for past responses, with a link that opens the responses directly. The designer also suggested a table of responses as an alternative to the timeline.

@@ -66,11 +66,15 @@ Staff can now turn on push notifications from CARE's notifications page, on a de
 
 Selecting a notification opens the page it is about. If CARE is already open, the page opens in the same tab, with a prompt first if there are unsaved changes.
 
+![The notifications page for a doctor, grouped by day: a high-risk medicine, a detected issue, a bed assigned to a patient, a new care team patient and two new appointments](/blog/community-call/community-call-push-notifications-patient-portal/notifications.jpg "Notifications in CARE, grouped by day. Each one opens the page it is about.")
+
 ### A redesigned patient portal
 
 Patients sign in to CARE with their phone number. The pages they see after signing in have been redesigned, mainly for phones, and also work on a desktop. The home page shows the next appointment first, with shortcuts to facilities, visit history, reports and prescriptions. When several people are registered on the same number, the patient can switch between them from the header or the profile page.
 
 A new Records section holds reports and prescriptions. A report shows each result with its unit and normal range, and marks the ones that are low or high. A prescription lists each medicine with its dose, when to take it and for how long.
+
+![Three patient portal screens on a phone: the home page with the next appointment and shortcuts, a blood count with two low results marked, and a prescription with three medicines](/blog/community-call/community-call-push-notifications-patient-portal/patient-portal.jpg "The portal home page, a report and a prescription, on a phone.")
 
 The booking flow was redesigned too, and was described on the call rather than shown. It has three steps: choose a time, choose the patient and confirm.
 
@@ -80,9 +84,13 @@ An earlier design of this login was shown on the [4 August call](/blog/community
 
 The page where a facility manages its departments and teams now has the same layout as the bed board and location settings: a searchable, collapsible tree of departments, with the selected department beside it. Search results show where each department belongs, making it easier to tell apart departments with similar names.
 
+![Searching for "intensive" in department settings finds three intensive care units, each with the department it belongs to: Cardiology, Pediatrics and Emergency](/blog/community-call/community-call-push-notifications-patient-portal/department-search.jpg "Three intensive care units, each shown with its parent department.")
+
 ### Easier location search
 
 The location picker now has a cleaner list, and search results show the path to each location, so staff can see which building or floor it belongs to. The engineer showed it while booking an appointment. The same picker is now used in filters, billing and other places where a location is needed.
+
+![Searching for "consult" while booking an appointment lists rooms called Consultation Room 1 in different places, each with its building and floor](/blog/community-call/community-call-push-notifications-patient-portal/location-search.jpg "Rooms with the same name, told apart by building and floor.")
 
 ### A clearer message when a patient record does not open
 
