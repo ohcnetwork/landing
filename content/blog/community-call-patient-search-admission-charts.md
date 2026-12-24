@@ -38,7 +38,7 @@ demos:
     pr: [care_fe#17373, care_fe#17491, care_fe#17364, care_fe#17468, care_fe#17506]
   - title: Redesigned diagnosis and medication forms
     area: Core
-    pr: [care_fe#17556 (open), care_fe#17572 (open)]
+    pr: [care_fe#17556, care_fe#17572 (open)]
   - title: Dates that follow the encounter
     area: Core
     pr: [care_fe#17446, care_fe#17526]
@@ -126,9 +126,13 @@ When a doctor clicked Encounter on the queue board, CARE used to open the appoin
 
 From the current encounter, Serve Next Patient opens the next waiting patient's encounter and moves that patient's token. A doctor can complete the current encounter first, or serve the next patient while it stays open, in which case the current patient's token moves to awaiting re-call. Either way, the outpatient queue takes fewer clicks.
 
+![From the queue board, Encounter opens the vital signs form for the first patient; after saving, Serve Next Patient opens the same form for the next patient in the queue](/blog/community-call/community-call-patient-search-admission-charts/serve-next-patient.mp4 "Start an encounter from the queue, fill in the first form, then serve the next patient.")
+
 ### Upcoming appointments when picking a slot
 
 A doctor booking a follow-up from a form could not see the patient's existing appointments, and could pick a slot that clashed with one. The slot sheet now lists the patient's upcoming appointments below the slot picker, with the date, time, practitioner and status of each.
+
+![The slot sheet with 28 December at 10:00 selected, and two upcoming appointments below it, one marked as overlapping the selected slot](/blog/community-call/community-call-patient-search-admission-charts/upcoming-appointments.jpg "An appointment that overlaps the selected slot is marked.")
 
 ### Encounter search in fewer steps, compact cards and iPhone fixes
 
@@ -140,9 +144,13 @@ On iPhones, focusing a field could push the whole page up and leave a blank band
 
 ### Redesigned diagnosis and medication forms
 
-Two forms are being redesigned to match the CARE UI templates, and both are still open pull requests. In the diagnosis form, adding a diagnosis opens its body site field straight away. Each diagnosis has a note, shown as plain text until its row is focused, when it becomes editable.
+Two forms are being redesigned to match the CARE UI templates, and both were open pull requests at the time of the call. The diagnosis form was merged on 17 December. In the diagnosis form, adding a diagnosis opens its body site field straight away. Each diagnosis has a note, shown as plain text until its row is focused, when it becomes editable.
+
+![The diagnosis form with hypertension, its note shown as plain text, and type 2 diabetes, whose row is focused and its note open for editing](/blog/community-call/community-call-patient-search-admission-charts/diagnosis-form.jpg)
 
 The medication request form starts with what is needed: the medicine, its dose and frequency, and for how many days. Instructions and the other details are optional and stay collapsed until needed, and the form was built for phones as well. A second dosage step can follow the first, for example a different dose for the next seven days, and the doctor can add as many steps as a course needs before adding the next medicine.
+
+![The medication request form with amlodipine in two steps: one tablet each morning for 7 days, then two tablets each morning for 23 days](/blog/community-call/community-call-patient-search-admission-charts/medication-steps.jpg "Two dosage steps for one medicine.")
 
 That raised an open question. The current form also offers a single dose or a dose range, and the reply on the call was that the range is still used for titration. A dose range gives a minimum and a maximum but does not indicate how long or how often each dose applies. Stepped doses can capture those details. Whether steps can cover tapering and titration still has to be checked.
 
@@ -153,6 +161,8 @@ A bed or location can no longer be assigned using a date or time before the enco
 ### One layout for the bed board and location settings
 
 The bed board and the facility's location settings now share one layout, with a searchable, collapsible tree of locations. Searching for a bed takes you straight to it. Adding a new level above an existing location is a separate issue, not covered by this redesign.
+
+![The bed board for Room 301, with the tree of locations on the left and four beds on the right: two occupied, one free and one reserved](/blog/community-call/community-call-patient-search-admission-charts/bed-board.jpg "The tree of locations beside the beds in one room.")
 
 ### Text templates in forms
 

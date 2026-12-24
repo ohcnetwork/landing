@@ -101,6 +101,8 @@ Until now, staff who forgot their password had to use email to reset it. CARE's 
 
 Some medicines are prescribed under a general entry, with the actual medicine named in the prescription's note. On the medication administration screen, only the general entry showed, so two such medicines looked the same and the nurse could not tell them apart. The note now appears under the medicine's name during administration.
 
+![The Administration tab with two prescriptions listed as Eye drops, each with its note in italics below: timolol for the left eye, and carboxymethylcellulose for both eyes](/blog/community-call/community-call-questionnaire-editor-password-reset/prescription-note.jpg "Two entries called Eye drops, told apart by their notes.")
+
 ### Ages in days, weeks and months for young patients
 
 CARE used to show a patient's age in whole years from the first birthday on, and in months and days before that. The units now change with the patient's age: days only for the first four weeks, weeks and days until the first birthday, months and days until two, years and months until eighteen, and years after that. Hovering over the age shows the full breakdown in years, months and days. The point is to make vaccination and infant care easier for nurses and doctors, where a few weeks make a difference.
@@ -108,6 +110,8 @@ CARE used to show a patient's age in whole years from the first birthday on, and
 ### A redesigned facility overview
 
 The facility overview, the home page of each facility in CARE, has a new design. The frontend engineer took over the work from another contributor and matched it to the designer's files, including new icons in the navigation. It was merged into the 3.1 branch in November.
+
+![City General Hospital's Overview, with a greeting banner, quick links to appointments, encounters and services, and icons beside each item in the sidebar](/blog/community-call/community-call-questionnaire-editor-password-reset/facility-overview.jpg "The redesigned facility overview.")
 
 ### A redesigned patient login
 

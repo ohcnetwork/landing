@@ -55,6 +55,8 @@ The product team had already used it at four facilities, each of which wanted a 
 
 Both have since landed. At the start of November the workspace editor was redesigned around layout presets and a preview with sample content, and a new workspace can start from a template such as an outpatient visit or ward rounds. New widgets such as latest vitals and outstanding orders were added, and the same workspace now configures the clinical history pages as well.
 
+![Creating a workspace called Ward rounds from the ward rounds template, trying the two-column layout, going back to main and side, looking through the sample sections and saving](/blog/community-call/community-call-abdm-encounter-workspaces/encounter-workspace.mp4 "Start from a template, pick a layout, check the preview and save.")
+
 ### A redesigned sign-in page
 
 The sign-in page is the first screen everyone sees, and the designer gave it a new look, built as a block in [CareUI](https://careui.ohc.network), the design library for CARE. The choice between staff and patient sign-in moved from the bottom of the page to the top. When the pointer rests on the page, the Care cross is drawn in pixels around it.
