@@ -18,6 +18,7 @@ const routes = [
   ['/product/care-core', 0.95],
   ['/releases', 0.7, '2026-12-03'],
   ['/releases/care-matcha', 0.85, '2026-12-03'],
+  ['/proposals/local-compute-for-clinical-ai', 0.6, '2026-12-25'],
   ['/product/care-ai', 0.95],
   ['/product/apps-integrations', 0.85],
   ['/apps', 0.9, '2026-12-11'],
