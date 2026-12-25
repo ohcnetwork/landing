@@ -10,7 +10,10 @@ import { useEffect, useRef, useState } from 'react'
  * a ward, a TeleICU hub, a blood-pressure check and a lab in Ramgarh, a
  * family at home). Cut from GitHub's film about OHC and field footage from
  * Jharkhand. Phones in portrait get a 4:5 cut. Plays only while on screen;
- * with reduced motion it shows the poster and waits for play.
+ * with reduced motion it shows the poster and waits for play. The poster is
+ * a present-day still (a patient on a district hospital ward, from GitHub’s
+ * film) so the first thing anyone sees, or all they see when autoplay is
+ * blocked, is CARE today rather than 2020.
  */
 export function PeopleHeroFilm() {
   const ref = useRef<HTMLVideoElement>(null)
@@ -44,7 +47,7 @@ export function PeopleHeroFilm() {
         loop
         playsInline
         preload="auto"
-        poster="/home/today/today-reel.webp"
+        poster="/home/today/hero-poster.webp"
         aria-label="From 2020 to today: the 2020 COVID-19 response team in Ernakulam standing together in PPE, health workers in PPE caring for a patient in the ICU, an oxygen tanker under police escort, the COVID-19 war room in Ernakulam, a volunteer taking calls, oxygen cylinders and a new oxygen ward, a jeep on a mountain road, women walking home by a river, Sadar Hospital Ramgarh with its registration desk and a medical officer, doctors and nurses at a TeleICU hub, a blood-pressure check, a palliative nurse on a home visit, a ward nurse, children in Ramgarh, and a family at home"
         className="absolute inset-0 h-full w-full object-cover object-[75%_50%] sm:object-center"
         onPlay={() => setPaused(false)}
