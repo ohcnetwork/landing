@@ -327,39 +327,90 @@ export function RelatedSolutions({
   )
 }
 
-/** Software-application structured data for a solution page. */
+/**
+ * The first FAQ on a solution page: says plainly that this CARE software is
+ * free and open source, in the words people search with.
+ */
+export function freeFaq(product: string, kind: string): Faq {
+  return {
+    question: `Is ${product} free and open source?`,
+    answer: `Yes. ${product} is free, open-source ${kind} built on CARE, under the MIT licence. There are no licence fees, no per-user charges and no paid edition. Governments, hospitals, clinics and NGOs can get the code on GitHub, run it on their own servers or cloud, and adapt it, on their own or with an implementation partner.`,
+  }
+}
+
+/**
+ * Structured data for a solution page: the software (free, MIT licensed, part
+ * of CARE) and the page's place in the site, for search engines and AI
+ * assistants.
+ */
 export function solutionJsonLd({
   name,
   path,
   description,
   features,
+  keywords,
+  category = 'Electronic Medical Record',
 }: {
   name: string
   path: string
   description: string
   features: string[]
+  /** Search phrases, usually the page's metadata keywords. */
+  keywords?: unknown
+  /** What kind of software this is, e.g. "Hospital Management Information System". */
+  category?: string
 }) {
+  const url = `https://ohc.network${path}`
   return {
     '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name,
-    applicationCategory: 'HealthApplication',
-    operatingSystem: 'Web',
-    url: `https://ohc.network${path}`,
-    description,
-    softwareRequirements: 'Web browser',
-    license: 'https://opensource.org/license/mit/',
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock',
-    },
-    featureList: features,
-    publisher: {
-      '@type': 'Organization',
-      name: 'Open Healthcare Network Foundation',
-      url: 'https://ohc.network',
-    },
+    '@graph': [
+      {
+        '@type': 'SoftwareApplication',
+        '@id': `${url}#software`,
+        name,
+        applicationCategory: 'HealthApplication',
+        applicationSubCategory: category,
+        operatingSystem: 'Web',
+        url,
+        description,
+        softwareRequirements: 'Web browser',
+        license: 'https://opensource.org/license/mit/',
+        isAccessibleForFree: true,
+        codeRepository: 'https://github.com/ohcnetwork/care',
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+          availability: 'https://schema.org/InStock',
+        },
+        featureList: features,
+        ...(Array.isArray(keywords) ? { keywords: keywords.join(', ') } : {}),
+        isPartOf: { '@id': 'https://ohc.network/#care' },
+        publisher: {
+          '@type': 'Organization',
+          '@id': 'https://ohc.network/#org',
+          name: 'Open Healthcare Network Foundation',
+          url: 'https://ohc.network',
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://ohc.network',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Solutions',
+            item: 'https://ohc.network/solutions',
+          },
+          { '@type': 'ListItem', position: 3, name, item: url },
+        ],
+      },
+    ],
   }
 }

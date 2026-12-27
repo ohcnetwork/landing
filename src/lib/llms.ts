@@ -51,16 +51,19 @@ const links = `## Product
 - [CARE 3.1 "Matcha" release](${site}/releases/care-matcha): latest release, with short demos
 - [System requirements](${site}/system-requirements)
 
-## Care settings
+## Solutions: free, open-source software for every care setting
 
-- [All solutions](${site}/solutions)
-- [Palliative and home care](${site}/solutions/palliative-care)
-- [TeleICU](${site}/solutions/teleicu)
-- [Clinics](${site}/solutions/care-clinics)
-- [Emergency and critical care](${site}/solutions/emergency-critical-care)
-- [Mother and child health](${site}/solutions/mother-child-health)
-- [Specialty clinics](${site}/solutions/specialty-clinics)
-- [Diagnostics and pharmacy](${site}/solutions/diagnostics-pharmacy)
+- [All solutions](${site}/solutions): one open core for every setting where care happens
+- [CARE HMIS](${site}/solutions/hospital-management): free open source hospital management system (HMIS / HIS / EMR) for medical colleges, district hospitals and community health centres
+- [CARE Clinic](${site}/solutions/care-clinics): free open source clinic management software and EMR for small clinics, runs on the clinic's own computer
+- [Emergency and critical care](${site}/solutions/emergency-critical-care): free open source emergency department and ICU EMR with safety alerts and a live bed board
+- [CARE TeleICU](${site}/solutions/teleicu): free open source tele-ICU software for hub-and-spoke critical care networks (10BedICU)
+- [Mother and child health](${site}/solutions/mother-child-health): free open source maternal and child health software, antenatal care to age five, on India's MoHFW, FOGSI and IAP guidance
+- [Diabetes care](${site}/solutions/diabetes): free open source diabetes and NCD software, from NP-NCD screening to eye, kidney and foot checks
+- [CARE Home Care Grid](${site}/solutions/palliative-care): free open source palliative and home care software, behind Kerala's state-wide grid
+- [Specialty clinics](${site}/solutions/specialty-clinics): free open source dental, eye and specialty EMR through plugins
+- [Diagnostics and pharmacy](${site}/solutions/diagnostics-pharmacy): free open source laboratory information system (LIS) and pharmacy software
+- [CARE Janwar](${site}/solutions/care-janwar): free open source veterinary and animal health EMR
 
 ## Proof and impact
 

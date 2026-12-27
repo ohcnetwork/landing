@@ -29,18 +29,19 @@ import {
 } from '@/lib/share-metadata'
 import {
   FaqSection,
+  freeFaq,
   JsonLd,
   ProblemGrid,
   RelatedSolutions,
   RuleCards,
-  WorkflowSteps,
   solutionJsonLd,
+  WorkflowSteps,
 } from '../_components/blocks'
 
 const title =
-  'Emergency & Critical Care on CARE - Open Source ED and ICU Workflows'
+  'CARE Emergency & ICU - Free Open Source Emergency and Critical Care EMR'
 const description =
-  'Run emergency and critical care on CARE: an emergency workspace with allergies and safety alerts first, detected drug and allergy issues, STAT orders and diagnostics, one-screen admission to a live bed board, and TeleICU review.'
+  'Run emergency and critical care on CARE, free and open-source: an emergency workspace with allergies and safety alerts first, detected drug and allergy issues, STAT orders and diagnostics, one-screen admission to a live bed board, and TeleICU review.'
 
 export const metadata: Metadata = {
   title,
@@ -56,6 +57,11 @@ export const metadata: Metadata = {
     'bed management',
     'TeleICU',
     'CARE emergency workspace',
+    'free emergency department software',
+    'ICU software',
+    'open source ICU EMR',
+    'casualty software',
+    'emergency medical records',
   ],
   alternates: {
     canonical: '/solutions/emergency-critical-care',
@@ -185,6 +191,10 @@ const rules = [
 ]
 
 const faqs = [
+  freeFaq(
+    'CARE for emergency and critical care',
+    'emergency department and ICU software',
+  ),
   {
     question: 'Is there a separate emergency product?',
     answer:
@@ -212,6 +222,8 @@ export default function EmergencyCriticalCare() {
     <main>
       <JsonLd
         data={solutionJsonLd({
+          keywords: metadata.keywords,
+          category: 'Emergency and Critical Care EMR',
           name: 'CARE Emergency & Critical Care',
           path: '/solutions/emergency-critical-care',
           description,

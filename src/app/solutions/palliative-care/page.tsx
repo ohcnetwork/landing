@@ -34,16 +34,18 @@ import {
   CheckList,
   ChipList,
   FaqSection,
+  freeFaq,
   JsonLd,
   ProblemGrid,
   RelatedSolutions,
-  WorkflowSteps,
   solutionJsonLd,
+  WorkflowSteps,
 } from '../_components/blocks'
 
 export const metadata: Metadata = {
-  title: 'CARE Home Care Grid - Open Source Palliative Care Platform',
-  description: `CARE powers palliative and home-based care grids: patient registry, home-visit forms, care teams, referrals between facilities and teams, follow-ups and dashboards. Kerala’s grid serves ${keralaGrid.patients} registered patients.`,
+  title:
+    'CARE Home Care Grid - Free Open Source Palliative and Home Care Software',
+  description: `CARE Home Care Grid is free, open-source software for palliative and home-based care: patient registry, home-visit forms, care teams, referrals between facilities and teams, follow-ups and dashboards. Kerala’s grid serves ${keralaGrid.patients} registered patients.`,
   keywords: [
     'CARE palliative care',
     'CARE Home Care Grid',
@@ -59,6 +61,12 @@ export const metadata: Metadata = {
     'FHIR palliative care',
     'home visit workflow software',
     'community health worker software',
+    'free palliative care software',
+    'home care software',
+    'home health care software',
+    'open source home care EMR',
+    'palliative care EMR',
+    'community nursing software',
   ],
   alternates: {
     canonical: '/solutions/palliative-care',
@@ -237,6 +245,7 @@ const outcomeGroups = [
 ]
 
 const faqs = [
+  freeFaq('CARE Home Care Grid', 'palliative and home care software'),
   {
     question: 'What is CARE Home Care Grid?',
     answer:
@@ -274,6 +283,8 @@ export default function PalliativeCare() {
     <main>
       <JsonLd
         data={solutionJsonLd({
+          keywords: metadata.keywords,
+          category: 'Home and Palliative Care',
           name: 'CARE Home Care Grid',
           path: '/solutions/palliative-care',
           description:
