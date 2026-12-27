@@ -51,7 +51,7 @@ const routes = [
   ['/blog/care-core-as-operating-layer', 0.7],
   ['/press-media', 0.65],
   ['/showcases', 0.7],
-  ['/faq', 0.65],
+  ['/faq', 0.65, '2026-12-27'],
   ['/system-requirements', 0.65, '2026-10-12'],
   ['/careers', 0.45],
   ['/contact', 0.65],

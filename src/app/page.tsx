@@ -41,9 +41,9 @@ const homeShareImage: ShareImage = {
 
 export const metadata: Metadata = {
   title: 'Open Healthcare Network Foundation - Open Health Infrastructure',
-  description: `Nurses, doctors and health officers run their day on CARE, open-source health software their governments own. CARE is an MIT-licensed Digital Public Good used by ${headline.users} health workers in states home to ${headline.people} people.`,
+  description: `Nurses, doctors and health officers run their day on CARE, the open-source HMIS and EMR their governments own. CARE is an MIT-licensed Digital Public Good used by ${headline.users} health workers in states home to ${headline.people} people.`,
   keywords:
-    'Open Healthcare Network Foundation, CARE, CARE 3.1, CARE AI, Digital Public Goods, open source health infrastructure, healthcare DPI, EMR, HMIS, FHIR R5, MIT license, ABDM, TeleICU',
+    'Open Healthcare Network Foundation, CARE, CARE 3.1, CARE AI, open source HMIS, open source EMR, open source hospital management system, Digital Public Goods, open source health infrastructure, healthcare DPI, FHIR R5, MIT license, ABDM, TeleICU',
   alternates: { canonical: '/' },
   openGraph: {
     ...siteOpenGraph,
