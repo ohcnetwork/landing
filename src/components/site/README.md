@@ -159,19 +159,18 @@ io-balance, build-on-care, filly, ai-vision, metrics, contributors.
 
 ### CARE product pages (`src/components/product`)
 
-`/product/*`, `/apps` and `/releases` share these:
+The `/product/*` pages are about the software, so the product leads and
+photos stay small (Bodhi, Dec 2026: "pages for the product"):
 
-- `ScreenScene`: a field photo with the CARE screen (a `DemoClip`) floating
-  over its corner, a place caption, and a short story. People first, the
-  software second. Alternate `reverse`.
+- `ProductHero`: dark band, title left, the product large below (an
+  `AppWindow`, or `HeroReel` on Core). No photo heroes here.
+- `AppWindow`: a `DemoClip` in a browser-style window with a title.
+- `ScreenScene`: a feature large in an `AppWindow`, with a small photo of a
+  place it is used tucked into the corner as context. Alternate `reverse`.
 - `ClipTabs`: one app window, several clips behind tabs (the workspaces).
 - `ClipRail`: small clips with a title and one line; swipeable on phones.
 - `LiveStatStrip`: four live numbers under a hero.
 - `CareLinks`: pills linking the CARE pages, in each hero.
-
-Hero reels for Core and AI live in `public/product/{core,ai}/` and were cut
-from the Ramgarh HMIS film (cropped clear of its logos and subtitles) plus
-the TeleICU, PHC and home-care clips.
 
 ## Page recipe
 

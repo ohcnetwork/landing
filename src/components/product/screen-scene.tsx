@@ -1,14 +1,15 @@
 import { ArrowRight } from 'lucide-react'
 
 import { Link } from '@/components/link'
-import { DemoClip } from '@/components/site'
 import { Eyebrow } from '@/components/ui/typography'
 import { cn } from '@/lib/utils'
 
+import { AppWindow } from './app-window'
+
 /**
- * The CARE product pages' signature row: a photo of the place where the work
- * happens, with the CARE screen that does it floating over its corner, and
- * a short story beside them. People first, the software second.
+ * A CARE feature shown large in an app window, with a small photo of a place
+ * where it is used tucked into the corner, and a short story beside it. The
+ * product is the subject; the photo is context.
  *
  *   <ScreenScene
  *     eyebrow="Registration"
@@ -53,52 +54,46 @@ export function ScreenScene({
     >
       <figure
         className={cn(
-          'relative pb-16 sm:pb-20 lg:col-span-7',
+          'relative min-w-0 pb-14 sm:pb-20 lg:col-span-7',
           reverse ? 'lg:order-last' : '',
         )}
       >
-        <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted ring-1 ring-border sm:aspect-[3/2]">
-          <img
-            src={photo.src}
-            alt={photo.alt}
-            loading="lazy"
-            decoding="async"
-            className={cn('block h-full w-full object-cover', photo.position)}
-          />
-        </div>
+        <AppWindow
+          slug={clip.slug}
+          label={clip.label}
+          base={clip.base}
+          title={typeof eyebrow === 'string' ? eyebrow : 'CARE'}
+        />
         <div
           className={cn(
-            'absolute bottom-0 w-[72%] overflow-hidden rounded-xl bg-card shadow-2xl ring-1 shadow-primary-950/25 ring-border sm:w-[62%]',
-            reverse ? '-left-2 sm:-left-6' : '-right-2 sm:-right-6',
+            'absolute bottom-0 w-[34%] sm:w-[28%]',
+            reverse ? '-right-1 sm:-right-5' : '-left-1 sm:-left-5',
           )}
         >
-          <div
-            aria-hidden="true"
-            className="flex h-6 items-center gap-1.5 border-b border-border bg-muted/70 px-2.5 sm:h-7"
-          >
-            <span className="size-2 rounded-full bg-strong-border" />
-            <span className="size-2 rounded-full bg-strong-border" />
-            <span className="size-2 rounded-full bg-strong-border" />
+          <div className="aspect-[4/3] overflow-hidden rounded-lg bg-muted shadow-xl ring-4 ring-background">
+            <img
+              src={photo.src}
+              alt={photo.alt}
+              loading="lazy"
+              decoding="async"
+              className={cn('block h-full w-full object-cover', photo.position)}
+            />
           </div>
-          <DemoClip
-            slug={clip.slug}
-            label={clip.label}
-            base={clip.base}
-            className="rounded-none"
-          />
         </div>
         {place ? (
           <figcaption
             className={cn(
-              'mt-3 max-w-[30%] text-xs/5 text-muted-foreground sm:max-w-[34%] sm:text-sm/6',
-              reverse ? 'ml-auto text-right' : '',
+              'mt-3 text-xs/5 text-muted-foreground sm:text-sm/6',
+              reverse
+                ? 'mr-[38%] text-right sm:mr-[32%]'
+                : 'ml-[38%] sm:ml-[32%]',
             )}
           >
-            {place}
+            In use at {place}
           </figcaption>
         ) : null}
       </figure>
-      <div className="lg:col-span-5">
+      <div className="min-w-0 lg:col-span-5">
         {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
         <h3
           className={cn(

@@ -1,12 +1,16 @@
 import type { Metadata } from 'next'
 
 import { AppStoreStrip } from '@/components/app-store/app-store-strip'
-import { CareLinks, ClipRail, ScreenScene } from '@/components/product'
+import {
+  AppWindow,
+  CareLinks,
+  ClipRail,
+  ProductHero,
+  ScreenScene,
+} from '@/components/product'
 import {
   ButtonLink,
   CtaBand,
-  MediaHero,
-  PhotoCards,
   Section,
   SectionHeader,
   TextPoints,
@@ -83,10 +87,7 @@ export default async function AppsIntegrations() {
   const apps = await getCatalogueApps()
   return (
     <main>
-      <MediaHero
-        poster="/field/teleicu-pointing.webp"
-        position="object-[65%_40%]"
-        label="A specialist at the TeleICU hub in Ranchi points at a patient’s live bedside camera feed in CARE"
+      <ProductHero
         eyebrow="Apps & Integrations"
         title="Extend CARE,"
         accent="without forking it."
@@ -101,9 +102,18 @@ export default async function AppsIntegrations() {
             </ButtonLink>
           </>
         }
+        media={
+          <AppWindow
+            slug="app-store"
+            title="Admin › Apps"
+            label="Browsing the App Store in CARE, opening an app and installing it"
+            priority
+            className="mx-auto max-w-5xl"
+          />
+        }
       >
         <CareLinks current="/product/apps-integrations" />
-      </MediaHero>
+      </ProductHero>
 
       <Section aria-labelledby="store-title">
         <h2 id="store-title" className="sr-only">
@@ -118,29 +128,21 @@ export default async function AppsIntegrations() {
           eyebrow="Running in states today"
           title="Integrations that hospitals already depend on."
         />
-        <PhotoCards
+        <TextPoints
           columns={3}
           className="mt-12"
-          cards={[
+          items={[
             {
-              src: '/field/ramgarh-registration-queue.webp',
-              alt: 'Patients queue at the registration counter of Sadar Hospital, Ramgarh',
               title: 'ABDM and ABHA',
               text: 'ABDM M1 to M3 workflows, from ABHA at the registration counter, through a plugin.',
             },
             {
-              src: '/field/teleicu-hub-wide.webp',
-              alt: 'Specialists at the TeleICU hub watching live feeds from district ICUs',
               title: 'TeleICU cameras and monitors',
-              text: 'ONVIF cameras and vitals monitors for hub-and-spoke critical care.',
-              href: '/solutions/teleicu',
+              text: 'ONVIF cameras and vitals monitors for hub-and-spoke critical care, with a TeleICU workspace.',
             },
             {
-              src: '/field/ai-scribe-alt.webp',
-              alt: 'Conditions coded by the CARE AI scribe, shown on screen',
               title: 'AI documentation',
               text: 'Filly and Vision fill forms from speech and paper, with review before save.',
-              href: '/product/care-ai',
             },
           ]}
         />
@@ -192,7 +194,7 @@ export default async function AppsIntegrations() {
               src: '/field/teleicu-team.webp',
               alt: 'The TeleICU team at the hub reviewing patients on screens',
             }}
-            place="TeleICU hub, Ranchi, Jharkhand"
+            place="the TeleICU hub, Ranchi"
             clip={{
               slug: 'ws-teleicu',
               label:
@@ -263,7 +265,6 @@ export default async function AppsIntegrations() {
             src: '/field/gh-devs-women.webp',
             alt: 'Two developers working on CARE together at a laptop',
           }}
-          place="OHC office, Kerala"
           clip={{
             slug: 'build-on-care',
             label:

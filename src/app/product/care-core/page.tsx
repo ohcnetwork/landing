@@ -1,18 +1,18 @@
 import type { Metadata } from 'next'
 
+import { HeroReel } from '@/components/home/hero-reel'
 import { Link } from '@/components/link'
 import {
   CareLinks,
   ClipRail,
   ClipTabs,
   LiveStatStrip,
+  ProductHero,
   ScreenScene,
 } from '@/components/product'
 import {
   ButtonLink,
   CtaBand,
-  MediaHero,
-  PhotoBand,
   Section,
   SectionHeader,
   TextPoints,
@@ -214,31 +214,25 @@ export default function CareCore() {
     <main>
       <JsonLd data={structuredData} />
 
-      <MediaHero
-        sources={[
-          { src: '/product/core/reel-960.mp4', media: '(max-width: 1024px)' },
-          { src: '/product/core/reel.mp4' },
-        ]}
-        poster="/product/core/reel.webp"
-        position="object-[70%_40%]"
-        label="CARE in use at Sadar Hospital, Ramgarh: registration, a nurse with a tablet at the bedside, the lab, a health centre, a palliative care home visit and a TeleICU hub"
+      <ProductHero
         eyebrow="CARE Core · 3.1"
-        title="One record,"
+        title="The open HMIS and EMR,"
         accent="counter to bedside."
-        lead="The open-source HMIS and EMR that registration clerks, nurses, lab technicians and doctors use all day, in district hospitals, health centres and patients’ homes."
+        lead="Registration, wards, labs, pharmacy, scheduling and billing on one patient record, with forms and screens your teams shape themselves."
         actions={
           <>
             <ButtonLink href="/releases/care-matcha" size="xl">
               See CARE 3.1
             </ButtonLink>
             <ButtonLink href="/contact" variant="outline" size="xl">
-              Bring CARE to your hospital
+              Talk to us
             </ButtonLink>
           </>
         }
+        media={<HeroReel />}
       >
         <CareLinks current="/product/care-core" />
-      </MediaHero>
+      </ProductHero>
 
       <Section spacing="compact" aria-label="CARE today">
         <LiveStatStrip
@@ -259,7 +253,7 @@ export default function CareCore() {
         <SectionHeader
           titleId="day-title"
           eyebrow="A day on CARE"
-          title="Where the work happens, and the screen that does it."
+          title="Front desk to discharge, in one system."
         />
         <div className="mt-16 space-y-24 sm:mt-20 sm:space-y-32">
           <ScreenScene
@@ -288,7 +282,7 @@ export default function CareCore() {
               alt: 'A nurse in scrubs on a hospital ward, holding a folder',
               position: 'object-[50%_30%]',
             }}
-            place="Ward nurse, Sadar Hospital, Ramgarh"
+            place="Sadar Hospital, Ramgarh"
             clip={{
               slug: 'bed-board',
               label:
@@ -305,7 +299,7 @@ export default function CareCore() {
               src: '/field/hsc-health-worker.webp',
               alt: 'A health worker recording a visit with a patient at a health sub-centre',
             }}
-            place="Health sub-centre, Jharkhand"
+            place="a health sub-centre, Jharkhand"
             clip={{
               slug: 'questionnaire-actions',
               label:
@@ -326,7 +320,7 @@ export default function CareCore() {
               src: '/field/ramgarh-haematology.webp',
               alt: 'A technician at a haematology analyser in the hospital laboratory',
             }}
-            place="Laboratory, Sadar Hospital, Ramgarh"
+            place="the laboratory, Sadar Hospital, Ramgarh"
             clip={{
               slug: 'diagnostics',
               label:
@@ -343,7 +337,7 @@ export default function CareCore() {
               src: '/field/gh-consultation.webp',
               alt: 'A doctor in consultation with a patient',
             }}
-            place="District hospital, Northeast India"
+            place="a district hospital, Northeast India"
             clip={{
               slug: 'detected-issues',
               label:
@@ -361,7 +355,7 @@ export default function CareCore() {
               src: '/field/ramgarh-abha-counter.webp',
               alt: 'Patients at the ABHA card and token counter of Sadar Hospital, Ramgarh',
             }}
-            place="ABHA and token counter, Sadar Hospital, Ramgarh"
+            place="the ABHA and token counter, Sadar Hospital, Ramgarh"
             clip={{
               slug: 'schedule-encounter',
               label: 'An appointment opening a pre-filled encounter in CARE',
@@ -383,7 +377,7 @@ export default function CareCore() {
         <ClipTabs tabs={workspaces} className="mt-12" />
       </Section>
 
-      <Section tone="muted" id="details" aria-labelledby="details-title">
+      <Section id="details" aria-labelledby="details-title">
         <div className="grid items-end gap-10 lg:grid-cols-12 lg:gap-16">
           <SectionHeader
             className="lg:col-span-7"
@@ -405,23 +399,25 @@ export default function CareCore() {
         <ClipRail clips={details} columns={4} className="mt-12" />
       </Section>
 
-      <PhotoBand
-        src="/field/office-whiteboard.webp"
-        position="object-[60%_40%]"
-        titleId="core-title"
-        eyebrow="Under the hood"
-        title="One open core. Configured, never forked."
-        lead="Every hospital and programme shapes CARE with its own forms, workspaces and print templates, and extends it with apps. The core stays shared, so every fix reaches everyone."
-      >
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/product/standards-architecture">
-            Standards & architecture
-          </ButtonLink>
-          <ButtonLink href="/product/apps-integrations" variant="outline">
-            Apps & integrations
-          </ButtonLink>
+      <Section tone="muted" aria-labelledby="core-title">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
+          <SectionHeader
+            className="lg:col-span-7"
+            titleId="core-title"
+            eyebrow="Under the hood"
+            title="One open core. Configured, never forked."
+            lead="Every hospital and programme shapes CARE with its own forms, workspaces and print templates, and extends it with apps. The core stays shared, so every fix reaches everyone."
+          />
+          <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
+            <ButtonLink href="/product/standards-architecture">
+              Standards & architecture
+            </ButtonLink>
+            <ButtonLink href="/product/apps-integrations" variant="outline">
+              Apps & integrations
+            </ButtonLink>
+          </div>
         </div>
-      </PhotoBand>
+      </Section>
 
       <Section aria-labelledby="open-title">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
