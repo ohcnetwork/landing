@@ -2,6 +2,7 @@ import { keralaGrid } from '@/lib/stats'
 import {
   Baby,
   Building2,
+  Droplet,
   FlaskConical,
   HeartPulse,
   Hospital,
@@ -17,6 +18,7 @@ export type SolutionSlug =
   | 'emergency-critical-care'
   | 'teleicu'
   | 'mother-child-health'
+  | 'diabetes'
   | 'palliative-care'
   | 'care-clinics'
   | 'specialty-clinics'
@@ -29,7 +31,10 @@ export interface Solution {
   /** One line: the value, not the feature list. */
   value: string
   icon: LucideIcon
-  /** Poster from /releases/care-matcha used as the card thumbnail. */
+  /**
+   * Card thumbnail: a slug from /releases/care-matcha, or a full path
+   * starting with `/` for an image kept elsewhere in /public.
+   */
   poster: string
   posterAlt: string
   /** Short capability tags shown on the card. */
@@ -75,12 +80,23 @@ export const solutions: Record<SolutionSlug, Solution> = {
     slug: 'mother-child-health',
     name: 'Mother & Child Health',
     value:
-      'Antenatal visits, growth, milestones and every vaccine dose, tracked for each child.',
+      'One record from the first antenatal visit through labour and birth to age five, on India’s guidelines.',
     icon: Baby,
-    poster: 'ws-specialty',
+    poster: '/solutions/media/mother-child-health/workspace.jpg',
     posterAlt:
-      'The CARE mother and child clinic workspace with growth charts and vaccines',
-    tags: ['Immunization schedules', 'Growth charts', 'Form rules'],
+      'The CARE antenatal workspace with the visit plan and pre-eclampsia flagged as a detected issue',
+    tags: ['Five stage workspaces', 'Partograph', 'Detected issues'],
+  },
+  diabetes: {
+    slug: 'diabetes',
+    name: 'Diabetes Care',
+    value:
+      'Screening to the foot clinic on one record, with findings flagged on save and yearly checks kept on time.',
+    icon: Droplet,
+    poster: '/solutions/media/diabetes/clinic.jpg',
+    posterAlt:
+      'The CARE diabetes clinic visit workspace with HbA1c, glucose, BP and kidney tiles',
+    tags: ['NP-NCD screening', 'Foot exam', 'CGM profile'],
   },
   'palliative-care': {
     slug: 'palliative-care',
@@ -152,8 +168,13 @@ export const solutionGroups: {
   {
     id: 'community',
     title: 'Community & primary care',
-    lead: 'For home-care programmes, maternal and child health, and small clinics.',
-    slugs: ['palliative-care', 'mother-child-health', 'care-clinics'],
+    lead: 'For home-care programmes, maternal and child health, diabetes and small clinics.',
+    slugs: [
+      'palliative-care',
+      'mother-child-health',
+      'diabetes',
+      'care-clinics',
+    ],
   },
   {
     id: 'specialty',

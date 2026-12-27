@@ -30,7 +30,7 @@ import { solutionGroups, solutions } from './_components/catalog'
 import { SolutionCard } from './_components/solution-card'
 
 const description =
-  'Nine ways to run CARE: hospital management, emergency and critical care, TeleICU, mother and child health, palliative care, clinics, specialty clinics, diagnostics and pharmacy, and animal health, all on one open core.'
+  'Ten ways to run CARE: hospital management, emergency and critical care, TeleICU, mother and child health, diabetes care, palliative care, clinics, specialty clinics, diagnostics and pharmacy, and animal health, all on one open core.'
 
 export const metadata: Metadata = {
   title: 'CARE Solutions - Open Healthcare Deployment Patterns',
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     ...siteTwitter,
     title: 'CARE Solutions - Open Healthcare Deployment Patterns',
     description:
-      'Nine solutions, one open core: hospitals, critical care, community care, specialty care and animal health on CARE.',
+      'Ten solutions, one open core: hospitals, critical care, community care, chronic disease, specialty care and animal health on CARE.',
     images: ['/og/ohc-landing-cover.png'],
   },
 }
