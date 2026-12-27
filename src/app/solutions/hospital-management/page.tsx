@@ -32,17 +32,18 @@ import {
   ChipList,
   FactGrid,
   FaqSection,
+  freeFaq,
   JsonLd,
   ProblemGrid,
   RelatedSolutions,
-  WorkflowSteps,
   solutionJsonLd,
+  WorkflowSteps,
 } from '../_components/blocks'
 
 export const metadata: Metadata = {
-  title: 'CARE HMIS - Open Source Hospital Information System (HIS)',
+  title: 'CARE HMIS - Free Open Source Hospital Management System (HIS/EMR)',
   description:
-    'CARE HMIS is an open-source, FHIR-aligned Hospital Information System for one-screen admission, a live bed board, configurable encounter workspaces, diagnostics, pharmacy, billing and printouts. Live in Kerala, Karnataka, Jharkhand, Assam and Manipur.',
+    'CARE HMIS is a free, open-source, FHIR-aligned hospital management information system (HMIS) and EMR for one-screen admission, a live bed board, configurable encounter workspaces, diagnostics, pharmacy, billing and printouts. Live in Kerala, Karnataka, Jharkhand, Assam and Manipur.',
   keywords: [
     'CARE HMIS',
     'open source HIS',
@@ -54,6 +55,15 @@ export const metadata: Metadata = {
     'FHIR hospital system',
     'hospital pharmacy and billing',
     'AI-ready hospital information system',
+    'free hospital management software',
+    'free HMIS',
+    'open source hospital management system',
+    'hospital management system for government hospitals',
+    'free EMR for hospitals',
+    'open source EHR',
+    'HMIS for medical colleges',
+    'district hospital software',
+    'Digital Public Good HMIS',
   ],
   alternates: {
     canonical: '/solutions/hospital-management',
@@ -222,6 +232,7 @@ const implementation = [
 ]
 
 const faqs = [
+  freeFaq('CARE HMIS', 'hospital management (HMIS and EMR) software'),
   {
     question: 'What is CARE HMIS?',
     answer:
@@ -264,6 +275,8 @@ export default function HospitalManagement() {
     <main>
       <JsonLd
         data={solutionJsonLd({
+          keywords: metadata.keywords,
+          category: 'Hospital Management Information System',
           name: 'CARE HMIS',
           path: '/solutions/hospital-management',
           description:

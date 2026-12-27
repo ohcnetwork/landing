@@ -31,16 +31,18 @@ import {
 } from '@/lib/share-metadata'
 import {
   FaqSection,
+  freeFaq,
   JsonLd,
   ProblemGrid,
   RelatedSolutions,
-  WorkflowSteps,
   solutionJsonLd,
+  WorkflowSteps,
 } from '../_components/blocks'
 
-const title = 'Specialty Clinics on CARE - Dental, Vision and Specialty EMR'
+const title =
+  'CARE Specialty Clinics - Free Open Source Dental, Eye and Specialty EMR'
 const description =
-  'Run specialty clinics on CARE: an interactive dental chart, structured vision prescriptions, pressure sore and fluid balance charts as questionnaire plugins, specialty encounter workspaces, and a plugin App Store that installs at runtime.'
+  'Run specialty clinics on CARE, free and open-source: an interactive dental chart, structured vision prescriptions, pressure sore and fluid balance charts as questionnaire plugins, specialty encounter workspaces, and a plugin App Store that installs at runtime.'
 
 export const metadata: Metadata = {
   title,
@@ -56,6 +58,11 @@ export const metadata: Metadata = {
     'questionnaire plugins',
     'CARE App Store',
     'open source specialty EMR',
+    'free dental software',
+    'free dental EMR',
+    'free ophthalmology software',
+    'eye clinic software',
+    'specialty clinic software',
   ],
   alternates: {
     canonical: '/solutions/specialty-clinics',
@@ -160,6 +167,7 @@ const capabilities = [
 ]
 
 const faqs = [
+  freeFaq('CARE for specialty clinics', 'specialty clinic EMR software'),
   {
     question: 'Which specialty plugins exist today?',
     answer:
@@ -188,6 +196,8 @@ export default async function SpecialtyClinics() {
     <main>
       <JsonLd
         data={solutionJsonLd({
+          keywords: metadata.keywords,
+          category: 'Specialty Clinic EMR',
           name: 'CARE Specialty Clinics',
           path: '/solutions/specialty-clinics',
           description,

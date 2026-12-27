@@ -36,16 +36,17 @@ import {
   CheckList,
   ChipList,
   FaqSection,
+  freeFaq,
   JsonLd,
   RelatedSolutions,
-  WorkflowSteps,
   solutionJsonLd,
+  WorkflowSteps,
 } from '../_components/blocks'
 
 export const metadata: Metadata = {
-  title: 'CARE Janwar - Open Source Animal Health and Veterinary EMR',
+  title: 'CARE Janwar - Free Open Source Veterinary and Animal Health EMR',
   description:
-    'CARE Janwar is a CARE Core blueprint for veterinary clinics, public animal-health programs, field visits, vaccination, diagnostics, pharmacy, inventory, billing, dashboards and AI-ready animal health records.',
+    'CARE Janwar is free, open-source veterinary EMR software, a CARE Core blueprint for veterinary clinics, public animal-health programs, field visits, vaccination, diagnostics, pharmacy, inventory, billing, dashboards and AI-ready animal health records.',
   keywords: [
     'CARE Janwar',
     'open source veterinary EMR',
@@ -57,6 +58,9 @@ export const metadata: Metadata = {
     'animal vaccination software',
     'One Health digital platform',
     'open source animal health EMR',
+    'free veterinary software',
+    'free veterinary EMR',
+    'veterinary practice management software',
   ],
   alternates: {
     canonical: '/solutions/care-janwar',
@@ -269,6 +273,7 @@ const outcomeGroups = [
 ]
 
 const faqs = [
+  freeFaq('CARE Janwar', 'veterinary and animal health software'),
   {
     question: 'What is CARE Janwar?',
     answer:
@@ -296,6 +301,8 @@ export default function CareJanwar() {
     <main>
       <JsonLd
         data={solutionJsonLd({
+          keywords: metadata.keywords,
+          category: 'Veterinary EMR',
           name: 'CARE Janwar',
           path: '/solutions/care-janwar',
           description:

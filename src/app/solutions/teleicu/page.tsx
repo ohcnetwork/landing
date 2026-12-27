@@ -32,17 +32,18 @@ import { siteOpenGraph, siteTwitter } from '@/lib/share-metadata'
 import {
   ChipList,
   FaqSection,
+  freeFaq,
   JsonLd,
   ProblemGrid,
   RelatedSolutions,
-  WorkflowSteps,
   solutionJsonLd,
+  WorkflowSteps,
 } from '../_components/blocks'
 
 export const metadata: Metadata = {
-  title: 'CARE TeleICU - Open Critical Care Infrastructure',
+  title: 'CARE TeleICU - Free Open Source Tele-ICU Software',
   description:
-    'CARE TeleICU powers hub-and-spoke critical care networks: a TeleICU workspace with the live bedside camera and monitor, emergency workspace, safety alerts, full-screen encounters, ICU protocols and training, behind 216 10BedICU units.',
+    'CARE TeleICU is free, open-source tele-ICU software for hub-and-spoke critical care networks: a TeleICU workspace with the live bedside camera and monitor, emergency workspace, safety alerts, full-screen encounters, ICU protocols and training, behind 216 10BedICU units.',
   keywords: [
     'TeleICU',
     'CARE TeleICU',
@@ -58,6 +59,12 @@ export const metadata: Metadata = {
     'critical care training',
     'rural critical care',
     'digital public goods healthcare',
+    'free TeleICU software',
+    'open source tele-ICU',
+    'tele critical care software',
+    'remote ICU software',
+    'eICU software',
+    'rural ICU network',
   ],
   alternates: {
     canonical: '/solutions/teleicu',
@@ -213,6 +220,7 @@ const launchMilestones = [
 ]
 
 const faqs = [
+  freeFaq('CARE TeleICU', 'tele-ICU and critical care software'),
   {
     question: 'What is CARE TeleICU?',
     answer:
@@ -240,6 +248,8 @@ export default function TeleICU() {
     <main>
       <JsonLd
         data={solutionJsonLd({
+          keywords: metadata.keywords,
+          category: 'Tele-ICU',
           name: 'CARE TeleICU',
           path: '/solutions/teleicu',
           description:

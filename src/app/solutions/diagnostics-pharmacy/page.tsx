@@ -30,16 +30,18 @@ import {
 import {
   ChipList,
   FaqSection,
+  freeFaq,
   JsonLd,
   ProblemGrid,
   RelatedSolutions,
-  WorkflowSteps,
   solutionJsonLd,
+  WorkflowSteps,
 } from '../_components/blocks'
 
-const title = 'Diagnostics & Pharmacy on CARE - Open Source LIS and Pharmacy'
+const title =
+  'CARE Diagnostics & Pharmacy - Free Open Source LIS and Pharmacy Software'
 const description =
-  'Run labs and pharmacies on CARE: batch specimen collection, ordering from a test tree, multiple diagnostic reports per order, rebuilt medications with first-expiry-first-out dispensing, inventory, one-step pharmacy billing and Typst PDF printouts.'
+  'Run labs and pharmacies on CARE, free and open-source: batch specimen collection, ordering from a test tree, multiple diagnostic reports per order, rebuilt medications with first-expiry-first-out dispensing, inventory, one-step pharmacy billing and Typst PDF printouts.'
 
 export const metadata: Metadata = {
   title,
@@ -55,6 +57,12 @@ export const metadata: Metadata = {
     'hospital pharmacy billing',
     'PDF lab reports',
     'CARE diagnostics',
+    'free lab software',
+    'free LIS',
+    'free pharmacy software',
+    'open source laboratory software',
+    'lab management system',
+    'pharmacy management system',
   ],
   alternates: {
     canonical: '/solutions/diagnostics-pharmacy',
@@ -171,6 +179,10 @@ const capabilities = [
 ]
 
 const faqs = [
+  freeFaq(
+    'CARE Diagnostics & Pharmacy',
+    'laboratory (LIS) and pharmacy software',
+  ),
   {
     question: 'Can CARE run a standalone lab or pharmacy?',
     answer:
@@ -198,6 +210,8 @@ export default function DiagnosticsPharmacy() {
     <main>
       <JsonLd
         data={solutionJsonLd({
+          keywords: metadata.keywords,
+          category: 'Laboratory and Pharmacy Information System',
           name: 'CARE Diagnostics & Pharmacy',
           path: '/solutions/diagnostics-pharmacy',
           description,

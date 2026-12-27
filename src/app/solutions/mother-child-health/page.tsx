@@ -33,20 +33,21 @@ import {
 import {
   ChipList,
   FaqSection,
+  freeFaq,
   JsonLd,
   ProblemGrid,
   RelatedSolutions,
   RuleCards,
-  WorkflowSteps,
   solutionJsonLd,
+  WorkflowSteps,
 } from '../_components/blocks'
 
 const media = '/solutions/media/mother-child-health'
 
 const title =
-  'Mother & Child Health on CARE - Antenatal Care to Age Five, Open Source'
+  'CARE Mother & Child Health - Free Open Source Maternal and Child Health Software'
 const description =
-  'Run maternal and child health on CARE: five workspaces from the first antenatal visit through labour, birth, postnatal care and the newborn weeks to age five, built on MoHFW, FOGSI and IAP guidance, with risks flagged as detected issues on save.'
+  'Run maternal and child health on CARE, free and open-source: five workspaces from the first antenatal visit through labour, birth, postnatal care and the newborn weeks to age five, built on MoHFW, FOGSI and IAP guidance, with risks flagged as detected issues on save.'
 
 export const metadata: Metadata = {
   title,
@@ -65,6 +66,12 @@ export const metadata: Metadata = {
     'immunization schedule software',
     'child growth chart EMR',
     'open source MCH',
+    'free maternal health software',
+    'MCH software',
+    'antenatal care EMR',
+    'obstetrics EMR',
+    'paediatric EMR',
+    'newborn care software',
   ],
   alternates: {
     canonical: '/solutions/mother-child-health',
@@ -241,6 +248,10 @@ const capabilities = [
 ]
 
 const faqs = [
+  freeFaq(
+    'CARE for mother and child health',
+    'maternal and child health software',
+  ),
   {
     question: 'Which guidelines is it built on?',
     answer:
@@ -273,6 +284,8 @@ export default function MotherChildHealth() {
     <main>
       <JsonLd
         data={solutionJsonLd({
+          keywords: metadata.keywords,
+          category: 'Maternal and Child Health',
           name: 'CARE Mother & Child Health',
           path: '/solutions/mother-child-health',
           description,

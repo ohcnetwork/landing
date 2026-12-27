@@ -57,6 +57,10 @@ export const metadata: Metadata = {
     'clinic billing software',
     'patient records software',
     'self-hosted EMR',
+    'free EMR',
+    'free EMR for clinics',
+    'free clinic software India',
+    'open source EMR for small clinics',
   ],
   alternates: {
     canonical: '/solutions/care-clinics',
@@ -394,6 +398,9 @@ const structuredData = {
   downloadUrl: 'https://ohc.network/solutions/care-clinics#download',
   description: pageDescription,
   license: 'https://opensource.org/license/mit/',
+  isAccessibleForFree: true,
+  applicationSubCategory: 'Clinic Management',
+  isPartOf: { '@id': 'https://ohc.network/#care' },
   offers: {
     '@type': 'Offer',
     price: '0',

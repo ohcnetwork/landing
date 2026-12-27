@@ -33,19 +33,20 @@ import {
 import {
   ChipList,
   FaqSection,
+  freeFaq,
   JsonLd,
   ProblemGrid,
   RelatedSolutions,
   RuleCards,
-  WorkflowSteps,
   solutionJsonLd,
+  WorkflowSteps,
 } from '../_components/blocks'
 
 const media = '/solutions/media/diabetes'
 
-const title = 'Diabetes Care on CARE - Open Source NCD Screening to Foot Clinic'
+const title = 'CARE Diabetes - Free Open Source Diabetes and NCD Care Software'
 const description =
-  'Run diabetes care on CARE: NP-NCD screening, clinic visits with HbA1c trends, insulin and CGM review, and yearly eye, kidney and foot checks, built on ICMR, RSSDI, KDIGO and IWGDF guidance, with findings flagged on save.'
+  'Run diabetes care on CARE, free and open-source: NP-NCD screening, clinic visits with HbA1c trends, insulin and CGM review, and yearly eye, kidney and foot checks, built on ICMR, RSSDI, KDIGO and IWGDF guidance, with findings flagged on save.'
 
 export const metadata: Metadata = {
   title,
@@ -62,6 +63,11 @@ export const metadata: Metadata = {
     'CGM time in range',
     'insulin titration',
     'open source diabetes EMR',
+    'free diabetes software',
+    'diabetes clinic software',
+    'NCD screening software',
+    'diabetes management EMR',
+    'chronic disease management software',
   ],
   alternates: {
     canonical: '/solutions/diabetes',
@@ -257,6 +263,7 @@ const capabilities = [
 ]
 
 const faqs = [
+  freeFaq('CARE for diabetes care', 'diabetes and NCD care software'),
   {
     question: 'Which guidelines is it built on?',
     answer:
@@ -289,6 +296,8 @@ export default function DiabetesCare() {
     <main>
       <JsonLd
         data={solutionJsonLd({
+          keywords: metadata.keywords,
+          category: 'Chronic Disease Management',
           name: 'CARE Diabetes Care',
           path: '/solutions/diabetes',
           description,

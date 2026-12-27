@@ -30,10 +30,11 @@ import { solutionGroups, solutions } from './_components/catalog'
 import { SolutionCard } from './_components/solution-card'
 
 const description =
-  'Ten ways to run CARE: hospital management, emergency and critical care, TeleICU, mother and child health, diabetes care, palliative care, clinics, specialty clinics, diagnostics and pharmacy, and animal health, all on one open core.'
+  'Ten ways to run CARE, free and open-source healthcare software: hospital management, emergency and critical care, TeleICU, mother and child health, diabetes care, palliative care, clinics, specialty clinics, diagnostics and pharmacy, and animal health, all on one open core.'
 
 export const metadata: Metadata = {
-  title: 'CARE Solutions - Open Healthcare Deployment Patterns',
+  title:
+    'CARE Solutions - Free Open Source Healthcare Software for Every Setting',
   description,
   keywords: [
     'CARE solutions',
@@ -50,6 +51,12 @@ export const metadata: Metadata = {
     'animal health EMR',
     'digital public infrastructure healthcare',
     'FHIR healthcare workflows',
+    'free healthcare software',
+    'free EMR',
+    'open source EMR',
+    'open source EHR',
+    'open source hospital management system',
+    'healthcare software for NGOs and governments',
   ],
   alternates: {
     canonical: '/solutions',
