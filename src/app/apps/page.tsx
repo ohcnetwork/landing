@@ -4,11 +4,12 @@ import { JsonLd } from '@/app/product/_components'
 import { AppCatalogue } from '@/components/app-store/app-catalogue'
 import { AppStoreCount } from '@/components/app-store/app-store-strip'
 import { appStoreShareImage } from '@/components/app-store/clips'
+import { CareLinks } from '@/components/product'
 import {
   ButtonLink,
   CtaBand,
   DemoFeature,
-  PageHero,
+  MediaHero,
   Section,
   SectionHeader,
 } from '@/components/site'
@@ -80,9 +81,13 @@ export default async function AppsPage() {
         }}
       />
 
-      <PageHero
+      <MediaHero
+        poster="/field/ramgarh-care-screen.webp"
+        position="object-[60%_45%]"
+        label="CARE open on a computer at Sadar Hospital, Ramgarh"
         eyebrow="CARE App Store"
-        title="Apps for CARE, ready to install."
+        title="Apps for CARE,"
+        accent="ready to install."
         lead="Dental charts, prescriptions, AI scribes and more, from OHC and its partners. Every app here installs into CARE at runtime, with no rebuild and no redeploy."
         actions={
           <>
@@ -100,8 +105,11 @@ export default async function AppsPage() {
           </>
         }
       >
-        <AppStoreCount apps={apps} />
-      </PageHero>
+        <div className="mt-8">
+          <AppStoreCount apps={apps} />
+        </div>
+        <CareLinks current="/apps" />
+      </MediaHero>
 
       <AppCatalogue initialApps={apps} />
 
