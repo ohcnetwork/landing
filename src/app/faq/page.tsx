@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 
+import { JsonLd } from '@/app/product/_components/json-ld'
 import { FaqAccordion, type Faq } from '@/components/company'
 import { CtaBand, MediaHero, Section } from '@/components/site'
 import { pageMetadata } from '@/lib/share-metadata'
@@ -18,6 +19,16 @@ const groups: { id: string; title: string; faqs: Faq[] }[] = [
     id: 'adopting',
     title: 'Adopting CARE',
     faqs: [
+      {
+        question: 'What is CARE?',
+        answer:
+          'CARE is an open-source hospital management information system (HMIS) and electronic medical record (EMR). It runs medical colleges, district hospitals, primary health centres, palliative and home care grids and TeleICU networks on one FHIR-aligned record. It is MIT licensed, a Digital Public Good, and stewarded by the non-profit Open Healthcare Network Foundation.',
+      },
+      {
+        question: 'Is CARE free and open source?',
+        answer:
+          'Yes. The full system is on GitHub under the MIT licence, with no paid edition and no licence fees. You can self-host it in your own data centre, government cloud or VPC, or work with an implementation partner.',
+      },
       {
         question: 'How fast can we implement?',
         answer:
@@ -113,6 +124,19 @@ const groups: { id: string; title: string; faqs: Faq[] }[] = [
 export default function FAQ() {
   return (
     <main>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: groups.flatMap((group) =>
+            group.faqs.map((faq) => ({
+              '@type': 'Question',
+              name: faq.question,
+              acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+            })),
+          ),
+        }}
+      />
       <MediaHero
         poster="/field/icu-ward.webp"
         label="The ICU ward at the hospital in Ranchi"
