@@ -157,6 +157,22 @@ diagnostics, medications, printouts, sign-in, facility-overview, appearance,
 app-store, questionnaire-plugin, vision-prescription, dental, pressure-sore,
 io-balance, build-on-care, filly, ai-vision, metrics, contributors.
 
+### CARE product pages (`src/components/product`)
+
+`/product/*`, `/apps` and `/releases` share these:
+
+- `ScreenScene`: a field photo with the CARE screen (a `DemoClip`) floating
+  over its corner, a place caption, and a short story. People first, the
+  software second. Alternate `reverse`.
+- `ClipTabs`: one app window, several clips behind tabs (the workspaces).
+- `ClipRail`: small clips with a title and one line; swipeable on phones.
+- `LiveStatStrip`: four live numbers under a hero.
+- `CareLinks`: pills linking the CARE pages, in each hero.
+
+Hero reels for Core and AI live in `public/product/{core,ai}/` and were cut
+from the Ramgarh HMIS film (cropped clear of its logos and subtitles) plus
+the TeleICU, PHC and home-care clips.
+
 ## Page recipe
 
 ```tsx

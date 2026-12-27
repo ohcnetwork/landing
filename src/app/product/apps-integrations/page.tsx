@@ -1,41 +1,18 @@
-import {
-  BarChart3,
-  Blocks,
-  Camera,
-  CreditCard,
-  Fingerprint,
-  FlaskConical,
-  LayoutPanelTop,
-  MessageSquare,
-  Mic2,
-  MonitorPlay,
-  Pill,
-  ScanLine,
-  Server,
-  Sparkles,
-  Store,
-  Video,
-  type LucideIcon,
-} from 'lucide-react'
 import type { Metadata } from 'next'
 
 import { AppStoreStrip } from '@/components/app-store/app-store-strip'
+import { CareLinks, ClipRail, ScreenScene } from '@/components/product'
 import {
   ButtonLink,
   CtaBand,
-  DemoClip,
-  DemoFeature,
-  FeatureCard,
-  FeatureGrid,
-  PageHero,
+  MediaHero,
+  PhotoCards,
   Section,
   SectionHeader,
+  TextPoints,
 } from '@/components/site'
-import { Badge } from '@/components/ui/badge'
-import { SubsectionTitle } from '@/components/ui/typography'
 import { getCatalogueApps } from '@/lib/app-store-data'
 import { siteOpenGraph } from '@/lib/share-metadata'
-import { CheckList, DemoTile, DemoTileGrid } from '../_components'
 
 export const metadata: Metadata = {
   title: 'CARE Apps & Integrations — Extend CARE',
@@ -63,74 +40,42 @@ export const metadata: Metadata = {
   },
 }
 
-const howItWorks: { title: string; text: string; icon: LucideIcon }[] = [
-  {
-    title: 'App Store',
-    text: 'Install apps from inside CARE under Admin › Apps, and update them in one click. No rebuild, no redeploy.',
-    icon: Store,
-  },
-  {
-    title: 'Frontend plugins',
-    text: 'React apps declare their extension points in a manifest and load through module federation.',
-    icon: Blocks,
-  },
-  {
-    title: 'Backend plugins',
-    text: 'Django apps register with CARE’s plugin manager and expose namespaced APIs. Credentials stay on the server.',
-    icon: Server,
-  },
-  {
-    title: 'Slots & widgets',
-    text: 'Plugins add question types, workspace widgets and page actions, and can hide or replace core links.',
-    icon: LayoutPanelTop,
-  },
-]
-
-const categories: { name: string; description: string; icon: LucideIcon }[] = [
+const categories = [
   {
     name: 'National & ID',
     description: 'ABDM, Aadhaar, national ID systems',
-    icon: Fingerprint,
   },
   {
     name: 'Telemetry & video',
     description: 'ONVIF, RTSP, medical device integration, video visits',
-    icon: Camera,
   },
   {
     name: 'Documentation & AI',
     description: 'AI scribe, document extraction, clinical notes',
-    icon: Mic2,
   },
   {
     name: 'Labs & diagnostics',
     description: 'Lab equipment, diagnostic tools, results',
-    icon: FlaskConical,
   },
   {
     name: 'Pharmacy & supply',
     description: 'Inventory, procurement, supply chain',
-    icon: Pill,
   },
   {
     name: 'Imaging',
     description: 'DICOM, PACS, medical imaging systems',
-    icon: ScanLine,
   },
   {
     name: 'Payments',
     description: 'Billing, insurance, payment gateways',
-    icon: CreditCard,
   },
   {
     name: 'Messaging',
     description: 'SMS, email, notification systems',
-    icon: MessageSquare,
   },
   {
     name: 'Data & dashboards',
     description: 'Product analytics, reporting, business intelligence',
-    icon: BarChart3,
   },
 ]
 
@@ -138,10 +83,14 @@ export default async function AppsIntegrations() {
   const apps = await getCatalogueApps()
   return (
     <main>
-      <PageHero
-        eyebrow="CARE Apps & Integrations"
-        title="Extend CARE without forking it."
-        lead="Install plugins at runtime from the App Store. Add new question types, workspace widgets, video visits, analytics, AI and national integrations, while CARE Core stays stable."
+      <MediaHero
+        poster="/field/teleicu-pointing.webp"
+        position="object-[65%_40%]"
+        label="A specialist at the TeleICU hub in Ranchi points at a patient’s live bedside camera feed in CARE"
+        eyebrow="Apps & Integrations"
+        title="Extend CARE,"
+        accent="without forking it."
+        lead="Cameras, ID systems, video visits, AI and new kinds of charts, installed from the App Store while the core stays shared."
         actions={
           <>
             <ButtonLink href="/apps" size="xl">
@@ -152,269 +101,181 @@ export default async function AppsIntegrations() {
             </ButtonLink>
           </>
         }
-        media={
-          <DemoClip
-            slug="app-store"
-            label="Browsing the App Store in CARE, opening an app and installing it"
-            priority
-          />
-        }
-      />
-
-      <Section aria-labelledby="how-title">
-        <SectionHeader
-          titleId="how-title"
-          eyebrow="How plugins work"
-          title="CARE Core stays stable. Plugins move around it."
-          lead="Apps extend CARE for national rails, TeleICU, AI documentation, labs, pharmacy, billing, messaging, video, devices and analytics, without fragmenting the shared clinical core. One build serves every deployment; each turns on the apps it needs."
-        />
-        <FeatureGrid columns={4} className="mt-12">
-          {howItWorks.map((item) => (
-            <FeatureCard key={item.title} icon={item.icon} title={item.title}>
-              {item.text}
-            </FeatureCard>
-          ))}
-        </FeatureGrid>
-        <AppStoreStrip apps={apps} className="mt-12" />
-      </Section>
-
-      <Section tone="muted" aria-labelledby="questionnaire-title">
-        <SectionHeader
-          titleId="questionnaire-title"
-          eyebrow="Questionnaire plugins"
-          title="New question types, for any form."
-          lead="Specialties need charts a generic form can’t draw. Questionnaire plugins add them as question types you place in Questionnaire Studio like any other, and their answers are saved with the encounter."
-        />
-        <div className="mt-16">
-          <DemoFeature
-            title="Pick a plugin question type in Questionnaire Studio."
-            clip="questionnaire-plugin"
-            clipLabel="Adding a plugin question type to a form in Questionnaire Studio"
-            points={[
-              'Appears in the question type list once the app is installed',
-              'Works in drafts, amendments and every form that uses it',
-              'Answers stored as structured data, not screenshots',
-            ]}
-          >
-            A plugin only has to draw the question and return its answer. CARE
-            does the rest: the form, permissions, history and audit trail.
-          </DemoFeature>
-        </div>
-        <DemoTileGrid columns={2} className="mt-20 sm:mt-28">
-          <DemoTile
-            slug="dental"
-            label="Recording a tooth condition on an interactive dental odontogram in CARE"
-            title="Dental chart"
-          >
-            An interactive odontogram. Tap a tooth, record its condition, save
-            it with the encounter.
-          </DemoTile>
-          <DemoTile
-            slug="vision-prescription"
-            label="Entering a spectacle prescription for each eye in CARE"
-            title="Vision prescription"
-          >
-            Spectacle and contact-lens prescriptions for each eye, saved as
-            structured FHIR data.
-          </DemoTile>
-          <DemoTile
-            slug="pressure-sore"
-            label="Marking a pressure sore on a body map in CARE"
-            title="Pressure sore chart"
-          >
-            Tap the body map, record each sore’s size, exudate and tissue, and
-            see them charted.
-          </DemoTile>
-          <DemoTile
-            slug="io-balance"
-            label="Charting fluid intake and output through the day in CARE"
-            title="Intake & output balance"
-          >
-            Chart fluid intake and output through the day, and see the balance
-            at a glance.
-          </DemoTile>
-        </DemoTileGrid>
-      </Section>
-
-      <Section id="workspace-plugins" aria-labelledby="workspace-plugins-title">
-        <SectionHeader
-          titleId="workspace-plugins-title"
-          eyebrow="Workspace plugins"
-          title="Your own widgets, on any encounter screen."
-          lead="Workspace plugins add widgets to the Workspace Studio library, next to vitals, responses and service requests. Admins drop them into any workspace, for any role or department."
-        />
-        <div className="mt-16">
-          <DemoFeature
-            title="A live bedside camera, as a widget."
-            clip="ws-teleicu"
-            clipLabel="A TeleICU workspace with a plugin widget showing the live bedside camera next to vitals and charts"
-            points={[
-              'Plugin widgets appear in the Workspace Studio library once the app is installed',
-              'Each widget brings its own settings form, so admins configure it without code',
-              'Place it in any workspace, beside core widgets',
-            ]}
-          >
-            In the CARE 3.1 demo, a camera plugin puts the live bedside feed
-            into the TeleICU workspace, right next to the monitor readings and
-            vitals.
-          </DemoFeature>
-        </div>
-        <FeatureGrid columns={3} className="mt-16 sm:mt-20">
-          <FeatureCard icon={LayoutPanelTop} title="Built in Workspace Studio">
-            Admins compose encounter screens from widgets. Plugin widgets sit in
-            the same library and are placed the same way.
-          </FeatureCard>
-          <FeatureCard icon={Sparkles} title="Care Widgets">
-            AI widgets on the encounter: a cited encounter brief, ranked
-            clinical risks and NEWS2 scores, from the Care Widgets plugin.
-          </FeatureCard>
-          <FeatureCard icon={Camera} title="Devices and video">
-            Bring a camera, a monitor or any device feed into the screen where
-            the care team already works.
-          </FeatureCard>
-        </FeatureGrid>
-      </Section>
-
-      <Section
-        id="integrations"
-        tone="muted"
-        aria-labelledby="integrations-title"
       >
-        <SectionHeader
-          titleId="integrations-title"
-          eyebrow="Integrations"
-          title="New in CARE 3.1: video visits and privacy-safe analytics."
-        />
-        <div className="mt-12 grid gap-4 sm:gap-6 lg:grid-cols-2">
-          <article className="flex flex-col rounded-xl border border-border bg-card p-6 shadow-xs sm:p-8">
-            <div className="flex items-center gap-3">
-              <div className="flex size-10 items-center justify-center rounded-lg bg-primary-50 text-primary-800 ring-1 ring-primary-100 ring-inset">
-                <Video
-                  className="size-5"
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                />
-              </div>
-              <Badge variant="neutral">Zoom</Badge>
-            </div>
-            <SubsectionTitle className="mt-5">
-              Virtual encounters
-            </SubsectionTitle>
-            <p className="mt-2 text-base/7 text-muted-foreground">
-              Switch any practitioner schedule to video calls. No changes to the
-              core.
-            </p>
-            <CheckList
-              className="mt-6"
-              items={[
-                'The doctor gets a Join Video Call button on the appointment',
-                'The patient joins from a secure link with a passcode, or the patient portal',
-                'Camera and microphone check before joining; picture-in-picture during the call',
-                'Open the appointment’s encounter form without leaving the call',
-              ]}
-            />
-          </article>
-          <article className="flex flex-col rounded-xl border border-border bg-card p-6 shadow-xs sm:p-8">
-            <div className="flex items-center gap-3">
-              <div className="flex size-10 items-center justify-center rounded-lg bg-primary-50 text-primary-800 ring-1 ring-primary-100 ring-inset">
-                <BarChart3
-                  className="size-5"
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                />
-              </div>
-              <Badge variant="neutral">GA4</Badge>
-              <Badge variant="neutral">Microsoft Clarity</Badge>
-            </div>
-            <SubsectionTitle className="mt-5">
-              Product analytics, without patient data
-            </SubsectionTitle>
-            <p className="mt-2 text-base/7 text-muted-foreground">
-              Understand how CARE is actually used. Add a project ID in Admin ›
-              Apps; one build serves every deployment.
-            </p>
-            <CheckList
-              className="mt-6"
-              items={[
-                'Google Analytics sees route shapes only, never patient IDs, names or searches',
-                'IDs in URLs become placeholders; query strings are dropped and titles replaced',
-                'Ad personalisation and Google signals are off',
-                'Microsoft Clarity adds heatmaps and session recordings when switched on',
-              ]}
-            />
-          </article>
-        </div>
+        <CareLinks current="/product/apps-integrations" />
+      </MediaHero>
 
-        <h3 className="mt-20 text-xl/8 font-semibold tracking-tight text-foreground sm:text-2xl/9">
-          Deployed across multiple states
-        </h3>
-        <FeatureGrid columns={3} className="mt-6">
-          <FeatureCard icon={Fingerprint} title="ABDM integration">
-            M1, M2 and M3 style workflows for demographic and biometric
-            authentication, delivered through a plugin.
-          </FeatureCard>
-          <FeatureCard
-            icon={MonitorPlay}
-            title="TeleICU"
-            href="/solutions/teleicu"
-            linkLabel="Explore TeleICU"
+      <Section aria-labelledby="store-title">
+        <h2 id="store-title" className="sr-only">
+          Apps in the CARE App Store
+        </h2>
+        <AppStoreStrip apps={apps} eyebrow="Install today, from inside CARE" />
+      </Section>
+
+      <Section tone="muted" aria-labelledby="in-use-title">
+        <SectionHeader
+          titleId="in-use-title"
+          eyebrow="Running in states today"
+          title="Integrations that hospitals already depend on."
+        />
+        <PhotoCards
+          columns={3}
+          className="mt-12"
+          cards={[
+            {
+              src: '/field/ramgarh-registration-queue.webp',
+              alt: 'Patients queue at the registration counter of Sadar Hospital, Ramgarh',
+              title: 'ABDM and ABHA',
+              text: 'ABDM M1 to M3 workflows, from ABHA at the registration counter, through a plugin.',
+            },
+            {
+              src: '/field/teleicu-hub-wide.webp',
+              alt: 'Specialists at the TeleICU hub watching live feeds from district ICUs',
+              title: 'TeleICU cameras and monitors',
+              text: 'ONVIF cameras and vitals monitors for hub-and-spoke critical care.',
+              href: '/solutions/teleicu',
+            },
+            {
+              src: '/field/ai-scribe-alt.webp',
+              alt: 'Conditions coded by the CARE AI scribe, shown on screen',
+              title: 'AI documentation',
+              text: 'Filly and Vision fill forms from speech and paper, with review before save.',
+              href: '/product/care-ai',
+            },
+          ]}
+        />
+      </Section>
+
+      <Section aria-labelledby="plugins-title">
+        <SectionHeader
+          titleId="plugins-title"
+          eyebrow="Questionnaire plugins"
+          title="A specialty’s chart becomes a question type."
+          lead="Form builders drop it into any form in Questionnaire Studio. The answers stay structured data."
+        />
+        <ClipRail
+          columns={4}
+          className="mt-12"
+          clips={[
+            {
+              slug: 'dental',
+              label:
+                'Marking teeth on an interactive dental chart in a CARE form',
+              title: 'Dental chart',
+              text: 'Mark teeth on an odontogram.',
+            },
+            {
+              slug: 'vision-prescription',
+              label: 'Recording a spectacle prescription in a CARE form',
+              title: 'Vision prescription',
+              text: 'Spectacles and contact lenses.',
+            },
+            {
+              slug: 'pressure-sore',
+              label: 'Marking pressure sore locations on a body chart in CARE',
+              title: 'Pressure sores',
+              text: 'Where, how deep, how big.',
+            },
+            {
+              slug: 'io-balance',
+              label: 'Recording fluid intake and output in CARE',
+              title: 'Intake & output',
+              text: 'Fluid balance through the day.',
+            },
+          ]}
+        />
+        <div className="mt-24 sm:mt-32">
+          <ScreenScene
+            eyebrow="Workspace plugins"
+            title="A live bedside camera, as a widget."
+            photo={{
+              src: '/field/teleicu-team.webp',
+              alt: 'The TeleICU team at the hub reviewing patients on screens',
+            }}
+            place="TeleICU hub, Ranchi, Jharkhand"
+            clip={{
+              slug: 'ws-teleicu',
+              label:
+                'A TeleICU workspace with a plugin widget showing the live bedside camera',
+            }}
           >
-            ONVIF camera and vitals monitor integration for hub-and-spoke
-            critical care, with a TeleICU workspace in the encounter.
-          </FeatureCard>
-          <FeatureCard
-            icon={Mic2}
-            title="AI documentation"
-            href="/product/care-ai"
-            linkLabel="Explore CARE AI"
-          >
-            Filly fills forms from the consultation and Vision reads lab reports
-            and registration forms, with human review before save.
-          </FeatureCard>
-        </FeatureGrid>
+            Plugins add widgets beside vitals, orders and forms. Admins place
+            them on any workspace, with their own settings.
+          </ScreenScene>
+        </div>
+      </Section>
+
+      <Section tone="muted" aria-labelledby="new-title">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <SectionHeader
+            className="lg:col-span-5"
+            titleId="new-title"
+            eyebrow="New in CARE 3.1"
+            title="Video visits, and analytics with no patient data."
+          />
+          <TextPoints
+            className="lg:col-span-7"
+            items={[
+              {
+                title: 'Zoom video visits',
+                text: 'Switch any schedule to video. Patients join from a secure link; the doctor keeps the encounter form open during the call.',
+              },
+              {
+                title: 'Privacy-safe analytics',
+                text: 'Google Analytics and Microsoft Clarity see page shapes only, never names, IDs or searches.',
+              },
+            ]}
+          />
+        </div>
       </Section>
 
       <Section aria-labelledby="categories-title">
         <SectionHeader
           titleId="categories-title"
-          eyebrow="Categories"
-          title="Integrate by category."
-          lead="Each category connects through the same plugin model, so an integration built for one deployment can be reused by the next."
+          eyebrow="Integrate by category"
+          title="One plugin model for every kind of system."
+          lead="An integration built for one deployment can be reused by the next."
           actions={
             <ButtonLink href="/contact" variant="outline">
               Discuss an integration
             </ButtonLink>
           }
         />
-        <FeatureGrid columns={3} className="mt-12">
-          {categories.map((category) => (
-            <FeatureCard
-              key={category.name}
-              icon={category.icon}
-              title={category.name}
-            >
-              {category.description}
-            </FeatureCard>
-          ))}
-        </FeatureGrid>
+        <TextPoints
+          columns={3}
+          className="mt-12"
+          items={categories.map((c) => ({
+            title: c.name,
+            text: c.description,
+          }))}
+        />
       </Section>
 
-      <Section tone="primary-dark">
-        <DemoFeature
+      <Section tone="muted" aria-labelledby="build-title">
+        <h2 id="build-title" className="sr-only">
+          Build on CARE
+        </h2>
+        <ScreenScene
+          reverse
           eyebrow="Build on CARE"
           title="From an idea to your first plugin."
-          clip="build-on-care"
-          clipLabel="The Build on CARE developer hub with scaffolds, docs and reference plugins"
+          photo={{
+            src: '/field/gh-devs-women.webp',
+            alt: 'Two developers working on CARE together at a laptop',
+          }}
+          place="OHC office, Kerala"
+          clip={{
+            slug: 'build-on-care',
+            label:
+              'The Build on CARE developer hub with scaffolds, docs and reference plugins',
+          }}
           points={[
-            'A plugin scaffold with frontend and backend templates',
-            'Plugin docs and AI coding skills for your coding agent',
-            'Reference plugins: Care Filly (backend) and Care AI Vision (frontend)',
-            'Build and demo with synthetic data',
+            'A scaffold with frontend and backend templates',
+            'Docs and AI coding skills for your agent',
+            'Reference plugins to copy from',
           ]}
           link={{ href: '/build-on-care', label: 'Open Build on CARE' }}
-        >
-          Everything a team needs to build a CARE plugin, in one place.
-        </DemoFeature>
+        />
       </Section>
 
       <CtaBand

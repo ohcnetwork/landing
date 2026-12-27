@@ -1,50 +1,18 @@
-import {
-  Activity,
-  BookOpenCheck,
-  BrainCircuit,
-  Calculator,
-  ClipboardCheck,
-  ClipboardList,
-  Eye,
-  FileSearch,
-  FileSignature,
-  FileText,
-  GitBranch,
-  HeartPulse,
-  Hospital,
-  Languages,
-  Layers3,
-  LayoutPanelTop,
-  LockKeyhole,
-  Mic2,
-  Network,
-  Pill,
-  Route,
-  SearchCheck,
-  ShieldCheck,
-  Sparkles,
-  Stethoscope,
-  UserRoundCheck,
-  Users,
-  type LucideIcon,
-} from 'lucide-react'
 import type { Metadata } from 'next'
 
+import { CareLinks, ScreenScene } from '@/components/product'
 import {
   ButtonLink,
   CtaBand,
-  DemoClip,
-  DemoFeature,
-  FeatureCard,
-  FeatureGrid,
-  PageHero,
+  MediaHero,
+  PhotoBand,
+  PhotoCards,
   Section,
   SectionHeader,
+  TextPoints,
 } from '@/components/site'
-import { Badge } from '@/components/ui/badge'
-import { Eyebrow, SubsectionTitle } from '@/components/ui/typography'
 import { siteOpenGraph, siteTwitter } from '@/lib/share-metadata'
-import { CheckList, ChipList, FaqAccordion, JsonLd } from '../_components'
+import { ChipList, FaqAccordion, JsonLd } from '../_components'
 
 export const metadata: Metadata = {
   title: 'CARE AI - Responsible AI on Trusted Healthcare Infrastructure',
@@ -100,59 +68,6 @@ export const metadata: Metadata = {
   },
 }
 
-const thesis = [
-  'It should understand the patient record.',
-  'It should respect clinical workflows.',
-  'It should follow permissions and audit trails.',
-  'It should help health workers, not replace them.',
-]
-
-const coreContext = [
-  'Longitudinal patient records',
-  'Clinical forms and submissions',
-  'Encounter history',
-  'Medications, allergies, vitals, labs, and observations',
-  'Care plans, tasks, referrals, and follow-ups',
-  'Facility and user context',
-  'Role-based permissions',
-  'Audit trails',
-  'APIs and plugin architecture',
-  'Standards-aligned data models',
-]
-
-const principles = [
-  {
-    title: 'Grounded in context',
-    text: 'AI should use patient, encounter, facility, role, form, task, and workflow context from CARE Core.',
-    icon: Layers3,
-  },
-  {
-    title: 'Reviewed before saving',
-    text: 'AI can listen, extract, summarize, suggest, calculate, and draft. The care team remains in control.',
-    icon: ClipboardCheck,
-  },
-  {
-    title: 'Traceable to sources',
-    text: 'Summaries, handovers, care plans, and discharge drafts should point back to source information wherever possible.',
-    icon: SearchCheck,
-  },
-  {
-    title: 'Governed by roles',
-    text: 'Doctors, nurses, field workers, administrators, volunteers, and researchers should not have the same AI permissions.',
-    icon: LockKeyhole,
-  },
-  {
-    title: 'Designed for safety',
-    text: 'AI should reduce burden without reducing accountability, and every capability should be evaluated in real care settings.',
-    icon: ShieldCheck,
-  },
-  {
-    title: 'Recorded by CARE',
-    text: 'Accepted AI output becomes part of the same auditable, standards-aligned health record where care is delivered.',
-    icon: FileSignature,
-  },
-]
-
 const capabilities = [
   {
     title: 'Care Scribe',
@@ -165,7 +80,6 @@ const capabilities = [
       'Review before saving',
       'Audit of generated and accepted content',
     ],
-    icon: Mic2,
   },
   {
     title: 'Realtime Voice Scribe',
@@ -178,7 +92,6 @@ const capabilities = [
       'Missing information prompts',
       'Clinician edit, approval, and save',
     ],
-    icon: Languages,
   },
   {
     title: 'Vision for Patient Registration',
@@ -191,7 +104,6 @@ const capabilities = [
       'Flag missing or inconsistent information',
       'Attach source documents to the patient record',
     ],
-    icon: Eye,
   },
   {
     title: 'Vision for Documentation',
@@ -204,7 +116,6 @@ const capabilities = [
       'Summarize referral letters',
       'Review extracted data before saving',
     ],
-    icon: FileSearch,
   },
   {
     title: 'AI Summary on Records',
@@ -217,7 +128,6 @@ const capabilities = [
       'Medication and lab trend summaries',
       'Pending task and follow-up summaries',
     ],
-    icon: FileText,
   },
   {
     title: 'Doctor Summary',
@@ -230,7 +140,6 @@ const capabilities = [
       'Pending investigations',
       'Risk flags and follow-up needs',
     ],
-    icon: Stethoscope,
   },
   {
     title: 'Care Ask',
@@ -243,7 +152,6 @@ const capabilities = [
       'List current medications',
       'Generate patient instructions from today’s plan',
     ],
-    icon: BrainCircuit,
   },
   {
     title: 'Differential Diagnosis Support',
@@ -256,7 +164,6 @@ const capabilities = [
       'Investigation prompts',
       'Consider, ask, check, and rule out suggestions',
     ],
-    icon: Activity,
   },
   {
     title: 'Care Plan Generation',
@@ -269,7 +176,6 @@ const capabilities = [
       'Referrals and home-care tasks',
       'Monitoring plans and caregiver instructions',
     ],
-    icon: Route,
   },
   {
     title: 'AI-Powered Score Calculators',
@@ -282,7 +188,6 @@ const capabilities = [
       'NCD risk scores',
       'Follow-up and escalation routing',
     ],
-    icon: Calculator,
   },
   {
     title: 'Drug Safety Alerts',
@@ -295,7 +200,6 @@ const capabilities = [
       'Renal, hepatic, pregnancy, and age cautions',
       'Override with reason where appropriate',
     ],
-    icon: Pill,
   },
   {
     title: 'Discharge Summary Builder',
@@ -308,7 +212,6 @@ const capabilities = [
       'Pending results',
       'Follow-up and referral notes',
     ],
-    icon: FileSignature,
   },
   {
     title: 'Handover Chart',
@@ -321,7 +224,6 @@ const capabilities = [
       'Escalation needs',
       'Nursing priorities and discharge readiness',
     ],
-    icon: GitBranch,
   },
   {
     title: 'Care Form Builder Skill',
@@ -334,7 +236,6 @@ const capabilities = [
       'Indicators and role-specific views',
       'Draft workflow structure',
     ],
-    icon: ClipboardList,
   },
   {
     title: 'Care Form Enhancer',
@@ -347,7 +248,6 @@ const capabilities = [
       'Long completion time and drop-off points',
       'Free-text patterns that should become structured fields',
     ],
-    icon: Sparkles,
   },
 ]
 
@@ -364,7 +264,6 @@ const teams = [
       'Drug safety alerts',
       'Discharge summary builder',
     ],
-    icon: UserRoundCheck,
   },
   {
     title: 'For nurses',
@@ -377,7 +276,6 @@ const teams = [
       'Patient status summaries',
       'Ward-level documentation support',
     ],
-    icon: HeartPulse,
   },
   {
     title: 'For field workers',
@@ -390,7 +288,6 @@ const teams = [
       'Caregiver instruction drafts',
       'Local-language support',
     ],
-    icon: Users,
   },
   {
     title: 'For hospitals',
@@ -403,7 +300,6 @@ const teams = [
       'Score calculators',
       'Documentation analytics',
     ],
-    icon: Hospital,
   },
   {
     title: 'For public-health programs',
@@ -416,7 +312,6 @@ const teams = [
       'Submission quality review',
       'Field-level improvement suggestions',
     ],
-    icon: Network,
   },
 ]
 
@@ -466,21 +361,6 @@ const safety = [
   ],
 ]
 
-const metrics = [
-  'Documentation time saved',
-  'Form completion rate',
-  'Correction rate',
-  'Data completeness',
-  'Summary accuracy',
-  'Discharge turnaround time',
-  'Handover completeness',
-  'Alert acceptance rate',
-  'Override rate',
-  'Clinician satisfaction',
-  'Follow-up completion',
-  'Safety incidents',
-]
-
 const roadmap = [
   {
     horizon: 'Horizon 1',
@@ -524,19 +404,6 @@ const roadmap = [
       'South-to-South reusable AI workflows',
     ],
   },
-]
-
-const difference = [
-  ['Workflow-native', 'Embedded where care happens.'],
-  ['Patient-aware', 'Grounded in CARE records.'],
-  ['Human-reviewed', 'Designed for clinical accountability.'],
-  ['Standards-aligned', 'Built on open healthcare data models.'],
-  ['Audit-ready', 'Traceable and governable.'],
-  ['Extensible', 'Ready for partner models and AI integrations.'],
-  [
-    'Public-good oriented',
-    'Designed to strengthen open healthcare infrastructure.',
-  ],
 ]
 
 const faqs = [
@@ -684,358 +551,216 @@ const loop = [
   },
 ]
 
-const shipped: { title: string; text: string; icon: LucideIcon }[] = [
-  {
-    title: 'Filly, the AI scribe',
-    text: 'Talk to your patient. Filly fills the structured fields of the open form; you review, fix and save. Its plugin is open source, a reference for building on CARE.',
-    icon: Mic2,
-  },
-  {
-    title: 'Care Ask',
-    text: 'A copilot on every encounter. Ask what changed, which labs were abnormal, or for today’s patient instructions.',
-    icon: BrainCircuit,
-  },
-  {
-    title: 'Care Widgets',
-    text: 'AI cards inside the chart: a cited encounter brief, ranked risks, and scores like NEWS2.',
-    icon: LayoutPanelTop,
-  },
-  {
-    title: 'AI Discharge Summary',
-    text: 'Drafted from the actual hospital stay, then reviewed and signed by the doctor.',
-    icon: FileSignature,
-  },
-]
-
-function Card({
-  className,
-  children,
-}: {
-  className?: string
-  children: React.ReactNode
-}) {
-  return (
-    <div
-      className={
-        'flex flex-col rounded-xl border border-border bg-card p-6 text-card-foreground shadow-xs ' +
-        (className ?? '')
-      }
-    >
-      {children}
-    </div>
-  )
-}
-
-function IconTile({ icon: Icon }: { icon: LucideIcon }) {
-  return (
-    <div className="mb-5 flex size-10 items-center justify-center rounded-lg bg-primary-50 text-primary-800 ring-1 ring-primary-100 ring-inset">
-      <Icon className="size-5" strokeWidth={1.75} aria-hidden="true" />
-    </div>
-  )
-}
-
 export default function CareAI() {
   return (
     <main>
       <JsonLd data={structuredData} />
 
-      <PageHero
+      <MediaHero
+        sources={[
+          { src: '/product/ai/reel-960.mp4', media: '(max-width: 1024px)' },
+          { src: '/product/ai/reel.mp4' },
+        ]}
+        poster="/product/ai/reel.webp"
+        position="object-[70%_40%]"
+        label="CARE AI in use: a doctor speaks while the AI scribe fills the outpatient vitals form, a palliative nurse records a voice note, and a nurse checks the scribe’s draft on a tablet at the bedside"
         eyebrow="CARE AI"
-        title="Responsible AI on trusted healthcare infrastructure."
-        lead="CARE AI brings documentation, summarization, voice workflows, form intelligence, clinical context and safety support into the same open platform where care is delivered. AI drafts. Humans decide. CARE records."
+        title="AI drafts."
+        accent="Clinicians decide."
+        lead="AI inside the patient record. It listens, reads and summarises; the care team checks every line before CARE saves it."
         actions={
           <>
-            <ButtonLink href="/contact" size="xl">
-              Discuss CARE AI
+            <ButtonLink href="#on-the-ward" size="xl">
+              See it at work
             </ButtonLink>
-            <ButtonLink href="/product/care-core" variant="outline" size="xl">
-              Explore CARE Core
+            <ButtonLink href="/contact" variant="outline" size="xl">
+              Discuss CARE AI
             </ButtonLink>
           </>
         }
-        media={
-          <DemoClip
-            slug="filly"
-            label="Filly, the CARE AI scribe, filling a consultation form from a doctor-patient conversation"
-            priority
-          />
-        }
-      />
+      >
+        <CareLinks current="/product/care-ai" />
+      </MediaHero>
 
-      <Section aria-labelledby="health-system-title">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <SectionHeader
-            className="lg:col-span-5"
-            titleId="health-system-title"
-            eyebrow="Health system first"
-            title="AI in healthcare should not sit outside the health system."
-            lead="Most healthcare AI tools start with a model. CARE AI starts with the health system: patients, encounters, facilities, users, roles, forms, orders, labs, medications, referrals, care plans, tasks, audit trails, APIs and standards-based data models."
-          />
-          <ul className="grid gap-3 self-center lg:col-span-7">
-            {thesis.map((line) => (
-              <li
-                key={line}
-                className="rounded-xl border border-border bg-card p-5 text-lg/7 font-semibold text-foreground shadow-xs sm:p-6 sm:text-xl/8"
-              >
-                {line}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Section>
-
-      <Section tone="primary-dark" aria-labelledby="principle-title">
-        <SectionHeader
-          titleId="principle-title"
-          eyebrow="Our principle"
-          title="AI drafts. Humans decide. CARE records. Systems learn."
-          lead="CARE AI is not a standalone chatbot, an AI doctor, or a black-box tool outside the clinical workflow. It is a set of AI skills powered by CARE Core and designed for accountable care teams."
-        />
-        <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {loop.map((item, index) => (
-            <li
-              key={item.step}
-              className="rounded-xl border border-border bg-card p-6 shadow-xs"
-            >
-              <span className="font-mono text-sm font-semibold text-primary">
-                0{index + 1}
-              </span>
-              <p className="mt-3 text-lg/7 font-semibold text-foreground">
-                {item.step}
+      <Section spacing="compact" aria-labelledby="loop-title">
+        <h2 id="loop-title" className="sr-only">
+          How CARE AI works
+        </h2>
+        <ol className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+          {loop.map((l, i) => (
+            <li key={l.step} className="bg-background p-6 sm:p-8">
+              <p className="font-mono text-sm text-primary tabular-nums">
+                0{i + 1}
               </p>
-              <p className="mt-2 text-sm/6 text-muted-foreground sm:text-base/7">
-                {item.text}
+              <p className="mt-3 text-2xl/8 font-semibold tracking-tight text-foreground">
+                {l.step}
+              </p>
+              <p className="mt-2 text-sm/6 text-pretty text-muted-foreground">
+                {l.text}
               </p>
             </li>
           ))}
         </ol>
-        <FeatureGrid columns={3} className="mt-12">
-          {principles.map((principle) => (
-            <FeatureCard
-              key={principle.title}
-              icon={principle.icon}
-              title={principle.title}
-            >
-              {principle.text}
-            </FeatureCard>
-          ))}
-        </FeatureGrid>
       </Section>
 
-      <Section id="now" tone="muted" aria-labelledby="now-title">
+      <Section id="on-the-ward" aria-labelledby="ward-title">
         <SectionHeader
-          titleId="now-title"
-          eyebrow="New in CARE 3.1"
-          title="AI that works inside the clinical workflow."
-          lead="On the patient’s record, inside the forms the care team already uses, with a person reviewing every value before it is saved."
+          titleId="ward-title"
+          eyebrow="In CARE 3.1"
+          title="On the ward today, not in a lab."
         />
-        <div className="mt-16">
-          <DemoFeature
-            eyebrow="Vision"
-            title="Upload a report. The fields fill themselves."
-            clip="ai-vision"
-            clipLabel="CARE AI Vision extracting values from a lab report image into form fields"
+        <div className="mt-16 space-y-24 sm:mt-20 sm:space-y-32">
+          <ScreenScene
+            eyebrow="Filly, the AI scribe"
+            title="Talk to the patient. The form fills itself."
+            photo={{
+              src: '/home/today/ramgarh-ai-scribe.webp',
+              alt: 'A nurse checks the AI scribe’s draft on a tablet beside a patient',
+            }}
+            place="Sadar Hospital, Ramgarh, Jharkhand"
+            clip={{
+              slug: 'filly',
+              label:
+                'Filly, the CARE AI scribe, filling the structured fields of an open form from speech',
+            }}
             points={[
-              'Lab reports become structured results, ready to review',
-              'Photographed registration forms fill the patient’s details',
-              'Every extracted value is checked before it is saved',
+              'Fills the structured fields of the open form',
+              'Every field reviewed before saving',
+              'Open-source plugin, from the App Store',
             ]}
-          >
-            Paper still arrives at every hospital. Vision reads it so staff
-            don’t have to type it twice.
-          </DemoFeature>
-        </div>
-        <FeatureGrid columns={2} className="mt-20 sm:mt-28">
-          {shipped.map((item) => (
-            <FeatureCard key={item.title} icon={item.icon} title={item.title}>
-              {item.text}
-            </FeatureCard>
-          ))}
-        </FeatureGrid>
-        <div className="mt-10">
-          <ButtonLink href="/releases/care-matcha" variant="outline">
-            See CARE AI in the 3.1 release
-          </ButtonLink>
-        </div>
-      </Section>
-
-      <Section aria-labelledby="core-title">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <SectionHeader
-            className="lg:col-span-5"
-            titleId="core-title"
-            eyebrow="Powered by CARE Core"
-            title="Workflow-aware, patient-aware, and accountable."
-            lead="A doctor opening an encounter needs different AI support from a nurse preparing a handover, a field worker completing a home visit, a registration staff member scanning documents, or a program manager improving a clinical form. CARE AI is designed for that reality."
           />
-          <div className="self-center rounded-2xl border border-border bg-soft-background p-6 sm:p-8 lg:col-span-7">
-            <p className="text-base/7 font-semibold text-foreground">
-              The context CARE AI works from
-            </p>
-            <CheckList className="mt-4" columns={2} items={coreContext} />
-          </div>
+          <ScreenScene
+            reverse
+            eyebrow="Vision"
+            title="Upload a paper report. The fields fill in."
+            photo={{
+              src: '/field/ramgarh-records-room.webp',
+              alt: 'Hospital staff gathered around a computer in the records room',
+            }}
+            place="Records room, Sadar Hospital, Ramgarh"
+            clip={{
+              slug: 'ai-vision',
+              label:
+                'A photographed lab report turned into structured results in CARE, ready to review',
+            }}
+          >
+            Lab reports and registration forms become structured results, each
+            one checked before it is saved. Paper stops being typed twice.
+          </ScreenScene>
         </div>
       </Section>
 
-      <Section tone="muted" aria-labelledby="capabilities-title">
+      <Section tone="muted" aria-labelledby="people-title">
         <SectionHeader
-          titleId="capabilities-title"
-          eyebrow="CARE AI capabilities"
-          title="From AI medical scribe to learning clinical workflows."
-          lead="CARE AI is a capability layer, not one feature. Each skill is meant to reduce burden, improve structured data capture, surface relevant patient context, and make workflows easier to complete."
-        />
-        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-          {capabilities.map((capability) => (
-            <Card key={capability.title}>
-              <IconTile icon={capability.icon} />
-              <Eyebrow className="text-sm">{capability.category}</Eyebrow>
-              <SubsectionTitle className="mt-1 text-lg/7 sm:text-xl/8">
-                {capability.title}
-              </SubsectionTitle>
-              <p className="mt-2 text-sm/6 text-pretty text-muted-foreground sm:text-base/7">
-                {capability.text}
-              </p>
-              <CheckList
-                className="mt-5 gap-y-2 border-t border-border pt-5 [&_li]:text-sm/6"
-                items={capability.points}
-              />
-            </Card>
-          ))}
-        </div>
-      </Section>
-
-      <Section aria-labelledby="teams-title">
-        <SectionHeader
-          titleId="teams-title"
+          titleId="people-title"
           eyebrow="Built for care teams"
-          title="Different teams need different intelligence."
-          lead="CARE AI is designed for doctors, nurses, field workers, hospitals, public-health programs and implementation partners who need AI that is practical, responsible and grounded in real health-system data."
+          title="Different people need different help."
         />
-        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-          {teams.map((team) => (
-            <Card key={team.title}>
-              <IconTile icon={team.icon} />
-              <SubsectionTitle className="text-lg/7 sm:text-xl/8">
-                {team.title}
-              </SubsectionTitle>
-              <p className="mt-2 text-sm/6 text-pretty text-muted-foreground sm:text-base/7">
-                {team.text}
-              </p>
-              <ChipList
-                className="mt-5 [&_li]:bg-soft-background [&_li]:text-sm/5 [&_li]:shadow-none"
-                items={team.items}
-              />
-            </Card>
-          ))}
-        </div>
+        <PhotoCards
+          columns={3}
+          className="mt-12"
+          cards={[
+            {
+              src: '/field/gh-consultation.webp',
+              alt: 'A doctor in consultation with a patient',
+              title: 'Doctors',
+              text: `${teams[0].text} Care Ask answers questions about the chart; Doctor Summary briefs before the visit.`,
+            },
+            {
+              src: '/home/today/arike-voice.webp',
+              alt: 'A palliative care nurse records a voice note on a phone',
+              title: 'Nurses',
+              text: `${teams[1].text} Voice notes, handover charts and score calculators.`,
+            },
+            {
+              src: '/field/hsc-tablet.webp',
+              alt: 'A health worker enters a visit on a tablet at a health sub-centre',
+              title: 'Field workers',
+              text: `${teams[2].text}`,
+            },
+          ]}
+        />
       </Section>
 
-      <Section tone="muted" aria-labelledby="partners-title">
+      <Section tone="ink" aria-labelledby="cap-title">
         <SectionHeader
-          titleId="partners-title"
-          eyebrow="Open and extensible"
-          title="CARE can be the trusted substrate for partner AI."
-          lead="Not every AI capability needs to be built by OHC Foundation. CARE should make it possible for trusted AI partners, research institutions, public-sector AI initiatives and local model providers to integrate safely into healthcare workflows."
-          actions={
-            <ButtonLink href="/build-on-care" variant="outline">
-              Build on CARE
-            </ButtonLink>
-          }
+          titleId="cap-title"
+          eyebrow="What CARE AI does"
+          title="From the scribe to safer prescribing."
+          lead="Some ship today and the rest are on the roadmap below. All of them work on the same patient record, roles and audit trail."
         />
-        <FeatureGrid columns={2} className="mt-12">
-          {integrations.map((item) => (
-            <FeatureCard key={item.title} title={item.title}>
-              {item.text}
-            </FeatureCard>
-          ))}
-        </FeatureGrid>
+        <TextPoints
+          columns={3}
+          className="mt-12"
+          items={capabilities.map((c) => ({
+            title: c.title,
+            text: c.category,
+          }))}
+        />
       </Section>
 
-      <Section aria-labelledby="safety-title">
-        <SectionHeader
-          titleId="safety-title"
-          eyebrow="Safety and governance"
-          title="Healthcare AI must be designed for trust."
-          lead="CARE AI follows a safety-first posture: source grounding, human review, role-based access, audit trails, clinical accountability and real-world evaluation."
-        />
-        <FeatureGrid columns={3} className="mt-12">
-          {safety.map(([title, text]) => (
-            <FeatureCard key={title} icon={ShieldCheck} title={title}>
-              {text}
-            </FeatureCard>
+      <PhotoBand
+        src="/home/today/jnims-imphal.webp"
+        position="object-[60%_40%]"
+        titleId="safety-title"
+        eyebrow="Safety and governance"
+        title="A person signs off. Every time."
+        lead="CARE AI never writes to the record on its own. It shows its sources, follows each user’s role, and logs what it drafted and what was kept."
+      >
+        <ul className="mt-8 grid gap-x-6 gap-y-2 text-sm/6 text-foreground sm:grid-cols-2">
+          {safety.map(([t]) => (
+            <li key={t} className="border-t border-border pt-2">
+              {t}
+            </li>
           ))}
-        </FeatureGrid>
-        <div className="mt-12 rounded-2xl border border-border bg-soft-background p-6 sm:p-8">
-          <h3 className="text-base/7 font-semibold text-foreground sm:text-lg/7">
-            Useful evaluation metrics
-          </h3>
-          <ChipList className="mt-4" items={metrics} />
-        </div>
-      </Section>
+        </ul>
+      </PhotoBand>
 
-      <Section tone="muted" aria-labelledby="roadmap-title">
+      <Section aria-labelledby="roadmap-title">
         <SectionHeader
           titleId="roadmap-title"
           eyebrow="Roadmap"
           title="From documentation relief to learning health systems."
         />
-        <ol className="mt-12 grid gap-4 sm:gap-6 lg:grid-cols-3">
-          {roadmap.map((stage) => (
-            <li key={stage.horizon}>
-              <Card className="h-full">
-                <Badge variant="primary" className="self-start">
-                  {stage.horizon}
-                </Badge>
-                <SubsectionTitle className="mt-4 text-xl/8">
-                  {stage.title}
-                </SubsectionTitle>
-                <p className="mt-2 text-sm/6 text-muted-foreground sm:text-base/7">
-                  {stage.text}
-                </p>
-                <CheckList
-                  className="mt-5 gap-y-2 border-t border-border pt-5 [&_li]:text-sm/6"
-                  items={stage.focus}
-                />
-              </Card>
+        <ol className="mt-12 grid gap-10 lg:grid-cols-3 lg:gap-8">
+          {roadmap.map((r) => (
+            <li key={r.title} className="border-t-2 border-primary pt-5">
+              <p className="text-sm/6 font-semibold text-primary">
+                {r.horizon}
+              </p>
+              <h3 className="mt-1 text-xl/7 font-semibold text-foreground">
+                {r.title}
+              </h3>
+              <p className="mt-1 text-sm/6 text-muted-foreground">{r.text}</p>
+              <ChipList className="mt-4" items={r.focus} />
             </li>
           ))}
         </ol>
-      </Section>
-
-      <Section aria-labelledby="difference-title">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <SectionHeader
-            className="lg:col-span-5"
-            titleId="difference-title"
-            eyebrow="The CARE AI difference"
-            title="A safer, faster interface to trusted healthcare infrastructure."
-            lead="The goal is not to make health workers depend on another black-box product. It is to give them a smarter interface to open, accountable infrastructure."
+        <div className="mt-20 grid gap-10 border-t border-border pt-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <h3 className="text-2xl/8 font-semibold tracking-tight text-foreground">
+              Open to partner AI.
+            </h3>
+            <p className="mt-3 text-base/7 text-muted-foreground">
+              Scribe providers, Indian language models and research models plug
+              in; CARE stays the record and the review screen.
+            </p>
+            <ButtonLink
+              href="/build-on-care"
+              variant="outline"
+              className="mt-6"
+            >
+              Build on CARE
+            </ButtonLink>
+          </div>
+          <TextPoints
+            className="lg:col-span-8"
+            items={integrations.map((i) => ({ title: i.title }))}
           />
-          <dl className="grid gap-px self-center overflow-hidden rounded-2xl bg-border ring-1 ring-border sm:grid-cols-2 lg:col-span-7">
-            {difference.map(([title, text]) => (
-              <div key={title} className="bg-card p-6 last:odd:sm:col-span-2">
-                <dt className="flex items-center gap-2 text-base/7 font-semibold text-foreground">
-                  <BookOpenCheck
-                    className="size-4 text-primary"
-                    aria-hidden="true"
-                  />
-                  {title}
-                </dt>
-                <dd className="mt-1 text-sm/6 text-muted-foreground sm:text-base/7">
-                  {text}
-                </dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </Section>
 
-      <Section
-        id="faq"
-        tone="muted"
-        container="narrow"
-        aria-labelledby="faq-title"
-      >
+      <Section tone="muted" container="narrow" aria-labelledby="faq-title">
         <SectionHeader
           titleId="faq-title"
           eyebrow="FAQ"
@@ -1046,8 +771,8 @@ export default function CareAI() {
 
       <CtaBand
         eyebrow="AI for the healthcare commons"
-        title="CARE AI is responsible AI on trusted healthcare infrastructure."
-        lead="CARE Core gives AI the context. CARE AI gives health workers the interface. Human review keeps care accountable. Open infrastructure makes it reusable."
+        title="Give the time back to the bedside."
+        lead="CARE gives AI the context, health workers the final say, and governments the record."
         primary={{ href: '/contact', label: 'Discuss CARE AI' }}
         secondary={{ href: '/product/care-core', label: 'Explore CARE Core' }}
       />

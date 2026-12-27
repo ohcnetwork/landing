@@ -1,11 +1,12 @@
 import { ArrowUpRight, Presentation } from 'lucide-react'
 import type { Metadata } from 'next'
 
+import { CareLinks } from '@/components/product'
 import {
   ButtonLink,
   DemoClip,
   MediaFrame,
-  PageHero,
+  MediaHero,
   Section,
   SectionHeader,
 } from '@/components/site'
@@ -73,13 +74,18 @@ const past = [
 export default function Releases() {
   return (
     <main>
-      <PageHero
-        size="page"
-        align="left"
+      <MediaHero
+        poster="/field/office-care-matcha.webp"
+        position="object-[60%_40%]"
+        label="The CARE team at the OHC office during the CARE 3.1 Matcha launch, with the release on screen"
         eyebrow="Releases"
-        title="Every major version of CARE"
+        title="Every version of CARE,"
+        accent="shaped on the wards."
         lead="What changed in the open-source EMR, release by release."
-      />
+        className="min-h-[calc(70svh-4rem)]"
+      >
+        <CareLinks current="/releases" />
+      </MediaHero>
 
       <Section spacing="compact" aria-labelledby="v31">
         <article className="grid overflow-hidden rounded-2xl border border-border bg-card shadow-xs lg:grid-cols-12">
