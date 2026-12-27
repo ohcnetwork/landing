@@ -276,7 +276,7 @@ const solutions = [
   {
     href: '/solutions/mother-child-health',
     title: 'Mothers and children',
-    text: 'Antenatal visits, growth charts and immunizations, scheduled from policy.',
+    text: 'Pregnancy, birth and the first five years on one record, with risks flagged on save.',
   },
   {
     href: '/solutions/care-clinics',

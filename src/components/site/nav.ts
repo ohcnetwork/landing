@@ -5,6 +5,7 @@ import {
   Boxes,
   Building2,
   Code2,
+  Droplet,
   FileText,
   FlaskConical,
   Github,
@@ -175,8 +176,14 @@ export const siteNav: NavGroup[] = [
       {
         href: '/solutions/mother-child-health',
         label: 'Mother & Child Health',
-        description: 'Antenatal care, delivery and immunisation',
+        description: 'Pregnancy, birth and the first five years',
         icon: Baby,
+      },
+      {
+        href: '/solutions/diabetes',
+        label: 'Diabetes Care',
+        description: 'Screening, clinic, insulin and foot care',
+        icon: Droplet,
       },
       {
         href: '/solutions/palliative-care',
@@ -344,6 +351,7 @@ export const footerNav: { label: string; items: NavLink[] }[] = [
         href: '/solutions/mother-child-health',
         label: 'Mother & Child Health',
       },
+      { href: '/solutions/diabetes', label: 'Diabetes Care' },
       { href: '/solutions/palliative-care', label: 'Palliative Care' },
       { href: '/solutions/specialty-clinics', label: 'Specialty Clinics' },
       { href: '/solutions/care-clinics', label: 'CARE Clinic' },

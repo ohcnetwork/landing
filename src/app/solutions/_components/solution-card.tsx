@@ -27,7 +27,11 @@ export function SolutionCard({
     >
       <div className="relative aspect-[16/9] overflow-hidden border-b border-border bg-muted">
         <img
-          src={`/releases/care-matcha/${solution.poster}.jpg`}
+          src={
+            solution.poster.startsWith('/')
+              ? solution.poster
+              : `/releases/care-matcha/${solution.poster}.jpg`
+          }
           alt={solution.posterAlt}
           width={1280}
           height={720}
