@@ -1,12 +1,14 @@
 import type { Metadata } from 'next'
 
-import { CareLinks, ScreenScene } from '@/components/product'
+import {
+  AppWindow,
+  CareLinks,
+  ProductHero,
+  ScreenScene,
+} from '@/components/product'
 import {
   ButtonLink,
   CtaBand,
-  MediaHero,
-  PhotoBand,
-  PhotoCards,
   Section,
   SectionHeader,
   TextPoints,
@@ -556,18 +558,11 @@ export default function CareAI() {
     <main>
       <JsonLd data={structuredData} />
 
-      <MediaHero
-        sources={[
-          { src: '/product/ai/reel-960.mp4', media: '(max-width: 1024px)' },
-          { src: '/product/ai/reel.mp4' },
-        ]}
-        poster="/product/ai/reel.webp"
-        position="object-[70%_40%]"
-        label="CARE AI in use: a doctor speaks while the AI scribe fills the outpatient vitals form, a palliative nurse records a voice note, and a nurse checks the scribe’s draft on a tablet at the bedside"
+      <ProductHero
         eyebrow="CARE AI"
         title="AI drafts."
         accent="Clinicians decide."
-        lead="AI inside the patient record. It listens, reads and summarises; the care team checks every line before CARE saves it."
+        lead="AI inside the patient record. Filly listens to the consultation and fills the open form; the care team checks every field before CARE saves it."
         actions={
           <>
             <ButtonLink href="#on-the-ward" size="xl">
@@ -578,9 +573,18 @@ export default function CareAI() {
             </ButtonLink>
           </>
         }
+        media={
+          <AppWindow
+            slug="filly"
+            title="Filly, the AI scribe"
+            label="Filly, the CARE AI scribe, filling the structured fields of an open form from the consultation"
+            priority
+            className="mx-auto max-w-5xl"
+          />
+        }
       >
         <CareLinks current="/product/care-ai" />
-      </MediaHero>
+      </ProductHero>
 
       <Section spacing="compact" aria-labelledby="loop-title">
         <h2 id="loop-title" className="sr-only">
@@ -607,37 +611,17 @@ export default function CareAI() {
         <SectionHeader
           titleId="ward-title"
           eyebrow="In CARE 3.1"
-          title="On the ward today, not in a lab."
+          title="Paper in, structured data out."
         />
-        <div className="mt-16 space-y-24 sm:mt-20 sm:space-y-32">
+        <div className="mt-16 sm:mt-20">
           <ScreenScene
-            eyebrow="Filly, the AI scribe"
-            title="Talk to the patient. The form fills itself."
-            photo={{
-              src: '/home/today/ramgarh-ai-scribe.webp',
-              alt: 'A nurse checks the AI scribe’s draft on a tablet beside a patient',
-            }}
-            place="Sadar Hospital, Ramgarh, Jharkhand"
-            clip={{
-              slug: 'filly',
-              label:
-                'Filly, the CARE AI scribe, filling the structured fields of an open form from speech',
-            }}
-            points={[
-              'Fills the structured fields of the open form',
-              'Every field reviewed before saving',
-              'Open-source plugin, from the App Store',
-            ]}
-          />
-          <ScreenScene
-            reverse
             eyebrow="Vision"
             title="Upload a paper report. The fields fill in."
             photo={{
               src: '/field/ramgarh-records-room.webp',
               alt: 'Hospital staff gathered around a computer in the records room',
             }}
-            place="Records room, Sadar Hospital, Ramgarh"
+            place="the records room, Sadar Hospital, Ramgarh"
             clip={{
               slug: 'ai-vision',
               label:
@@ -656,29 +640,13 @@ export default function CareAI() {
           eyebrow="Built for care teams"
           title="Different people need different help."
         />
-        <PhotoCards
+        <TextPoints
           columns={3}
           className="mt-12"
-          cards={[
-            {
-              src: '/field/gh-consultation.webp',
-              alt: 'A doctor in consultation with a patient',
-              title: 'Doctors',
-              text: `${teams[0].text} Care Ask answers questions about the chart; Doctor Summary briefs before the visit.`,
-            },
-            {
-              src: '/home/today/arike-voice.webp',
-              alt: 'A palliative care nurse records a voice note on a phone',
-              title: 'Nurses',
-              text: `${teams[1].text} Voice notes, handover charts and score calculators.`,
-            },
-            {
-              src: '/field/hsc-tablet.webp',
-              alt: 'A health worker enters a visit on a tablet at a health sub-centre',
-              title: 'Field workers',
-              text: `${teams[2].text}`,
-            },
-          ]}
+          items={teams.slice(0, 3).map((t) => ({
+            title: t.title,
+            text: `${t.text} ${t.items.slice(0, 4).join(', ')}.`,
+          }))}
         />
       </Section>
 
@@ -699,24 +667,23 @@ export default function CareAI() {
         />
       </Section>
 
-      <PhotoBand
-        src="/home/today/jnims-imphal.webp"
-        position="object-[60%_40%]"
-        titleId="safety-title"
-        eyebrow="Safety and governance"
-        title="A person signs off. Every time."
-        lead="CARE AI never writes to the record on its own. It shows its sources, follows each user’s role, and logs what it drafted and what was kept."
-      >
-        <ul className="mt-8 grid gap-x-6 gap-y-2 text-sm/6 text-foreground sm:grid-cols-2">
-          {safety.map(([t]) => (
-            <li key={t} className="border-t border-border pt-2">
-              {t}
-            </li>
-          ))}
-        </ul>
-      </PhotoBand>
+      <Section aria-labelledby="safety-title">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <SectionHeader
+            className="lg:col-span-5"
+            titleId="safety-title"
+            eyebrow="Safety and governance"
+            title="A person signs off. Every time."
+            lead="CARE AI never writes to the record on its own. It shows its sources, follows each user’s role, and logs what it drafted and what was kept."
+          />
+          <TextPoints
+            className="lg:col-span-7"
+            items={safety.map(([t, d]) => ({ title: t, text: d }))}
+          />
+        </div>
+      </Section>
 
-      <Section aria-labelledby="roadmap-title">
+      <Section tone="muted" aria-labelledby="roadmap-title">
         <SectionHeader
           titleId="roadmap-title"
           eyebrow="Roadmap"
@@ -760,7 +727,7 @@ export default function CareAI() {
         </div>
       </Section>
 
-      <Section tone="muted" container="narrow" aria-labelledby="faq-title">
+      <Section container="narrow" aria-labelledby="faq-title">
         <SectionHeader
           titleId="faq-title"
           eyebrow="FAQ"

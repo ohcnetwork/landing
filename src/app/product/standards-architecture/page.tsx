@@ -1,11 +1,9 @@
 import type { Metadata } from 'next'
 
-import { CareLinks } from '@/components/product'
+import { CareLinks, ProductHero } from '@/components/product'
 import {
   ButtonLink,
   CtaBand,
-  MediaHero,
-  PhotoBand,
   Section,
   SectionHeader,
   StoryRow,
@@ -147,10 +145,7 @@ const deployment = [
 export default function StandardsArchitecture() {
   return (
     <main>
-      <MediaHero
-        poster="/field/gh-two-devs.webp"
-        position="object-[60%_40%]"
-        label="Two CARE engineers reviewing code together at the OHC office"
+      <ProductHero
         eyebrow="Standards & architecture"
         title="Standards first,"
         accent="so the data can travel."
@@ -169,27 +164,23 @@ export default function StandardsArchitecture() {
             </ButtonLink>
           </>
         }
+        media={
+          <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3 lg:grid-cols-6">
+            {standards.map((st) => (
+              <li key={st.name} className="bg-background p-5 sm:p-6">
+                <p className="text-xl/7 font-bold tracking-tight text-foreground sm:text-2xl/8">
+                  {st.name}
+                </p>
+                <p className="mt-2 text-xs/5 text-pretty text-muted-foreground sm:text-sm/6">
+                  {st.description}
+                </p>
+              </li>
+            ))}
+          </ul>
+        }
       >
         <CareLinks current="/product/standards-architecture" />
-      </MediaHero>
-
-      <Section tone="muted" spacing="compact" aria-labelledby="standards-title">
-        <h2 id="standards-title" className="sr-only">
-          Standards CARE uses
-        </h2>
-        <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3 lg:grid-cols-6">
-          {standards.map((st) => (
-            <li key={st.name} className="bg-background p-5 sm:p-6">
-              <p className="text-xl/7 font-bold tracking-tight text-foreground sm:text-2xl/8">
-                {st.name}
-              </p>
-              <p className="mt-2 text-xs/5 text-pretty text-muted-foreground sm:text-sm/6">
-                {st.description}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </Section>
+      </ProductHero>
 
       <Section aria-labelledby="fhir-title">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
@@ -255,16 +246,18 @@ export default function StandardsArchitecture() {
         </div>
       </Section>
 
-      <PhotoBand
-        src="/field/gh-hub-desks.webp"
-        position="object-[60%_40%]"
-        titleId="deploy-title"
-        eyebrow="Deploy once, configure anywhere"
-        title="Your servers. Your data."
-        lead="Governments run CARE in their own data centres and clouds. One build serves every state; forms, workspaces and plugins are settings, not code."
-      >
-        <ChipList className="mt-8" items={deployment} />
-      </PhotoBand>
+      <Section tone="muted" aria-labelledby="deploy-title">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
+          <SectionHeader
+            className="lg:col-span-7"
+            titleId="deploy-title"
+            eyebrow="Deploy once, configure anywhere"
+            title="Your servers. Your data."
+            lead="Governments run CARE in their own data centres and clouds. One build serves every state; forms, workspaces and plugins are settings, not code."
+          />
+          <ChipList className="lg:col-span-5" items={deployment} />
+        </div>
+      </Section>
 
       <Section aria-labelledby="architecture-title">
         <SectionHeader
@@ -357,9 +350,11 @@ export default function StandardsArchitecture() {
             eyebrow="Open source"
             title="MIT licensed. Built in the open."
             media={{
-              kind: 'image',
-              src: '/field/office-huddle.webp',
-              alt: 'CARE engineers gathered around a laptop at the OHC office',
+              kind: 'clip',
+              src: '/releases/care-matcha/contributors.mp4',
+              poster: '/releases/care-matcha/contributors.jpg',
+              label:
+                'The CARE contributors dashboard, listing people who contributed to the release',
             }}
             link={{
               href: 'https://github.com/ohcnetwork/care_fe',
