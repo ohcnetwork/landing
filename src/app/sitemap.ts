@@ -43,6 +43,7 @@ const routes = [
   ['/support', 0.75],
   ['/supporters', 0.6],
   ['/blog', 0.75],
+  ['/blog/november-2026-care-updates', 0.6, '2026-11-30'],
   ['/blog/series/clinical-meet', 0.7, '2026-12-21'],
   ['/blog/clinical-meet-closed-case-sheets-care-3-1-tour', 0.6, '2026-12-14'],
   ['/blog/clinical-meet-designing-the-case-sheet', 0.6, '2026-12-21'],
