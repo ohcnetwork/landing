@@ -1,6 +1,7 @@
 import {
   Activity,
   Baby,
+  BadgeCheck,
   BookOpen,
   Boxes,
   Building2,
@@ -239,6 +240,13 @@ export const siteNav: NavGroup[] = [
         icon: Handshake,
       },
       {
+        href: 'https://experience.ohc.network/partner-programme/',
+        label: 'Become a CARE partner',
+        description: 'Join the partner programme and get listed',
+        icon: BadgeCheck,
+        external: true,
+      },
+      {
         href: '/ecosystem/clinicians',
         label: 'Clinicians',
         description: 'The clinical community shaping CARE',
@@ -369,6 +377,11 @@ export const footerNav: { label: string; items: NavLink[] }[] = [
       {
         href: '/ecosystem/implementation-partners',
         label: 'Implementation Partners',
+      },
+      {
+        href: 'https://experience.ohc.network/partner-programme/',
+        label: 'Become a CARE partner',
+        external: true,
       },
       { href: '/ecosystem/clinicians', label: 'Clinicians' },
       { href: '/build-on-care', label: 'Build on Care' },

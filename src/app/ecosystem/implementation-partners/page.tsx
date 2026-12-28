@@ -79,13 +79,48 @@ const expectations = [
   },
 ]
 
-const roadmap = [
-  'Partner onboarding',
-  'Implementation guides',
-  'Plugin submission rules',
-  'Training and certification',
-  'Deployment quality checklist',
-  'Support and escalation',
+/** The CARE Experience Hub runs the partner programme and the partner list. */
+const hub = 'https://experience.ohc.network'
+const partnerProgramme = `${hub}/partner-programme/`
+const partnerList = `${hub}/partners/`
+
+const perks = [
+  'A private CARE sandbox',
+  'Support from the CARE team',
+  'CARE training and certification',
+  'A place in the App Store',
+  'Office hours and events',
+  'A page in the official partner list',
+]
+
+const steps = [
+  {
+    title: '1. Create a free account',
+    text: 'On the CARE Experience Hub. OHC verifies every company, usually within a business day.',
+  },
+  {
+    title: '2. Show your work',
+    text: 'Describe your services and record each CARE deployment you have put live.',
+  },
+  {
+    title: '3. Get listed',
+    text: 'OHC reads your page and publishes it to the list hospitals choose from.',
+  },
+]
+
+const maturity = [
+  {
+    title: 'CARE Ready',
+    text: 'Trained, and has taken a patient through a full visit in its own sandbox.',
+  },
+  {
+    title: 'CARE Proven',
+    text: "At least one facility uses CARE every day with this partner's support.",
+  },
+  {
+    title: 'CARE Leading',
+    text: 'Supports several facilities on supported releases and contributes back.',
+  },
 ]
 
 export default function ImplementationPartners() {
@@ -100,15 +135,11 @@ export default function ImplementationPartners() {
         lead="Partners deploy, localise and support CARE for governments, hospitals and NGOs, and every improvement flows back to everyone."
         actions={
           <>
-            <ButtonLink href="/contact" size="xl">
-              Become a partner
+            <ButtonLink href={partnerProgramme} external size="xl">
+              Become a CARE partner
             </ButtonLink>
-            <ButtonLink
-              href="/product/apps-integrations"
-              variant="outline"
-              size="xl"
-            >
-              The plugin model
+            <ButtonLink href={partnerList} external variant="outline" size="xl">
+              Find a partner
             </ButtonLink>
           </>
         }
@@ -190,28 +221,57 @@ export default function ImplementationPartners() {
       </Section>
 
       <Section tone="muted" aria-labelledby="program-title">
-        <SectionHeader
-          eyebrow="Coming to the partner programme"
-          title="Playbooks, not one-off handholding."
-          titleId="program-title"
-        />
-        <ul className="mt-10 flex flex-wrap gap-2">
-          {roadmap.map((item) => (
-            <li
-              key={item}
-              className="rounded-full bg-background px-4 py-1.5 text-sm/6 font-medium text-foreground ring-1 ring-border"
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <SectionHeader
+              eyebrow="The CARE partner programme"
+              title="How to become a CARE partner."
+              titleId="program-title"
+            />
+            <ul role="list" className="mt-8 flex flex-wrap gap-2">
+              {perks.map((item) => (
+                <li
+                  key={item}
+                  className="rounded-full bg-background px-4 py-1.5 text-sm/6 font-medium text-foreground ring-1 ring-border"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <ButtonLink
+              href={partnerProgramme}
+              external
+              size="lg"
+              className="mt-10"
             >
-              {item}
-            </li>
-          ))}
-        </ul>
+              Join on the CARE Experience Hub
+            </ButtonLink>
+          </div>
+          <div className="space-y-12 lg:col-span-7">
+            <TextPoints columns={3} items={steps} />
+            <div>
+              <p className="text-sm/6 font-semibold text-foreground">
+                CARE maturity levels
+              </p>
+              <TextPoints className="mt-4" columns={3} items={maturity} />
+            </div>
+          </div>
+        </div>
       </Section>
 
       <CtaBand
         title="Deploy CARE with us."
-        lead="Tell us about the health system you work with and how you plan to deploy, extend and support CARE."
-        primary={{ href: '/contact', label: 'Become a partner' }}
-        secondary={{ href: '/build-on-care', label: 'Build on CARE' }}
+        lead="Create a free account on the CARE Experience Hub, show your CARE work and get listed where hospitals look for partners."
+        primary={{
+          href: partnerProgramme,
+          label: 'Become a CARE partner',
+          external: true,
+        }}
+        secondary={{
+          href: partnerList,
+          label: 'Find a partner',
+          external: true,
+        }}
       />
     </main>
   )

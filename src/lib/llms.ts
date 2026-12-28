@@ -92,6 +92,7 @@ const links = `## Product
 - [Full brief for AI assistants](${site}/llms-full.txt)
 - [Blog](${site}/blog)
 - [Implementation partners](${site}/ecosystem/implementation-partners)
+- [Become a CARE partner](https://experience.ohc.network/partner-programme/): the CARE partner programme, partner list and App Store on the CARE Experience Hub
 - [Careers](${site}/careers)`
 
 export function llmsTxt() {
