@@ -121,11 +121,13 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-background font-sans text-foreground antialiased">
-        <SiteHeader />
-        <div id="site-content" tabIndex={-1} className="outline-none">
-          {children}
+        <div>
+          <SiteHeader />
+          <div id="site-content" tabIndex={-1} className="outline-none">
+            {children}
+          </div>
+          <SiteFooter />
         </div>
-        <SiteFooter />
       </body>
     </html>
   )
