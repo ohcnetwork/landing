@@ -12,7 +12,7 @@ import { ArrowRight } from 'lucide-react'
 
 /**
  * The blog index's "Series" band: one wide card per series, story on the
- * left, the latest covers fanned out on a keynote-dark panel on the right.
+ * left, the latest covers fanned out on a coloured panel on the right.
  */
 export function SeriesFeature({
   series,
@@ -46,6 +46,42 @@ export function SeriesFeature({
   )
 }
 
+/** The panel behind each series' covers. Any other series gets light grey. */
+const panels: Record<string, 'emerald' | 'indigo' | 'photo'> = {
+  'clinical-meet': 'emerald',
+  'community-call': 'indigo',
+  'from-the-field': 'photo',
+}
+
+/** The indigo of the Community Call covers, built like `Backdrop`. */
+function IndigoBackdrop() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+    >
+      <div className="absolute inset-0 bg-[linear-gradient(155deg,var(--color-neutral-950)_0%,var(--color-indigo-950)_55%,var(--color-indigo-900)_100%)]" />
+      <div className="absolute top-1/2 left-1/2 h-[44rem] w-[80rem] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-indigo-500)_35%,transparent),transparent)]" />
+    </div>
+  )
+}
+
+/** The newest cover, blurred, so the panel takes on the colours of its photo. */
+function PhotoBackdrop({ src }: { src: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+    >
+      <img
+        alt=""
+        src={src}
+        className="size-full scale-125 object-cover blur-[28px] brightness-85 saturate-130"
+      />
+    </div>
+  )
+}
+
 function SeriesCard({
   series,
 }: {
@@ -54,6 +90,9 @@ function SeriesCard({
   const latest = series.entries.at(-1)!
   // Newest on top: the two before it fan out behind.
   const stack = series.entries.slice(-3).reverse()
+  const panel = panels[series.slug]
+  // Photos keep their full brightness; drawn covers recede behind the first.
+  const dimmed = panel === 'emerald' || panel === 'indigo'
 
   return (
     <Link
@@ -104,8 +143,19 @@ function SeriesCard({
         </div>
       </div>
 
-      <div className="dark tone-ink relative isolate flex items-center justify-center overflow-hidden bg-background px-12 py-14 sm:px-20 sm:py-20">
-        <Backdrop glow="center" watermark={false} />
+      <div
+        className={cn(
+          'relative isolate flex items-center justify-center overflow-hidden px-12 py-14 sm:px-20 sm:py-20',
+          panel
+            ? 'dark tone-ink bg-background'
+            : 'border-t border-border bg-muted lg:border-t-0 lg:border-l',
+        )}
+      >
+        {panel === 'emerald' && <Backdrop glow="center" watermark={false} />}
+        {panel === 'indigo' && <IndigoBackdrop />}
+        {panel === 'photo' && latest.mainImage && (
+          <PhotoBackdrop src={latest.mainImage.src} />
+        )}
         <div className="relative aspect-16/10 w-full max-w-lg">
           {stack.map((entry, index) =>
             entry.mainImage ? (
@@ -114,13 +164,19 @@ function SeriesCard({
                 alt=""
                 src={entry.mainImage.src}
                 className={cn(
-                  'absolute inset-0 w-full rounded-xl object-cover shadow-xl ring-1 shadow-black/50 ring-white/15 transition-transform duration-300',
+                  'absolute inset-0 size-full rounded-xl object-cover ring-1 transition-transform duration-300',
+                  panel
+                    ? 'shadow-xl shadow-black/50 ring-white/15'
+                    : 'shadow-lg shadow-black/10 ring-black/10',
+                  index === 0 && 'z-20 shadow-2xl group-hover:-translate-y-1',
                   index === 0 &&
-                    'z-20 shadow-2xl shadow-black/70 group-hover:-translate-y-1',
+                    (panel ? 'shadow-black/70' : 'shadow-black/25'),
+                  dimmed && index === 1 && 'brightness-90',
+                  dimmed && index === 2 && 'brightness-75',
                   index === 1 &&
-                    'z-10 translate-x-[12%] -translate-y-[7%] scale-[0.9] rotate-[5deg] brightness-90 group-hover:translate-x-[14%] group-hover:rotate-[6deg]',
+                    'z-10 translate-x-[12%] -translate-y-[7%] scale-[0.9] rotate-[5deg] group-hover:translate-x-[14%] group-hover:rotate-[6deg]',
                   index === 2 &&
-                    '-translate-x-[12%] -translate-y-[10%] scale-[0.84] -rotate-[5deg] brightness-75 group-hover:-translate-x-[14%] group-hover:-rotate-[6deg]',
+                    '-translate-x-[12%] -translate-y-[10%] scale-[0.84] -rotate-[5deg] group-hover:-translate-x-[14%] group-hover:-rotate-[6deg]',
                 )}
               />
             ) : null,

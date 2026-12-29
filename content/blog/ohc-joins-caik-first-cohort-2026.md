@@ -12,8 +12,8 @@ categories:
   - title: AI
     slug: ai
 mainImage:
-  src: '/blog/covers/ohc-joins-caik-first-cohort-2026.svg'
-  alt: 'OHC joins the CAIK First Cohort 2026 cover illustration'
+  src: '/blog/photos/caik-first-cohort-2026-selection-letter.jpg'
+  alt: 'The OHC team receiving the CAIK First Cohort 2026 selection letter'
 ---
 
 The Centre for AI in Keralam (CAIK) is an AI Centre of Excellence in Thiruvananthapuram, set up through a partnership between the IndiaAI Mission under MeitY and the Government of Kerala. In September, OHC was selected for CAIK's First Cohort 2026, as part of its Acceleration programme. The OHC team received the selection letter from P K Kunhalikutty, Kerala's Minister for Industries, Information Technology and Artificial Intelligence.
