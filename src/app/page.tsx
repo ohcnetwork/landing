@@ -428,6 +428,8 @@ function Arrow() {
   )
 }
 
+const DPG_REGISTRY = 'https://www.digitalpublicgoods.net/r/care'
+
 export default function Home() {
   const posts = getFeaturedPosts(3)
   return (
@@ -484,7 +486,31 @@ export default function Home() {
               Watch the films
             </ButtonLink>
           </div>
-          <p className="mt-12 text-xs/5 font-medium tracking-wide text-soft-foreground uppercase">
+          <a
+            href={DPG_REGISTRY}
+            className="group mt-10 inline-flex max-w-full items-center gap-3 rounded-2xl bg-background/50 p-1.5 pr-4 text-sm/5 text-muted-foreground ring-1 ring-strong-border backdrop-blur transition-colors hover:bg-background/70 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+          >
+            <span className="flex shrink-0 items-center rounded-xl bg-white px-2.5 py-1.5">
+              <img
+                src="/logos/dpg-verified.png"
+                alt="Verified Digital Public Good"
+                width={358}
+                height={76}
+                className="h-6 w-auto"
+              />
+            </span>
+            <span className="text-pretty">
+              Recognised by the UN‑endorsed{' '}
+              <span className="font-medium text-foreground">
+                Digital Public Goods Alliance
+              </span>
+            </span>
+            <ArrowUpRight
+              className="size-4 shrink-0 text-primary transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </a>
+          <p className="mt-10 text-xs/5 font-medium tracking-wide text-soft-foreground uppercase">
             From Kerala’s COVID-19 response in 2020 to hospitals, homes and ICUs
             today
           </p>
@@ -540,6 +566,39 @@ export default function Home() {
             </div>
           ))}
         </dl>
+        <a
+          href={DPG_REGISTRY}
+          className="group mt-4 flex flex-col gap-5 rounded-2xl border border-border bg-background p-5 transition-colors hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 sm:flex-row sm:items-center sm:gap-8 sm:p-6"
+        >
+          <span className="flex h-20 w-28 shrink-0 items-center justify-center rounded-xl bg-white p-3 ring-1 ring-border">
+            <img
+              src="/logos/dpg.png"
+              alt="Digital Public Goods Alliance"
+              width={674}
+              height={512}
+              loading="lazy"
+              className="h-full w-auto"
+            />
+          </span>
+          <span className="flex-1">
+            <span className="block text-lg/7 font-semibold text-foreground">
+              A verified Digital Public Good, since March 2023
+            </span>
+            <span className="mt-1 block text-sm/6 text-pretty text-muted-foreground">
+              CARE is listed in the registry of the Digital Public Goods
+              Alliance, the UN-endorsed initiative for open software that helps
+              countries reach the Sustainable Development Goals. Open source,
+              MIT licensed and owned by the governments that run it.
+            </span>
+          </span>
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-sm/6 font-semibold text-foreground group-hover:text-primary">
+            View in the DPG registry
+            <ArrowUpRight
+              className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </span>
+        </a>
       </Section>
 
       {/* 3. Where CARE runs today */}
