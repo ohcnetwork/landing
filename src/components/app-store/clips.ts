@@ -1,3 +1,4 @@
+import type { DemoClipProps } from '@/components/site'
 import {
   extractReadmeImages,
   screenshotAlt,
@@ -5,15 +6,19 @@ import {
 } from '@/lib/app-store'
 import type { ShareImage } from '@/lib/share-metadata'
 
+export type AppClip = Pick<DemoClipProps, 'slug' | 'label' | 'toggleClassName'>
+
 /**
  * The site's own demo clips of App Store apps (public/releases/care-matcha),
  * by app id. An app page plays its clip; a card without a README screenshot
  * uses the clip's poster as artwork, and a link to the app's page shows it.
  */
-export const appClips: Record<string, { slug: string; label: string }> = {
+export const appClips: Record<string, AppClip> = {
   care_dental_fe: {
     slug: 'dental',
     label: 'Marking tooth surfaces and selecting a zirconia crown in CARE',
+    // Keep the chart's Done button visible during the close-up.
+    toggleClassName: 'right-auto left-3',
   },
   care_vision_prescription_fe: {
     slug: 'vision-prescription',

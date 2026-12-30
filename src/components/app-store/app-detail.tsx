@@ -24,7 +24,7 @@ import {
 } from '@/lib/app-store'
 import { AppIcon } from './app-icon'
 import { AppStoreStrip } from './app-store-strip'
-import { appClips, clipPoster } from './clips'
+import { appClips, clipPoster, type AppClip } from './clips'
 import { ReadmeBody } from './readme-body'
 
 /**
@@ -299,15 +299,9 @@ export function AppDetail({
   )
 }
 
-function HeroMedia({
-  app,
-  clip,
-}: {
-  app: CatalogueApp
-  clip?: { slug: string; label: string }
-}) {
+function HeroMedia({ app, clip }: { app: CatalogueApp; clip?: AppClip }) {
   if (clip) {
-    return <DemoClip slug={clip.slug} label={clip.label} priority />
+    return <DemoClip {...clip} priority />
   }
   const image = app.screenshot?.src ?? clipPoster(app.id)
   if (image) {
