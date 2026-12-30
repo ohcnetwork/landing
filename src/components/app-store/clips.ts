@@ -13,8 +13,7 @@ import type { ShareImage } from '@/lib/share-metadata'
 export const appClips: Record<string, { slug: string; label: string }> = {
   care_dental_fe: {
     slug: 'dental',
-    label:
-      'Recording a tooth condition on the interactive dental chart in CARE',
+    label: 'Marking tooth surfaces and selecting a zirconia crown in CARE',
   },
   care_vision_prescription_fe: {
     slug: 'vision-prescription',
