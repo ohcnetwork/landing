@@ -27,6 +27,10 @@ At the stall, the team walked visitors through CARE and how it is used in hospit
   <figcaption class="text-sm/6 text-gray-500">Visitors at the CARE stall, IndiaFOSS 2026</figcaption>
 </figure>
 
+## From Pull Requests to Patients
+
+OHC's CEO, Bodhish Thomas, gave a talk in the main track, [From Pull Requests to Patients: Building Open Healthcare Infrastructure in the Open](https://fossunited.org/c/indiafoss/2026/cfp/062rh0sg2r). It traced how CARE grew from a COVID-19 war room into a Digital Public Good, and the community, governance and funding work it takes to sustain it. The [slides are online](https://decks.ohc.network/talks/pull-requests-to-patients/).
+
 ## Maintainer of the year
 
 At the FOSS Awards, presented by the FOSS United Foundation during the festival, OHC's CTO, Vignesh Hari, was recognised as maintainer of the year for his contributions. Maintainership is the steady work that keeps an open source project dependable: reviewing contributions, shipping releases and holding a growing codebase together. The award recognises that work on CARE.

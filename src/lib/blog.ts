@@ -30,6 +30,8 @@ export interface BlogPost {
     src: string
     alt: string
   }
+  /** The 1200x630 social card, when it isn't `/blog/og/<slug>.png`. */
+  shareImage?: string
   featured?: boolean
   /** "At a glance" bullets, shown above the body of series posts. */
   highlights?: string[]
@@ -220,6 +222,7 @@ function buildPost(
     author: data.author,
     categories: data.categories || [],
     mainImage: getCoverImage(slug, title, data),
+    shareImage: data.shareImage || undefined,
     featured: data.featured || false,
     highlights: stringList(data.highlights),
     decisions: stringList(data.decisions),
