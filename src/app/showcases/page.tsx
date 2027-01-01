@@ -344,7 +344,7 @@ export default function Showcases() {
             caption: g.title,
             meta: `${g.place} · ${g.date}`,
             href: g.href,
-            wide: i >= 3,
+            wide: i >= 5,
           }))}
         />
       </Section>

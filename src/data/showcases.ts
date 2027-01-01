@@ -675,6 +675,17 @@ export const onTheGround: {
     },
   },
   {
+    title: 'GSoC Mentor Summit',
+    place: 'Munich, Germany',
+    date: 'Nov 2026',
+    href: '/blog/gsoc-mentor-summit-2026',
+    image: {
+      src: '/blog/activities/gsoc-mentor-summit-2026/mentors.jpg',
+      alt: 'Three people look at a laptop together at the GSoC Mentor Summit in Munich',
+      position: 'object-[40%_35%]',
+    },
+  },
+  {
     title: 'ABDM Sandbox workshop',
     place: 'New Delhi',
     date: 'Oct 2026',
