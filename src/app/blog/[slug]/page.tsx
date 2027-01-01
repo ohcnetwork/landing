@@ -44,7 +44,7 @@ export async function generateMetadata({
   const categories = post.categories?.map((category) => category.title) || []
   const authorName = post.author?.name || 'Open Healthcare Network Foundation'
   const image = {
-    url: `/blog/og/${post.slug}.png`,
+    url: post.shareImage || `/blog/og/${post.slug}.png`,
     width: 1200,
     height: 630,
     alt: post.mainImage?.alt || `${post.title} cover image`,
