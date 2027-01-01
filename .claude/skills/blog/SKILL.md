@@ -32,7 +32,7 @@ Ask a short question only when a missing fact would make the post wrong. Never i
 Every post has `title`, `excerpt`, `publishedAt`, `author` (`name: Open Healthcare Network Foundation`), `categories` (title and slug; reuse slugs that already exist) and `mainImage`. Series posts add the fields in [references/series.md](references/series.md).
 
 - **Sitemap.** The blog finds posts by itself, but `src/app/sitemap.ts` lists each article route by hand. Add `/blog/<slug>` there once.
-- **Cover and social card.** Each post needs `public/blog/covers/<slug>.svg` and `public/blog/og/<slug>.png`. Generate them for the new post only:
+- **Cover and social card.** Each post needs `public/blog/covers/<slug>.svg` and `public/blog/og/<slug>.png`. Generate them for the new post only (PNG output requires `rsvg-convert` or a loadable `sharp`):
 
   ```sh
   node scripts/generate-blog-covers.mjs <slug>
