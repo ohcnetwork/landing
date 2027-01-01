@@ -52,6 +52,7 @@ const routes = [
   ['/blog/care-at-avanca-dpi-workshop-maputo', 0.6, '2026-11-27'],
   ['/blog/balagopal-chandrasekhar-visits-arike', 0.6, '2026-11-26'],
   ['/blog/care-in-hindustan-times-shared-infrastructure', 0.6, '2026-11-13'],
+  ['/blog/gsoc-mentor-summit-2026', 0.6, '2026-11-11'],
   ['/blog/abdm-sandbox-2-open-source-release', 0.6, '2026-10-25'],
   ['/blog/care-telemedicine-launched-at-arike', 0.6, '2026-10-11'],
   [
