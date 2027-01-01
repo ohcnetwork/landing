@@ -12,8 +12,8 @@ categories:
   - title: Deployment
     slug: deployment
 mainImage:
-  src: "/blog/covers/care-goes-live-as-bhutans-national-home-care-grid.svg"
-  alt: "CARE goes live as Bhutan's national home care grid cover illustration"
+  src: '/blog/activities/care-live-in-bhutan/cover.jpg'
+  alt: 'The OHC team with colleagues in Bhutan, August 2026'
 ---
 
 In August, CARE went live in Bhutan as the national home care grid. During the same month, the OHC team travelled to Bhutan to discuss and demonstrate CARE in palliative care settings, and to explore how the two sides could work together on palliative solutions.

@@ -91,9 +91,9 @@ export default function Supporters() {
   return (
     <main>
       <MediaHero
-        poster="/field/gh-river-village.webp"
-        label="People carry bananas up from a river landing in Northeast India"
-        position="object-[50%_35%]"
+        poster="/field/dev-meetup.webp"
+        label="A full room listens to two speakers at a CARE Dev Day in Kerala"
+        position="object-[60%_60%]"
         eyebrow="Supporters"
         title="The partners"
         accent="behind the commons."

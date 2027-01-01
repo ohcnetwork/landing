@@ -100,9 +100,10 @@ export default function HowToFund() {
   return (
     <main>
       <MediaHero
-        poster="/field/gh-phc-staff.webp"
-        label="Health workers at a primary health centre"
-        position="object-[30%_40%]"
+        poster="/field/gh-home-visit.webp"
+        label="A patient and her son at home, in the GitHub film on OHC"
+        position="object-[70%_30%]"
+        aside
         eyebrow="Open Healthcare Network Foundation"
         title="How to"
         accent="fund us."

@@ -12,8 +12,8 @@ categories:
   - title: Deployment
     slug: deployment
 mainImage:
-  src: '/blog/covers/exploring-care-tamil-nadu-public-health-system.svg'
-  alt: "Exploring CARE for Tamil Nadu's public health system cover illustration"
+  src: '/blog/photos/tamil-nadu-health-minister-nhm-team.jpg'
+  alt: 'The OHC team with Tamil Nadu’s Health Minister and the NHM Tamil Nadu team, July 2026'
 ---
 
 In July, the OHC team visited Tamil Nadu to discuss how CARE could support the state's public health system. The team met Dr. K G Arunraj, Minister for Health, Medical Education and Family Welfare, along with the National Health Mission (NHM) Tamil Nadu team. The conversations covered two areas: CARE as the hospital management information system (HMIS) for government health facilities across the state, and CARE as the platform for Makkalai Thedi Maruthuvam.

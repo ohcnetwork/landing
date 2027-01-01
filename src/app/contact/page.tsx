@@ -96,9 +96,10 @@ export default function Contact() {
   return (
     <main>
       <MediaHero
-        poster="/field/ramgarh-abha-counter.webp"
-        label="People at the ABHA card and token counter at Sadar Hospital, Ramgarh"
-        position="object-[30%_40%]"
+        poster="/field/care-stall-team.webp"
+        label="Five of the OHC team, smiling behind the CARE stall at IndiaFOSS 2026"
+        position="object-[55%_20%]"
+        aside
         eyebrow="Contact"
         title="Talk to"
         accent="a real person."

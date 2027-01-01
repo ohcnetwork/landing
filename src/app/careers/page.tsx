@@ -29,9 +29,10 @@ export default function Careers() {
   return (
     <main>
       <MediaHero
-        poster="/field/gh-office-meeting.webp"
-        label="CARE engineers talk through a plan around a long table at the office"
-        position="object-[50%_25%]"
+        poster="/field/team-in-bhutan.webp"
+        label="Five of the OHC team, arms around each other, on a visit to Bhutan"
+        position="object-[50%_70%]"
+        aside
         eyebrow="Careers"
         title={hasPositions ? 'Build software' : 'No open roles'}
         accent={hasPositions ? 'a country can own.' : 'right now.'}
@@ -135,22 +136,23 @@ export default function Careers() {
               meta: 'TeleICU hub, Ranchi',
             },
             {
-              src: '/field/office-pair.webp',
-              alt: 'Two engineers work through a problem together at their desks',
-              caption: 'Build weeks',
-              meta: 'OHC office',
+              src: '/field/team-celebration.webp',
+              alt: 'The OHC team together at its year-end celebration, December 2026',
+              caption: 'Year-end together',
+              meta: 'The OHC team, 2026',
             },
             {
-              src: '/field/review-demo.webp',
-              alt: 'An OHC engineer demonstrates CARE to doctors at JNIMS, Imphal',
+              src: '/field/team-on-the-road.webp',
+              alt: 'Three of the OHC team share an auto-rickshaw',
+              caption: 'On the road',
+              meta: 'With the team',
+            },
+            {
+              src: '/blog/activities/care-3-1-matcha/less-clicking-more-caring.jpg',
+              alt: 'The OHC team presents CARE to doctors at JNIMS, under a slide that reads “Less clicking. More caring.”',
               caption: 'Demos for doctors',
               meta: 'JNIMS, Imphal',
-            },
-            {
-              src: '/field/ramgarh-care-screen.webp',
-              alt: 'CARE on the registration desk screen at Sadar Hospital, Ramgarh',
-              caption: 'Shipping with hospitals',
-              meta: 'Ramgarh, Jharkhand',
+              position: 'object-[50%_22%]',
               wide: true,
             },
           ]}

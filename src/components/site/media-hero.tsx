@@ -34,6 +34,7 @@ export function MediaHero({
   sources = [],
   poster,
   position,
+  aside = false,
   label,
   eyebrow,
   title,
@@ -49,6 +50,12 @@ export function MediaHero({
   poster: string
   /** Tailwind object-position for the photo or reel, such as `object-[50%_30%]`. */
   position?: string
+  /**
+   * Keep a still photo clear of the title, so a group's faces stay visible:
+   * to the right on wide screens and above the title on phones, fading into
+   * the background.
+   */
+  aside?: boolean
   label: string
   eyebrow?: React.ReactNode
   title: React.ReactNode
@@ -119,19 +126,33 @@ export function MediaHero({
           decoding="async"
           className={cn(
             'absolute inset-0 -z-10 h-full w-full object-cover',
+            aside && 'h-[62%] lg:left-auto lg:h-full lg:w-[72%]',
             position,
           )}
         />
       )}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-background/90 via-background/25 to-transparent"
+        className={cn(
+          'pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-background/90 via-background/25 to-transparent',
+          aside &&
+            'from-background from-[42%] via-background/70 via-[53%] to-[72%] lg:from-background/60 lg:from-0% lg:via-transparent lg:via-50% lg:to-100%',
+        )}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-background/80 via-background/30 to-transparent"
+        className={cn(
+          'pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-background/80 via-background/30 to-transparent',
+          aside &&
+            'hidden lg:block lg:from-background lg:from-[28%] lg:via-background/40 lg:via-[46%] lg:to-[64%]',
+        )}
       />
-      <Container className="relative pt-40 pb-16 sm:pb-20 lg:pb-24">
+      <Container
+        className={cn(
+          'relative pt-40 pb-16 sm:pb-20 lg:pb-24',
+          aside && 'pt-64 sm:pt-72 lg:pt-40',
+        )}
+      >
         {eyebrow ? (
           <p className="text-sm/6 font-semibold text-primary">{eyebrow}</p>
         ) : null}

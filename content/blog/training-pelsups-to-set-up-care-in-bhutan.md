@@ -13,7 +13,7 @@ categories:
     slug: palliative-care
 mainImage:
   src: '/blog/activities/bhutan-training-2026/team-and-partners.jpg'
-  alt: 'The OHC team with Pelsups and partners in Bhutan, September 2026'
+  alt: 'The OHC team with Pelsups and partners in Bhutan, 2026'
 shareImage: '/blog/og/training-pelsups-to-set-up-care-in-bhutan.jpg'
 ---
 

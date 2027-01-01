@@ -15,6 +15,7 @@ mainImage:
   src: '/blog/activities/avanca-dpi-maputo/speakers.jpg'
   alt: 'Speakers at the Avança DPI workshop, Maputo, November 2026'
 shareImage: '/blog/og/care-at-avanca-dpi-workshop-maputo.jpg'
+featured: true
 ---
 
 Mozambique held the Avança DPI workshop on 26 and 27 November 2026 at Hotel Cardoso in Maputo, to rethink how its public digital systems are built. Digital public infrastructure (DPI) means shared building blocks, such as identity, payments and records, that many services can use. CARE was part of the programme as an example from health.
