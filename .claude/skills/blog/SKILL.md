@@ -22,7 +22,7 @@ Ask a short question only when a missing fact would make the post wrong. Never i
 
 - **People.** Name no one from an internal call. Use roles: "OHC's clinical lead", "the product team", "an engineer", "the designer". Organisations and public deployments may be named.
 - **Source of truth.** The call transcript wins over notes and AI meeting recaps. Recaps mishear names and turn proposals into decisions; check every recap claim against the transcript.
-- **Status.** Say what stage a thing is at, as the source says it: demoed, piloted, merged, released. A plan nobody confirmed is "under consideration", not decided. Describe AI features only at the stage the source reports.
+- **Status.** Say what stage a thing is at, as the source says it: demoed, piloted, merged, released. A plan nobody confirmed is "under consideration", not decided.
 - **Framing CARE.** Don't frame CARE by its limitations ("CARE cannot…", "there is no way to…", "gaps", "breaks"). Say the same thing as what clinicians asked for, what is being added, or the direction agreed.
 - **Benefit first.** For any feature, say what it lets the user do, not only what changed in the screen.
 - **Plain language.** No marketing adjectives. Explain an acronym the first time it appears.
