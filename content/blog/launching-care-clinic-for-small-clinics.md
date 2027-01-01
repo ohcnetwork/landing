@@ -12,8 +12,8 @@ categories:
   - title: CARE
     slug: care
 mainImage:
-  src: '/blog/covers/launching-care-clinic-for-small-clinics.svg'
-  alt: 'Launching CARE Clinic for small clinics cover illustration'
+  src: '/blog/activities/care-clinic-launch/launch.jpg'
+  alt: 'The launch of CARE Clinic at IMA House, Ernakulam, 4 October 2026'
 ---
 
 On 4 October 2026, CARE Clinic was launched at IMA House in Ernakulam, during the installation of IMA Kochi's new office bearers. Kerala's Health Minister, K Muraleedharan, attended the event. CARE Clinic packages CARE for a single clinic, so a doctor or clinic owner can download it, install it and run the whole clinic from one computer.

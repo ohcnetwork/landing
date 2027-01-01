@@ -15,6 +15,7 @@ mainImage:
   src: '/blog/activities/jharkhand-manipur-2026/jnims-doctors.jpg'
   alt: 'Doctors at JNIMS, Imphal, with the OHC and eGovernments Foundation teams, December 2026'
 shareImage: '/blog/og/field-visits-jharkhand-manipur.jpg'
+featured: true
 ---
 
 Three days after [CARE 3.1 was released](/blog/care-3-1-matcha-release), a joint team from OHC and eGovernments Foundation set out to see CARE where it is used. From 6 to 12 December 2026, product, clinical and engineering leads visited hospitals in Jharkhand and Manipur, two states where CARE runs in government facilities.

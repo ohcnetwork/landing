@@ -60,10 +60,11 @@ const field = [
     wide: true,
   },
   {
-    src: '/field/review-less-clicking.webp',
-    alt: 'An OHC engineer presents CARE to doctors at JNIMS, under a slide that reads “Less clicking. More caring.”',
+    src: '/blog/activities/care-3-1-matcha/less-clicking-more-caring.jpg',
+    alt: 'The OHC team presents CARE to doctors at JNIMS, under a slide that reads “Less clicking. More caring.”',
     caption: 'Presenting CARE',
     meta: 'JNIMS, Imphal',
+    position: 'object-[50%_22%]',
     wide: true,
   },
 ]
@@ -91,9 +92,10 @@ export default function FoundationTeam() {
   return (
     <main>
       <MediaHero
-        poster="/field/office-smiles.webp"
-        label="Two CARE engineers smile at their desks in the office"
-        position="object-[50%_25%]"
+        poster="/field/team-celebration.webp"
+        label="The OHC team together at its year-end celebration, December 2026"
+        position="object-[55%_40%]"
+        aside
         eyebrow="Foundation team"
         title="The team"
         accent="behind CARE."
@@ -148,7 +150,8 @@ export default function FoundationTeam() {
       </Section>
 
       <PhotoBand
-        src="/field/gh-two-devs.webp"
+        src="/field/dev-meetup.webp"
+        position="object-[80%_60%]"
         titleId="community-title"
         eyebrow="Beyond the team"
         title="A small team, and 1,491 contributors."

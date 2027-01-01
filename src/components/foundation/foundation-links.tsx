@@ -15,8 +15,8 @@ const pages = [
     href: '/foundation/governance',
     title: 'Governance',
     text: 'Who decides what, in the open',
-    src: '/field/jnims-opd-sign.webp',
-    alt: 'The outpatient department entrance at JNIMS, Imphal',
+    src: '/field/indiafoss-podium.webp',
+    alt: 'Vignesh Hari with the Maintainer of the Year award at IndiaFOSS 2026',
   },
   {
     href: '/about/team',
@@ -29,8 +29,8 @@ const pages = [
     href: '/about/team/foundation',
     title: 'Foundation team',
     text: 'The engineers and operators behind CARE',
-    src: '/field/gh-icu-feed.webp',
-    alt: 'A CARE camera feed of an ICU, with a nurse beside the patient',
+    src: '/field/team-celebration.webp',
+    alt: 'The OHC team together at its year-end celebration',
   },
   {
     href: '/about/security-compliance',

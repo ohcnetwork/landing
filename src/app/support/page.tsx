@@ -38,8 +38,8 @@ const fundingSupports = [
     text: 'Releases, audits and vulnerability response.',
   },
   {
-    src: '/field/review-immunizations.webp',
-    alt: 'An OHC engineer walks doctors through immunisations in CARE at JNIMS',
+    src: '/field/bhutan-session.webp',
+    alt: 'The OHC team runs a session on CARE around a long table in Bhutan',
     title: 'Guides and training',
     text: 'Playbooks that make the next deployment cheaper.',
   },
@@ -50,8 +50,8 @@ const fundingSupports = [
     text: 'AI that drafts and leaves the clinician in charge.',
   },
   {
-    src: '/blog/activities/care-live-in-bhutan/meeting.jpg',
-    alt: 'Officials and the OHC team meet about CARE around a long table in Bhutan',
+    src: '/field/bhutan-hillside.webp',
+    alt: 'The OHC team with colleagues in Bhutan, on a hillside above the valley',
     title: 'Reuse beyond India',
     text: 'Patterns other countries can adopt, as Bhutan is piloting now.',
   },
@@ -145,8 +145,8 @@ export default function Support() {
           </div>
           <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted lg:col-span-6">
             <img
-              src="/field/gh-district-hospital.webp"
-              alt="District Hospital Chandel, in Manipur"
+              src="/blog/activities/jharkhand-manipur-2026/jnims-doctors.jpg"
+              alt="Doctors at JNIMS, Imphal, with the OHC and eGovernments Foundation teams, December 2026"
               loading="lazy"
               decoding="async"
               className="block h-full w-full object-cover"

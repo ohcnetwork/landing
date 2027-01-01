@@ -38,14 +38,14 @@ const workflowAreas = [
     text: 'Questionnaires and codes checked against practice.',
   },
   {
-    src: '/field/teleicu-pointing.webp',
-    alt: 'A doctor points to a patient’s prescriptions in CARE on the hub screen',
+    src: '/blog/activities/arike-telemedicine-launch/launch.jpg',
+    alt: 'The launch of CARE-based telemedicine at Arike, Ernakulam, October 2026',
     title: 'Care coordination',
     text: 'Referrals, home visits and follow-up.',
   },
   {
-    src: '/field/phc-care-screen.webp',
-    alt: 'CARE open on a computer at a primary health centre desk',
+    src: '/blog/activities/aiims-delhi-demonstration/trying-care.jpg',
+    alt: 'People try CARE on a laptop during a demonstration in New Delhi, December 2026',
     title: 'AI documentation',
     text: 'AI drafts, flagged for a clinician to review.',
   },
@@ -216,7 +216,8 @@ export default function Clinicians() {
       </Section>
 
       <PhotoBand
-        src={'/field/review-doctors.webp'}
+        src={'/blog/activities/jharkhand-manipur-2026/jnims-doctors.jpg'}
+        position="object-[80%_65%]"
         titleId="involved-title"
         eyebrow="Get involved"
         title="Turn what happens on your ward into the next release."

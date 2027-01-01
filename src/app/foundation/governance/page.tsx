@@ -96,9 +96,9 @@ export default function Governance() {
   return (
     <main>
       <MediaHero
-        poster="/field/review-question.webp"
-        label="A senior doctor asks a question at the CARE Review at JNIMS, Imphal"
-        position="object-[50%_15%]"
+        poster="/field/indiafoss-podium.webp"
+        label="Vignesh Hari with the Maintainer of the Year award at IndiaFOSS 2026"
+        position="object-[85%_20%]"
         eyebrow="Governance"
         title="Decisions made"
         accent="in the open."
@@ -152,15 +152,16 @@ export default function Governance() {
           <figure className="lg:col-span-6">
             <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
               <img
-                src="/field/gh-patient-screen.webp"
-                alt="A patient on a CARE camera feed, seen from the TeleICU hub"
+                src="/field/caik-minister-demo.webp"
+                alt="The OHC team demonstrates Filly to P K Kunhalikutty, Kerala’s Minister for Industries and Information Technology, in Thiruvananthapuram"
                 loading="lazy"
                 decoding="async"
                 className="block h-full w-full object-cover"
               />
             </div>
             <figcaption className="mt-3 text-sm/6 text-muted-foreground">
-              A patient on a CARE camera feed, watched from a TeleICU hub.
+              Demonstrating Filly to Kerala’s Minister P K Kunhalikutty,
+              Thiruvananthapuram, September 2026.
             </figcaption>
           </figure>
         </div>
@@ -218,15 +219,15 @@ export default function Governance() {
               className="col-span-2 aspect-[16/9] w-full rounded-2xl object-cover"
             />
             <img
-              src="/field/hsc-building.webp"
-              alt="A health sub-centre in Ramgarh, decorated with bunting"
+              src="/blog/activities/abdm-sandbox-release/podium.jpg"
+              alt="The revamped ABDM Sandbox is presented to integrators in New Delhi, October 2026"
               loading="lazy"
               decoding="async"
               className="aspect-square w-full rounded-2xl object-cover"
             />
             <img
-              src="/field/jnims-hub-room.webp"
-              alt="Clinicians and the OHC team at work in the JNIMS hub room"
+              src="/blog/activities/jharkhand-manipur-2026/jnims-doctors.jpg"
+              alt="Doctors at JNIMS, Imphal, with the OHC and eGovernments Foundation teams"
               loading="lazy"
               decoding="async"
               className="aspect-square w-full rounded-2xl object-cover"

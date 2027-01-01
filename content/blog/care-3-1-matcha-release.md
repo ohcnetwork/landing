@@ -13,6 +13,7 @@ mainImage:
   src: '/blog/activities/care-3-1-matcha/less-clicking-more-caring.jpg'
   alt: 'CARE 3.1 being presented to doctors at JNIMS, Imphal, December 2026'
 shareImage: '/blog/og/care-3-1-matcha-release.jpg'
+featured: true
 ---
 
 CARE 3.1, named Matcha, was released on 3 December 2026 and shown live the same day at CARE Matcha Demo Day, an online event. The idea behind the release fits on one slide: less clicking, more caring.

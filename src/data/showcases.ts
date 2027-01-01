@@ -99,8 +99,9 @@ export const talks: Talk[] = [
     external: true,
     media: {
       kind: 'image',
-      src: '/blog/activities/indiafoss-2026/care-stall.jpg',
-      alt: 'Visitors at the CARE stall at IndiaFOSS 2026',
+      src: '/field/care-stall-team.webp',
+      alt: 'The OHC team at the CARE stall at IndiaFOSS 2026',
+      position: 'object-[50%_30%]',
     },
   },
   {
@@ -116,9 +117,9 @@ export const talks: Talk[] = [
     linkLabel: 'Read the story',
     media: {
       kind: 'image',
-      src: '/blog/photos/caik-first-cohort-2026-panel-meeting.jpg',
-      alt: 'The panel meeting at the Centre for AI in Keralam',
-      position: 'object-[50%_35%]',
+      src: '/field/caik-minister-demo.webp',
+      alt: 'The OHC team demonstrates Filly to P K Kunhalikutty, Kerala’s Minister for Industries and Information Technology, in Thiruvananthapuram',
+      position: 'object-[50%_40%]',
     },
   },
   {
@@ -644,6 +645,58 @@ export const onTheGround: {
   image: { src: string; alt: string; position?: string }
 }[] = [
   {
+    title: 'Working with the doctors at JNIMS',
+    place: 'Imphal, Manipur',
+    date: 'Dec 2026',
+    href: '/blog/field-visits-jharkhand-manipur',
+    image: {
+      src: '/blog/activities/jharkhand-manipur-2026/jnims-doctors.jpg',
+      alt: 'Doctors at JNIMS, Imphal, with the OHC and eGovernments Foundation teams',
+    },
+  },
+  {
+    title: 'Demonstration at AIIMS',
+    place: 'New Delhi',
+    date: 'Dec 2026',
+    href: '/blog/demonstrating-care-at-aiims-delhi',
+    image: {
+      src: '/blog/activities/aiims-delhi-demonstration/trying-care.jpg',
+      alt: 'People try CARE on a laptop during the demonstration at AIIMS, New Delhi',
+    },
+  },
+  {
+    title: 'Avança DPI workshop',
+    place: 'Maputo, Mozambique',
+    date: 'Nov 2026',
+    href: '/blog/care-at-avanca-dpi-workshop-maputo',
+    image: {
+      src: '/field/maputo-speakers.webp',
+      alt: 'Speakers at the Avança DPI workshop in Maputo',
+    },
+  },
+  {
+    title: 'ABDM Sandbox workshop',
+    place: 'New Delhi',
+    date: 'Oct 2026',
+    href: '/blog/revamping-abdm-sandbox-with-the-national-health-authority',
+    image: {
+      src: '/field/abdm-delhi-group.webp',
+      alt: 'Participants and the team at the ABDM Sandbox workshop in New Delhi',
+      position: 'object-[50%_70%]',
+    },
+  },
+  {
+    title: 'Telemedicine launch at Arike',
+    place: 'Ernakulam',
+    date: 'Oct 2026',
+    href: '/blog/care-telemedicine-launched-at-arike',
+    image: {
+      src: '/blog/activities/arike-telemedicine-launch/launch.jpg',
+      alt: 'Hibi Eden MP at the launch of CARE-based telemedicine at Arike',
+      position: 'object-[50%_35%]',
+    },
+  },
+  {
     title: 'CARE Clinic launch',
     place: 'IMA House, Kochi',
     date: 'Oct 2026',
@@ -669,8 +722,9 @@ export const onTheGround: {
     date: 'Sep 2026',
     href: '/blog/care-at-indiafoss-2026',
     image: {
-      src: '/blog/activities/indiafoss-2026/care-stall.jpg',
+      src: '/field/care-stall-team.webp',
       alt: 'The OHC team at the CARE stall at IndiaFOSS 2026',
+      position: 'object-[50%_15%]',
     },
   },
   {
@@ -681,6 +735,17 @@ export const onTheGround: {
     image: {
       src: '/blog/activities/dev-days-ernakulam-calicut/cover.jpg',
       alt: 'About fifty developers pose together at the Dev Day',
+    },
+  },
+  {
+    title: 'Training Pelsups to set up CARE',
+    place: 'Bhutan',
+    date: 'Sep 2026',
+    href: '/blog/training-pelsups-to-set-up-care-in-bhutan',
+    image: {
+      src: '/field/bhutan-session.webp',
+      alt: 'The OHC team runs a session on CARE around a long table in Bhutan',
+      position: 'object-[50%_45%]',
     },
   },
   {
@@ -721,8 +786,8 @@ export const recognition: {
     href: 'https://www.digitalpublicgoods.net/r/care',
     media: {
       kind: 'image',
-      src: '/field/review-cover-slide.webp',
-      alt: 'An OHC engineer presents CARE AI to doctors at JNIMS, Imphal',
+      src: '/blog/activities/avanca-dpi-maputo/presentation.jpg',
+      alt: 'Viraj Tyagi, CEO of eGovernments Foundation, presents India’s digital public infrastructure, with Open Healthcare Network on the slide, in Maputo',
     },
   },
   {
@@ -743,8 +808,9 @@ export const recognition: {
     href: '/blog/care-at-indiafoss-2026',
     media: {
       kind: 'image',
-      src: '/blog/activities/indiafoss-2026/maintainer-award.jpg',
-      alt: 'Vignesh Hari receives the Maintainer of the Year award',
+      src: '/field/indiafoss-podium.webp',
+      alt: 'Vignesh Hari with the Maintainer of the Year award at IndiaFOSS 2026',
+      position: 'object-[72%_20%]',
     },
   },
 ]

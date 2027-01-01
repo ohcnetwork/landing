@@ -67,8 +67,8 @@ const serves = [
     wide: true,
   },
   {
-    src: '/blog/activities/care-live-in-bhutan/cover.jpg',
-    alt: 'Health workers in Bhutan stand together on a hillside',
+    src: '/field/bhutan-hillside.webp',
+    alt: 'The OHC team with colleagues in Bhutan, on a hillside above the valley',
     caption: 'A national home care pilot',
     meta: 'Bhutan, since August 2026',
     wide: true,
@@ -202,22 +202,22 @@ export default function About() {
           </div>
           <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-7">
             <img
-              src="/field/gh-specialist-think.webp"
-              alt="A TeleICU specialist listens in during a review"
+              src="/field/abdm-delhi-group.webp"
+              alt="Participants and the team at the ABDM Sandbox workshop in New Delhi, October 2026"
               loading="lazy"
               decoding="async"
               className="col-span-2 aspect-[16/9] w-full rounded-2xl object-cover"
             />
             <img
-              src="/field/gh-dev-laptop2.webp"
-              alt="A CARE engineer at work on his laptop"
+              src="/field/maputo-speakers.webp"
+              alt="Speakers at the Avança DPI workshop in Maputo, November 2026"
               loading="lazy"
               decoding="async"
               className="aspect-[4/3] w-full rounded-2xl object-cover"
             />
             <img
-              src="/field/review-group.webp"
-              alt="Doctors from JNIMS and the OHC team together after the CARE Review in Imphal"
+              src="/blog/activities/jharkhand-manipur-2026/jnims-doctors.jpg"
+              alt="Doctors at JNIMS, Imphal, with the OHC and eGovernments Foundation teams, December 2026"
               loading="lazy"
               decoding="async"
               className="aspect-[4/3] w-full rounded-2xl object-cover"

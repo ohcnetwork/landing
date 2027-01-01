@@ -40,8 +40,8 @@ const ecosystem = [
     href: '/solutions/hospital-management',
   },
   {
-    src: '/field/jnims-glass-table.webp',
-    alt: 'Partners and clinicians at a working session in the JNIMS hub room',
+    src: '/field/maputo-speakers.webp',
+    alt: 'Speakers from partner organisations at the Avança DPI workshop in Maputo, November 2026',
     caption: 'Implementation partners',
     meta: 'Localise, train and support',
     href: '/ecosystem/implementation-partners',
@@ -55,8 +55,9 @@ const ecosystem = [
     wide: true,
   },
   {
-    src: '/field/gh-dev-talk.webp',
-    alt: 'Developers talk through a change at the OHC office',
+    src: '/field/dev-meetup.webp',
+    alt: 'A full room at a CARE Dev Day in Kerala',
+    position: 'object-[60%_65%]',
     caption: 'Developers',
     meta: 'Maintain the core and build plugins',
     href: '/developers',
@@ -82,8 +83,8 @@ const milestones = [
   },
   {
     period: 'Recognition',
-    image: '/field/teleicu-care-screen.webp',
-    alt: 'CARE’s inpatient view on a hub screen, beside a live camera feed',
+    image: '/blog/activities/avanca-dpi-maputo/presentation.jpg',
+    alt: 'Viraj Tyagi, CEO of eGovernments Foundation, presents India’s digital public infrastructure, with Open Healthcare Network on the slide, in Maputo',
     title: 'Digital Public Good verification',
     text: 'CARE is listed in the Digital Public Goods registry as Care | Open Healthcare Network with MIT license.',
   },
@@ -103,8 +104,8 @@ const milestones = [
   },
   {
     period: 'Today',
-    image: '/field/office-night.webp',
-    alt: 'An engineer at the whiteboard in the CARE office',
+    image: '/field/team-celebration.webp',
+    alt: 'The OHC team together at its year-end celebration, December 2026',
     title: 'Foundation stewardship',
     text: 'OHC Foundation is the neutral home for governance, quality, security and documentation.',
   },
@@ -133,8 +134,10 @@ export default function Network() {
   return (
     <main>
       <MediaHero
-        poster="/field/review-audience.webp"
-        label="Doctors and the OHC team at the CARE Review at JNIMS, Imphal"
+        poster="/field/bhutan-hillside.webp"
+        label="The OHC team with colleagues in Bhutan, on a hillside above the valley"
+        position="object-[50%_60%]"
+        aside
         eyebrow="The OHC Network"
         title="Built together,"
         accent="in the open."
